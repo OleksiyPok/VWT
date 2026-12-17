@@ -32,7 +32,6 @@
     "orderRandom": "Aléatoire",
     "orderSequential": "Comme dans le fichier",
     "speechLabel": "Prononcer les mots",
-    "soundsLabel": "Sons",
     "voiceLabel": "Voix : {lang}",
     "voiceAuto": "Automatique",
     "recordLabel": "Record",
@@ -46,7 +45,10 @@
     "fileNoHeader": "La première ligne doit contenir deux codes de langue séparés par une tabulation ou un point-virgule, par ex. nl;ru.",
     "fileNoPairs": "Aucune paire de mots n'a été trouvée dans le fichier.",
     "fileReadError": "Le fichier n'a pas pu être lu.",
-    "aboutDescription": "Apprenez les mots d'une langue étrangère : chargez un fichier de paires de mots et associez-les le plus vite possible."
+    "aboutDescription": "Apprenez les mots d'une langue étrangère : chargez un fichier de paires de mots et associez-les le plus vite possible.",
+    "soundOkLabel": "Son pour une paire correcte",
+    "soundFailLabel": "Son pour une paire incorrecte",
+    "colorByLangLabel": "Couleurs de tuiles différentes pour les deux langues"
   },
   "languages": {
     "en": "Anglais",

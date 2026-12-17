@@ -150,6 +150,8 @@ water;вода</pre>
             <div class="result-record" id="resultRecord"></div>
             <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
             <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
+            <!-- The words of the game as right pairs -->
+            <div class="pairs-list" id="resultPairs"></div>
           </div>
         </div>
         <div class="developer" id="developer">
@@ -214,6 +216,7 @@ water;вода</pre>
                     <option value="sequential">As in the file</option>
                   </select>
                 </div>
+                <label class="option-row"><input type="checkbox" class="option-checkbox" id="colorByLangCheck" /><span id="labelColorByLang" data-i18n="colorByLangLabel">Different tile colours for the two languages</span></label>
               </div>
               <div class="sound-settings-wrapper">
                 <label class="option-row"><input type="checkbox" class="option-checkbox" id="speechCheck" /><span id="labelSpeech" data-i18n="speechLabel">Pronounce the words</span></label>
@@ -225,7 +228,8 @@ water;вода</pre>
                   <label for="voiceBSelect" id="labelVoiceB">Voice</label>
                   <select id="voiceBSelect" class="voice-select"></select>
                 </div>
-                <label class="option-row"><input type="checkbox" class="option-checkbox" id="soundsCheck" /><span id="labelSounds" data-i18n="soundsLabel">Sounds</span></label>
+                <label class="option-row"><input type="checkbox" class="option-checkbox" id="soundOkCheck" /><span id="labelSoundOk" data-i18n="soundOkLabel">Sound for a right pair</span></label>
+                <label class="option-row"><input type="checkbox" class="option-checkbox" id="soundFailCheck" /><span id="labelSoundFail" data-i18n="soundFailLabel">Sound for a wrong pair</span></label>
               </div>
               <div class="record-settings-wrapper">
                 <div class="option-group">

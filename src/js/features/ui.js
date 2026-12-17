@@ -52,9 +52,15 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   };
 
   // The settings were applied: what depends on them is drawn again (the record of the chosen number of pairs, the voices)
-  function onSettingsApplied() {
+  function onSettingsApplied(s) {
+    applyTileColors(s);
     screens.render();
     selects.render();
+  }
+
+  // One colour of all tiles, or a slightly different colour for each of the two languages (see game.css)
+  function applyTileColors(s) {
+    if (elements.gameArea) elements.gameArea.dataset.colors = s.colorByLang ? "language" : "single";
   }
 
   // The settings go to the page (when the app starts, and after "Reset defaults")
@@ -63,7 +69,10 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.pairsSelect, s.pairsCount, "8");
     setSelect(elements.orderSelect, s.order, "random");
     if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
-    if (elements.soundsCheck) elements.soundsCheck.checked = s.sounds === true;
+    if (elements.soundOkCheck) elements.soundOkCheck.checked = s.soundOk === true;
+    if (elements.soundFailCheck) elements.soundFailCheck.checked = s.soundFail === true;
+    if (elements.colorByLangCheck) elements.colorByLangCheck.checked = s.colorByLang === true;
+    applyTileColors(s);
     selects.reset();
     theme.applyThemeFromSettings({ thema: raw.thema ?? s.thema });
     updateUILabels(elements.uiLangSelect?.value || s.uiLang || store.getDefaultActive().uiLang);
@@ -80,7 +89,9 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
       order: pick(elements.orderSelect, "order"),
       speech: elements.speechCheck ? elements.speechCheck.checked : current.speech === true,
-      sounds: elements.soundsCheck ? elements.soundsCheck.checked : current.sounds === true,
+      soundOk: elements.soundOkCheck ? elements.soundOkCheck.checked : current.soundOk === true,
+      soundFail: elements.soundFailCheck ? elements.soundFailCheck.checked : current.soundFail === true,
+      colorByLang: elements.colorByLangCheck ? elements.colorByLangCheck.checked : current.colorByLang === true,
       ...selects.read(current),
       thema: theme.getThemaFromSelects() || current.thema || defaults.thema,
     };
@@ -146,7 +157,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.orderSelect, E.speechCheck, E.soundsCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.orderSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {

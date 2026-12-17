@@ -32,7 +32,6 @@
     "orderRandom": "Zufällig",
     "orderSequential": "Wie in der Datei",
     "speechLabel": "Wörter vorlesen",
-    "soundsLabel": "Töne",
     "voiceLabel": "Stimme: {lang}",
     "voiceAuto": "Automatisch",
     "recordLabel": "Rekord",
@@ -46,7 +45,10 @@
     "fileNoHeader": "Die erste Zeile muss zwei Sprachcodes enthalten, getrennt durch Tabulator oder Semikolon, z. B. nl;ru.",
     "fileNoPairs": "In der Datei wurden keine Wortpaare gefunden.",
     "fileReadError": "Die Datei konnte nicht gelesen werden.",
-    "aboutDescription": "Lerne Wörter einer Fremdsprache: Lade eine Datei mit Wortpaaren und ordne sie so schnell wie möglich zu."
+    "aboutDescription": "Lerne Wörter einer Fremdsprache: Lade eine Datei mit Wortpaaren und ordne sie so schnell wie möglich zu.",
+    "soundOkLabel": "Ton bei richtigem Paar",
+    "soundFailLabel": "Ton bei falschem Paar",
+    "colorByLangLabel": "Unterschiedliche Kachelfarben für die beiden Sprachen"
   },
   "languages": {
     "en": "Englisch",

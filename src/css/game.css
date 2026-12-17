@@ -166,7 +166,7 @@
   overflow-wrap: anywhere;
   hyphens: auto;
   color: var(--text-color);
-  background: var(--surface-color);
+  background: var(--tile-bg, var(--surface-color));
   border: 2px solid var(--border-color);
   border-radius: 12px;
   box-shadow: 0 2px 6px var(--shadow-light);
@@ -178,12 +178,12 @@
     border-color 0.12s ease;
 }
 .tile:hover {
-  background: var(--surface-color);
+  background: var(--tile-bg, var(--surface-color));
   border-color: var(--border-color);
 }
 @media (hover: hover) {
   .tile:hover {
-    background: var(--surface-hover);
+    background: var(--tile-bg-hover, var(--surface-hover));
     border-color: var(--border-strong);
   }
 }
@@ -202,10 +202,44 @@
   background: var(--success-bg);
   border-color: var(--success);
 }
+/* Tiles in the colour of their language: two slightly different tints (the states below are stronger) */
+.game-area[data-colors="language"] [data-side="A"] {
+  --tile-bg: color-mix(in oklab, var(--surface-color) 84%, #3b82f6);
+  --tile-bg-hover: color-mix(in oklab, var(--surface-color) 76%, #3b82f6);
+}
+.game-area[data-colors="language"] [data-side="B"] {
+  --tile-bg: color-mix(in oklab, var(--surface-color) 84%, #a855f7);
+  --tile-bg-hover: color-mix(in oklab, var(--surface-color) 76%, #a855f7);
+}
+
 /* A pair that is found: the place stays empty, the other tiles do not move */
 .tile.is-gone {
   visibility: hidden;
   pointer-events: none;
+}
+
+/* The result: the words of the game as right pairs, one pair in a row */
+.pairs-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px var(--inner-gap);
+  margin-top: 4px;
+}
+.pair-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  background: var(--tile-bg, var(--surface-color));
+  border: 2px solid var(--success);
+  border-radius: 12px;
 }
 
 /* Settings of the game (settings window) */

@@ -32,7 +32,6 @@
     "orderRandom": "Aleatória",
     "orderSequential": "Como no arquivo",
     "speechLabel": "Pronunciar as palavras",
-    "soundsLabel": "Sons",
     "voiceLabel": "Voz: {lang}",
     "voiceAuto": "Automática",
     "recordLabel": "Recorde",
@@ -46,7 +45,10 @@
     "fileNoHeader": "A primeira linha deve conter dois códigos de idioma separados por tabulação ou ponto e vírgula, p. ex. nl;ru.",
     "fileNoPairs": "Nenhum par de palavras foi encontrado no arquivo.",
     "fileReadError": "Não foi possível ler o arquivo.",
-    "aboutDescription": "Aprenda palavras de um idioma estrangeiro: carregue um arquivo com pares de palavras e combine-os o mais rápido possível."
+    "aboutDescription": "Aprenda palavras de um idioma estrangeiro: carregue um arquivo com pares de palavras e combine-os o mais rápido possível.",
+    "soundOkLabel": "Som para um par correto",
+    "soundFailLabel": "Som para um par errado",
+    "colorByLangLabel": "Cores de peças diferentes para os dois idiomas"
   },
   "languages": {
     "en": "Inglês",

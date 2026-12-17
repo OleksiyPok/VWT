@@ -54,6 +54,22 @@ export function createUiScreens(ctx, { board }) {
     const isNew = result.newRecord;
     E.resultRecord.dataset.new = String(isNew);
     E.resultRecord.textContent = isNew ? view.texts.newRecord || "" : `${view.texts.recordLabel || ""}: ${formatTime(result.record)}`;
+    renderPairs(result.pairs || []);
+  }
+
+  // The words of the game as right pairs: the first language on the left, the second one on the right
+  function renderPairs(pairs) {
+    if (!E.resultPairs || !view.dict) return;
+    const cell = (text, side, lang) => {
+      const el = document.createElement("div");
+      el.className = "pair-cell";
+      el.dataset.side = side;
+      el.lang = lang;
+      el.dir = "auto";
+      el.textContent = text;
+      return el;
+    };
+    E.resultPairs.replaceChildren(...pairs.flatMap(([a, b]) => [cell(a, "A", view.dict.langA), cell(b, "B", view.dict.langB)]));
   }
 
   // The record in the settings window: for the number of pairs that is chosen there

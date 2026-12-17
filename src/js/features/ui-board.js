@@ -46,6 +46,7 @@ export function createUiBoard(ctx) {
         el.type = "button";
         el.className = "tile";
         el.dataset.id = tile.id;
+        el.dataset.side = tile.side;
         el.lang = tile.lang;
         el.dir = "auto";
         el.textContent = tile.text;

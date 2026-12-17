@@ -32,7 +32,6 @@
     "orderRandom": "Náhodně",
     "orderSequential": "Jako v souboru",
     "speechLabel": "Vyslovovat slova",
-    "soundsLabel": "Zvuky",
     "voiceLabel": "Hlas: {lang}",
     "voiceAuto": "Automaticky",
     "recordLabel": "Rekord",
@@ -46,7 +45,10 @@
     "fileNoHeader": "První řádek musí obsahovat dva kódy jazyků oddělené tabulátorem nebo středníkem, např. nl;ru.",
     "fileNoPairs": "V souboru nebyly nalezeny žádné dvojice slov.",
     "fileReadError": "Soubor se nepodařilo přečíst.",
-    "aboutDescription": "Učte se slovíčka cizího jazyka: načtěte soubor s dvojicemi slov a co nejrychleji je spojte."
+    "aboutDescription": "Učte se slovíčka cizího jazyka: načtěte soubor s dvojicemi slov a co nejrychleji je spojte.",
+    "soundOkLabel": "Zvuk pro správnou dvojici",
+    "soundFailLabel": "Zvuk pro špatnou dvojici",
+    "colorByLangLabel": "Různé barvy dlaždic pro oba jazyky"
   },
   "languages": {
     "en": "Angličtina",

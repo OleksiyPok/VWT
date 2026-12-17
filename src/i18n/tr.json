@@ -32,7 +32,6 @@
     "orderRandom": "Rastgele",
     "orderSequential": "Dosyadaki gibi",
     "speechLabel": "Kelimeleri seslendir",
-    "soundsLabel": "Sesler",
     "voiceLabel": "Ses: {lang}",
     "voiceAuto": "Otomatik",
     "recordLabel": "Rekor",
@@ -46,7 +45,10 @@
     "fileNoHeader": "İlk satırda sekme veya noktalı virgülle ayrılmış iki dil kodu olmalıdır, örn. nl;ru.",
     "fileNoPairs": "Dosyada hiç kelime çifti bulunamadı.",
     "fileReadError": "Dosya okunamadı.",
-    "aboutDescription": "Yabancı dil kelimelerini öğrenin: kelime çiftleri içeren bir dosya yükleyin ve çiftleri olabildiğince hızlı eşleştirin."
+    "aboutDescription": "Yabancı dil kelimelerini öğrenin: kelime çiftleri içeren bir dosya yükleyin ve çiftleri olabildiğince hızlı eşleştirin.",
+    "soundOkLabel": "Doğru çift için ses",
+    "soundFailLabel": "Yanlış çift için ses",
+    "colorByLangLabel": "İki dil için farklı karo renkleri"
   },
   "languages": {
     "en": "İngilizce",

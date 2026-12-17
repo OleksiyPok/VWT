@@ -32,7 +32,6 @@
     "orderRandom": "Losowo",
     "orderSequential": "Jak w pliku",
     "speechLabel": "Wymawiaj słowa",
-    "soundsLabel": "Dźwięki",
     "voiceLabel": "Głos: {lang}",
     "voiceAuto": "Automatyczny",
     "recordLabel": "Rekord",
@@ -46,7 +45,10 @@
     "fileNoHeader": "Pierwszy wiersz musi zawierać dwa kody języków oddzielone tabulatorem lub średnikiem, np. nl;ru.",
     "fileNoPairs": "W pliku nie znaleziono żadnych par słów.",
     "fileReadError": "Nie udało się odczytać pliku.",
-    "aboutDescription": "Ucz się słów obcego języka: wczytaj plik z parami słów i połącz je jak najszybciej."
+    "aboutDescription": "Ucz się słów obcego języka: wczytaj plik z parami słów i połącz je jak najszybciej.",
+    "soundOkLabel": "Dźwięk dla poprawnej pary",
+    "soundFailLabel": "Dźwięk dla błędnej pary",
+    "colorByLangLabel": "Różne kolory kafelków dla dwóch języków"
   },
   "languages": {
     "en": "Angielski",

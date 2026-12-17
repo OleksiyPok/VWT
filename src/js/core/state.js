@@ -39,7 +39,10 @@ export function createState({ bus, config }) {
     out.order = allowed(orderSelect, stored?.order) ? String(stored.order) : defaults?.order;
     const flag = (v, d) => (typeof v === "boolean" ? v : d === true);
     out.speech = flag(stored?.speech, defaults?.speech);
-    out.sounds = flag(stored?.sounds, defaults?.sounds);
+    // Before version 1.0.4 one switch "sounds" served both signals
+    out.soundOk = flag(stored?.soundOk ?? stored?.sounds, defaults?.soundOk);
+    out.soundFail = flag(stored?.soundFail ?? stored?.sounds, defaults?.soundFail);
+    out.colorByLang = flag(stored?.colorByLang, defaults?.colorByLang);
     // The names of the voices are checked when they are used (the list depends on the browser and on the dictionary)
     out.voiceA = typeof stored?.voiceA === "string" ? stored.voiceA : defaults?.voiceA || "";
     out.voiceB = typeof stored?.voiceB === "string" ? stored.voiceB : defaults?.voiceB || "";

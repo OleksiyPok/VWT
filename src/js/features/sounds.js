@@ -1,4 +1,5 @@
 // Short signals (Web Audio, no files): a right pair, a mistake, the end of the game.
+// Settings: "soundOk" for a right pair and for the end of the game, "soundFail" for a mistake.
 // A new sound cuts the previous one, so the next tap is never blocked.
 import { EventTypes } from "../core/event-types.js";
 
@@ -37,7 +38,8 @@ export function createSounds({ bus, store }) {
   }
 
   function play(name) {
-    if (!store.getSettings().sounds) return;
+    const settings = store.getSettings();
+    if (!(name === "fail" ? settings.soundFail : settings.soundOk)) return;
     const sound = SOUNDS[name];
     const ctx = getContext();
     if (!sound || !ctx) return;

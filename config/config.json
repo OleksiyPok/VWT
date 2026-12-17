@@ -6,7 +6,9 @@
   "speech": false,
   "voiceA": "",
   "voiceB": "",
-  "sounds": false,
+  "soundOk": false,
+  "soundFail": false,
+  "colorByLang": false,
   "developerMode": false,
   "mobile": {}
 }

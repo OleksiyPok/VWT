@@ -32,7 +32,6 @@
     "orderRandom": "Willekeurig",
     "orderSequential": "Zoals in het bestand",
     "speechLabel": "Woorden uitspreken",
-    "soundsLabel": "Geluiden",
     "voiceLabel": "Stem: {lang}",
     "voiceAuto": "Automatisch",
     "recordLabel": "Record",
@@ -46,7 +45,10 @@
     "fileNoHeader": "De eerste regel moet twee taalcodes bevatten, gescheiden door een tab of een puntkomma, bijv. nl;ru.",
     "fileNoPairs": "Er zijn geen woordparen in het bestand gevonden.",
     "fileReadError": "Het bestand kon niet worden gelezen.",
-    "aboutDescription": "Leer woorden van een vreemde taal: laad een bestand met woordparen en koppel ze zo snel mogelijk."
+    "aboutDescription": "Leer woorden van een vreemde taal: laad een bestand met woordparen en koppel ze zo snel mogelijk.",
+    "soundOkLabel": "Geluid bij een juist paar",
+    "soundFailLabel": "Geluid bij een fout paar",
+    "colorByLangLabel": "Verschillende tegelkleuren voor de twee talen"
   },
   "languages": {
     "en": "Engels",

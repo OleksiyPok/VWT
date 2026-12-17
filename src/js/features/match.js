@@ -91,7 +91,7 @@ export function createMatch({ bus, store }) {
     const count = round.pairs.length;
     const record = recordFor(count);
     const newRecord = record == null || ms < record;
-    result = { ms, count, newRecord, record: newRecord ? ms : record };
+    result = { ms, count, newRecord, record: newRecord ? ms : record, pairs: round.pairs };
     bus.emit(EventTypes.GAME_END, { completed: true, ms, count, newRecord, position: round.nextPosition });
     // The last pair flashes and disappears first
     finishTimer = setTimeout(() => setState("finished"), FINISH_DELAY_MS);
