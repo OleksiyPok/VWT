@@ -1,0 +1,50 @@
+// Constants and the default settings (config/config.json).
+
+// Shown on the main screen (change it with every change of the app)
+export const APP_VERSION = "1.0.1";
+
+// Key of the saved settings in localStorage
+export const STORAGE_KEY = "VWT-settings";
+
+// Key of the dictionary (words, position in the file, records) in localStorage
+export const DICTIONARY_KEY = "VWT-dictionary";
+
+// Number of pairs in one game (settings): from MIN_PAIRS to MAX_PAIRS
+export const MIN_PAIRS = 4;
+export const MAX_PAIRS = 10;
+
+// How long a wrong pair stays highlighted, and the flash of a right pair before it disappears (ms)
+export const MISMATCH_MS = 500;
+export const MATCH_FLASH_MS = 250;
+
+// The last tiles disappear first, then the screen of the result appears (ms)
+export const FINISH_DELAY_MS = 350;
+
+// Folder of the help pages
+export const HELP_DIR = "docs/help/";
+
+// Languages of the help pages (docs/help/help.<lang>.html); a missing page is replaced by the English one
+export const HELP_LANGS = ["ar", "cs", "de", "en", "es", "fr", "it", "nl", "pl", "pt", "ru", "tr", "uk"];
+
+// Language chosen in the help window
+export const HELP_LANGUAGE_KEY = "VWT-help-language";
+
+// Default settings come only from config/config.json.
+// config.json: common values; the "mobile" block overrides them on phones and tablets.
+export function createConfig() {
+  const PATHS = {
+    CONFIG: "config/config.json",
+    UI_TEXTS_DIR: "src/i18n",
+  };
+  // Languages of the interface (src/i18n)
+  const UI_LANGS = Object.freeze(["ar", "cs", "de", "en", "es", "fr", "it", "nl", "pl", "pt", "ru", "tr", "uk"]);
+  async function load() {
+    const res = await fetch(PATHS.CONFIG, { cache: "no-store" });
+    if (!res.ok) throw new Error(`${PATHS.CONFIG}: ${res.status}`);
+    const { mobile, ...common } = await res.json();
+    const isMobile = /Mobi|Android|iPhone|iPad|Windows Phone|IEMobile/i.test(navigator.userAgent || "");
+    return { ...common, ...(isMobile ? mobile || {} : {}) };
+  }
+
+  return { PATHS, UI_LANGS, load };
+}

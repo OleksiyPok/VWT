@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" class="theme-warmorange-normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vocabulary Words Trainer</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon_VWT_16x16.png" />
+    <script src="src/js/theme-boot.js"></script>
+    <script type="module" src="src/js/main.js"></script>
+    <link rel="stylesheet" href="src/css/main.css" />
+  </head>
+  <!-- VWT -->
+  <body>
+    <!-- Line icons. Colour comes from CSS (currentColor). -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-dots" viewBox="0 0 24 24">
+        <circle cx="12" cy="5" r="2" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="19" r="2" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="6.5" r="1.6" fill="currentColor" stroke="none" />
+        <path d="M12 10.5v8" />
+      </symbol>
+
+      <symbol id="i-mode-contrast" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+      </symbol>
+
+      <symbol id="i-mode-normal" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </symbol>
+
+      <symbol id="i-mode-evening" viewBox="0 0 24 24">
+        <path d="M8 17a4 4 0 0 1 8 0" />
+        <path d="M2 17h20M7 20.5h10M12 7v2M4.9 9.9l1.4 1.4M17.7 11.3l1.4-1.4" />
+      </symbol>
+
+      <symbol id="i-mode-night" viewBox="0 0 24 24">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+      </symbol>
+
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+        <path d="M21 3v5h-5" />
+      </symbol>
+
+
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <path d="M10.31 5.21L10.68 2.59L13.32 2.59L13.69 5.21L17.04 7.14L19.49 6.15L20.81 8.44L18.73 10.07L18.73 13.93L20.81 15.56L19.49 17.85L17.04 16.86L13.69 18.79L13.32 21.41L10.68 21.41L10.31 18.79L6.96 16.86L4.51 17.85L3.19 15.56L5.27 13.93L5.27 10.07L3.19 8.44L4.51 6.15L6.96 7.14L10.31 5.21Z" />
+        <circle cx="12" cy="12" r="2.8" />
+      </symbol>
+    </svg>
+
+    <div class="scroll-container" id="scrollContainer">
+      <div class="layout">
+        <div class="titles-container" id="titlesContainer">
+          <img class="title-icon" id="titleIcon" src="assets/icons/icon_VWT_64x64.png" alt="Icon" />
+          <div class="title-text" id="titleText">
+            <h2>Vocabulary Words Trainer<br /></h2>
+            <h6 id="version" class="version"></h6>
+          </div>
+          <button type="button" class="menu-app-btn" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="appMenu" title="Menu" aria-label="Menu">
+            <svg aria-hidden="true"><use href="#i-dots" /></svg>
+          </button>
+          <div class="app-menu hidden" id="appMenu" role="menu">
+            <button type="button" class="app-menu-item" role="menuitem" data-action="help">
+              <span id="menuHelpText">Information</span>
+            </button>
+            <button type="button" class="app-menu-item" role="menuitem" data-action="settings">
+              <span id="menuSettingsText">Settings</span>
+            </button>
+            <button type="button" class="app-menu-item" role="menuitem" data-action="about">
+              <span id="menuAboutText">About</span>
+            </button>
+          </div>
+        </div>
+        <h5>
+          <a class="author-link" href="mailto:Oleksii.Pokormiakho.job@gmail.com"> Oleksii Pokormiakho </a>
+        </h5>
+
+        <div class="setting-row" id="settingsRow">
+          <div class="setting-buttons">
+            <button type="button" class="help-app-btn" id="helpAppBtn" title="Open application description" aria-label="Open application description">
+              <span class="framed-icon">
+                <svg aria-hidden="true"><use href="#i-info" /></svg>
+              </span>
+            </button>
+
+            <button type="button" class="settings-app-btn" id="settingsAppBtn" title="Settings" aria-label="Settings">
+              <span class="framed-icon">
+                <svg aria-hidden="true"><use href="#i-gear" /></svg>
+              </span>
+            </button>
+          </div>
+
+          <button type="button" class="mode-app-btn" id="themaModeBtn" title="Mode" aria-label="Mode">
+            <span class="mode-icon" id="themaModeIcon"></span>
+          </button>
+        </div>
+
+        <div class="game-area" id="gameArea">
+          <!-- The dictionary: name, languages, the button that loads a file (the file can also be dropped here) -->
+          <div class="section-block dict-block" id="dictBlock">
+            <div class="dict-info" id="dictInfo">
+              <div class="dict-name" id="dictName"></div>
+              <div class="dict-meta" id="dictMeta"></div>
+            </div>
+            <button type="button" class="wide-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+            <input type="file" id="fileInput" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values" hidden />
+          </div>
+
+          <!-- No dictionary yet -->
+          <div class="section-block screen" id="screenEmpty">
+            <p class="hint-text" id="emptyHint" data-i18n="emptyHint">Load a text file with pairs of words. The first line holds the two language codes, then one pair per line. The separator is a tab or a semicolon.</p>
+            <pre class="format-example" dir="ltr">nl;ru
+huis;дом
+boom;дерево
+water;вода</pre>
+          </div>
+
+          <!-- Before the game -->
+          <div class="section-block screen is-hidden" id="screenReady">
+            <div class="stat-row">
+              <span class="stat-label" id="readyRecordLabel"></span>
+              <span class="stat-value" id="readyRecordValue"></span>
+            </div>
+            <button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button>
+          </div>
+
+          <!-- The game: the timer, the tiles, "Finish" -->
+          <div class="screen is-hidden" id="screenPlaying">
+            <div class="timer" id="timer" aria-live="off"><span id="timerValue">0.000</span></div>
+            <div class="board" id="board"></div>
+            <button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button>
+          </div>
+
+          <!-- The page was hidden: the tiles are not shown -->
+          <div class="section-block screen is-hidden" id="screenPaused">
+            <p class="hint-text" data-i18n="pausedText">The game is paused.</p>
+            <button type="button" class="wide-btn primary-btn" id="resumeBtn" data-i18n="resumeBtn">Continue</button>
+            <button type="button" class="wide-btn" id="pausedFinishBtn" data-i18n="finishBtn">Finish</button>
+          </div>
+
+          <!-- The result -->
+          <div class="section-block screen is-hidden" id="screenFinished">
+            <div class="result-time" id="resultTime"></div>
+            <div class="result-record" id="resultRecord"></div>
+            <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
+            <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
+          </div>
+        </div>
+        <div class="developer" id="developer">
+          <button type="button" id="developerPathBtn" title="Path to this page">Path</button>
+          <button type="button" id="developerClearBtn" title="Clear the saved settings of this app">Clear LS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="aboutAppModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="aboutTitle" data-app="VWT">About</h2>
+          <button type="button" id="aboutAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="app-modal-body about-body">
+          <img class="about-icon" src="assets/icons/icon_VWT_64x64.png" alt="" />
+          <div class="about-name">Vocabulary Words Trainer</div>
+          <div class="about-version" id="aboutVersion"></div>
+          <p class="about-description" id="aboutDescription"></p>
+          <p class="about-author">
+            <span id="aboutAuthorLabel">Author</span>:
+            <a class="about-link" href="mailto:Oleksii.Pokormiakho.job@gmail.com">Oleksii Pokormiakho</a>
+          </p>
+          <p class="about-author">
+            <a class="about-link" href="https://www.linkedin.com/in/oleksii-pokormiakho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="settingsAppModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="settingsTitle" data-app="VWT">Application settings</h2>
+          <button type="button" id="settingsAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+
+        <div class="app-modal-body-wrap">
+          <div class="step-badge step-badge-settings" id="stepBadgeSettings" aria-hidden="true"></div>
+          <div class="scroll-hint scroll-hint-left" id="scrollHintLeft" aria-hidden="true"><span class="hint-up"></span><span class="hint-down"></span></div>
+          <div class="scroll-hint scroll-hint-right" id="scrollHintRight" aria-hidden="true"><span class="hint-up"></span><span class="hint-down"></span></div>
+          <div class="app-modal-body" id="settingsBody">
+            <div id="settingsAppContent" class="settings-app-content">
+              <div class="game-settings-wrapper">
+                <div class="option-group">
+                  <label for="pairsSelect" id="labelPairs" data-i18n="pairsLabel">Pairs in a game</label>
+                  <select id="pairsSelect" class="option-select">
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8" selected>8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>
+                </div>
+                <div class="option-group">
+                  <label for="orderSelect" id="labelOrder" data-i18n="orderLabel">Order of the words</label>
+                  <select id="orderSelect" class="option-select option-select-wide">
+                    <option value="random" selected>Random</option>
+                    <option value="sequential">As in the file</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sound-settings-wrapper">
+                <label class="option-row"><input type="checkbox" class="option-checkbox" id="speechCheck" /><span id="labelSpeech" data-i18n="speechLabel">Pronounce the words</span></label>
+                <div class="voice-group setting-off" id="voiceAGroup">
+                  <label for="voiceASelect" id="labelVoiceA">Voice</label>
+                  <select id="voiceASelect" class="voice-select"></select>
+                </div>
+                <div class="voice-group setting-off" id="voiceBGroup">
+                  <label for="voiceBSelect" id="labelVoiceB">Voice</label>
+                  <select id="voiceBSelect" class="voice-select"></select>
+                </div>
+                <label class="option-row"><input type="checkbox" class="option-checkbox" id="soundsCheck" /><span id="labelSounds" data-i18n="soundsLabel">Sounds</span></label>
+              </div>
+              <div class="record-settings-wrapper">
+                <div class="option-group">
+                  <span class="record-label" id="labelRecord"></span>
+                  <span class="record-value" id="recordValue"></span>
+                </div>
+                <button type="button" class="wide-btn" id="resetRecordBtn" data-i18n="resetRecordBtn">Reset records</button>
+              </div>
+              <div class="interface-wrapper">
+                <div class="interface-group" id="uiLanguageWrapper">
+                  <label for="uiLangSelect" class="label-interface" id="uiLangLabel" data-i18n="interfaceLabel">Interface</label>
+                  <select class="interface-select" id="uiLangSelect" data-i18n-title="interfaceSelectTitle" title="Select interface language">
+                    <option value="ar">العربية</option>
+                    <option value="cs">Čeština</option>
+                    <option value="de">Deutsch</option>
+                    <option value="en" selected>English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="it">Italiano</option>
+                    <option value="nl">Nederlands</option>
+                    <option value="pl">Polski</option>
+                    <option value="pt">Português</option>
+                    <option value="ru">Русский</option>
+                    <option value="tr">Türkçe</option>
+                    <option value="uk">Українська</option>
+                  </select>
+                </div>
+                <div class="thema-group" id="themaGroup">
+                  <label for="themaSelect" id="labelThema" class="label-thema" data-i18n="themaLabel">Theme</label>
+                  <select id="themaSelect" class="thema-select"></select>
+                </div>
+                <div class="thema-group" id="themaModeGroup">
+                  <label for="themaModeSelect" id="labelThemaMode" class="label-thema" data-i18n="themaModeLabel">Mode</label>
+                  <select id="themaModeSelect" class="thema-select" title="Select theme mode">
+                    <option value="contrast">Contrast</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="evening">Evening</option>
+                    <option value="night">Night</option>
+                  </select>
+                </div>
+              </div>
+              <div class="reset-settings-group" id="resetSettingsGroup">
+                <button type="button" class="reset-settings-btn" id="resetSettingsBtn" data-i18n-title="resetSettingsTitle" title="Reset to default settings">
+                  <svg class="ico" aria-hidden="true"><use href="#i-reset" /></svg>
+                </button>
+                <span class="reset-settings-text" id="resetSettingsText" data-i18n="resetSettingsLabel">Reset defaults</span>
+              </div>
+            </div>
+            <div class="snap-spacer" id="settingsSnapSpacer" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="helpAppModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="helpTitle" data-app="VWT">Information</h2>
+          <button type="button" id="helpAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+
+        <div class="app-modal-body help-body" id="helpBody">
+          <div id="helpAppContent"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

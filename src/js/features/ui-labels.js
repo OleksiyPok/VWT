@@ -1,0 +1,61 @@
+// Texts of the page (by the selected interface language).
+import { EventTypes } from "../core/event-types.js";
+
+export function createUiLabels(ctx) {
+  const { bus, langLoader, elements, view } = ctx;
+
+  // The texts of the page; then ctx.onLabelsUpdated(texts) (the theme, the menu, the screens and the lists follow)
+  function updateUILabels(lang) {
+    const texts = langLoader.getTexts(lang);
+    if (!texts) return;
+    view.texts = texts;
+    view.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && texts[key]) el.textContent = texts[key];
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-title");
+      if (key && texts[key]) el.title = texts[key];
+    });
+    const setText = (el, text) => {
+      if (el && text) el.textContent = text;
+    };
+    setText(elements.settingsTitle, texts.settingsTitle);
+    setText(elements.helpTitle, texts.helpBtnTitle);
+    [
+      [elements.helpAppBtn, texts.helpBtnTitle],
+      [elements.settingsAppBtn, texts.settingsTitle],
+      [elements.settingsAppCloseBtn, texts.closeBtnTitle],
+      [elements.helpAppCloseBtn, texts.closeBtnTitle],
+    ].forEach(([el, text]) => {
+      if (!el || !text) return;
+      el.title = text;
+      el.setAttribute("aria-label", text);
+    });
+    // Texts of the options of the order select
+    const order = elements.orderSelect;
+    if (order) {
+      Array.from(order.options).forEach((o) => {
+        const text = texts[o.value === "random" ? "orderRandom" : "orderSequential"];
+        if (text) o.textContent = text;
+      });
+    }
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    ctx.onLabelsUpdated?.(texts);
+    bus.emit(EventTypes.UI_TEXTS_UPDATE, { lang });
+  }
+
+  // Shows a window with a message (key = key in the UI texts); `detail` is added after it
+  function showAlert(key, detail = "") {
+    alert((view.texts[key] || key) + detail);
+  }
+
+  // A question with the buttons OK / Cancel: true if the answer is yes
+  function confirmAction(key) {
+    return window.confirm(view.texts[key] || key);
+  }
+
+  return { updateUILabels, showAlert, confirmAction };
+}

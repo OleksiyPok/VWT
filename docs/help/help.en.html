@@ -1,0 +1,204 @@
+<div class="help-content" lang="en" dir="ltr">
+  <section class="help-section" id="help-about">
+    <h2>Program Purpose</h2>
+    <p>
+      Vocabulary Words Trainer helps you learn words of a foreign language. You
+      load a file with pairs of words, and the program shows them as tiles.
+      Find the two tiles that belong together, as fast as you can.
+    </p>
+  </section>
+
+  <section class="help-section" id="help-main">
+    <h2>Main screen</h2>
+    <ol class="help-legend">
+      <li>
+        <b>Menu</b> (⋮): a short list with Information (this window), Settings
+        and About (version and author).
+      </li>
+      <li>
+        <b>Information</b>
+        <span class="help-framed"
+          ><svg class="help-ico" aria-hidden="true">
+            <use href="#i-info" /></svg></span
+        >: opens this window; the language of the text can be chosen at the top.
+      </li>
+      <li>
+        <b>Settings</b>
+        <span class="help-framed"
+          ><svg class="help-ico" aria-hidden="true">
+            <use href="#i-gear" /></svg></span
+        >: opens the settings.
+      </li>
+      <li>
+        <b>Mode</b>
+        <svg class="help-ico" aria-hidden="true">
+          <use href="#i-mode-normal" /></svg
+        >: switches the colour mode. Each press gives the next one: Contrast,
+        Normal, Evening and Night.
+      </li>
+      <li>
+        <b>Dictionary</b>: the name of the file, the two languages and the
+        number of pairs. <b>Load file</b> chooses another file (a file can also
+        be dropped on this block). Loading a new file replaces the dictionary
+        and its records; the program asks before it does.
+      </li>
+      <li>
+        <b>Record</b>: your best time for the number of pairs that is set in
+        the settings. A dash means that there is no record yet.
+      </li>
+      <li><b>Start</b>: starts a game with the next set of words.</li>
+    </ol>
+  </section>
+
+  <section class="help-section" id="help-game">
+    <h2>The game</h2>
+    <ul class="help-legend">
+      <li>
+        The screen shows tiles with the words of both languages, mixed. The
+        timer above them shows seconds and milliseconds and starts with
+        <b>Start</b>.
+      </li>
+      <li>
+        Tap a tile, then tap its pair. A right pair disappears; the other tiles
+        stay where they are. A wrong pair is marked red for a moment and the
+        choice is cleared. Two words of the same language are a mistake too.
+      </li>
+      <li>Tap a chosen tile once more to remove the choice.</li>
+      <li>
+        The game ends when all tiles are gone; the timer stops at that moment.
+        There are no penalties and no count of mistakes.
+      </li>
+      <li>
+        <b>Finish</b> ends the game at once and does not save the result.
+      </li>
+      <li>
+        If the page is hidden (another tab, the screen is locked), the game is
+        paused and the tiles are not shown. <b>Continue</b> goes on.
+      </li>
+      <li>
+        <b>Play again</b> starts the next set. The record is kept for each
+        number of pairs; only a better time replaces it.
+      </li>
+    </ul>
+  </section>
+
+  <section class="help-section" id="help-file">
+    <h2>The file with the words</h2>
+    <p>A plain text file (UTF-8), for example:</p>
+    <pre dir="ltr">nl;ru
+huis;дом
+boom;дерево
+water;вода</pre>
+    <ul class="help-legend">
+      <li>
+        The first line has the codes of the two languages (<bdi dir="ltr"
+          >nl</bdi
+        >, <bdi dir="ltr">ru</bdi>, <bdi dir="ltr">en</bdi>…). They are used for
+        the pronunciation.
+      </li>
+      <li>
+        Every next line is a pair of words. The separator is a tab or a
+        semicolon, the same as in the first line. Empty lines are skipped.
+      </li>
+      <li>
+        A word should be in the file only once. The content of the file is not
+        checked.
+      </li>
+    </ul>
+  </section>
+
+  <section class="help-section" id="help-settings">
+    <h2>Settings</h2>
+    <p>
+      Open the settings with the
+      <span class="help-framed"
+        ><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg
+      ></span>
+      button or from the menu. A change is applied at once.
+    </p>
+    <ol class="help-legend">
+      <li>
+        <b>Pairs in a game</b>: from 4 to 10. If the file has fewer pairs, all
+        of them are used.
+      </li>
+      <li>
+        <b>Order of the words</b>: Random (by default) takes any pairs of the
+        file. As in the file takes the next pairs one game after another and,
+        at the end of the file, goes on from its beginning.
+      </li>
+      <li>
+        <b>Pronounce the words</b>: says the word of a tapped tile. A new tap
+        stops the previous word. <b>Voice</b>: the voice for each of the two
+        languages; Automatic chooses the best one the browser has.
+      </li>
+      <li>
+        <b>Sounds</b>: short signals for a right pair, a mistake and the end of
+        the game.
+      </li>
+      <li>
+        <b>Record</b>: the record for the chosen number of pairs.
+        <b>Reset records</b> clears the records of all numbers of pairs of this
+        dictionary (the program asks first).
+      </li>
+      <li>
+        <b>Interface</b>: the language of the program. It does not change the
+        words of the dictionary.
+      </li>
+      <li><b>Theme</b>: the colour palette of the program.</li>
+      <li>
+        <b>Mode</b>: Contrast, Normal, Evening or Night. It works together with
+        the Mode button on the main screen.
+      </li>
+      <li>
+        <b>Reset defaults</b>
+        <svg class="help-ico" aria-hidden="true"><use href="#i-reset" /></svg>:
+        returns all settings to their original values. The dictionary and the
+        records are not changed.
+      </li>
+    </ol>
+  </section>
+
+  <section class="help-section" id="help-install">
+    <h2>Install as an app</h2>
+    <p>
+      The program can be installed as an app. It then opens in its own window or
+      from the home screen, like any other app.
+    </p>
+    <ul class="help-legend">
+      <li>
+        <b>Windows, macOS, Linux, Android</b> (Chrome, Edge and other Chromium
+        browsers): the install icon in the address bar, or «Install app» in the
+        browser menu.
+      </li>
+      <li><b>iPhone and iPad</b>: Share → Add to Home Screen.</li>
+      <li><b>Safari on a Mac</b>: File → Add to Dock.</li>
+    </ul>
+    <p class="help-note">
+      The names in the menu depend on the browser and its version. The program
+      works without the internet; the dictionary is kept in the browser.
+    </p>
+  </section>
+
+  <section class="help-section" id="help-keys">
+    <h2>Keyboard</h2>
+    <ul class="help-legend">
+      <li><b>F1</b>: opens this window.</li>
+      <li>
+        <b><bdi dir="ltr">Ctrl + ,</bdi></b
+        >: opens the settings (in any keyboard layout).
+      </li>
+      <li><b>Esc</b>: closes the open window.</li>
+      <li>
+        <b>Space</b>: starts a game, goes on after a pause, or plays again.
+      </li>
+    </ul>
+  </section>
+
+  <section class="help-section" id="help-data">
+    <h2>Data</h2>
+    <p class="help-note">
+      The dictionary, the position in the file and the records are kept in the
+      browser until another file is loaded. Nothing is sent anywhere.
+    </p>
+  </section>
+</div>

@@ -1,0 +1,92 @@
+// The application: loads the data, applies the settings and connects the modules by events.
+import { APP_VERSION } from "../core/config.js";
+import { EventTypes } from "../core/event-types.js";
+
+export function createApp({ bus, config, langLoader, store, ui, utils, developer, modules }) {
+  // F1 opens the help window (and not the help of the browser); Esc closes the open window;
+  // Space starts the game, goes on after a pause, or plays again
+  function handleKeyControls(event) {
+    const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen();
+
+    if (event.key === "F1") {
+      event.preventDefault();
+      if (!anyWindowOpen) bus.emit(EventTypes.UI_HELP_MODAL_OPEN);
+      return;
+    }
+
+    // Ctrl + , opens the settings. The physical key (code) is used, so it works in every keyboard layout
+    if (event.code === "Comma" && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+      event.preventDefault();
+      if (!anyWindowOpen) bus.emit(EventTypes.UI_SETTINGS_MODAL_OPEN);
+      return;
+    }
+
+    if (event.key === "Escape") {
+      if (ui.isMenuOpen()) ui.closeMenu();
+      else if (ui.isAboutModalOpen()) bus.emit(EventTypes.UI_ABOUT_MODAL_CLOSE);
+      else if (ui.isAppHelpModalOpen()) bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
+      else if (ui.isSettingsModalOpen()) bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);
+      return;
+    }
+
+    // Space works when no button or field has the focus (a focused button is pressed by the browser itself)
+    const free = !document.activeElement || document.activeElement === document.body;
+    if (event.key === " " && free && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const screen = ui.getScreen();
+      if (screen === "ready" || screen === "finished") bus.emit(EventTypes.GAME_START);
+      else if (screen === "paused") bus.emit(EventTypes.GAME_RESUME);
+      else return;
+      event.preventDefault();
+    }
+  }
+
+  async function init() {
+    const appCfg = await config.load();
+    utils.setDebug(appCfg.developerMode);
+
+    store.setDefaultActive(appCfg);
+    ui.setDeveloperVisibility(appCfg);
+
+    const versionEl = document.getElementById("version");
+    if (versionEl) versionEl.textContent = `version: ${APP_VERSION}`;
+    developer.init(appCfg);
+
+    await langLoader.loadAll(config.UI_LANGS);
+    const { raw, merged } = store.loadSettingsFromLocal(ui.elements);
+    store.setSettings(merged);
+    ui.applySettingsToUI(merged, { raw });
+    store.saveSettings(merged, ui.elements);
+
+    bus.on(EventTypes.APP_INIT, () => {
+      ui.init();
+      modules.fileLoader.init();
+      modules.match.init();
+      // The saved dictionary comes after the game is ready to hear about it
+      modules.dictionaryStore.init();
+      modules.voices.load();
+    });
+
+    bus.on(EventTypes.SETTINGS_APPLY_TO_UI, ({ saveFromUI }) => {
+      const s = ui.readSettingsFromUI();
+      store.setSettings(s);
+      ui.onSettingsApplied(s);
+      if (saveFromUI) store.saveSettings(s, ui.elements);
+    });
+
+    bus.on(EventTypes.UI_TRANSLATE, ({ lang }) => ui.updateUILabels(lang));
+
+    bus.on(EventTypes.SETTINGS_RESET, () => {
+      const defaults = store.getDefaultActive();
+      store.setSettings(defaults);
+      store.saveSettings(defaults, ui.elements);
+      ui.applySettingsToUI(defaults, { raw: defaults });
+    });
+
+    window.addEventListener("pagehide", () => bus.emit(EventTypes.APP_CLOSED));
+    document.addEventListener("keydown", handleKeyControls);
+
+    bus.emit(EventTypes.APP_INIT);
+  }
+
+  return { init };
+}

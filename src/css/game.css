@@ -1,0 +1,289 @@
+/* ---------- The main page: the dictionary, the screens of the game, the tiles ---------- */
+.game-area {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--block-gap);
+}
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inner-gap);
+  width: 100%;
+  padding: 10px;
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px var(--shadow-light);
+}
+/* A screen of the game that is not a block (the game itself) */
+.screen {
+  width: 100%;
+}
+#screenPlaying {
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+#screenPlaying.is-hidden {
+  display: none;
+}
+
+/* Wide buttons of the main page */
+.wide-btn {
+  width: 100%;
+  max-width: none;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.primary-btn {
+  color: var(--primary-text);
+  background: var(--primary);
+  border-color: var(--primary-active);
+}
+.primary-btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-active);
+}
+
+/* The dictionary */
+.dict-block {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dict-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.dict-name {
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.dict-meta {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.dict-block .wide-btn {
+  flex: none;
+  width: auto;
+  min-width: 110px;
+}
+.dict-block.is-empty .wide-btn {
+  width: 100%;
+}
+
+.hint-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+.format-example {
+  margin: 0;
+  padding: 8px 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* "Ready" and the result */
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stat-label {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.result-time {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.2;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.result-record {
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.result-record[data-new="true"] {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--success);
+}
+
+/* The timer: seconds and milliseconds */
+.timer {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* The tiles. The number of columns and the height come from ui-board.js (--cols, --tile-h) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: var(--inner-gap);
+  width: 100%;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  height: var(--tile-h, 64px);
+  padding: 4px 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  color: var(--text-color);
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px var(--shadow-light);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+.tile[data-size="m"] {
+  font-size: 15px;
+}
+.tile[data-size="s"] {
+  font-size: 13px;
+}
+/* Four narrow columns: smaller text, so that a long word needs two lines at most */
+.board[data-cols="4"] .tile {
+  padding: 2px 4px;
+  font-size: 15px;
+}
+.board[data-cols="4"] .tile[data-size="m"] {
+  font-size: 13px;
+}
+.board[data-cols="4"] .tile[data-size="s"] {
+  font-size: 11px;
+}
+.tile:hover {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+}
+@media (hover: hover) {
+  .tile:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+}
+.tile.is-selected,
+.tile.is-selected:hover {
+  background: var(--primary-bg);
+  border-color: var(--primary);
+}
+.tile.is-error,
+.tile.is-error:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+.tile.is-ok,
+.tile.is-ok:hover {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+/* A pair that is found: the place stays empty, the other tiles do not move */
+.tile.is-gone {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Settings of the game (settings window) */
+.option-group {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.option-group > label,
+.option-group > .record-label {
+  flex: 1 1 0;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: var(--text-muted);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.option-group > :not(label):not(.record-label) {
+  flex: 0 0 auto;
+}
+.settings-app-content .option-group select.option-select-wide {
+  width: auto;
+  min-width: 130px;
+}
+.record-value {
+  font-weight: 700;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.option-checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  cursor: pointer;
+}
+.voice-group,
+.thema-group,
+.interface-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.voice-group select,
+.thema-group select,
+.interface-group select {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+
+/* A block that the settings switch off */
+.setting-off {
+  display: none !important;
+}

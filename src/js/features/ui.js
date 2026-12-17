@@ -1,0 +1,174 @@
+// The page: connects the ui-*.js modules, the controls of the settings and the events of the bus.
+import { EventTypes } from "../core/event-types.js";
+import { createHelp } from "./help.js";
+import { closeLiveLists } from "./live-select.js";
+import { createUiLabels } from "./ui-labels.js";
+import { createUiBoard } from "./ui-board.js";
+import { createUiScreens } from "./ui-screens.js";
+import { createUiSelects } from "./ui-selects.js";
+import { cacheElements, createUiContext } from "./ui-elements.js";
+import { createModalHistory, createModals } from "./modals.js";
+import { createTheme } from "./theme.js";
+import { createAppMenu } from "./app-menu.js";
+
+export function createUI({ bus, store, config, langLoader, utils }) {
+  const ctx = createUiContext({ bus, store, config, utils, langLoader });
+  cacheElements(ctx);
+  // The texts changed: the theme, the menu, the screens and the lists of the voices follow
+  ctx.onLabelsUpdated = (texts) => {
+    theme.updateLabels(texts);
+    appMenu.updateTexts(texts);
+    screens.render();
+    selects.render();
+  };
+  const { elements } = ctx;
+
+  const theme = createTheme(ctx);
+  const help = createHelp(ctx);
+  const appMenu = createAppMenu({ bus, getTexts: (lang) => langLoader.getTexts(lang) });
+  const labels = createUiLabels(ctx);
+  ctx.confirmAction = labels.confirmAction;
+  const board = createUiBoard(ctx);
+  const screens = createUiScreens(ctx, { board });
+  const selects = createUiSelects(ctx, { languageName: screens.languageName });
+  const settingsWindow = createModals({ elements, onOpen: () => screens.render() });
+  theme.renderThemeSelectOptions();
+
+  const modalHistory = createModalHistory({
+    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen(),
+    closeAll: () => {
+      appMenu.closeAbout();
+      help.closeHelpModal();
+      closeLiveLists();
+      settingsWindow.closeSettingsModal();
+    },
+  });
+  const { updateUILabels, showAlert, confirmAction } = labels;
+
+  const setSelect = (select, value, fallback) => {
+    if (!select) return;
+    const v = String(value ?? "");
+    select.value = Array.from(select.options).some((o) => o.value === v) ? v : fallback;
+  };
+
+  // The settings were applied: what depends on them is drawn again (the record of the chosen number of pairs, the voices)
+  function onSettingsApplied() {
+    screens.render();
+    selects.render();
+  }
+
+  // The settings go to the page (when the app starts, and after "Reset defaults")
+  function applySettingsToUI(s, { raw = {} } = {}) {
+    setSelect(elements.uiLangSelect, s.uiLang, "en");
+    setSelect(elements.pairsSelect, s.pairsCount, "8");
+    setSelect(elements.orderSelect, s.order, "random");
+    if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
+    if (elements.soundsCheck) elements.soundsCheck.checked = s.sounds === true;
+    selects.reset();
+    theme.applyThemeFromSettings({ thema: raw.thema ?? s.thema });
+    updateUILabels(elements.uiLangSelect?.value || s.uiLang || store.getDefaultActive().uiLang);
+  }
+
+  // The settings from the page (a value that is not in the list is replaced by the saved one or the default)
+  function readSettingsFromUI() {
+    const current = store.getSettings();
+    const defaults = store.getDefaultActive();
+    const allowedOpt = (sel, val) => sel && Array.from(sel.options).some((opt) => String(opt.value) === String(val));
+    const pick = (sel, key) => (allowedOpt(sel, sel?.value) ? sel.value : (current[key] ?? defaults[key]));
+    return {
+      uiLang: config.UI_LANGS.includes(elements.uiLangSelect?.value) ? pick(elements.uiLangSelect, "uiLang") : current.uiLang || defaults.uiLang,
+      pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
+      order: pick(elements.orderSelect, "order"),
+      speech: elements.speechCheck ? elements.speechCheck.checked : current.speech === true,
+      sounds: elements.soundsCheck ? elements.soundsCheck.checked : current.sounds === true,
+      ...selects.read(current),
+      thema: theme.getThemaFromSelects() || current.thema || defaults.thema,
+    };
+  }
+
+  function setDeveloperVisibility(appCfg) {
+    if (elements.developerPanel) elements.developerPanel.style.display = appCfg?.developerMode ? "" : "none";
+  }
+
+  function bindHandlers() {
+    const E = elements;
+    board.bind();
+    screens.bind();
+    selects.bind();
+    E.resetSettingsBtn?.addEventListener("click", () => bus.emit(EventTypes.SETTINGS_RESET));
+    E.helpAppBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_HELP_MODAL_OPEN));
+    E.helpAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_HELP_MODAL_CLOSE));
+    E.settingsAppBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETTINGS_MODAL_OPEN));
+    E.settingsAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE));
+    E.helpAppModal?.addEventListener("click", (e) => {
+      if (e.target === E.helpAppModal) bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
+    });
+    E.settingsAppModal?.addEventListener("click", (e) => {
+      if (e.target === E.settingsAppModal) bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);
+    });
+    bus.on(EventTypes.UI_HELP_MODAL_OPEN, () => {
+      help.loadHelpContent();
+      help.openHelpModal();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_HELP_MODAL_CLOSE, () => {
+      help.closeHelpModal();
+      modalHistory.closed();
+    });
+    bus.on(EventTypes.UI_SETTINGS_MODAL_OPEN, () => {
+      settingsWindow.openSettingsModal();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_ABOUT_MODAL_OPEN, () => {
+      appMenu.openAbout();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_ABOUT_MODAL_CLOSE, () => {
+      appMenu.closeAbout();
+      modalHistory.closed();
+    });
+    bus.on(EventTypes.UI_SETTINGS_MODAL_CLOSE, () => {
+      closeLiveLists();
+      settingsWindow.closeSettingsModal();
+      modalHistory.closed();
+    });
+    E.uiLangSelect?.addEventListener("change", (e) => {
+      bus.emit(EventTypes.UI_TRANSLATE, { lang: e.target.value });
+      bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true });
+    });
+    const onThemaChange = () => {
+      theme.applyThemeFromSelects();
+      bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true });
+    };
+    E.themaSelect?.addEventListener("change", onThemaChange);
+    E.themaModeSelect?.addEventListener("change", onThemaChange);
+    E.themaModeBtn?.addEventListener("click", () => {
+      theme.nextThemaMode();
+      onThemaChange();
+    });
+    [E.pairsSelect, E.orderSelect, E.speechCheck, E.soundsCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+  }
+
+  function init() {
+    appMenu.init();
+    bindHandlers();
+  }
+
+  return {
+    elements,
+    updateUILabels,
+    showAlert,
+    confirm: confirmAction,
+    applySettingsToUI,
+    onSettingsApplied,
+    readSettingsFromUI,
+    setDeveloperVisibility,
+    getScreen: () => ctx.view.game.state,
+    isAppHelpModalOpen: help.isAppHelpModalOpen,
+    isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
+    isAboutModalOpen: appMenu.isAboutOpen,
+    isMenuOpen: appMenu.isMenuOpen,
+    closeMenu: appMenu.closeMenu,
+    init,
+  };
+}
