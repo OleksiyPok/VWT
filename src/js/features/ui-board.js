@@ -5,8 +5,8 @@ import { EventTypes } from "../core/event-types.js";
 // Columns by the number of tiles: 8 -> 2x4, 12 -> 3x4, 20 -> 4x5
 const columnsFor = (n) => (n <= 8 ? 2 : n <= 12 ? 3 : 4);
 
-// The size of the text by the length of the word
-const sizeFor = (text) => (text.length > 22 ? "s" : text.length > 12 ? "m" : "l");
+// One size of the text for all tiles: the biggest one at which the longest word still fits
+const FONT_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];
 
 export function createUiBoard(ctx) {
   const { bus, elements } = ctx;
@@ -39,7 +39,6 @@ export function createUiBoard(ctx) {
     const board = elements.board;
     if (!board) return;
     board.style.setProperty("--cols", columnsFor(tiles.length));
-    board.dataset.cols = columnsFor(tiles.length);
     board.style.setProperty("--tile-h", tiles.length > 12 ? "56px" : "64px");
     board.replaceChildren(
       ...tiles.map((tile) => {
@@ -47,7 +46,6 @@ export function createUiBoard(ctx) {
         el.type = "button";
         el.className = "tile";
         el.dataset.id = tile.id;
-        el.dataset.size = sizeFor(tile.text);
         el.lang = tile.lang;
         el.dir = "auto";
         el.textContent = tile.text;
@@ -56,6 +54,19 @@ export function createUiBoard(ctx) {
         return el;
       }),
     );
+    fitText();
+  }
+
+  // The words of a game are shown in one size. The tiles must be on the screen to be measured.
+  function fitText() {
+    const board = elements.board;
+    const list = board ? Array.from(board.children) : [];
+    if (!list.length || !board.offsetParent) return;
+    const overflows = () => list.some((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
+    for (const size of FONT_SIZES) {
+      board.style.setProperty("--tile-font", `${size}px`);
+      if (!overflows()) break;
+    }
   }
 
   function clear() {
@@ -64,6 +75,8 @@ export function createUiBoard(ctx) {
   }
 
   function bind() {
+    // The width of the tiles changes with the window: the size is chosen again
+    window.addEventListener("resize", fitText);
     elements.board?.addEventListener("click", (e) => {
       const el = e.target.closest(".tile");
       if (el) bus.emit(EventTypes.TILE_TAP, { id: Number(el.dataset.id) });

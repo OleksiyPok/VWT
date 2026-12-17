@@ -159,7 +159,7 @@
   max-width: none;
   height: var(--tile-h, 64px);
   padding: 4px 6px;
-  font-size: 18px;
+  font-size: var(--tile-font, 18px);
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
@@ -176,23 +176,6 @@
   transition:
     background 0.12s ease,
     border-color 0.12s ease;
-}
-.tile[data-size="m"] {
-  font-size: 15px;
-}
-.tile[data-size="s"] {
-  font-size: 13px;
-}
-/* Four narrow columns: smaller text, so that a long word needs two lines at most */
-.board[data-cols="4"] .tile {
-  padding: 2px 4px;
-  font-size: 15px;
-}
-.board[data-cols="4"] .tile[data-size="m"] {
-  font-size: 13px;
-}
-.board[data-cols="4"] .tile[data-size="s"] {
-  font-size: 11px;
 }
 .tile:hover {
   background: var(--surface-color);

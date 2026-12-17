@@ -108,11 +108,11 @@ export function isPair(first, second, pairs) {
   return pairs.some(([pa, pb]) => pa === a.text && pb === b.text);
 }
 
-// 12345 -> "12.345"; 65432 -> "1:05.432"
+// Time for the screen, with one digit after the point: 12345 -> "12.3"; 65432 -> "1:05.4"
 export function formatTime(ms) {
-  const total = Math.max(0, Math.round(ms));
-  const minutes = Math.floor(total / 60000);
-  const seconds = Math.floor((total % 60000) / 1000);
-  const millis = String(total % 1000).padStart(3, "0");
-  return minutes ? `${minutes}:${String(seconds).padStart(2, "0")}.${millis}` : `${seconds}.${millis}`;
+  const tenths = Math.max(0, Math.round(ms / 100));
+  const minutes = Math.floor(tenths / 600);
+  const seconds = Math.floor((tenths % 600) / 10);
+  const tenth = tenths % 10;
+  return minutes ? `${minutes}:${String(seconds).padStart(2, "0")}.${tenth}` : `${seconds}.${tenth}`;
 }
