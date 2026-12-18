@@ -48,7 +48,14 @@
     "aboutDescription": "Učte se slovíčka cizího jazyka: načtěte soubor s dvojicemi slov a co nejrychleji je spojte.",
     "soundOkLabel": "Zvuk pro správnou dvojici",
     "soundFailLabel": "Zvuk pro špatnou dvojici",
-    "colorByLangLabel": "Různé barvy dlaždic pro oba jazyky"
+    "colorByLangLabel": "Různé barvy dlaždic pro oba jazyky",
+    "resultWordsLabel": "Slova na obrazovce výsledku",
+    "resultWordsAll": "Všechna slova souboru",
+    "resultWordsGame": "Slova hry",
+    "wordsBtn": "Seznam slov",
+    "wordsTitle": "Seznam slov",
+    "wordsInGame": "Ve hře: {n} z {total}",
+    "wordSwitchTitle": "Použít tento pár ve hře"
   },
   "languages": {
     "en": "Angličtina",

@@ -48,7 +48,14 @@
     "aboutDescription": "Impara le parole di una lingua straniera: carica un file con coppie di parole e abbinale il più velocemente possibile.",
     "soundOkLabel": "Suono per una coppia corretta",
     "soundFailLabel": "Suono per una coppia sbagliata",
-    "colorByLangLabel": "Colori delle tessere diversi per le due lingue"
+    "colorByLangLabel": "Colori delle tessere diversi per le due lingue",
+    "resultWordsLabel": "Parole nella schermata del risultato",
+    "resultWordsAll": "Tutte le parole del file",
+    "resultWordsGame": "Parole della partita",
+    "wordsBtn": "Elenco delle parole",
+    "wordsTitle": "Elenco delle parole",
+    "wordsInGame": "In gioco: {n} su {total}",
+    "wordSwitchTitle": "Usa questa coppia nel gioco"
   },
   "languages": {
     "en": "Inglese",

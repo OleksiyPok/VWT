@@ -48,7 +48,14 @@
     "aboutDescription": "Yabancı dil kelimelerini öğrenin: kelime çiftleri içeren bir dosya yükleyin ve çiftleri olabildiğince hızlı eşleştirin.",
     "soundOkLabel": "Doğru çift için ses",
     "soundFailLabel": "Yanlış çift için ses",
-    "colorByLangLabel": "İki dil için farklı karo renkleri"
+    "colorByLangLabel": "İki dil için farklı karo renkleri",
+    "resultWordsLabel": "Sonuç ekranındaki kelimeler",
+    "resultWordsAll": "Dosyadaki tüm kelimeler",
+    "resultWordsGame": "Oyunun kelimeleri",
+    "wordsBtn": "Kelime listesi",
+    "wordsTitle": "Kelime listesi",
+    "wordsInGame": "Oyunda: {n} / {total}",
+    "wordSwitchTitle": "Bu çifti oyunda kullan"
   },
   "languages": {
     "en": "İngilizce",

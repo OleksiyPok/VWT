@@ -6,6 +6,7 @@ import { createUiLabels } from "./ui-labels.js";
 import { createUiBoard } from "./ui-board.js";
 import { createUiScreens } from "./ui-screens.js";
 import { createUiSelects } from "./ui-selects.js";
+import { createUiWords } from "./ui-words.js";
 import { cacheElements, createUiContext } from "./ui-elements.js";
 import { createModalHistory, createModals } from "./modals.js";
 import { createTheme } from "./theme.js";
@@ -20,6 +21,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     appMenu.updateTexts(texts);
     screens.render();
     selects.render();
+    words.sync();
   };
   const { elements } = ctx;
 
@@ -31,12 +33,14 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const board = createUiBoard(ctx);
   const screens = createUiScreens(ctx, { board });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
+  const words = createUiWords(ctx);
   const settingsWindow = createModals({ elements, onOpen: () => screens.render() });
   theme.renderThemeSelectOptions();
 
   const modalHistory = createModalHistory({
-    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen(),
+    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen(),
     closeAll: () => {
+      words.close();
       appMenu.closeAbout();
       help.closeHelpModal();
       closeLiveLists();
@@ -68,6 +72,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.uiLangSelect, s.uiLang, "en");
     setSelect(elements.pairsSelect, s.pairsCount, "8");
     setSelect(elements.orderSelect, s.order, "random");
+    setSelect(elements.resultWordsSelect, s.resultWords, "all");
     if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
     if (elements.soundOkCheck) elements.soundOkCheck.checked = s.soundOk === true;
     if (elements.soundFailCheck) elements.soundFailCheck.checked = s.soundFail === true;
@@ -88,6 +93,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       uiLang: config.UI_LANGS.includes(elements.uiLangSelect?.value) ? pick(elements.uiLangSelect, "uiLang") : current.uiLang || defaults.uiLang,
       pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
       order: pick(elements.orderSelect, "order"),
+      resultWords: pick(elements.resultWordsSelect, "resultWords"),
       speech: elements.speechCheck ? elements.speechCheck.checked : current.speech === true,
       soundOk: elements.soundOkCheck ? elements.soundOkCheck.checked : current.soundOk === true,
       soundFail: elements.soundFailCheck ? elements.soundFailCheck.checked : current.soundFail === true,
@@ -106,6 +112,21 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     board.bind();
     screens.bind();
     selects.bind();
+    words.bind();
+    E.wordsBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_WORDS_MODAL_OPEN));
+    E.wordsAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_WORDS_MODAL_CLOSE));
+    E.wordsAppModal?.addEventListener("click", (e) => {
+      if (e.target === E.wordsAppModal) bus.emit(EventTypes.UI_WORDS_MODAL_CLOSE);
+    });
+    bus.on(EventTypes.UI_WORDS_MODAL_OPEN, () => {
+      words.sync();
+      words.open();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_WORDS_MODAL_CLOSE, () => {
+      words.close();
+      modalHistory.closed();
+    });
     E.resetSettingsBtn?.addEventListener("click", () => bus.emit(EventTypes.SETTINGS_RESET));
     E.helpAppBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_HELP_MODAL_OPEN));
     E.helpAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_HELP_MODAL_CLOSE));
@@ -157,7 +178,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.orderSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.orderSelect, E.resultWordsSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {
@@ -177,6 +198,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     getScreen: () => ctx.view.game.state,
     isAppHelpModalOpen: help.isAppHelpModalOpen,
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
+    isWordsModalOpen: words.isOpen,
     isAboutModalOpen: appMenu.isAboutOpen,
     isMenuOpen: appMenu.isMenuOpen,
     closeMenu: appMenu.closeMenu,

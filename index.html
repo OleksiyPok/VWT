@@ -108,7 +108,10 @@
               <div class="dict-name" id="dictName"></div>
               <div class="dict-meta" id="dictMeta"></div>
             </div>
-            <button type="button" class="wide-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+            <div class="dict-actions">
+              <button type="button" class="wide-btn" id="wordsBtn" data-i18n="wordsBtn">Word list</button>
+              <button type="button" class="wide-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+            </div>
             <input type="file" id="fileInput" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values" hidden />
           </div>
 
@@ -216,6 +219,13 @@ water;вода</pre>
                     <option value="sequential">As in the file</option>
                   </select>
                 </div>
+                <div class="option-group">
+                  <label for="resultWordsSelect" id="labelResultWords" data-i18n="resultWordsLabel">Words on the result screen</label>
+                  <select id="resultWordsSelect" class="option-select option-select-wide">
+                    <option value="all" selected>All words of the file</option>
+                    <option value="game">Words of the game</option>
+                  </select>
+                </div>
                 <label class="option-row"><input type="checkbox" class="option-checkbox" id="colorByLangCheck" /><span id="labelColorByLang" data-i18n="colorByLangLabel">Different tile colours for the two languages</span></label>
               </div>
               <div class="sound-settings-wrapper">
@@ -280,6 +290,19 @@ water;вода</pre>
             </div>
             <div class="snap-spacer" id="settingsSnapSpacer" aria-hidden="true"></div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wordsAppModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="wordsTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="wordsTitle" data-i18n="wordsTitle">Word list</h2>
+          <button type="button" id="wordsAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="app-modal-body words-body" id="wordsBody">
+          <div class="words-count" id="wordsCount"></div>
+          <div class="words-list" id="wordsList"></div>
         </div>
       </div>
     </div>

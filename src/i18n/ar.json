@@ -48,7 +48,14 @@
     "aboutDescription": "تعلّم كلمات لغة أجنبية: حمّل ملفًا يحتوي على أزواج من الكلمات وطابقها بأسرع ما يمكن.",
     "soundOkLabel": "صوت الزوج الصحيح",
     "soundFailLabel": "صوت الزوج الخاطئ",
-    "colorByLangLabel": "ألوان مختلفة للبلاطات حسب اللغة"
+    "colorByLangLabel": "ألوان مختلفة للبلاطات حسب اللغة",
+    "resultWordsLabel": "الكلمات في شاشة النتيجة",
+    "resultWordsAll": "كل كلمات الملف",
+    "resultWordsGame": "كلمات اللعبة",
+    "wordsBtn": "قائمة الكلمات",
+    "wordsTitle": "قائمة الكلمات",
+    "wordsInGame": "في اللعبة: {n} من {total}",
+    "wordSwitchTitle": "استخدم هذا الزوج في اللعبة"
   },
   "languages": {
     "en": "الإنجليزية",

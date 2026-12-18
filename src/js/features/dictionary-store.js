@@ -25,7 +25,7 @@ export function createDictionaryStore({ bus }) {
   }
 
   // Others get a copy, so a change is always made here
-  const snapshot = () => ({ ...dict, records: { ...dict.records } });
+  const snapshot = () => ({ ...dict, records: { ...dict.records }, excluded: [...(dict.excluded || [])] });
 
   function update(change) {
     if (!dict) return;
@@ -51,6 +51,16 @@ export function createDictionaryStore({ bus }) {
   });
 
   bus.on(EventTypes.RECORD_RESET, () => update({ records: {} }));
+
+  // A pair is switched off / on. The last pair that is on cannot be switched off (a game needs a pair).
+  bus.on(EventTypes.WORD_TOGGLE, ({ index, included }) => {
+    if (!dict || !Number.isInteger(index) || index < 0 || index >= dict.pairs.length) return;
+    const off = new Set(dict.excluded || []);
+    if (included) off.delete(index);
+    else if (dict.pairs.length - off.size > 1) off.add(index);
+    // It is reported also when nothing changed: a switch that was refused goes back
+    update({ excluded: [...off].sort((a, b) => a - b) });
+  });
 
   // The saved dictionary is restored when the app starts
   function init() {

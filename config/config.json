@@ -3,6 +3,7 @@
   "thema": "theme-warmorange-normal",
   "pairsCount": 8,
   "order": "random",
+  "resultWords": "all",
   "speech": false,
   "voiceA": "",
   "voiceB": "",

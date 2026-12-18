@@ -48,7 +48,14 @@
     "aboutDescription": "Ucz się słów obcego języka: wczytaj plik z parami słów i połącz je jak najszybciej.",
     "soundOkLabel": "Dźwięk dla poprawnej pary",
     "soundFailLabel": "Dźwięk dla błędnej pary",
-    "colorByLangLabel": "Różne kolory kafelków dla dwóch języków"
+    "colorByLangLabel": "Różne kolory kafelków dla dwóch języków",
+    "resultWordsLabel": "Słowa na ekranie wyniku",
+    "resultWordsAll": "Wszystkie słowa z pliku",
+    "resultWordsGame": "Słowa z gry",
+    "wordsBtn": "Lista słów",
+    "wordsTitle": "Lista słów",
+    "wordsInGame": "W grze: {n} z {total}",
+    "wordSwitchTitle": "Używaj tej pary w grze"
   },
   "languages": {
     "en": "Angielski",

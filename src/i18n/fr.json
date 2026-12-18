@@ -48,7 +48,14 @@
     "aboutDescription": "Apprenez les mots d'une langue étrangère : chargez un fichier de paires de mots et associez-les le plus vite possible.",
     "soundOkLabel": "Son pour une paire correcte",
     "soundFailLabel": "Son pour une paire incorrecte",
-    "colorByLangLabel": "Couleurs de tuiles différentes pour les deux langues"
+    "colorByLangLabel": "Couleurs de tuiles différentes pour les deux langues",
+    "resultWordsLabel": "Mots sur l'écran de résultat",
+    "resultWordsAll": "Tous les mots du fichier",
+    "resultWordsGame": "Mots de la partie",
+    "wordsBtn": "Liste des mots",
+    "wordsTitle": "Liste des mots",
+    "wordsInGame": "Dans le jeu : {n} sur {total}",
+    "wordSwitchTitle": "Utiliser cette paire dans le jeu"
   },
   "languages": {
     "en": "Anglais",

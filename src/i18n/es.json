@@ -48,7 +48,14 @@
     "aboutDescription": "Aprende palabras de un idioma extranjero: carga un archivo con pares de palabras y empareja cada una con su pareja lo más rápido que puedas.",
     "soundOkLabel": "Sonido para un par correcto",
     "soundFailLabel": "Sonido para un par incorrecto",
-    "colorByLangLabel": "Colores de ficha distintos para los dos idiomas"
+    "colorByLangLabel": "Colores de ficha distintos para los dos idiomas",
+    "resultWordsLabel": "Palabras en la pantalla de resultado",
+    "resultWordsAll": "Todas las palabras del archivo",
+    "resultWordsGame": "Palabras de la partida",
+    "wordsBtn": "Lista de palabras",
+    "wordsTitle": "Lista de palabras",
+    "wordsInGame": "En el juego: {n} de {total}",
+    "wordSwitchTitle": "Usar este par en el juego"
   },
   "languages": {
     "en": "Inglés",

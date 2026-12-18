@@ -48,7 +48,7 @@ export function parseDictionary(text, fileName) {
   }
   if (!pairs.length) return { ok: false, key: "fileNoPairs" };
 
-  return { ok: true, dict: { name: nameFromFile(fileName), langA, langB, pairs, position: 0, records: {} } };
+  return { ok: true, dict: { name: nameFromFile(fileName), langA, langB, pairs, position: 0, records: {}, excluded: [] } };
 }
 
 // A dictionary read back from localStorage: null if it is damaged
@@ -61,7 +61,10 @@ export function sanitizeDictionary(raw) {
     if (/^\d+$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;
   }
   const position = Number.isInteger(raw.position) && raw.position >= 0 ? raw.position % pairs.length : 0;
-  return { name: String(raw.name || "Dictionary"), langA: raw.langA, langB: raw.langB, pairs, position, records };
+  // Pairs that the user has switched off in the word list: places in the file, without repeats
+  let excluded = Array.isArray(raw.excluded) ? [...new Set(raw.excluded.filter((i) => Number.isInteger(i) && i >= 0 && i < pairs.length))].sort((a, b) => a - b) : [];
+  if (excluded.length >= pairs.length) excluded = [];
+  return { name: String(raw.name || "Dictionary"), langA: raw.langA, langB: raw.langB, pairs, position, records, excluded };
 }
 
 // Fisher-Yates; `random` returns a number in [0, 1)
@@ -74,7 +77,16 @@ export function shuffle(items, random = Math.random) {
   return a;
 }
 
-// The words of one game.
+// The places in the file of the pairs that take part in the games (the switched off ones are not there).
+// If everything is switched off, all pairs are used.
+export function activeIndices(dict) {
+  const off = new Set(dict.excluded || []);
+  const all = dict.pairs.map((_, i) => i);
+  const active = all.filter((i) => !off.has(i));
+  return active.length ? active : all;
+}
+
+// The words of one game. Switched off pairs (dict.excluded) are skipped in both orders.
 //   "random":     `count` different pairs, any of the file;
 //   "sequential": the next `count` pairs from dict.position; at the end of the file it goes on from the beginning.
 // A file with fewer pairs than `count` gives all of them.
@@ -82,13 +94,19 @@ export function shuffle(items, random = Math.random) {
 // nextPosition is where the next game starts in the sequential mode.
 export function pickRound(dict, { count, order }, random = Math.random) {
   const total = dict.pairs.length;
-  const n = Math.max(1, Math.min(count, total));
+  const active = activeIndices(dict);
+  const n = Math.max(1, Math.min(count, active.length));
   if (order === "sequential") {
     const start = dict.position % total;
-    const indices = Array.from({ length: n }, (_, i) => (start + i) % total);
-    return { pairs: indices.map((i) => dict.pairs[i]), indices, nextPosition: (start + n) % total };
+    const usable = new Set(active);
+    const indices = [];
+    for (let k = 0; k < total && indices.length < n; k++) {
+      const i = (start + k) % total;
+      if (usable.has(i)) indices.push(i);
+    }
+    return { pairs: indices.map((i) => dict.pairs[i]), indices, nextPosition: (indices[indices.length - 1] + 1) % total };
   }
-  const indices = shuffle([...dict.pairs.keys()], random).slice(0, n);
+  const indices = shuffle(active, random).slice(0, n);
   return { pairs: indices.map((i) => dict.pairs[i]), indices, nextPosition: dict.position };
 }
 

@@ -48,7 +48,14 @@
     "aboutDescription": "Lerne Wörter einer Fremdsprache: Lade eine Datei mit Wortpaaren und ordne sie so schnell wie möglich zu.",
     "soundOkLabel": "Ton bei richtigem Paar",
     "soundFailLabel": "Ton bei falschem Paar",
-    "colorByLangLabel": "Unterschiedliche Kachelfarben für die beiden Sprachen"
+    "colorByLangLabel": "Unterschiedliche Kachelfarben für die beiden Sprachen",
+    "resultWordsLabel": "Wörter auf dem Ergebnisbildschirm",
+    "resultWordsAll": "Alle Wörter der Datei",
+    "resultWordsGame": "Wörter des Spiels",
+    "wordsBtn": "Wortliste",
+    "wordsTitle": "Wortliste",
+    "wordsInGame": "Im Spiel: {n} von {total}",
+    "wordSwitchTitle": "Dieses Paar im Spiel verwenden"
   },
   "languages": {
     "en": "Englisch",

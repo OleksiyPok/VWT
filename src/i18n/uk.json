@@ -48,7 +48,14 @@
     "aboutDescription": "Вивчайте слова іноземної мови: завантажте файл із парами слів і з’єднайте всі пари якомога швидше.",
     "soundOkLabel": "Звук правильної пари",
     "soundFailLabel": "Звук неправильної пари",
-    "colorByLangLabel": "Різні кольори плиток для двох мов"
+    "colorByLangLabel": "Різні кольори плиток для двох мов",
+    "resultWordsLabel": "Слова на екрані результату",
+    "resultWordsAll": "Усі слова файлу",
+    "resultWordsGame": "Слова цієї гри",
+    "wordsBtn": "Список слів",
+    "wordsTitle": "Список слів",
+    "wordsInGame": "У грі: {n} з {total}",
+    "wordSwitchTitle": "Використовувати цю пару в грі"
   },
   "languages": {
     "en": "Англійська",

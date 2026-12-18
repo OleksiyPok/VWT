@@ -16,6 +16,8 @@ export const EventTypes = Object.freeze({
   UI_HELP_MODAL_CLOSE: "ui:helpModal:close",
   UI_SETTINGS_MODAL_OPEN: "ui:settingsModal:open",
   UI_SETTINGS_MODAL_CLOSE: "ui:settingsModal:close",
+  UI_WORDS_MODAL_OPEN: "ui:wordsModal:open",
+  UI_WORDS_MODAL_CLOSE: "ui:wordsModal:close",
   UI_ABOUT_MODAL_OPEN: "ui:aboutModal:open",
   UI_ABOUT_MODAL_CLOSE: "ui:aboutModal:close",
 
@@ -27,6 +29,8 @@ export const EventTypes = Object.freeze({
   DICT_LOADED: "dict:loaded",
   // Records or the position in the file changed: { dict }
   DICT_UPDATED: "dict:updated",
+  // A pair is switched on or off in the word list: { index, included } (index = place in the file)
+  WORD_TOGGLE: "dict:wordToggle",
   // The file cannot be used: { key } (key = key of the text in src/i18n)
   DICT_ERROR: "dict:error",
 

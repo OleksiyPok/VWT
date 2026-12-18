@@ -28,6 +28,7 @@ export function createUiLabels(ctx) {
       [elements.settingsAppBtn, texts.settingsTitle],
       [elements.settingsAppCloseBtn, texts.closeBtnTitle],
       [elements.helpAppCloseBtn, texts.closeBtnTitle],
+      [elements.wordsAppCloseBtn, texts.closeBtnTitle],
     ].forEach(([el, text]) => {
       if (!el || !text) return;
       el.title = text;
@@ -38,6 +39,14 @@ export function createUiLabels(ctx) {
     if (order) {
       Array.from(order.options).forEach((o) => {
         const text = texts[o.value === "random" ? "orderRandom" : "orderSequential"];
+        if (text) o.textContent = text;
+      });
+    }
+    // Texts of the options of the select "Words on the result screen"
+    const resultWords = elements.resultWordsSelect;
+    if (resultWords) {
+      Array.from(resultWords.options).forEach((o) => {
+        const text = texts[o.value === "all" ? "resultWordsAll" : "resultWordsGame"];
         if (text) o.textContent = text;
       });
     }

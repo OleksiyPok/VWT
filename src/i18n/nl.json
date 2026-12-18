@@ -48,7 +48,14 @@
     "aboutDescription": "Leer woorden van een vreemde taal: laad een bestand met woordparen en koppel ze zo snel mogelijk.",
     "soundOkLabel": "Geluid bij een juist paar",
     "soundFailLabel": "Geluid bij een fout paar",
-    "colorByLangLabel": "Verschillende tegelkleuren voor de twee talen"
+    "colorByLangLabel": "Verschillende tegelkleuren voor de twee talen",
+    "resultWordsLabel": "Woorden op het resultaatscherm",
+    "resultWordsAll": "Alle woorden van het bestand",
+    "resultWordsGame": "Woorden van het spel",
+    "wordsBtn": "Woordenlijst",
+    "wordsTitle": "Woordenlijst",
+    "wordsInGame": "In het spel: {n} van {total}",
+    "wordSwitchTitle": "Dit paar in het spel gebruiken"
   },
   "languages": {
     "en": "Engels",

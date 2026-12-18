@@ -50,10 +50,13 @@
 
 /* The dictionary */
 .dict-block {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.dict-actions {
+  display: flex;
+  gap: var(--inner-gap);
 }
 .dict-info {
   flex: 1 1 0;
@@ -71,12 +74,9 @@
   overflow-wrap: anywhere;
 }
 .dict-block .wide-btn {
-  flex: none;
+  flex: 1 1 0;
   width: auto;
-  min-width: 110px;
-}
-.dict-block.is-empty .wide-btn {
-  width: 100%;
+  min-width: 0;
 }
 
 .hint-text {
@@ -254,6 +254,9 @@
   border: 2px solid var(--success);
   border-radius: 12px;
 }
+.pair-cell.is-excluded {
+  opacity: 0.55;
+}
 /* The words that were not in this game have no colour */
 .game-area .pair-cell:not(.is-played) {
   color: var(--text-muted);
@@ -322,4 +325,91 @@
 /* A block that the settings switch off */
 .setting-off {
   display: none !important;
+}
+
+/* The word list window */
+.words-count {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.words-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.word-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--inner-gap);
+  padding: 6px 8px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+}
+.word-cell {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.word-row.is-off .word-cell {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.word-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  cursor: pointer;
+}
+input[type="checkbox"].switch {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: 13px;
+  background: var(--background-color);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+input[type="checkbox"].switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  clip-path: none;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transform: none;
+  transition: transform 0.15s, background 0.15s;
+}
+input[type="checkbox"].switch:checked {
+  background: var(--primary);
+  border-color: var(--primary-active);
+}
+input[type="checkbox"].switch:checked::before {
+  transform: translateX(18px);
+  background: var(--primary-text);
+}
+input[type="checkbox"].switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+[dir="rtl"] input[type="checkbox"].switch::before {
+  left: auto;
+  right: 2px;
+}
+[dir="rtl"] input[type="checkbox"].switch:checked::before {
+  transform: translateX(-18px);
 }

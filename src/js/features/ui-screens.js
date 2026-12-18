@@ -1,6 +1,6 @@
 // The screens of the main page: empty, ready, playing, paused, finished (one is shown, the others are hidden),
 // the dictionary block, the timer and the record in the settings window.
-import { formatTime } from "../core/dictionary.js";
+import { activeIndices, formatTime } from "../core/dictionary.js";
 import { EventTypes } from "../core/event-types.js";
 import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 
@@ -24,7 +24,7 @@ export function createUiScreens(ctx, { board }) {
   // The number of pairs of the next game: the setting, but not more than the file has
   function pairsInGame() {
     const wanted = Math.min(MAX_PAIRS, Math.max(MIN_PAIRS, Number(store.getSettings().pairsCount) || MIN_PAIRS));
-    return view.dict ? Math.min(wanted, view.dict.pairs.length) : wanted;
+    return view.dict ? Math.min(wanted, activeIndices(view.dict).length) : wanted;
   }
 
   const recordText = (count) => {
@@ -36,9 +36,13 @@ export function createUiScreens(ctx, { board }) {
     const dict = view.dict;
     E.dictBlock?.classList.toggle("is-empty", !dict);
     E.dictInfo?.classList.toggle("is-hidden", !dict);
+    E.wordsBtn?.classList.toggle("is-hidden", !dict);
     if (!dict) return;
+    // "18" or, when some pairs are switched off in the word list, "15 / 18"
+    const total = dict.pairs.length;
+    const active = activeIndices(dict).length;
     E.dictName.textContent = dict.name;
-    E.dictMeta.textContent = `${languageName(dict.langA)} \u21C4 ${languageName(dict.langB)} \u00B7 ${fill(view.texts.pairsCountText, { n: dict.pairs.length })}`;
+    E.dictMeta.textContent = `${languageName(dict.langA)} \u21C4 ${languageName(dict.langB)} \u00B7 ${fill(view.texts.pairsCountText, { n: active === total ? total : `${active} / ${total}` })}`;
   }
 
   function renderReady() {
@@ -57,22 +61,29 @@ export function createUiScreens(ctx, { board }) {
     renderPairs(result.indices || []);
   }
 
-  // All the words of the file as right pairs (the first language on the left, the second one on the right).
-  // The pairs of the game that is over are coloured, the others are not. `played` = places of those pairs in the file.
+  // The words on the result screen as right pairs (the first language on the left, the second one on the right).
+  // Setting "resultWords": "all" = all pairs of the file, the pairs of the game that is over are coloured, the others are not;
+  // "game" = only the pairs of the game. `played` = places of the pairs of the game in the file.
   function renderPairs(played) {
     if (!E.resultPairs || !view.dict) return;
     const inGame = new Set(played);
-    const cell = (text, side, lang, active) => {
+    const off = new Set(view.dict.excluded || []);
+    const onlyGame = store.getSettings().resultWords === "game";
+    const cell = (text, side, lang, active, excluded) => {
       const el = document.createElement("div");
-      el.className = active ? "pair-cell is-played" : "pair-cell";
+      el.className = `pair-cell${active ? " is-played" : ""}${excluded && !active ? " is-excluded" : ""}`;
       el.dataset.side = side;
       el.lang = lang;
       el.dir = "auto";
       el.textContent = text;
       return el;
     };
+    const places = onlyGame ? played : view.dict.pairs.map((_, i) => i);
     E.resultPairs.replaceChildren(
-      ...view.dict.pairs.flatMap(([a, b], i) => [cell(a, "A", view.dict.langA, inGame.has(i)), cell(b, "B", view.dict.langB, inGame.has(i))]),
+      ...places.flatMap((i) => {
+        const [a, b] = view.dict.pairs[i];
+        return [cell(a, "A", view.dict.langA, inGame.has(i), off.has(i)), cell(b, "B", view.dict.langB, inGame.has(i), off.has(i))];
+      }),
     );
   }
 

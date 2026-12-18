@@ -48,7 +48,14 @@
     "aboutDescription": "Aprenda palavras de um idioma estrangeiro: carregue um arquivo com pares de palavras e combine-os o mais rápido possível.",
     "soundOkLabel": "Som para um par correto",
     "soundFailLabel": "Som para um par errado",
-    "colorByLangLabel": "Cores de peças diferentes para os dois idiomas"
+    "colorByLangLabel": "Cores de peças diferentes para os dois idiomas",
+    "resultWordsLabel": "Palavras no ecrã de resultado",
+    "resultWordsAll": "Todas as palavras do ficheiro",
+    "resultWordsGame": "Palavras do jogo",
+    "wordsBtn": "Lista de palavras",
+    "wordsTitle": "Lista de palavras",
+    "wordsInGame": "No jogo: {n} de {total}",
+    "wordSwitchTitle": "Usar este par no jogo"
   },
   "languages": {
     "en": "Inglês",
