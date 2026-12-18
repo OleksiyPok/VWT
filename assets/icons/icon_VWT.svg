@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <rect width="1024" height="1024" rx="224" fill="#0f766e" />
-  <rect x="96" y="268" width="368" height="488" rx="72" fill="#f0fdfa" />
-  <rect x="560" y="268" width="368" height="488" rx="72" fill="#fff7ed" stroke="#fb923c" stroke-width="24" />
-  <text x="280" y="596" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="300" fill="#0f766e">A</text>
-  <text x="744" y="596" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="300" fill="#c2410c">Я</text>
-  <path d="M432 512h160" stroke="#fb923c" stroke-width="40" stroke-linecap="round" />
-  <circle cx="464" cy="512" r="36" fill="#fb923c" />
-  <circle cx="560" cy="512" r="36" fill="#fb923c" />
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3FD8DC"/>
+      <stop offset="1" stop-color="#2D6BC4"/>
+    </linearGradient>
+  </defs>
+  <rect x="128" y="128" width="768" height="768" rx="150" ry="150" fill="url(#g)"/>
+  <g transform="translate(0 12)" fill="#E6E9ED" stroke="#E6E9ED" stroke-width="6" stroke-linejoin="round">
+    <path d="M620 290 H681 L715 590 L749 290 H810 L748 710 H682 Z" transform="translate(-408 0)"/>
+    <path d="M417 290 H478 L503 560 L520 430 Q532 380 544 430 L561 560 L586 290 H647 L609 710 H556 L532 560 L508 710 H455 Z"/>
+    <path d="M662 290 H810 V351 H767 V710 H706 V351 H662 Z"/>
+  </g>
 </svg>
