@@ -31,12 +31,20 @@
 
 /* Wide buttons of the main page */
 .wide-btn {
-  width: 100%;
-  max-width: none;
-  height: 44px;
-  padding: 0 14px;
+  width: auto;
+  max-width: 100%;
+  min-width: 120px;
+  height: 40px;
+  padding: 0 22px;
   font-size: 16px;
   border-radius: 8px;
+}
+/* Buttons: compact, centred, side by side */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--inner-gap);
 }
 .primary-btn {
   color: var(--primary-text);
@@ -54,10 +62,7 @@
   align-items: stretch;
   gap: 10px;
 }
-.dict-actions {
-  display: flex;
-  gap: var(--inner-gap);
-}
+
 .dict-info {
   flex: 1 1 0;
   min-width: 0;
@@ -74,9 +79,8 @@
   overflow-wrap: anywhere;
 }
 .dict-block .wide-btn {
-  flex: 1 1 0;
-  width: auto;
   min-width: 0;
+  padding: 0 18px;
 }
 
 .hint-text {

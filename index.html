@@ -108,7 +108,7 @@
               <div class="dict-name" id="dictName"></div>
               <div class="dict-meta" id="dictMeta"></div>
             </div>
-            <div class="dict-actions">
+            <div class="dict-actions btn-row">
               <button type="button" class="wide-btn" id="wordsBtn" data-i18n="wordsBtn">Word list</button>
               <button type="button" class="wide-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
             </div>
@@ -130,29 +130,33 @@ water;вода</pre>
               <span class="stat-label" id="readyRecordLabel"></span>
               <span class="stat-value" id="readyRecordValue"></span>
             </div>
-            <button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button>
+            <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button></div>
           </div>
 
           <!-- The game: the timer, the tiles, "Finish" -->
           <div class="screen is-hidden" id="screenPlaying">
             <div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div>
             <div class="board" id="board"></div>
-            <button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button>
+            <div class="btn-row"><button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button></div>
           </div>
 
           <!-- The page was hidden: the tiles are not shown -->
           <div class="section-block screen is-hidden" id="screenPaused">
             <p class="hint-text" data-i18n="pausedText">The game is paused.</p>
-            <button type="button" class="wide-btn primary-btn" id="resumeBtn" data-i18n="resumeBtn">Continue</button>
-            <button type="button" class="wide-btn" id="pausedFinishBtn" data-i18n="finishBtn">Finish</button>
+            <div class="btn-row">
+              <button type="button" class="wide-btn primary-btn" id="resumeBtn" data-i18n="resumeBtn">Continue</button>
+              <button type="button" class="wide-btn" id="pausedFinishBtn" data-i18n="finishBtn">Finish</button>
+            </div>
           </div>
 
           <!-- The result -->
           <div class="section-block screen is-hidden" id="screenFinished">
             <div class="result-time" id="resultTime"></div>
             <div class="result-record" id="resultRecord"></div>
-            <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
-            <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
+            <div class="btn-row">
+              <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
+              <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
+            </div>
             <!-- The words of the game as right pairs -->
             <div class="pairs-list" id="resultPairs"></div>
           </div>
@@ -246,7 +250,7 @@ water;вода</pre>
                   <span class="record-label" id="labelRecord"></span>
                   <span class="record-value" id="recordValue"></span>
                 </div>
-                <button type="button" class="wide-btn" id="resetRecordBtn" data-i18n="resetRecordBtn">Reset records</button>
+                <div class="btn-row"><button type="button" class="wide-btn" id="resetRecordBtn" data-i18n="resetRecordBtn">Reset records</button></div>
               </div>
               <div class="interface-wrapper">
                 <div class="interface-group" id="uiLanguageWrapper">
