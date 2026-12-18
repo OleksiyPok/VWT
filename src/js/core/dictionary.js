@@ -78,16 +78,18 @@ export function shuffle(items, random = Math.random) {
 //   "random":     `count` different pairs, any of the file;
 //   "sequential": the next `count` pairs from dict.position; at the end of the file it goes on from the beginning.
 // A file with fewer pairs than `count` gives all of them.
-// Returns { pairs, nextPosition } (nextPosition is where the next game starts in the sequential mode).
+// Returns { pairs, indices, nextPosition }: indices are the places of the pairs in the file,
+// nextPosition is where the next game starts in the sequential mode.
 export function pickRound(dict, { count, order }, random = Math.random) {
   const total = dict.pairs.length;
   const n = Math.max(1, Math.min(count, total));
   if (order === "sequential") {
     const start = dict.position % total;
-    const pairs = Array.from({ length: n }, (_, i) => dict.pairs[(start + i) % total]);
-    return { pairs, nextPosition: (start + n) % total };
+    const indices = Array.from({ length: n }, (_, i) => (start + i) % total);
+    return { pairs: indices.map((i) => dict.pairs[i]), indices, nextPosition: (start + n) % total };
   }
-  return { pairs: shuffle(dict.pairs, random).slice(0, n), nextPosition: dict.position };
+  const indices = shuffle([...dict.pairs.keys()], random).slice(0, n);
+  return { pairs: indices.map((i) => dict.pairs[i]), indices, nextPosition: dict.position };
 }
 
 // The tiles of a game: both words of every pair, mixed.

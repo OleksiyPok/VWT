@@ -54,22 +54,26 @@ export function createUiScreens(ctx, { board }) {
     const isNew = result.newRecord;
     E.resultRecord.dataset.new = String(isNew);
     E.resultRecord.textContent = isNew ? view.texts.newRecord || "" : `${view.texts.recordLabel || ""}: ${formatTime(result.record)}`;
-    renderPairs(result.pairs || []);
+    renderPairs(result.indices || []);
   }
 
-  // The words of the game as right pairs: the first language on the left, the second one on the right
-  function renderPairs(pairs) {
+  // All the words of the file as right pairs (the first language on the left, the second one on the right).
+  // The pairs of the game that is over are coloured, the others are not. `played` = places of those pairs in the file.
+  function renderPairs(played) {
     if (!E.resultPairs || !view.dict) return;
-    const cell = (text, side, lang) => {
+    const inGame = new Set(played);
+    const cell = (text, side, lang, active) => {
       const el = document.createElement("div");
-      el.className = "pair-cell";
+      el.className = active ? "pair-cell is-played" : "pair-cell";
       el.dataset.side = side;
       el.lang = lang;
       el.dir = "auto";
       el.textContent = text;
       return el;
     };
-    E.resultPairs.replaceChildren(...pairs.flatMap(([a, b]) => [cell(a, "A", view.dict.langA), cell(b, "B", view.dict.langB)]));
+    E.resultPairs.replaceChildren(
+      ...view.dict.pairs.flatMap(([a, b], i) => [cell(a, "A", view.dict.langA, inGame.has(i)), cell(b, "B", view.dict.langB, inGame.has(i))]),
+    );
   }
 
   // The record in the settings window: for the number of pairs that is chosen there
@@ -105,9 +109,30 @@ export function createUiScreens(ctx, { board }) {
     else board.clear();
   }
 
-  // The timer text follows the time of the timer
+  // The timer text follows the time of the timer. Every character has its own cell of a fixed width
+  // (see .t-digit in game.css), so the digits stay in their places while the time runs.
+  let timerText = "";
   function setTimer(ms) {
-    if (E.timerValue) E.timerValue.textContent = formatTime(ms);
+    const el = E.timerValue;
+    if (!el) return;
+    const text = formatTime(ms);
+    if (text === timerText) return;
+    const shape = (t) => t.replace(/\d/g, "0");
+    if (shape(text) !== shape(timerText)) {
+      el.replaceChildren(
+        ...Array.from(text, (ch) => {
+          const cellEl = document.createElement("span");
+          cellEl.className = /\d/.test(ch) ? "t-digit" : "t-sep";
+          cellEl.textContent = ch;
+          return cellEl;
+        }),
+      );
+    } else {
+      Array.from(text).forEach((ch, i) => {
+        if (ch !== timerText[i]) el.children[i].textContent = ch;
+      });
+    }
+    timerText = text;
   }
 
   function bind() {

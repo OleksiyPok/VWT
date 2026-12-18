@@ -144,6 +144,19 @@
   user-select: none;
 }
 
+/* One cell for every character of the timer: the digits do not move when their widths differ */
+.timer .t-digit,
+.timer .t-sep {
+  display: inline-block;
+  text-align: center;
+}
+.timer .t-digit {
+  width: 0.62em;
+}
+.timer .t-sep {
+  width: 0.3em;
+}
+
 /* The tiles. The number of columns and the height come from ui-board.js (--cols, --tile-h) */
 .board {
   display: grid;
@@ -240,6 +253,12 @@
   background: var(--tile-bg, var(--surface-color));
   border: 2px solid var(--success);
   border-radius: 12px;
+}
+/* The words that were not in this game have no colour */
+.game-area .pair-cell:not(.is-played) {
+  color: var(--text-muted);
+  background: transparent;
+  border-color: var(--border-color);
 }
 
 /* Settings of the game (settings window) */
