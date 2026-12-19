@@ -1,0 +1,21 @@
+nl;en
+beslissen;to decide
+vergelijken;to compare
+uitleggen;to explain
+ontvangen;to receive
+voorstellen;to suggest
+overtuigen;to convince
+verwachten;to expect
+vergeten;to forget
+onthouden;to memorise
+gebeuren;to happen
+bestaan;to exist
+verbeteren;to improve
+vermijden;to avoid
+bezoeken;to visit
+ontbreken;to be missing
+aanbieden;to offer
+afspreken;to arrange
+meemaken;to experience
+betekenen;to mean
+oplossen;to solve

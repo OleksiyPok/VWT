@@ -1,0 +1,21 @@
+nl;en
+de keuze;choice
+het gesprek;conversation
+de ervaring;experience
+het verschil;difference
+de oplossing;solution
+de afspraak;appointment
+het bedrijf;company
+de gemeente;municipality
+het onderwijs;education
+de vergadering;meeting
+het probleem;problem
+de mening;opinion
+de verhuizing;relocation
+het verslag;report
+de buurt;neighbourhood
+de ontwikkeling;development
+het gevoel;feeling
+de verwachting;expectation
+de voorwaarde;condition
+het ongeluk;accident
