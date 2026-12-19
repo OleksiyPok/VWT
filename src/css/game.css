@@ -31,19 +31,17 @@
 
 /* Wide buttons of the main page */
 .wide-btn {
-  width: auto;
-  max-width: 100%;
-  min-width: 120px;
-  height: 40px;
-  padding: 0 22px;
+  width: 100%;
+  max-width: none;
+  height: 44px;
+  padding: 0 14px;
   font-size: 16px;
   border-radius: 8px;
 }
-/* Buttons: compact, centred, side by side */
+/* Buttons of one screen: one under another, full width */
 .btn-row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
   gap: var(--inner-gap);
 }
 .primary-btn {
@@ -78,9 +76,14 @@
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
+/* The two buttons of the set block stand side by side */
+.set-actions {
+  flex-direction: row;
+}
 .set-block .wide-btn {
+  flex: 1 1 0;
+  width: auto;
   min-width: 0;
-  padding: 0 18px;
 }
 
 .hint-text {
@@ -491,4 +494,17 @@ input[type="checkbox"].switch:disabled {
 }
 .set-remove:hover {
   color: var(--text-color);
+}
+
+/* The window "Sets": its buttons are compact and centred */
+.sets-body .btn-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.sets-body .wide-btn {
+  width: auto;
+  min-width: 120px;
+  height: 40px;
+  padding: 0 22px;
 }
