@@ -1,11 +1,11 @@
 // The game Match: the choice of the words, the tiles, the two taps, the end of the game.
 // It does not touch the page: it listens to commands and reports with events.
 import { FINISH_DELAY_MS } from "../core/config.js";
-import { isPair, makeTiles, pickRound } from "../core/dictionary.js";
+import { isPair, makeTiles, pickRound } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 
 export function createMatch({ bus, store }) {
-  let dict = null;
+  let set = null;
   let state = "empty"; // empty | ready | playing | paused | finished
   let round = null; // { pairs, nextPosition }
   let tiles = [];
@@ -20,12 +20,12 @@ export function createMatch({ bus, store }) {
     lastMs = ms;
   });
 
-  const recordFor = (count) => dict?.records?.[count] ?? null;
+  const recordFor = (count) => set?.records?.[count] ?? null;
 
   function report() {
     bus.emit(EventTypes.GAME_STATE, {
       state,
-      dict,
+      set,
       tiles: state === "playing" || state === "paused" ? tiles.map((t) => ({ ...t })) : [],
       selected,
       count: round ? round.pairs.length : 0,
@@ -49,12 +49,12 @@ export function createMatch({ bus, store }) {
   }
 
   function start() {
-    if (!dict || state === "playing") return;
+    if (!set || state === "playing") return;
     dropGame();
     result = null;
     const settings = store.getSettings();
-    round = pickRound(dict, { count: settings.pairsCount, order: settings.order });
-    tiles = makeTiles(round.pairs, dict);
+    round = pickRound(set, { count: settings.pairsCount, order: settings.order });
+    tiles = makeTiles(round.pairs, set);
     left = tiles.length;
     selected = null;
     setState("playing");
@@ -69,7 +69,7 @@ export function createMatch({ bus, store }) {
     dropGame();
     result = null;
     if (interrupted) bus.emit(EventTypes.GAME_END, { completed: false });
-    setState(dict ? "ready" : "empty");
+    setState(set ? "ready" : "empty");
   }
 
   function pause() {
@@ -128,9 +128,9 @@ export function createMatch({ bus, store }) {
     }
   }
 
-  bus.on(EventTypes.DICT_LOADED, ({ dict: next }) => {
+  bus.on(EventTypes.SET_LOADED, ({ set: next }) => {
     const interrupted = (state === "playing" || state === "paused") && !finishing;
-    dict = next;
+    set = next;
     if (state === "playing" || state === "paused") {
       dropGame();
       if (interrupted) bus.emit(EventTypes.GAME_END, { completed: false });
@@ -140,9 +140,20 @@ export function createMatch({ bus, store }) {
     setState("ready");
   });
 
+  // The last set was deleted from the history
+  bus.on(EventTypes.SET_CLOSED, () => {
+    const interrupted = (state === "playing" || state === "paused") && !finishing;
+    set = null;
+    dropGame();
+    if (interrupted) bus.emit(EventTypes.GAME_END, { completed: false });
+    result = null;
+    round = null;
+    setState("empty");
+  });
+
   // The records or the position changed: the screen "ready" shows the new record
-  bus.on(EventTypes.DICT_UPDATED, ({ dict: next }) => {
-    dict = next;
+  bus.on(EventTypes.SET_UPDATED, ({ set: next }) => {
+    set = next;
     if (state === "ready") report();
   });
 

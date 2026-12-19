@@ -102,20 +102,20 @@
         </div>
 
         <div class="game-area" id="gameArea">
-          <!-- The dictionary: name, languages, the button that loads a file (the file can also be dropped here) -->
-          <div class="section-block dict-block" id="dictBlock">
-            <div class="dict-info" id="dictInfo">
-              <div class="dict-name" id="dictName"></div>
-              <div class="dict-meta" id="dictMeta"></div>
+          <!-- The word set: name, languages, the button that loads a file (the file can also be dropped here) -->
+          <div class="section-block set-block" id="setBlock">
+            <div class="set-info" id="setInfo">
+              <div class="set-name" id="setName"></div>
+              <div class="set-meta" id="setMeta"></div>
             </div>
-            <div class="dict-actions btn-row">
-              <button type="button" class="wide-btn" id="wordsBtn" data-i18n="wordsBtn">Word list</button>
-              <button type="button" class="wide-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+            <div class="set-actions btn-row">
+              <button type="button" class="wide-btn" id="setsBtn" data-i18n="setsBtn">Sets</button>
+              <button type="button" class="wide-btn" id="wordsBtn" data-i18n="wordsBtn">Words of the set</button>
             </div>
             <input type="file" id="fileInput" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values" hidden />
           </div>
 
-          <!-- No dictionary yet -->
+          <!-- No word set yet -->
           <div class="section-block screen" id="screenEmpty">
             <p class="hint-text" id="emptyHint" data-i18n="emptyHint">Load a text file with pairs of words. The first line holds the two language codes, then one pair per line. The separator is a tab or a semicolon.</p>
             <pre class="format-example" dir="ltr">nl;ru
@@ -217,6 +217,28 @@ water;вода</pre>
                   </select>
                 </div>
                 <div class="option-group">
+                  <label for="maxPairsSelect" id="labelMaxPairs" data-i18n="maxPairsLabel">Largest number of pairs in a set</label>
+                  <select id="maxPairsSelect" class="option-select">
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="50" selected>50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                    <option value="300">300</option>
+                    <option value="500">500</option>
+                  </select>
+                </div>
+                <div class="option-group">
+                  <label for="historySizeSelect" id="labelHistorySize" data-i18n="historySizeLabel">Sets kept in the history</label>
+                  <select id="historySizeSelect" class="option-select">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                  </select>
+                </div>
+                <div class="option-group">
                   <label for="orderSelect" id="labelOrder" data-i18n="orderLabel">Order of the words</label>
                   <select id="orderSelect" class="option-select option-select-wide">
                     <option value="random" selected>Random</option>
@@ -293,6 +315,25 @@ water;вода</pre>
               </div>
             </div>
             <div class="snap-spacer" id="settingsSnapSpacer" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="setsAppModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="setsTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="setsTitle" data-i18n="setsTitle">Sets</h2>
+          <button type="button" id="setsAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="app-modal-body sets-body" id="setsBody">
+          <div class="btn-row">
+            <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+          </div>
+          <p class="hint-text is-hidden" id="setsEmpty" data-i18n="setsEmpty">No sets yet. Load a file.</p>
+          <div class="sets-list" id="setsList"></div>
+          <div class="btn-row">
+            <button type="button" class="wide-btn is-hidden" id="clearSetsBtn" data-i18n="clearSetsBtn">Clear history</button>
           </div>
         </div>
       </div>

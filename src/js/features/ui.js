@@ -7,6 +7,7 @@ import { createUiBoard } from "./ui-board.js";
 import { createUiScreens } from "./ui-screens.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createUiWords } from "./ui-words.js";
+import { createUiSets } from "./ui-sets.js";
 import { cacheElements, createUiContext } from "./ui-elements.js";
 import { createModalHistory, createModals } from "./modals.js";
 import { createTheme } from "./theme.js";
@@ -22,6 +23,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     screens.render();
     selects.render();
     words.sync();
+    sets.render();
   };
   const { elements } = ctx;
 
@@ -34,13 +36,15 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const screens = createUiScreens(ctx, { board });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx);
+  const sets = createUiSets(ctx, { languageName: screens.languageName });
   const settingsWindow = createModals({ elements, onOpen: () => screens.render() });
   theme.renderThemeSelectOptions();
 
   const modalHistory = createModalHistory({
-    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen(),
+    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen() || sets.isOpen(),
     closeAll: () => {
       words.close();
+      sets.close();
       appMenu.closeAbout();
       help.closeHelpModal();
       closeLiveLists();
@@ -73,6 +77,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.pairsSelect, s.pairsCount, "8");
     setSelect(elements.orderSelect, s.order, "random");
     setSelect(elements.resultWordsSelect, s.resultWords, "all");
+    setSelect(elements.maxPairsSelect, s.maxPairs, "50");
+    setSelect(elements.historySizeSelect, s.historySize, "10");
     if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
     if (elements.soundOkCheck) elements.soundOkCheck.checked = s.soundOk === true;
     if (elements.soundFailCheck) elements.soundFailCheck.checked = s.soundFail === true;
@@ -94,6 +100,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
       order: pick(elements.orderSelect, "order"),
       resultWords: pick(elements.resultWordsSelect, "resultWords"),
+      maxPairs: parseInt(pick(elements.maxPairsSelect, "maxPairs"), 10),
+      historySize: parseInt(pick(elements.historySizeSelect, "historySize"), 10),
       speech: elements.speechCheck ? elements.speechCheck.checked : current.speech === true,
       soundOk: elements.soundOkCheck ? elements.soundOkCheck.checked : current.soundOk === true,
       soundFail: elements.soundFailCheck ? elements.soundFailCheck.checked : current.soundFail === true,
@@ -113,6 +121,21 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     screens.bind();
     selects.bind();
     words.bind();
+    sets.bind();
+    E.setsBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETS_MODAL_OPEN));
+    E.setsAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETS_MODAL_CLOSE));
+    E.setsAppModal?.addEventListener("click", (e) => {
+      if (e.target === E.setsAppModal) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
+    });
+    bus.on(EventTypes.UI_SETS_MODAL_OPEN, () => {
+      sets.render();
+      sets.open();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_SETS_MODAL_CLOSE, () => {
+      sets.close();
+      modalHistory.closed();
+    });
     E.wordsBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_WORDS_MODAL_OPEN));
     E.wordsAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_WORDS_MODAL_CLOSE));
     E.wordsAppModal?.addEventListener("click", (e) => {
@@ -178,7 +201,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.orderSelect, E.resultWordsSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.resultWordsSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {
@@ -199,6 +222,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     isAppHelpModalOpen: help.isAppHelpModalOpen,
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
     isWordsModalOpen: words.isOpen,
+    isSetsModalOpen: sets.isOpen,
     isAboutModalOpen: appMenu.isAboutOpen,
     isMenuOpen: appMenu.isMenuOpen,
     closeMenu: appMenu.closeMenu,

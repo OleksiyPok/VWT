@@ -1,6 +1,6 @@
 // The screens of the main page: empty, ready, playing, paused, finished (one is shown, the others are hidden),
-// the dictionary block, the timer and the record in the settings window.
-import { activeIndices, formatTime } from "../core/dictionary.js";
+// the word set block, the timer and the record in the settings window.
+import { activeIndices, formatTime } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 
@@ -24,25 +24,25 @@ export function createUiScreens(ctx, { board }) {
   // The number of pairs of the next game: the setting, but not more than the file has
   function pairsInGame() {
     const wanted = Math.min(MAX_PAIRS, Math.max(MIN_PAIRS, Number(store.getSettings().pairsCount) || MIN_PAIRS));
-    return view.dict ? Math.min(wanted, activeIndices(view.dict).length) : wanted;
+    return view.set ? Math.min(wanted, activeIndices(view.set).length) : wanted;
   }
 
   const recordText = (count) => {
-    const ms = view.dict?.records?.[count];
+    const ms = view.set?.records?.[count];
     return ms ? formatTime(ms) : "\u2014";
   };
 
-  function renderDictionary() {
-    const dict = view.dict;
-    E.dictBlock?.classList.toggle("is-empty", !dict);
-    E.dictInfo?.classList.toggle("is-hidden", !dict);
-    E.wordsBtn?.classList.toggle("is-hidden", !dict);
-    if (!dict) return;
+  function renderSet() {
+    const set = view.set;
+    E.setBlock?.classList.toggle("is-empty", !set);
+    E.setInfo?.classList.toggle("is-hidden", !set);
+    E.wordsBtn?.classList.toggle("is-hidden", !set);
+    if (!set) return;
     // "18" or, when some pairs are switched off in the word list, "15 / 18"
-    const total = dict.pairs.length;
-    const active = activeIndices(dict).length;
-    E.dictName.textContent = dict.name;
-    E.dictMeta.textContent = `${languageName(dict.langA)} \u21C4 ${languageName(dict.langB)} \u00B7 ${fill(view.texts.pairsCountText, { n: active === total ? total : `${active} / ${total}` })}`;
+    const total = set.pairs.length;
+    const active = activeIndices(set).length;
+    E.setName.textContent = set.name;
+    E.setMeta.textContent = `${languageName(set.langA)} \u21C4 ${languageName(set.langB)} \u00B7 ${fill(view.texts.pairsCountText, { n: active === total ? total : `${active} / ${total}` })}`;
   }
 
   function renderReady() {
@@ -65,9 +65,9 @@ export function createUiScreens(ctx, { board }) {
   // Setting "resultWords": "all" = all pairs of the file, the pairs of the game that is over are coloured, the others are not;
   // "game" = only the pairs of the game. `played` = places of the pairs of the game in the file.
   function renderPairs(played) {
-    if (!E.resultPairs || !view.dict) return;
+    if (!E.resultPairs || !view.set) return;
     const inGame = new Set(played);
-    const off = new Set(view.dict.excluded || []);
+    const off = new Set(view.set.excluded || []);
     const onlyGame = store.getSettings().resultWords === "game";
     const cell = (text, side, lang, active, excluded) => {
       const el = document.createElement("div");
@@ -78,11 +78,11 @@ export function createUiScreens(ctx, { board }) {
       el.textContent = text;
       return el;
     };
-    const places = onlyGame ? played : view.dict.pairs.map((_, i) => i);
+    const places = onlyGame ? played : view.set.pairs.map((_, i) => i);
     E.resultPairs.replaceChildren(
       ...places.flatMap((i) => {
-        const [a, b] = view.dict.pairs[i];
-        return [cell(a, "A", view.dict.langA, inGame.has(i), off.has(i)), cell(b, "B", view.dict.langB, inGame.has(i), off.has(i))];
+        const [a, b] = view.set.pairs[i];
+        return [cell(a, "A", view.set.langA, inGame.has(i), off.has(i)), cell(b, "B", view.set.langB, inGame.has(i), off.has(i))];
       }),
     );
   }
@@ -92,22 +92,22 @@ export function createUiScreens(ctx, { board }) {
     if (!E.labelRecord) return;
     const count = pairsInGame();
     E.labelRecord.textContent = fill(view.texts.recordPairsLabel, { n: count });
-    E.recordValue.textContent = view.dict ? recordText(count) : "\u2014";
-    if (E.resetRecordBtn) E.resetRecordBtn.disabled = !view.dict || !Object.keys(view.dict.records || {}).length;
+    E.recordValue.textContent = view.set ? recordText(count) : "\u2014";
+    if (E.resetRecordBtn) E.resetRecordBtn.disabled = !view.set || !Object.keys(view.set.records || {}).length;
   }
 
   function show(el, visible) {
     el?.classList.toggle("is-hidden", !visible);
   }
 
-  // Which screen is on: everything is drawn from view.game and view.dict
+  // Which screen is on: everything is drawn from view.game and view.set
   function render() {
     const { state, tiles, selected } = view.game;
-    renderDictionary();
+    renderSet();
     renderRecordSettings();
     const playing = state === "playing";
     const paused = state === "paused";
-    show(E.dictBlock, !playing && !paused);
+    show(E.setBlock, !playing && !paused);
     show(E.screenEmpty, state === "empty");
     show(E.screenReady, state === "ready");
     show(E.screenPlaying, playing);
@@ -158,17 +158,21 @@ export function createUiScreens(ctx, { board }) {
 
     bus.on(EventTypes.GAME_STATE, (game) => {
       view.game = game;
-      if (game.dict !== undefined) view.dict = game.dict;
+      if (game.set !== undefined) view.set = game.set;
       render();
     });
     // Records changed (a finished game, a reset): the lines with the record follow
-    bus.on(EventTypes.DICT_UPDATED, ({ dict }) => {
-      view.dict = dict;
+    bus.on(EventTypes.SET_UPDATED, ({ set }) => {
+      view.set = set;
       render();
     });
-    bus.on(EventTypes.DICT_LOADED, ({ dict }) => {
-      view.dict = dict;
-      utils.log("Dictionary:", dict.name, dict.pairs.length);
+    bus.on(EventTypes.SET_CLOSED, () => {
+      view.set = null;
+      render();
+    });
+    bus.on(EventTypes.SET_LOADED, ({ set }) => {
+      view.set = set;
+      utils.log("Word set:", set.name, set.pairs.length);
     });
   }
 

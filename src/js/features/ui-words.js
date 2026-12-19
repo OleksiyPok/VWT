@@ -1,4 +1,4 @@
-// The word list window: all pairs of the dictionary, every pair with a switch.
+// The word list window: all pairs of the word set, every pair with a switch.
 // A pair that is switched off does not take part in the games (random and "as in the file").
 import { EventTypes } from "../core/event-types.js";
 
@@ -12,12 +12,12 @@ export function createUiWords(ctx) {
   const open = () => E.wordsAppModal?.classList.remove("hidden");
   const close = () => E.wordsAppModal?.classList.add("hidden");
 
-  // The rows are drawn again only for a new dictionary
+  // The rows are drawn again only for a new word set
   function build() {
-    const dict = view.dict;
+    const set = view.set;
     rows = [];
     if (!E.wordsList) return;
-    if (!dict) {
+    if (!set) {
       E.wordsList.replaceChildren();
       return;
     }
@@ -30,7 +30,7 @@ export function createUiWords(ctx) {
       return el;
     };
     E.wordsList.replaceChildren(
-      ...dict.pairs.map(([a, b], index) => {
+      ...set.pairs.map(([a, b], index) => {
         const row = document.createElement("div");
         row.className = "word-row";
         const label = document.createElement("label");
@@ -40,7 +40,7 @@ export function createUiWords(ctx) {
         input.className = "switch";
         input.addEventListener("change", () => bus.emit(EventTypes.WORD_TOGGLE, { index, included: input.checked }));
         label.append(input);
-        row.append(cell(a, dict.langA), cell(b, dict.langB), label);
+        row.append(cell(a, set.langA), cell(b, set.langB), label);
         rows.push({ row, input });
         return row;
       }),
@@ -48,12 +48,12 @@ export function createUiWords(ctx) {
     sync();
   }
 
-  // The switches, the dimming of the switched off rows and the counter follow the dictionary
+  // The switches, the dimming of the switched off rows and the counter follow the word set
   function sync() {
-    const dict = view.dict;
-    if (!dict || rows.length !== dict.pairs.length) return;
-    const off = new Set(dict.excluded || []);
-    const active = dict.pairs.length - off.size;
+    const set = view.set;
+    if (!set || rows.length !== set.pairs.length) return;
+    const off = new Set(set.excluded || []);
+    const active = set.pairs.length - off.size;
     const title = view.texts.wordSwitchTitle || "";
     rows.forEach(({ row, input }, i) => {
       const included = !off.has(i);
@@ -64,12 +64,13 @@ export function createUiWords(ctx) {
       input.setAttribute("aria-label", title);
       row.classList.toggle("is-off", !included);
     });
-    if (E.wordsCount) E.wordsCount.textContent = fill(view.texts.wordsInGame, { n: active, total: dict.pairs.length });
+    if (E.wordsCount) E.wordsCount.textContent = fill(view.texts.wordsInGame, { n: active, total: set.pairs.length });
   }
 
   function bind() {
-    bus.on(EventTypes.DICT_LOADED, build);
-    bus.on(EventTypes.DICT_UPDATED, sync);
+    bus.on(EventTypes.SET_LOADED, build);
+    bus.on(EventTypes.SET_CLOSED, build);
+    bus.on(EventTypes.SET_UPDATED, sync);
   }
 
   return { isOpen, open, close, sync, bind };

@@ -38,11 +38,19 @@ export const SELECTORS = {
   resetRecordBtn: "#resetRecordBtn",
 
   // The main page
-  dictBlock: "#dictBlock",
-  dictInfo: "#dictInfo",
-  dictName: "#dictName",
-  dictMeta: "#dictMeta",
+  setBlock: "#setBlock",
+  setInfo: "#setInfo",
+  setName: "#setName",
+  setMeta: "#setMeta",
   loadFileBtn: "#loadFileBtn",
+  setsBtn: "#setsBtn",
+  setsAppModal: "#setsAppModal",
+  setsAppCloseBtn: "#setsAppCloseBtn",
+  setsList: "#setsList",
+  setsEmpty: "#setsEmpty",
+  clearSetsBtn: "#clearSetsBtn",
+  maxPairsSelect: "#maxPairsSelect",
+  historySizeSelect: "#historySizeSelect",
   wordsBtn: "#wordsBtn",
   wordsAppModal: "#wordsAppModal",
   wordsAppCloseBtn: "#wordsAppCloseBtn",
@@ -81,7 +89,7 @@ export function createUiContext({ bus, store, config, utils, langLoader }) {
     view: {
       texts: {}, // texts of the selected interface language
       lang: "en", // language of the interface
-      dict: null, // the current dictionary
+      set: null, // the current word set
       game: { state: "empty", tiles: [], selected: null, count: 0, result: null }, // the last GAME_STATE
       voices: [], // voices of the browser: [{ name, lang }]
     },

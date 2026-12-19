@@ -7,7 +7,7 @@ import { createState } from "./core/state.js";
 import { Utils } from "./core/utils.js";
 import { createApp } from "./features/app.js";
 import { createDeveloper } from "./features/developer.js";
-import { createDictionaryStore } from "./features/dictionary-store.js";
+import { createSetStore } from "./features/set-store.js";
 import { createFileLoader } from "./features/file-loader.js";
 import { createMatch } from "./features/match.js";
 import { createSounds } from "./features/sounds.js";
@@ -39,8 +39,8 @@ const App = createApp({
   utils: Utils,
   developer: Developer,
   modules: {
-    dictionaryStore: createDictionaryStore({ bus: bus }),
-    fileLoader: createFileLoader({ bus: bus, ui: UI }),
+    setStore: createSetStore({ bus: bus, store: State }),
+    fileLoader: createFileLoader({ bus: bus, store: State, ui: UI }),
     match: createMatch({ bus: bus, store: State }),
     voices: createVoices({ bus: bus }),
   },

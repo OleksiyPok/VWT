@@ -6,7 +6,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
   // F1 opens the help window (and not the help of the browser); Esc closes the open window;
   // Space starts the game, goes on after a pause, or plays again
   function handleKeyControls(event) {
-    const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen() || ui.isWordsModalOpen();
+    const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen() || ui.isWordsModalOpen() || ui.isSetsModalOpen();
 
     if (event.key === "F1") {
       event.preventDefault();
@@ -24,6 +24,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
     if (event.key === "Escape") {
       if (ui.isMenuOpen()) ui.closeMenu();
       else if (ui.isAboutModalOpen()) bus.emit(EventTypes.UI_ABOUT_MODAL_CLOSE);
+      else if (ui.isSetsModalOpen()) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
       else if (ui.isWordsModalOpen()) bus.emit(EventTypes.UI_WORDS_MODAL_CLOSE);
       else if (ui.isAppHelpModalOpen()) bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
       else if (ui.isSettingsModalOpen()) bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);
@@ -62,8 +63,8 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       ui.init();
       modules.fileLoader.init();
       modules.match.init();
-      // The saved dictionary comes after the game is ready to hear about it
-      modules.dictionaryStore.init();
+      // The saved word set comes after the game is ready to hear about it
+      modules.setStore.init();
       modules.voices.load();
     });
 

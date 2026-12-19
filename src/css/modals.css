@@ -80,6 +80,7 @@
 
 /* Modals: fixed header, only the body scrolls */
 #settingsAppModal .app-modal-content,
+#setsAppModal .app-modal-content,
 #wordsAppModal .app-modal-content,
 #helpAppModal .app-modal-content {
   display: flex;

@@ -1,44 +1,44 @@
 // Choosing and reading of the file with the words.
-import { parseDictionary } from "../core/dictionary.js";
+import { MAX_SET_BYTES } from "../core/config.js";
+import { parseWordSet } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 
-export function createFileLoader({ bus, ui }) {
-  let hasDictionary = false;
-
+export function createFileLoader({ bus, store, ui }) {
   async function onFile(file) {
     if (!file) return;
+    // A file far over the limit is not even read
+    if (file.size > MAX_SET_BYTES) {
+      bus.emit(EventTypes.SET_ERROR, { key: "fileTooLarge", params: { kb: Math.round(MAX_SET_BYTES / 1024) } });
+      return;
+    }
     let text;
     try {
       text = await file.text();
     } catch (e) {
-      bus.emit(EventTypes.DICT_ERROR, { key: "fileReadError" });
+      bus.emit(EventTypes.SET_ERROR, { key: "fileReadError" });
       return;
     }
     bus.emit(EventTypes.FILE_READ, { name: file.name, text });
   }
 
-  // A file that cannot be used never replaces the dictionary; a good one replaces it only after the answer "yes"
+  // A file that cannot be used is not kept; a good one becomes the current set and goes to the history
   bus.on(EventTypes.FILE_READ, ({ name, text }) => {
-    const parsed = parseDictionary(text, name);
+    const maxPairs = Number(store.getSettings().maxPairs) || 50;
+    const parsed = parseWordSet(text, name, { maxBytes: MAX_SET_BYTES, maxPairs });
     if (!parsed.ok) {
-      bus.emit(EventTypes.DICT_ERROR, { key: parsed.key });
+      bus.emit(EventTypes.SET_ERROR, { key: parsed.key, params: parsed.params });
       return;
     }
-    if (hasDictionary && !ui.confirm("replaceDictionaryConfirm")) return;
-    bus.emit(EventTypes.DICT_LOAD, { dict: parsed.dict });
+    bus.emit(EventTypes.SET_LOAD, { set: parsed.set });
   });
 
-  bus.on(EventTypes.DICT_LOADED, () => {
-    hasDictionary = true;
-  });
-
-  bus.on(EventTypes.DICT_ERROR, ({ key }) => ui.showAlert(key));
+  bus.on(EventTypes.SET_ERROR, ({ key, params }) => ui.showAlert(key, params));
 
   function init() {
     const input = ui.elements.fileInput;
     ui.elements.loadFileBtn?.addEventListener("click", () => input?.click());
-    ui.elements.dictBlock?.addEventListener("dragover", (e) => e.preventDefault());
-    ui.elements.dictBlock?.addEventListener("drop", (e) => {
+    ui.elements.setBlock?.addEventListener("dragover", (e) => e.preventDefault());
+    ui.elements.setBlock?.addEventListener("drop", (e) => {
       e.preventDefault();
       onFile(e.dataTransfer?.files?.[0]);
     });

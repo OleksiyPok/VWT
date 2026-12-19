@@ -1,13 +1,20 @@
 // Constants and the default settings (config/config.json).
 
 // Shown on the main screen (change it with every change of the app)
-export const APP_VERSION = "1.0.9";
+export const APP_VERSION = "1.0.10";
 
 // Key of the saved settings in localStorage
 export const STORAGE_KEY = "VWT-settings";
 
-// Key of the dictionary (words, position in the file, records) in localStorage
-export const DICTIONARY_KEY = "VWT-dictionary";
+// Key of the word sets in localStorage: the history of the sets, each with its words, position, records and switched off pairs
+export const SETS_KEY = "VWT-sets";
+
+// Built-in word sets: the folder (files in the same format as a file of the user) and the list of the files in it
+export const BUILTIN_SETS_DIR = "sets/";
+export const BUILTIN_SETS_INDEX = "sets/index.json";
+
+// A file with the words is refused above this size (bytes); the largest number of pairs is a setting (MAX_PAIRS_OPTIONS)
+export const MAX_SET_BYTES = 64 * 1024;
 
 // Number of pairs in one game (settings): from MIN_PAIRS to MAX_PAIRS
 export const MIN_PAIRS = 4;

@@ -1,4 +1,4 @@
-// The lists of the voices (one for each language of the dictionary) in the settings window.
+// The lists of the voices (one for each language of the word set) in the settings window.
 import { EventTypes } from "../core/event-types.js";
 import { voicesForLang } from "../core/voice-list.js";
 
@@ -11,8 +11,8 @@ export function createUiSelects(ctx, { languageName }) {
   const chosen = {};
 
   const sides = [
-    { side: "A", key: "voiceA", select: () => E.voiceASelect, group: () => E.voiceAGroup, label: () => E.labelVoiceA, lang: () => view.dict?.langA },
-    { side: "B", key: "voiceB", select: () => E.voiceBSelect, group: () => E.voiceBGroup, label: () => E.labelVoiceB, lang: () => view.dict?.langB },
+    { side: "A", key: "voiceA", select: () => E.voiceASelect, group: () => E.voiceAGroup, label: () => E.labelVoiceA, lang: () => view.set?.langA },
+    { side: "B", key: "voiceB", select: () => E.voiceBSelect, group: () => E.voiceBGroup, label: () => E.labelVoiceB, lang: () => view.set?.langB },
   ];
 
   function render() {
@@ -60,7 +60,8 @@ export function createUiSelects(ctx, { languageName }) {
     };
     bus.on(EventTypes.VOICES_LOADED, onVoices);
     bus.on(EventTypes.VOICES_CHANGED, onVoices);
-    bus.on(EventTypes.DICT_LOADED, render);
+    bus.on(EventTypes.SET_LOADED, render);
+    bus.on(EventTypes.SET_CLOSED, render);
   }
 
   return { render, read, reset, bind };

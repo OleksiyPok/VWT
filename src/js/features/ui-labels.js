@@ -29,6 +29,7 @@ export function createUiLabels(ctx) {
       [elements.settingsAppCloseBtn, texts.closeBtnTitle],
       [elements.helpAppCloseBtn, texts.closeBtnTitle],
       [elements.wordsAppCloseBtn, texts.closeBtnTitle],
+      [elements.setsAppCloseBtn, texts.closeBtnTitle],
     ].forEach(([el, text]) => {
       if (!el || !text) return;
       el.title = text;
@@ -58,7 +59,9 @@ export function createUiLabels(ctx) {
 
   // Shows a window with a message (key = key in the UI texts); `detail` is added after it
   function showAlert(key, detail = "") {
-    alert((view.texts[key] || key) + detail);
+    const text = view.texts[key] || key;
+    // `detail` is a text that is added after the message, or values for the {n} places of the message
+    alert(typeof detail === "object" && detail ? text.replace(/\{(\w+)\}/g, (m, k) => (k in detail ? detail[k] : m)) : text + (detail || ""));
   }
 
   // A question with the buttons OK / Cancel: true if the answer is yes

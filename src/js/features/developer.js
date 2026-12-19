@@ -1,6 +1,6 @@
 // Secret gesture: 7 quick clicks on the "Reset defaults" text show the developer panel
 // for 30 seconds (whatever the saved "developerMode" is).
-import { DICTIONARY_KEY, STORAGE_KEY } from "../core/config.js";
+import { SETS_KEY, STORAGE_KEY } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
 
 const GESTURE_CLICKS = 7;
@@ -40,9 +40,9 @@ export function createDeveloper({ bus, ui }) {
     document.getElementById("developerClearBtn")?.addEventListener("click", () => {
       try {
         localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(DICTIONARY_KEY);
+        localStorage.removeItem(SETS_KEY);
       } catch (e) {}
-      alert(`${STORAGE_KEY}, ${DICTIONARY_KEY} cleared`);
+      alert(`${STORAGE_KEY}, ${SETS_KEY} cleared`);
     });
   }
 

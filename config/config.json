@@ -2,6 +2,8 @@
   "uiLang": "en",
   "thema": "theme-warmorange-normal",
   "pairsCount": 8,
+  "maxPairs": 50,
+  "historySize": 10,
   "order": "random",
   "resultWords": "all",
   "speech": false,

@@ -22,17 +22,28 @@ export const EventTypes = Object.freeze({
   UI_ABOUT_MODAL_CLOSE: "ui:aboutModal:close",
 
   // A file was chosen and read: { name, text } (file-loader.js)
-  FILE_READ: "dict:fileRead",
-  // The dictionary to keep (already checked): { dict }. The store saves it and answers with DICT_LOADED
-  DICT_LOAD: "dict:load",
-  // A dictionary is now current (loaded from a file or restored from localStorage): { dict, restored }
-  DICT_LOADED: "dict:loaded",
-  // Records or the position in the file changed: { dict }
-  DICT_UPDATED: "dict:updated",
+  FILE_READ: "set:fileRead",
+  // The word set to keep (already checked): { set }. The store saves it and answers with SET_LOADED
+  SET_LOAD: "set:load",
+  // The user chose a set of the history: { id }
+  SET_OPEN: "set:open",
+  // Delete one set from the history: { id }; delete the whole history
+  SET_REMOVE: "set:remove",
+  SETS_CLEAR: "set:clear",
+  // The history changed (a new order, a set added or deleted): { items: [{ id, name, langA, langB, pairs, source }], currentId }
+  SETS_CHANGED: "set:historyChanged",
+  // There is no current set any more (the last one was deleted)
+  SET_CLOSED: "set:closed",
+  UI_SETS_MODAL_OPEN: "ui:setsModal:open",
+  UI_SETS_MODAL_CLOSE: "ui:setsModal:close",
+  // A word set is now current (loaded from a file or restored from localStorage): { set, restored }
+  SET_LOADED: "set:loaded",
+  // Records or the position in the file changed: { set }
+  SET_UPDATED: "set:updated",
   // A pair is switched on or off in the word list: { index, included } (index = place in the file)
-  WORD_TOGGLE: "dict:wordToggle",
-  // The file cannot be used: { key } (key = key of the text in src/i18n)
-  DICT_ERROR: "dict:error",
+  WORD_TOGGLE: "set:wordToggle",
+  // The file cannot be used: { key, params? } (key = key of the text in src/i18n, params fill its {n} places)
+  SET_ERROR: "set:error",
 
   // Commands of the buttons and the keys
   GAME_START: "game:start", // a new game (the next set of words)
@@ -49,7 +60,7 @@ export const EventTypes = Object.freeze({
   MATCH_OK: "game:matchOk", // { ids }
   MATCH_FAIL: "game:matchFail", // { ids }
   GAME_END: "game:end", // { completed, ms, newRecord }
-  RECORD_RESET: "game:recordReset", // the records of the dictionary are cleared
+  RECORD_RESET: "game:recordReset", // the records of the word set are cleared
 
   TIMER_START: "timer:start",
   TIMER_PAUSE: "timer:pause",
