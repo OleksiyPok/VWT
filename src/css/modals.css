@@ -78,12 +78,6 @@
   opacity: 1;
 }
 
-/* The windows with lists are as wide as the text of the settings window (576px + the padding of the body) */
-#setsAppModal .app-modal-content,
-#wordsAppModal .app-modal-content {
-  width: min(608px, 92vw);
-}
-
 /* Modals: fixed header, only the body scrolls */
 #settingsAppModal .app-modal-content,
 #setsAppModal .app-modal-content,

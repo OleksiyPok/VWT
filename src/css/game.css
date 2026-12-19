@@ -508,3 +508,11 @@ input[type="checkbox"].switch:disabled {
   height: 40px;
   padding: 0 22px;
 }
+
+/* The windows with lists: like the settings window (full screen on wide viewports), the text is a column of the same width */
+.words-body > *,
+.sets-body > * {
+  width: 100%;
+  max-width: 576px;
+  margin-inline: auto;
+}
