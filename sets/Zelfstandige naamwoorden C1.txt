@@ -1,0 +1,31 @@
+nl;en
+de nuance;nuance
+de strekking;gist
+het dilemma;dilemma
+de tegenstrijdigheid;contradiction
+de misvatting;misconception
+de zienswijze;viewpoint
+de gevolgtrekking;inference
+het uitgangspunt;starting point
+de kanttekening;caveat
+de randvoorwaarde;precondition
+het spanningsveld;area of tension
+de wisselwerking;interaction
+de doelstelling;objective
+het draagvlak;public support
+de aanleiding;occasion
+de schaarste;scarcity
+het evenwicht;balance
+de afweging;weighing up
+de beschouwing;reflection
+de achterstand;deficit
+de verwevenheid;interconnection
+de handelwijze;conduct
+de toelichting;explanatory note
+het gedachtegoed;body of thought
+de tegemoetkoming;compensation
+de toetsing;assessment
+de bewijslast;burden of proof
+het perspectief;perspective
+de aanbeveling;recommendation
+de hoofdlijn;outline

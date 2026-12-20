@@ -3,7 +3,7 @@
   "thema": "theme-warmorange-normal",
   "pairsCount": 8,
   "maxPairs": 50,
-  "historySize": 10,
+  "historySize": 15,
   "order": "random",
   "resultWords": "all",
   "speech": false,

@@ -1,0 +1,31 @@
+nl;en
+aanvechten;to contest
+bewerkstelligen;to bring about
+doorgronden;to fathom
+onderschrijven;to endorse
+ontkrachten;to refute
+overschrijden;to exceed
+verwaarlozen;to neglect
+bagatelliseren;to downplay
+benadelen;to disadvantage
+bestendigen;to perpetuate
+betwisten;to dispute
+doorvoeren;to implement
+herzien;to revise
+incasseren;to take a blow
+naderen;to approach
+onderkennen;to recognise
+ontlopen;to evade
+opleggen;to impose
+opheffen;to abolish
+overbruggen;to bridge
+schorsen;to suspend
+stroomlijnen;to streamline
+tegemoetkomen;to accommodate
+toeschrijven;to attribute
+uitsluiten;to exclude
+verankeren;to embed
+verwerven;to acquire
+weerleggen;to rebut
+relativeren;to put into perspective
+verhelderen;to elucidate

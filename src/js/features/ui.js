@@ -78,7 +78,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.orderSelect, s.order, "random");
     setSelect(elements.resultWordsSelect, s.resultWords, "all");
     setSelect(elements.maxPairsSelect, s.maxPairs, "50");
-    setSelect(elements.historySizeSelect, s.historySize, "10");
+    setSelect(elements.historySizeSelect, s.historySize, "15");
     if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
     if (elements.soundOkCheck) elements.soundOkCheck.checked = s.soundOk === true;
     if (elements.soundFailCheck) elements.soundFailCheck.checked = s.soundFail === true;

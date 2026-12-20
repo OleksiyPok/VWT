@@ -1,0 +1,31 @@
+nl;en
+wonen;to live (reside)
+werken;to work
+leren;to learn
+spreken;to speak
+kopen;to buy
+verkopen;to sell
+betalen;to pay
+reizen;to travel
+vragen;to ask
+antwoorden;to answer
+beginnen;to begin
+stoppen;to stop
+wachten;to wait
+helpen;to help
+denken;to think
+kennen;to know (a person)
+weten;to know (a fact)
+vinden;to find
+zoeken;to look for
+nemen;to take
+geven;to give
+brengen;to bring
+halen;to fetch
+openen;to open
+sluiten;to close
+schrijven;to write
+lezen;to read
+luisteren;to listen
+kijken;to look
+slapen;to sleep
