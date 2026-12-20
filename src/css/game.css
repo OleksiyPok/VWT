@@ -340,26 +340,55 @@
   font-size: 14px;
   color: var(--text-muted);
 }
+/* The word list is one table: the names of the languages on top, then a row for every pair, a line between the columns */
+.words-langs,
+.word-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 60px;
+  align-items: stretch;
+}
+.words-langs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border: 2px solid var(--border-color);
+  border-bottom-width: 1px;
+  border-radius: 12px 12px 0 0;
+  background: var(--surface-color);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.words-langs > span {
+  padding: 8px 10px;
+}
 .words-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-.word-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--inner-gap);
-  padding: 6px 8px;
+  overflow: hidden;
   border: 2px solid var(--border-color);
-  border-radius: 12px;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
   background: var(--surface-color);
 }
+.word-row + .word-row {
+  border-top: 1px solid var(--border-color);
+}
 .word-cell {
+  display: flex;
+  align-items: center;
+  padding: 9px 10px;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+/* The vertical lines between the columns (also under the names of the languages) */
+.words-langs > span + span,
+.word-row > * + * {
+  border-inline-start: 1px solid var(--border-color);
 }
 .word-row.is-off .word-cell {
   color: var(--text-muted);
@@ -367,9 +396,10 @@
   opacity: 0.6;
 }
 .word-switch {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  padding: 4px;
+  justify-content: center;
+  padding: 4px 0;
   cursor: pointer;
 }
 input[type="checkbox"].switch {

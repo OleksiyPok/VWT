@@ -35,7 +35,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const board = createUiBoard(ctx);
   const screens = createUiScreens(ctx, { board });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
-  const words = createUiWords(ctx);
+  const words = createUiWords(ctx, { languageName: screens.languageName });
   const sets = createUiSets(ctx, { languageName: screens.languageName });
   const settingsWindow = createModals({ elements, onOpen: () => screens.render() });
   theme.renderThemeSelectOptions();

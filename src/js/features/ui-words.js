@@ -4,7 +4,7 @@ import { EventTypes } from "../core/event-types.js";
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiWords(ctx) {
+export function createUiWords(ctx, { languageName }) {
   const { bus, elements: E, view } = ctx;
   let rows = []; // [{ row, input }] in the order of the file
 
@@ -64,6 +64,9 @@ export function createUiWords(ctx) {
       input.setAttribute("aria-label", title);
       row.classList.toggle("is-off", !included);
     });
+    // The names of the two languages over the two columns
+    if (E.wordsLangA) E.wordsLangA.textContent = languageName(set.langA);
+    if (E.wordsLangB) E.wordsLangB.textContent = languageName(set.langB);
     if (E.wordsCount) E.wordsCount.textContent = fill(view.texts.wordsInGame, { n: active, total: set.pairs.length });
   }
 
