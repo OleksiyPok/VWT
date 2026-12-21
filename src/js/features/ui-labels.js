@@ -50,6 +50,8 @@ export function createUiLabels(ctx) {
         if (text) o.textContent = text;
       });
     }
+    document.querySelectorAll("[data-order-switch]").forEach((el) => el.setAttribute("aria-label", texts.orderLabel || ""));
+    elements.flipCard?.setAttribute("aria-label", texts.flipCardLabel || "");
     // The aria-label of the tabs of the games
     elements.gameTabs?.setAttribute("aria-label", texts.gameLabel || "Game");
     document.documentElement.lang = lang;

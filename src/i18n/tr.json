@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: sağdaki kelimeler",
     "rowPoolGaps": "Boşlukları koru",
     "rowPoolCollapse": "Boşlukları kapat",
-    "previewTimer": "Başlat'a basın"
+    "previewTimer": "Başlat'a basın",
+    "flipNextBtn": "Sonraki",
+    "flipCardLabel": "Kart: çevirmek için dokunun"
   },
   "languages": {
     "en": "İngilizce",

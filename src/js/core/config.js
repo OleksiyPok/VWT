@@ -1,7 +1,7 @@
 // Constants and the default settings (config/config.json).
 
 // Shown on the main screen (change it with every change of the app)
-export const APP_VERSION = "1.0.18";
+export const APP_VERSION = "1.0.19";
 
 // Key of the saved settings in localStorage
 export const STORAGE_KEY = "VWT-settings";
@@ -17,7 +17,7 @@ export const BUILTIN_SETS_INDEX = "sets/index.json";
 export const MAX_SET_BYTES = 64 * 1024;
 
 // The games of the app (ids): "cards" = Match Cards, "row" = Match Row. Every game keeps its own records and position in the file
-export const GAME_IDS = ["cards", "row"];
+export const GAME_IDS = ["flip", "cards", "row"];
 
 // Number of pairs in one game (settings): from MIN_PAIRS to MAX_PAIRS
 export const MIN_PAIRS = 4;

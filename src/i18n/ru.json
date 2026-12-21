@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: слова справа",
     "rowPoolGaps": "Оставлять пустые места",
     "rowPoolCollapse": "Сдвигать слова",
-    "previewTimer": "Нажмите «Старт»"
+    "previewTimer": "Нажмите «Старт»",
+    "flipNextBtn": "Дальше",
+    "flipCardLabel": "Карточка: нажмите, чтобы перевернуть"
   },
   "languages": {
     "en": "Английский",

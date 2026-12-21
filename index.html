@@ -117,7 +117,8 @@
 
           <!-- The games: Match Cards, Match Row (the word set is the same) -->
           <div class="game-tabs" id="gameTabs" role="tablist" aria-label="Game">
-            <button type="button" class="game-tab" role="tab" id="gameTabCards" data-game="cards" aria-selected="true">Match Cards</button>
+            <button type="button" class="game-tab" role="tab" id="gameTabFlip" data-game="flip" aria-selected="false">Flip Card</button>
+            <button type="button" class="game-tab" role="tab" id="gameTabCards" data-game="cards" aria-selected="false">Match Cards</button>
             <button type="button" class="game-tab" role="tab" id="gameTabRow" data-game="row" aria-selected="false">Match Row</button>
           </div>
 
@@ -136,7 +137,28 @@ water;вода</pre>
               <span class="stat-label" id="readyRecordLabel"></span>
               <span class="stat-value" id="readyRecordValue"></span>
             </div>
+            <div class="order-switch" role="group" data-order-switch>
+              <button type="button" class="order-opt" data-order="random" aria-pressed="true" data-i18n="orderRandom">Random</button>
+              <button type="button" class="order-opt" data-order="sequential" aria-pressed="false" data-i18n="orderSequential">As in the file</button>
+            </div>
             <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button></div>
+          </div>
+
+          <!-- Flip Card: a card with a word, a tap turns it; "Next", the order of the words -->
+          <div class="flip-game is-hidden" id="flipGame">
+            <button type="button" class="flip-card" id="flipCard">
+              <span class="flip-inner">
+                <span class="flip-face flip-front" id="flipFront" data-side="A"></span>
+                <span class="flip-face flip-back" id="flipBack" data-side="B" aria-hidden="true"></span>
+              </span>
+            </button>
+            <div class="flip-actions">
+              <button type="button" class="wide-btn primary-btn" id="flipNextBtn" data-i18n="flipNextBtn">Next</button>
+              <div class="order-switch" role="group" data-order-switch>
+                <button type="button" class="order-opt" data-order="random" aria-pressed="true" data-i18n="orderRandom">Random</button>
+                <button type="button" class="order-opt" data-order="sequential" aria-pressed="false" data-i18n="orderSequential">As in the file</button>
+              </div>
+            </div>
           </div>
 
           <!-- The look of the field before the game: grey stripes instead of words, not a game -->

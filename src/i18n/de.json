@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: die Wörter rechts",
     "rowPoolGaps": "Lücken lassen",
     "rowPoolCollapse": "Lücken schließen",
-    "previewTimer": "Start drücken"
+    "previewTimer": "Start drücken",
+    "flipNextBtn": "Weiter",
+    "flipCardLabel": "Karte: zum Umdrehen tippen"
   },
   "languages": {
     "en": "Englisch",

@@ -6,6 +6,7 @@ import { createUiLabels } from "./ui-labels.js";
 import { createUiBoard } from "./ui-board.js";
 import { createUiRow } from "./ui-row.js";
 import { createUiPreview } from "./ui-preview.js";
+import { createUiFlip } from "./ui-flip.js";
 import { createUiScreens } from "./ui-screens.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createUiWords } from "./ui-words.js";
@@ -37,7 +38,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const board = createUiBoard(ctx);
   const row = createUiRow(ctx);
   const preview = createUiPreview(ctx);
-  const screens = createUiScreens(ctx, { board, row, preview });
+  const flip = createUiFlip(ctx);
+  const screens = createUiScreens(ctx, { board, row, preview, flip });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx, { languageName: screens.languageName });
   const sets = createUiSets(ctx, { languageName: screens.languageName });
@@ -124,6 +126,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     const E = elements;
     board.bind();
     row.bind();
+    flip.bind();
     screens.bind();
     selects.bind();
     words.bind();

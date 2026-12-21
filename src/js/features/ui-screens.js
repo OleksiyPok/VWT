@@ -7,7 +7,7 @@ import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 // "{n} pairs" + { n: 8 }
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiScreens(ctx, { board, row, preview }) {
+export function createUiScreens(ctx, { board, row, preview, flip }) {
   const { bus, elements: E, view, utils, store } = ctx;
 
   const names = {};
@@ -79,8 +79,15 @@ export function createUiScreens(ctx, { board, row, preview }) {
     el?.classList.toggle("is-hidden", !visible);
   }
 
+  // The switches "Random / As in the file" (the ready screen of the games, Flip Card) show the order of the settings
+  function renderOrder() {
+    const order = store.getSettings().order === "sequential" ? "sequential" : "random";
+    document.querySelectorAll("[data-order-switch] .order-opt").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.order === order)));
+  }
+
   // Which screen is on: everything is drawn from view.game and view.set
   function render() {
+    renderOrder();
     const { state, tiles, selected } = view.game;
     renderSet();
     renderRecordSettings();
@@ -88,11 +95,15 @@ export function createUiScreens(ctx, { board, row, preview }) {
     const paused = state === "paused";
     show(E.setBlock, !playing && !paused);
     show(E.gameTabs, !playing && !paused);
-    const gameId = store.getSettings().game === "row" ? "row" : "cards";
+    const game = store.getSettings().game;
+    const gameId = game === "row" || game === "flip" ? game : "cards";
     E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));
     show(E.board, gameId === "cards");
     show(E.rowGame, gameId === "row");
     show(E.screenEmpty, state === "empty");
+    show(E.flipGame, state === "study");
+    if (state === "study") flip.build(view.game.flip);
+    else flip.clear();
     show(E.screenReady, state === "ready");
     show(E.preview, state === "ready");
     // The result screen shows the field of the finished game (it is not played any more)
@@ -146,6 +157,12 @@ export function createUiScreens(ctx, { board, row, preview }) {
       const tab = e.target.closest(".game-tab");
       if (tab && tab.getAttribute("aria-selected") !== "true") bus.emit(EventTypes.GAME_SELECT, { id: tab.dataset.game });
     });
+    document.querySelectorAll("[data-order-switch]").forEach((box) =>
+      box.addEventListener("click", (e) => {
+        const opt = e.target.closest(".order-opt");
+        if (opt && opt.getAttribute("aria-pressed") !== "true") bus.emit(EventTypes.ORDER_SELECT, { order: opt.dataset.order });
+      }),
+    );
     E.startBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.againBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.resumeBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_RESUME));

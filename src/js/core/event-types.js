@@ -59,6 +59,13 @@ export const EventTypes = Object.freeze({
   ROW_CHECK: "row:check",
   ROW_RESET: "row:reset",
 
+  // Flip Card: the card is turned, the next card; the order of the words is chosen on the button of the game
+  FLIP_TURN: "flip:turn",
+  FLIP_NEXT: "flip:next",
+  ORDER_SELECT: "game:orderSelect", // { order: "random" | "sequential" }
+  // The place in the file of a game without a result is saved: { game, position }
+  GAME_PROGRESS: "game:progress",
+
   // What the game reports
   // { state: "empty" | "ready" | "playing" | "paused" | "finished", tiles, count, ms, newRecord, record }
   GAME_STATE: "game:state",

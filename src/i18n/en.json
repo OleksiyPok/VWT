@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: the words on the right",
     "rowPoolGaps": "Keep gaps",
     "rowPoolCollapse": "Close gaps",
-    "previewTimer": "Press Start"
+    "previewTimer": "Press Start",
+    "flipNextBtn": "Next",
+    "flipCardLabel": "Card: tap to turn over"
   },
   "languages": {
     "en": "English",

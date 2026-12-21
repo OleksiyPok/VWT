@@ -76,7 +76,7 @@ export function sanitizeWordSet(raw) {
   // The progress of every game: the position in the file and the records (before the second game they were in the set itself)
   const progress = {};
   for (const game of GAME_IDS) {
-    const src = raw.progress?.[game] || (game === GAME_IDS[0] && !raw.progress ? raw : {});
+    const src = raw.progress?.[game] || (game === "cards" && !raw.progress ? raw : {});
     const records = {};
     for (const [count, ms] of Object.entries(src.records || {})) {
       if (/^\d+$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;

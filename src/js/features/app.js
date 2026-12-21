@@ -64,6 +64,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       modules.fileLoader.init();
       modules.match.init();
       modules.matchRow.init();
+      modules.flipCard.init();
       // The saved word set comes after the game is ready to hear about it
       modules.setStore.init();
       modules.voices.load();
@@ -81,6 +82,16 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       const s = { ...store.getSettings(), game: id };
       store.setSettings(s);
       store.saveSettings(s, ui.elements);
+      ui.onSettingsApplied(s);
+    });
+
+    // The order of the words (the button of Flip Card): the same setting as in the settings window
+    bus.on(EventTypes.ORDER_SELECT, ({ order }) => {
+      if (order !== "random" && order !== "sequential") return;
+      const s = { ...store.getSettings(), order };
+      store.setSettings(s);
+      store.saveSettings(s, ui.elements);
+      ui.applySettingsToUI(s, { raw: s });
       ui.onSettingsApplied(s);
     });
 

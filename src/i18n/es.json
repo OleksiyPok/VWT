@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: las palabras de la derecha",
     "rowPoolGaps": "Mantener los huecos",
     "rowPoolCollapse": "Cerrar los huecos",
-    "previewTimer": "Pulsa Iniciar"
+    "previewTimer": "Pulsa Iniciar",
+    "flipNextBtn": "Siguiente",
+    "flipCardLabel": "Tarjeta: toca para girar"
   },
   "languages": {
     "en": "Inglés",

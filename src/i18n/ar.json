@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: الكلمات على اليمين",
     "rowPoolGaps": "إبقاء الفراغات",
     "rowPoolCollapse": "سد الفراغات",
-    "previewTimer": "اضغط «ابدأ»"
+    "previewTimer": "اضغط «ابدأ»",
+    "flipNextBtn": "التالي",
+    "flipCardLabel": "بطاقة: اضغط لقلبها"
   },
   "languages": {
     "en": "الإنجليزية",

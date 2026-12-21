@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: de woorden rechts",
     "rowPoolGaps": "Gaten laten staan",
     "rowPoolCollapse": "Gaten sluiten",
-    "previewTimer": "Druk op Start"
+    "previewTimer": "Druk op Start",
+    "flipNextBtn": "Volgende",
+    "flipCardLabel": "Kaart: tik om om te draaien"
   },
   "languages": {
     "en": "Engels",

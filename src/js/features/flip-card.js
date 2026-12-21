@@ -1,0 +1,107 @@
+// The game Flip Card: one card with a word, a tap turns it and shows the translation, "Next" shows the next word.
+// For the first learning of the words: no timer, no result, no records. It does not use game-base.js:
+// it has no "ready" and "finished" screens, only the card.
+import { activeIndices } from "../core/wordset.js";
+import { EventTypes } from "../core/event-types.js";
+
+const ID = "flip";
+
+export function createFlipCard({ bus, store }) {
+  let set = null;
+  let index = -1; // the pair on the card (place in the file)
+  let turned = false; // the translation is on top
+  let serial = 0; // grows with every new card (the screen redraws the card only when it changes)
+
+  const active = () => store.getSettings().game === ID;
+
+  const say = (side) => {
+    if (!set || index < 0) return;
+    const [a, b] = set.pairs[index];
+    bus.emit(EventTypes.SPEAK, side === "A" ? { text: a, lang: set.langA, side } : { text: b, lang: set.langB, side });
+  };
+
+  function report() {
+    if (!active()) return;
+    const pair = set && index >= 0 ? set.pairs[index] : null;
+    bus.emit(EventTypes.GAME_STATE, {
+      game: ID,
+      state: set ? "study" : "empty",
+      set,
+      count: 0,
+      result: null,
+      tiles: [],
+      selected: null,
+      row: null,
+      flip: pair ? { key: serial, turned, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+    });
+  }
+
+  // The next card: "as in the file" goes on from the saved place, "random" takes any other pair
+  function pick() {
+    if (!set) return;
+    const list = activeIndices(set);
+    const total = set.pairs.length;
+    if (store.getSettings().order === "sequential") {
+      const start = set.position % total;
+      const usable = new Set(list);
+      for (let k = 0; k < total; k++) {
+        const i = (start + k) % total;
+        if (usable.has(i)) {
+          index = i;
+          break;
+        }
+      }
+      bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % total });
+    } else {
+      const others = list.filter((i) => i !== index);
+      const from = others.length ? others : list;
+      index = from[Math.floor(Math.random() * from.length)];
+    }
+    turned = false;
+    serial += 1;
+  }
+
+  function next() {
+    if (!set || !active()) return;
+    pick();
+    report();
+    say("A");
+  }
+
+  function turn() {
+    if (!set || index < 0 || !active()) return;
+    turned = !turned;
+    report();
+    say(turned ? "B" : "A");
+  }
+
+  function init() {
+    bus.on(EventTypes.FLIP_TURN, turn);
+    bus.on(EventTypes.FLIP_NEXT, next);
+
+    bus.on(EventTypes.SET_LOADED, ({ set: next }) => {
+      set = next;
+      index = -1;
+      if (active()) pick();
+      report();
+    });
+    bus.on(EventTypes.SET_CLOSED, () => {
+      set = null;
+      index = -1;
+      turned = false;
+      report();
+    });
+    // The position or the switches of the words changed: the card stays, the new data are used by the next card
+    bus.on(EventTypes.SET_UPDATED, ({ set: next }) => {
+      set = next;
+    });
+    // The game was chosen (the card is taken if there is none), the order was changed: the button shows it
+    bus.on(EventTypes.SETTINGS_SAVE, () => {
+      if (!active()) return;
+      if (set && index < 0) pick();
+      report();
+    });
+  }
+
+  return { init };
+}

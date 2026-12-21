@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: le parole a destra",
     "rowPoolGaps": "Mantieni i vuoti",
     "rowPoolCollapse": "Chiudi i vuoti",
-    "previewTimer": "Premi Avvia"
+    "previewTimer": "Premi Avvia",
+    "flipNextBtn": "Avanti",
+    "flipCardLabel": "Carta: tocca per girare"
   },
   "languages": {
     "en": "Inglese",

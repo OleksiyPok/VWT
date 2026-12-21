@@ -70,7 +70,9 @@
     "rowPoolLabel": "Match Row: slova vpravo",
     "rowPoolGaps": "Ponechat mezery",
     "rowPoolCollapse": "Zavírat mezery",
-    "previewTimer": "Stiskněte Start"
+    "previewTimer": "Stiskněte Start",
+    "flipNextBtn": "Další",
+    "flipCardLabel": "Karta: klepnutím otočíte"
   },
   "languages": {
     "en": "Angličtina",
