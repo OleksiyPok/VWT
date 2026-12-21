@@ -139,6 +139,12 @@ water;вода</pre>
             <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button></div>
           </div>
 
+          <!-- The look of the field before the game: grey stripes instead of words, not a game -->
+          <div class="preview is-hidden" id="preview" aria-hidden="true">
+            <div class="timer preview-timer" id="previewTimer" data-i18n="previewTimer">Press Start</div>
+            <div id="previewBoard"></div>
+          </div>
+
           <!-- The game: the timer, the tiles, "Finish" -->
           <div class="screen is-hidden" id="screenPlaying">
             <div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div>

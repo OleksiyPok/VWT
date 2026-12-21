@@ -78,6 +78,8 @@ export const SELECTORS = {
   startBtn: "#startBtn",
   timerValue: "#timerValue",
   board: "#board",
+  preview: "#preview",
+  previewBoard: "#previewBoard",
   finishBtn: "#finishBtn",
   resumeBtn: "#resumeBtn",
   pausedFinishBtn: "#pausedFinishBtn",

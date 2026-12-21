@@ -72,7 +72,8 @@
     "rowReturnTitle": "Kelimeyi geri koy",
     "rowPoolLabel": "Match Row: sağdaki kelimeler",
     "rowPoolGaps": "Boşlukları koru",
-    "rowPoolCollapse": "Boşlukları kapat"
+    "rowPoolCollapse": "Boşlukları kapat",
+    "previewTimer": "Başlat'a basın"
   },
   "languages": {
     "en": "İngilizce",

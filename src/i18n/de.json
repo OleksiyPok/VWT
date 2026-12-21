@@ -72,7 +72,8 @@
     "rowReturnTitle": "Wort zurücklegen",
     "rowPoolLabel": "Match Row: die Wörter rechts",
     "rowPoolGaps": "Lücken lassen",
-    "rowPoolCollapse": "Lücken schließen"
+    "rowPoolCollapse": "Lücken schließen",
+    "previewTimer": "Start drücken"
   },
   "languages": {
     "en": "Englisch",

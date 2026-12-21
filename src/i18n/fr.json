@@ -72,7 +72,8 @@
     "rowReturnTitle": "Remettre le mot",
     "rowPoolLabel": "Match Row : les mots à droite",
     "rowPoolGaps": "Garder les trous",
-    "rowPoolCollapse": "Combler les trous"
+    "rowPoolCollapse": "Combler les trous",
+    "previewTimer": "Appuyez sur Démarrer"
   },
   "languages": {
     "en": "Anglais",

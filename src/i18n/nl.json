@@ -72,7 +72,8 @@
     "rowReturnTitle": "Woord terugzetten",
     "rowPoolLabel": "Match Row: de woorden rechts",
     "rowPoolGaps": "Gaten laten staan",
-    "rowPoolCollapse": "Gaten sluiten"
+    "rowPoolCollapse": "Gaten sluiten",
+    "previewTimer": "Druk op Start"
   },
   "languages": {
     "en": "Engels",

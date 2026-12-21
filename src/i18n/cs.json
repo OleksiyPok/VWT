@@ -72,7 +72,8 @@
     "rowReturnTitle": "Vrátit slovo",
     "rowPoolLabel": "Match Row: slova vpravo",
     "rowPoolGaps": "Ponechat mezery",
-    "rowPoolCollapse": "Zavírat mezery"
+    "rowPoolCollapse": "Zavírat mezery",
+    "previewTimer": "Stiskněte Start"
   },
   "languages": {
     "en": "Angličtina",

@@ -72,7 +72,8 @@
     "rowReturnTitle": "Return the word",
     "rowPoolLabel": "Match Row: the words on the right",
     "rowPoolGaps": "Keep gaps",
-    "rowPoolCollapse": "Close gaps"
+    "rowPoolCollapse": "Close gaps",
+    "previewTimer": "Press Start"
   },
   "languages": {
     "en": "English",

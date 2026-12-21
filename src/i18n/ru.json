@@ -72,7 +72,8 @@
     "rowReturnTitle": "Вернуть слово",
     "rowPoolLabel": "Match Row: слова справа",
     "rowPoolGaps": "Оставлять пустые места",
-    "rowPoolCollapse": "Сдвигать слова"
+    "rowPoolCollapse": "Сдвигать слова",
+    "previewTimer": "Нажмите «Старт»"
   },
   "languages": {
     "en": "Английский",

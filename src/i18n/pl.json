@@ -72,7 +72,8 @@
     "rowReturnTitle": "Cofnij słowo",
     "rowPoolLabel": "Match Row: słowa po prawej",
     "rowPoolGaps": "Zostaw puste miejsca",
-    "rowPoolCollapse": "Zamykaj puste miejsca"
+    "rowPoolCollapse": "Zamykaj puste miejsca",
+    "previewTimer": "Naciśnij Start"
   },
   "languages": {
     "en": "Angielski",

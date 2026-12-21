@@ -72,7 +72,8 @@
     "rowReturnTitle": "Rimetti la parola",
     "rowPoolLabel": "Match Row: le parole a destra",
     "rowPoolGaps": "Mantieni i vuoti",
-    "rowPoolCollapse": "Chiudi i vuoti"
+    "rowPoolCollapse": "Chiudi i vuoti",
+    "previewTimer": "Premi Avvia"
   },
   "languages": {
     "en": "Inglese",

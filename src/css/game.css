@@ -710,3 +710,36 @@ input[type="checkbox"].switch:disabled {
     min-width: 0;
   }
 }
+
+/* The look of the field before the game: grey, with stripes instead of words - it is not a game */
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inner-gap);
+  pointer-events: none;
+  user-select: none;
+}
+.preview-timer {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.preview .tile {
+  --tile-bg: color-mix(in oklab, var(--surface-color) 82%, #808080);
+  background: var(--tile-bg);
+  border-color: color-mix(in oklab, var(--border-color) 45%, #a0a0a0);
+  border-style: dashed;
+  box-shadow: none;
+}
+.preview .tile .stripe {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--text-color) 22%, transparent);
+}
+.preview .row-slot.is-empty {
+  background: transparent;
+}
+.preview .tile.row-slot .stripe {
+  display: none;
+}

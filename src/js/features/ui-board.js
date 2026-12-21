@@ -3,7 +3,7 @@ import { MATCH_FLASH_MS, MISMATCH_MS } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
 
 // Columns by the number of tiles: 8 -> 2x4, 12 -> 3x4, 20 -> 4x5
-const columnsFor = (n) => (n <= 8 ? 2 : n <= 12 ? 3 : 4);
+export const columnsFor = (n) => (n <= 8 ? 2 : n <= 12 ? 3 : 4);
 
 // One size of the text for all tiles: the biggest one at which the longest word still fits
 const FONT_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];

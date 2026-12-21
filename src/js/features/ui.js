@@ -5,6 +5,7 @@ import { closeLiveLists } from "./live-select.js";
 import { createUiLabels } from "./ui-labels.js";
 import { createUiBoard } from "./ui-board.js";
 import { createUiRow } from "./ui-row.js";
+import { createUiPreview } from "./ui-preview.js";
 import { createUiScreens } from "./ui-screens.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createUiWords } from "./ui-words.js";
@@ -35,7 +36,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   ctx.confirmAction = labels.confirmAction;
   const board = createUiBoard(ctx);
   const row = createUiRow(ctx);
-  const screens = createUiScreens(ctx, { board, row });
+  const preview = createUiPreview(ctx);
+  const screens = createUiScreens(ctx, { board, row, preview });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx, { languageName: screens.languageName });
   const sets = createUiSets(ctx, { languageName: screens.languageName });

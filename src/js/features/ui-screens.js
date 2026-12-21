@@ -7,7 +7,7 @@ import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 // "{n} pairs" + { n: 8 }
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiScreens(ctx, { board, row }) {
+export function createUiScreens(ctx, { board, row, preview }) {
   const { bus, elements: E, view, utils, store } = ctx;
 
   const names = {};
@@ -121,10 +121,14 @@ export function createUiScreens(ctx, { board, row }) {
     show(E.rowGame, gameId === "row");
     show(E.screenEmpty, state === "empty");
     show(E.screenReady, state === "ready");
+    show(E.preview, state === "ready");
     show(E.screenPlaying, playing);
     show(E.screenPaused, paused);
     show(E.screenFinished, state === "finished");
-    if (state === "ready") renderReady();
+    if (state === "ready") {
+      renderReady();
+      preview.build(gameId, pairsInGame());
+    } else preview.clear();
     if (state === "finished") renderResult();
     // The tiles are not drawn during a pause: the words cannot be studied for free
     if (playing && gameId === "cards") board.build(tiles, selected);

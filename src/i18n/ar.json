@@ -72,7 +72,8 @@
     "rowReturnTitle": "إرجاع الكلمة",
     "rowPoolLabel": "Match Row: الكلمات على اليمين",
     "rowPoolGaps": "إبقاء الفراغات",
-    "rowPoolCollapse": "سد الفراغات"
+    "rowPoolCollapse": "سد الفراغات",
+    "previewTimer": "اضغط «ابدأ»"
   },
   "languages": {
     "en": "الإنجليزية",
