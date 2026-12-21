@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Close gaps",
     "previewTimer": "Press Start",
     "flipNextBtn": "Next",
-    "flipCardLabel": "Card: tap to turn over"
+    "flipCardLabel": "Card: tap to turn over",
+    "flipBothLabel": "Show both words",
+    "flipRestartBtn": "Start from the beginning"
   },
   "languages": {
     "en": "English",

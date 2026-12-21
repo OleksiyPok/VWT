@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Зсувати слова",
     "previewTimer": "Натисніть «Старт»",
     "flipNextBtn": "Далі",
-    "flipCardLabel": "Картка: натисніть, щоб перевернути"
+    "flipCardLabel": "Картка: натисніть, щоб перевернути",
+    "flipBothLabel": "Показати обидва слова одразу",
+    "flipRestartBtn": "Почати спочатку"
   },
   "languages": {
     "en": "Англійська",

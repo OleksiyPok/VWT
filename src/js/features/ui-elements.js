@@ -59,6 +59,8 @@ export const SELECTORS = {
   flipFront: "#flipFront",
   flipBack: "#flipBack",
   flipNextBtn: "#flipNextBtn",
+  flipBothCheck: "#flipBothCheck",
+  flipRestartBtn: "#flipRestartBtn",
   rowGame: "#rowGame",
   rowBoard: "#rowBoard",
   rowChecks: "#rowChecks",

@@ -79,10 +79,14 @@ export function createUiScreens(ctx, { board, row, preview, flip }) {
     el?.classList.toggle("is-hidden", !visible);
   }
 
-  // The switches "Random / As in the file" (the ready screen of the games, Flip Card) show the order of the settings
+  // The switches "Random" (the ready screen of the games, Flip Card) show the order of the settings:
+  // on = random, off = as in the file. "Start from the beginning" has a sense only in the order of the file.
   function renderOrder() {
-    const order = store.getSettings().order === "sequential" ? "sequential" : "random";
-    document.querySelectorAll("[data-order-switch] .order-opt").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.order === order)));
+    const random = store.getSettings().order !== "sequential";
+    document.querySelectorAll("[data-order-switch]").forEach((el) => {
+      el.checked = random;
+    });
+    if (E.flipRestartBtn) E.flipRestartBtn.disabled = random;
   }
 
   // Which screen is on: everything is drawn from view.game and view.set
@@ -157,11 +161,8 @@ export function createUiScreens(ctx, { board, row, preview, flip }) {
       const tab = e.target.closest(".game-tab");
       if (tab && tab.getAttribute("aria-selected") !== "true") bus.emit(EventTypes.GAME_SELECT, { id: tab.dataset.game });
     });
-    document.querySelectorAll("[data-order-switch]").forEach((box) =>
-      box.addEventListener("click", (e) => {
-        const opt = e.target.closest(".order-opt");
-        if (opt && opt.getAttribute("aria-pressed") !== "true") bus.emit(EventTypes.ORDER_SELECT, { order: opt.dataset.order });
-      }),
+    document.querySelectorAll("[data-order-switch]").forEach((el) =>
+      el.addEventListener("change", () => bus.emit(EventTypes.ORDER_SELECT, { order: el.checked ? "random" : "sequential" })),
     );
     E.startBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.againBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));

@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Сдвигать слова",
     "previewTimer": "Нажмите «Старт»",
     "flipNextBtn": "Дальше",
-    "flipCardLabel": "Карточка: нажмите, чтобы перевернуть"
+    "flipCardLabel": "Карточка: нажмите, чтобы перевернуть",
+    "flipBothLabel": "Показать оба слова сразу",
+    "flipRestartBtn": "Начать с начала"
   },
   "languages": {
     "en": "Английский",

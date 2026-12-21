@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Fechar os espaços",
     "previewTimer": "Toque em Iniciar",
     "flipNextBtn": "Seguinte",
-    "flipCardLabel": "Cartão: toque para virar"
+    "flipCardLabel": "Cartão: toque para virar",
+    "flipBothLabel": "Mostrar as duas palavras ao mesmo tempo",
+    "flipRestartBtn": "Começar do início"
   },
   "languages": {
     "en": "Inglês",

@@ -89,6 +89,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     if (elements.soundOkCheck) elements.soundOkCheck.checked = s.soundOk === true;
     if (elements.soundFailCheck) elements.soundFailCheck.checked = s.soundFail === true;
     if (elements.colorByLangCheck) elements.colorByLangCheck.checked = s.colorByLang === true;
+    if (elements.flipBothCheck) elements.flipBothCheck.checked = s.flipBoth === true;
     applyTileColors(s);
     selects.reset();
     theme.applyThemeFromSettings({ thema: raw.thema ?? s.thema });
@@ -113,6 +114,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       soundOk: elements.soundOkCheck ? elements.soundOkCheck.checked : current.soundOk === true,
       soundFail: elements.soundFailCheck ? elements.soundFailCheck.checked : current.soundFail === true,
       colorByLang: elements.colorByLangCheck ? elements.colorByLangCheck.checked : current.colorByLang === true,
+      flipBoth: elements.flipBothCheck ? elements.flipBothCheck.checked : current.flipBoth === true,
       ...selects.read(current),
       thema: theme.getThemaFromSelects() || current.thema || defaults.thema,
     };
@@ -210,7 +212,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.rowPoolSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.rowPoolSelect, E.colorByLangCheck, E.flipBothCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {

@@ -72,7 +72,9 @@
     "rowPoolCollapse": "سد الفراغات",
     "previewTimer": "اضغط «ابدأ»",
     "flipNextBtn": "التالي",
-    "flipCardLabel": "بطاقة: اضغط لقلبها"
+    "flipCardLabel": "بطاقة: اضغط لقلبها",
+    "flipBothLabel": "إظهار الكلمتين معًا",
+    "flipRestartBtn": "ابدأ من البداية"
   },
   "languages": {
     "en": "الإنجليزية",

@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Lücken schließen",
     "previewTimer": "Start drücken",
     "flipNextBtn": "Weiter",
-    "flipCardLabel": "Karte: zum Umdrehen tippen"
+    "flipCardLabel": "Karte: zum Umdrehen tippen",
+    "flipBothLabel": "Beide Wörter gleichzeitig zeigen",
+    "flipRestartBtn": "Von vorn beginnen"
   },
   "languages": {
     "en": "Englisch",

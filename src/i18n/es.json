@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Cerrar los huecos",
     "previewTimer": "Pulsa Iniciar",
     "flipNextBtn": "Siguiente",
-    "flipCardLabel": "Tarjeta: toca para girar"
+    "flipCardLabel": "Tarjeta: toca para girar",
+    "flipBothLabel": "Mostrar ambas palabras a la vez",
+    "flipRestartBtn": "Empezar desde el principio"
   },
   "languages": {
     "en": "Inglés",

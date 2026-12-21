@@ -1,4 +1,5 @@
-// The game Flip Card: one card with a word, a tap turns it and shows the translation, "Next" shows the next word.
+// The game Flip Card: one card with a word, a tap shows the translation under it, "Next" shows the next word.
+// With "show both words" the card has both words at once.
 // For the first learning of the words: no timer, no result, no records. It does not use game-base.js:
 // it has no "ready" and "finished" screens, only the card.
 import { activeIndices } from "../core/wordset.js";
@@ -32,17 +33,17 @@ export function createFlipCard({ bus, store }) {
       tiles: [],
       selected: null,
       row: null,
-      flip: pair ? { key: serial, turned, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      flip: pair ? { key: serial, turned, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
   // The next card: "as in the file" goes on from the saved place, "random" takes any other pair
-  function pick() {
+  function pick(from = null) {
     if (!set) return;
     const list = activeIndices(set);
     const total = set.pairs.length;
     if (store.getSettings().order === "sequential") {
-      const start = set.position % total;
+      const start = (from ?? set.position) % total;
       const usable = new Set(list);
       for (let k = 0; k < total; k++) {
         const i = (start + k) % total;
@@ -68,8 +69,16 @@ export function createFlipCard({ bus, store }) {
     say("A");
   }
 
+  // "Start from the beginning": the first word of the file, the next ones follow in the order of the file
+  function restart() {
+    if (!set || !active() || store.getSettings().order !== "sequential") return;
+    pick(0);
+    report();
+    say("A");
+  }
+
   function turn() {
-    if (!set || index < 0 || !active()) return;
+    if (!set || index < 0 || !active() || store.getSettings().flipBoth === true) return;
     turned = !turned;
     report();
     say(turned ? "B" : "A");
@@ -78,6 +87,7 @@ export function createFlipCard({ bus, store }) {
   function init() {
     bus.on(EventTypes.FLIP_TURN, turn);
     bus.on(EventTypes.FLIP_NEXT, next);
+    bus.on(EventTypes.FLIP_RESTART, restart);
 
     bus.on(EventTypes.SET_LOADED, ({ set: next }) => {
       set = next;

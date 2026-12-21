@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Chiudi i vuoti",
     "previewTimer": "Premi Avvia",
     "flipNextBtn": "Avanti",
-    "flipCardLabel": "Carta: tocca per girare"
+    "flipCardLabel": "Carta: tocca per girare",
+    "flipBothLabel": "Mostra entrambe le parole insieme",
+    "flipRestartBtn": "Ricomincia dall'inizio"
   },
   "languages": {
     "en": "Inglese",

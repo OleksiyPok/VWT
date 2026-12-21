@@ -13,6 +13,7 @@
   "soundOk": false,
   "soundFail": false,
   "colorByLang": false,
+  "flipBoth": false,
   "developerMode": false,
   "mobile": {}
 }

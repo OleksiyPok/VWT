@@ -137,28 +137,25 @@ water;вода</pre>
               <span class="stat-label" id="readyRecordLabel"></span>
               <span class="stat-value" id="readyRecordValue"></span>
             </div>
-            <div class="order-switch" role="group" data-order-switch>
-              <button type="button" class="order-opt" data-order="random" aria-pressed="true" data-i18n="orderRandom">Random</button>
-              <button type="button" class="order-opt" data-order="sequential" aria-pressed="false" data-i18n="orderSequential">As in the file</button>
-            </div>
+            <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
             <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button></div>
           </div>
 
-          <!-- Flip Card: a card with a word, a tap turns it; "Next", the order of the words -->
+          <!-- Flip Card: the block with the options, the card (the word, a line, the translation), "Next" -->
           <div class="flip-game is-hidden" id="flipGame">
+            <div class="section-block" id="flipOptions">
+              <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
+              <label class="switch-row"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
+              <div class="btn-row"><button type="button" class="wide-btn" id="flipRestartBtn" data-i18n="flipRestartBtn">Start from the beginning</button></div>
+            </div>
             <button type="button" class="flip-card" id="flipCard">
-              <span class="flip-inner">
+              <span class="flip-strip">
                 <span class="flip-face flip-front" id="flipFront" data-side="A"></span>
-                <span class="flip-face flip-back" id="flipBack" data-side="B" aria-hidden="true"></span>
+                <span class="flip-line"></span>
+                <span class="flip-face flip-back" id="flipBack" data-side="B"></span>
               </span>
             </button>
-            <div class="flip-actions">
-              <button type="button" class="wide-btn primary-btn" id="flipNextBtn" data-i18n="flipNextBtn">Next</button>
-              <div class="order-switch" role="group" data-order-switch>
-                <button type="button" class="order-opt" data-order="random" aria-pressed="true" data-i18n="orderRandom">Random</button>
-                <button type="button" class="order-opt" data-order="sequential" aria-pressed="false" data-i18n="orderSequential">As in the file</button>
-              </div>
-            </div>
+            <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="flipNextBtn" data-i18n="flipNextBtn">Next</button></div>
           </div>
 
           <!-- The look of the field before the game: grey stripes instead of words, not a game -->

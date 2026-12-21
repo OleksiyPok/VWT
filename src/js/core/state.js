@@ -47,6 +47,7 @@ export function createState({ bus, config }) {
     out.soundOk = flag(stored?.soundOk ?? stored?.sounds, defaults?.soundOk);
     out.soundFail = flag(stored?.soundFail ?? stored?.sounds, defaults?.soundFail);
     out.colorByLang = flag(stored?.colorByLang, defaults?.colorByLang);
+    out.flipBoth = flag(stored?.flipBoth, defaults?.flipBoth);
     // The names of the voices are checked when they are used (the list depends on the browser and on the word set)
     out.voiceA = typeof stored?.voiceA === "string" ? stored.voiceA : defaults?.voiceA || "";
     out.voiceB = typeof stored?.voiceB === "string" ? stored.voiceB : defaults?.voiceB || "";

@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Boşlukları kapat",
     "previewTimer": "Başlat'a basın",
     "flipNextBtn": "Sonraki",
-    "flipCardLabel": "Kart: çevirmek için dokunun"
+    "flipCardLabel": "Kart: çevirmek için dokunun",
+    "flipBothLabel": "İki kelimeyi birlikte göster",
+    "flipRestartBtn": "Baştan başla"
   },
   "languages": {
     "en": "İngilizce",

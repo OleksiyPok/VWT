@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Gaten sluiten",
     "previewTimer": "Druk op Start",
     "flipNextBtn": "Volgende",
-    "flipCardLabel": "Kaart: tik om om te draaien"
+    "flipCardLabel": "Kaart: tik om om te draaien",
+    "flipBothLabel": "Beide woorden tegelijk tonen",
+    "flipRestartBtn": "Opnieuw beginnen"
   },
   "languages": {
     "en": "Engels",

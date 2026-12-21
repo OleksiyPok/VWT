@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Zavírat mezery",
     "previewTimer": "Stiskněte Start",
     "flipNextBtn": "Další",
-    "flipCardLabel": "Karta: klepnutím otočíte"
+    "flipCardLabel": "Karta: klepnutím otočíte",
+    "flipBothLabel": "Zobrazit obě slova najednou",
+    "flipRestartBtn": "Začít od začátku"
   },
   "languages": {
     "en": "Angličtina",

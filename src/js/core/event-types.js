@@ -62,6 +62,7 @@ export const EventTypes = Object.freeze({
   // Flip Card: the card is turned, the next card; the order of the words is chosen on the button of the game
   FLIP_TURN: "flip:turn",
   FLIP_NEXT: "flip:next",
+  FLIP_RESTART: "flip:restart", // "Start from the beginning": the first word of the file
   ORDER_SELECT: "game:orderSelect", // { order: "random" | "sequential" }
   // The place in the file of a game without a result is saved: { game, position }
   GAME_PROGRESS: "game:progress",

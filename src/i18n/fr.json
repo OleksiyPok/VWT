@@ -72,7 +72,9 @@
     "rowPoolCollapse": "Combler les trous",
     "previewTimer": "Appuyez sur Démarrer",
     "flipNextBtn": "Suivant",
-    "flipCardLabel": "Carte : touchez pour retourner"
+    "flipCardLabel": "Carte : touchez pour retourner",
+    "flipBothLabel": "Afficher les deux mots à la fois",
+    "flipRestartBtn": "Recommencer depuis le début"
   },
   "languages": {
     "en": "Anglais",

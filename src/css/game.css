@@ -725,8 +725,8 @@ input[type="checkbox"].switch:disabled {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Flip Card: the card with two faces (the front is the first language, the back is the translation).
-   The faces change places with a soft shift and fade; the language is shown by the colour of the letters. */
+/* Flip Card: the card is a window on a strip (the word, a thin line, the translation).
+   The strip moves up and down; the language is shown by the colour of the letters. */
 .flip-game {
   display: flex;
   flex-direction: column;
@@ -736,33 +736,45 @@ input[type="checkbox"].switch:disabled {
   display: none;
 }
 .flip-card {
+  --h: 220px;
+  --line: 2px;
+  --inner: calc(var(--h) - 4px);
   display: block;
+  position: relative;
   width: 100%;
   max-width: none;
   min-width: 0;
-  height: 220px;
+  height: var(--h);
   min-height: 0;
   padding: 0;
   margin: 0;
-  background: none;
-  border: 0;
-  border-radius: 15px;
-  box-shadow: none;
+  overflow: hidden;
   cursor: pointer;
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px var(--shadow-light);
   -webkit-tap-highlight-color: transparent;
 }
-.flip-inner {
-  position: relative;
-  display: block;
+.flip-card:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.flip-strip {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flip-card.is-turned .flip-strip {
+  transform: translateY(calc(-1 * (var(--inner) + var(--line))));
 }
 .flip-face {
-  position: absolute;
-  inset: 0;
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
+  height: var(--inner);
   padding: 16px;
   font-size: 34px;
   font-weight: 700;
@@ -770,13 +782,17 @@ input[type="checkbox"].switch:disabled {
   text-align: center;
   overflow-wrap: anywhere;
   hyphens: auto;
-  background: var(--surface-color);
-  border: 2px solid var(--border-color);
-  border-radius: 15px;
-  box-shadow: 0 4px 12px var(--shadow-light);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+}
+.flip-face.is-long {
+  font-size: 24px;
+}
+.flip-line {
+  flex: none;
+  width: 60%;
+  height: var(--line);
+  margin: 0 auto;
+  border-radius: 1px;
+  background: var(--border-color);
 }
 .flip-face[data-side="A"] {
   color: #1d4ed8;
@@ -792,74 +808,36 @@ input[type="checkbox"].switch:disabled {
 :root[class*="-night"] .flip-face[data-side="B"] {
   color: #d9a2ff;
 }
-.flip-back {
-  opacity: 0;
-  transform: translateX(28px);
-  pointer-events: none;
+/* Both words at once: the strip stays, each word has half of the card */
+.flip-card.is-both .flip-strip {
+  transform: none;
 }
-.flip-card.is-turned .flip-front {
-  opacity: 0;
-  transform: translateX(-28px);
+.flip-card.is-both .flip-face {
+  height: calc((var(--inner) - var(--line)) / 2);
+  padding: 8px 16px;
 }
-.flip-card.is-turned .flip-back {
-  opacity: 1;
-  transform: translateX(0);
-}
-.flip-card:focus-visible .flip-face {
+.flip-card:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
-.flip-face.is-long {
-  font-size: 24px;
-}
-.flip-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--inner-gap);
-  align-items: stretch;
-}
-
-/* The order of the words (random / as in the file): a small switch of two parts, in the game itself */
-.order-switch {
-  display: flex;
-  align-self: center;
-  margin: 2px 0 4px;
-}
-.order-opt {
-  width: auto;
-  max-width: none;
-  min-width: 0;
-  height: 30px;
-  padding: 0 14px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  border-radius: 0;
-}
-.order-opt + .order-opt {
-  margin-inline-start: -2px;
-}
-.order-opt:first-child {
-  border-radius: 6px 0 0 6px;
-}
-.order-opt:last-child {
-  border-radius: 0 6px 6px 0;
-}
-[dir="rtl"] .order-opt:first-child {
-  border-radius: 0 6px 6px 0;
-}
-[dir="rtl"] .order-opt:last-child {
-  border-radius: 6px 0 0 6px;
-}
-.order-opt[aria-pressed="true"] {
-  position: relative;
-  z-index: 1;
-  color: var(--primary-text);
-  background: var(--primary);
-  border-color: var(--primary-active);
-}
 @media (prefers-reduced-motion: reduce) {
-  .flip-face {
+  .flip-strip {
     transition: none;
   }
+}
+
+/* A small switch with its text (the options in the blocks of the games) */
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#flipOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
