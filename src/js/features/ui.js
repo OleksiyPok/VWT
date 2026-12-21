@@ -4,6 +4,7 @@ import { createHelp } from "./help.js";
 import { closeLiveLists } from "./live-select.js";
 import { createUiLabels } from "./ui-labels.js";
 import { createUiBoard } from "./ui-board.js";
+import { createUiRow } from "./ui-row.js";
 import { createUiScreens } from "./ui-screens.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createUiWords } from "./ui-words.js";
@@ -33,7 +34,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const labels = createUiLabels(ctx);
   ctx.confirmAction = labels.confirmAction;
   const board = createUiBoard(ctx);
-  const screens = createUiScreens(ctx, { board });
+  const row = createUiRow(ctx);
+  const screens = createUiScreens(ctx, { board, row });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx, { languageName: screens.languageName });
   const sets = createUiSets(ctx, { languageName: screens.languageName });
@@ -77,6 +79,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.pairsSelect, s.pairsCount, "8");
     setSelect(elements.orderSelect, s.order, "random");
     setSelect(elements.resultWordsSelect, s.resultWords, "all");
+    setSelect(elements.rowPoolSelect, s.rowPool, "gaps");
     setSelect(elements.maxPairsSelect, s.maxPairs, "50");
     setSelect(elements.historySizeSelect, s.historySize, "15");
     if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
@@ -100,6 +103,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
       order: pick(elements.orderSelect, "order"),
       resultWords: pick(elements.resultWordsSelect, "resultWords"),
+      rowPool: pick(elements.rowPoolSelect, "rowPool"),
+      game: current.game || defaults.game,
       maxPairs: parseInt(pick(elements.maxPairsSelect, "maxPairs"), 10),
       historySize: parseInt(pick(elements.historySizeSelect, "historySize"), 10),
       speech: elements.speechCheck ? elements.speechCheck.checked : current.speech === true,
@@ -118,6 +123,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   function bindHandlers() {
     const E = elements;
     board.bind();
+    row.bind();
     screens.bind();
     selects.bind();
     words.bind();
@@ -201,7 +207,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.resultWordsSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.resultWordsSelect, E.rowPoolSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {

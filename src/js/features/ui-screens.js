@@ -7,7 +7,7 @@ import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 // "{n} pairs" + { n: 8 }
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiScreens(ctx, { board }) {
+export function createUiScreens(ctx, { board, row }) {
   const { bus, elements: E, view, utils, store } = ctx;
 
   const names = {};
@@ -58,6 +58,12 @@ export function createUiScreens(ctx, { board }) {
     const isNew = result.newRecord;
     E.resultRecord.dataset.new = String(isNew);
     E.resultRecord.textContent = isNew ? view.texts.newRecord || "" : `${view.texts.recordLabel || ""}: ${formatTime(result.record)}`;
+    // Match Row: the number of checks
+    if (E.resultChecks) {
+      const has = Number.isInteger(result.checks);
+      show(E.resultChecks, has);
+      E.resultChecks.textContent = has ? fill(view.texts.rowChecksLabel, { n: result.checks }) : "";
+    }
     renderPairs(result.indices || []);
   }
 
@@ -108,6 +114,11 @@ export function createUiScreens(ctx, { board }) {
     const playing = state === "playing";
     const paused = state === "paused";
     show(E.setBlock, !playing && !paused);
+    show(E.gameTabs, !playing && !paused);
+    const gameId = store.getSettings().game === "row" ? "row" : "cards";
+    E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));
+    show(E.board, gameId === "cards");
+    show(E.rowGame, gameId === "row");
     show(E.screenEmpty, state === "empty");
     show(E.screenReady, state === "ready");
     show(E.screenPlaying, playing);
@@ -116,8 +127,10 @@ export function createUiScreens(ctx, { board }) {
     if (state === "ready") renderReady();
     if (state === "finished") renderResult();
     // The tiles are not drawn during a pause: the words cannot be studied for free
-    if (playing) board.build(tiles, selected);
+    if (playing && gameId === "cards") board.build(tiles, selected);
     else board.clear();
+    if (playing && gameId === "row") row.build(view.game.row);
+    else row.clear();
   }
 
   // The timer text follows the time of the timer. Every character has its own cell of a fixed width
@@ -148,6 +161,10 @@ export function createUiScreens(ctx, { board }) {
 
   function bind() {
     bus.on(EventTypes.TIMER_TICK, ({ ms }) => setTimer(ms));
+    E.gameTabs?.addEventListener("click", (e) => {
+      const tab = e.target.closest(".game-tab");
+      if (tab && tab.getAttribute("aria-selected") !== "true") bus.emit(EventTypes.GAME_SELECT, { id: tab.dataset.game });
+    });
     E.startBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.againBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.resumeBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_RESUME));

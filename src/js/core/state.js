@@ -1,5 +1,5 @@
 // Settings: current values, defaults and saving to localStorage
-import { MAX_PAIRS, MIN_PAIRS, STORAGE_KEY } from "./config.js";
+import { GAME_IDS, MAX_PAIRS, MIN_PAIRS, STORAGE_KEY } from "./config.js";
 import { THEME_VALUES, resolveThemaKey } from "./theme-registry.js";
 import { EventTypes } from "./event-types.js";
 
@@ -30,7 +30,7 @@ export function createState({ bus, config }) {
 
   // A saved value that is not in the list of the select is replaced by the default
   function mergeWithDefaults(stored, defaults, els) {
-    const { uiLangSelect, orderSelect, resultWordsSelect, maxPairsSelect, historySizeSelect } = els || {};
+    const { uiLangSelect, orderSelect, resultWordsSelect, maxPairsSelect, historySizeSelect, rowPoolSelect } = els || {};
     const out = {};
     out.uiLang = stored?.uiLang && config.UI_LANGS.includes(stored.uiLang) && allowed(uiLangSelect, stored.uiLang) ? stored.uiLang : defaults?.uiLang;
     out.thema = THEME_VALUES.includes(resolveThemaKey(stored?.thema)) ? resolveThemaKey(stored.thema) : defaults?.thema;
@@ -38,6 +38,8 @@ export function createState({ bus, config }) {
     out.pairsCount = pairs >= MIN_PAIRS && pairs <= MAX_PAIRS ? pairs : defaults?.pairsCount;
     out.maxPairs = allowed(maxPairsSelect, stored?.maxPairs) ? Number(stored.maxPairs) : defaults?.maxPairs;
     out.historySize = allowed(historySizeSelect, stored?.historySize) ? Number(stored.historySize) : defaults?.historySize;
+    out.game = GAME_IDS.includes(stored?.game) ? stored.game : defaults?.game || GAME_IDS[0];
+    out.rowPool = allowed(rowPoolSelect, stored?.rowPool) ? String(stored.rowPool) : defaults?.rowPool;
     out.order = allowed(orderSelect, stored?.order) ? String(stored.order) : defaults?.order;
     out.resultWords = allowed(resultWordsSelect, stored?.resultWords) ? String(stored.resultWords) : defaults?.resultWords;
     const flag = (v, d) => (typeof v === "boolean" ? v : d === true);

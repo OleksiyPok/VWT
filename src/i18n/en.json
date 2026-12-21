@@ -64,7 +64,15 @@
     "historySizeLabel": "Sets kept in the history",
     "fileTooLarge": "The file is too large (more than {kb} KB).",
     "fileTooManyPairs": "Too many pairs in the file: {n}. The largest number is {max} (see the settings).",
-    "setsTitle": "Sets"
+    "setsTitle": "Sets",
+    "gameLabel": "Game",
+    "rowCheckBtn": "Check",
+    "rowResetBtn": "Reset",
+    "rowChecksLabel": "Checks: {n}",
+    "rowReturnTitle": "Return the word",
+    "rowPoolLabel": "Match Row: the words on the right",
+    "rowPoolGaps": "Keep gaps",
+    "rowPoolCollapse": "Close gaps"
   },
   "languages": {
     "en": "English",

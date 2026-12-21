@@ -51,6 +51,13 @@ export const EventTypes = Object.freeze({
   GAME_RESUME: "game:resume", // "Continue"
   GAME_ABORT: "game:abort", // "Finish" (the result is not saved) and "Close"
   TILE_TAP: "game:tileTap", // { id }
+  GAME_SELECT: "game:select", // the user chose a game: { id } (one of GAME_IDS)
+  // Match Row (the pool = the words on the right): a word of the pool or a place was tapped, "Check", "Reset all"
+  ROW_WORD: "row:word", // { word } word = place in the round of the pair the word belongs to
+  ROW_SLOT: "row:slot", // { slot }
+  ROW_RETURN: "row:return", // { slot } the word of the place goes back to the pool
+  ROW_CHECK: "row:check",
+  ROW_RESET: "row:reset",
 
   // What the game reports
   // { state: "empty" | "ready" | "playing" | "paused" | "finished", tiles, count, ms, newRecord, record }
@@ -59,7 +66,7 @@ export const EventTypes = Object.freeze({
   TILE_SELECT: "game:tileSelect",
   MATCH_OK: "game:matchOk", // { ids }
   MATCH_FAIL: "game:matchFail", // { ids }
-  GAME_END: "game:end", // { completed, ms, newRecord }
+  GAME_END: "game:end", // { game, completed, ms, newRecord }
   RECORD_RESET: "game:recordReset", // the records of the word set are cleared
 
   TIMER_START: "timer:start",

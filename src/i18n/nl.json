@@ -64,7 +64,15 @@
     "historySizeLabel": "Sets in de geschiedenis",
     "fileTooLarge": "Het bestand is te groot (meer dan {kb} KB).",
     "fileTooManyPairs": "Te veel paren in het bestand: {n}. Het maximum is {max} (zie de instellingen).",
-    "setsTitle": "Sets"
+    "setsTitle": "Sets",
+    "gameLabel": "Spel",
+    "rowCheckBtn": "Controleren",
+    "rowResetBtn": "Resetten",
+    "rowChecksLabel": "Controles: {n}",
+    "rowReturnTitle": "Woord terugzetten",
+    "rowPoolLabel": "Match Row: de woorden rechts",
+    "rowPoolGaps": "Gaten laten staan",
+    "rowPoolCollapse": "Gaten sluiten"
   },
   "languages": {
     "en": "Engels",

@@ -64,7 +64,15 @@
     "historySizeLabel": "Zestawy w historii",
     "fileTooLarge": "Plik jest za duży (ponad {kb} KB).",
     "fileTooManyPairs": "Za dużo par w pliku: {n}. Maksimum to {max} (zobacz ustawienia).",
-    "setsTitle": "Zestawy"
+    "setsTitle": "Zestawy",
+    "gameLabel": "Gra",
+    "rowCheckBtn": "Sprawdź",
+    "rowResetBtn": "Resetuj",
+    "rowChecksLabel": "Sprawdzeń: {n}",
+    "rowReturnTitle": "Cofnij słowo",
+    "rowPoolLabel": "Match Row: słowa po prawej",
+    "rowPoolGaps": "Zostaw puste miejsca",
+    "rowPoolCollapse": "Zamykaj puste miejsca"
   },
   "languages": {
     "en": "Angielski",

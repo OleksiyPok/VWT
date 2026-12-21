@@ -64,7 +64,15 @@
     "historySizeLabel": "Conjuntos guardados en el historial",
     "fileTooLarge": "El archivo es demasiado grande (más de {kb} KB).",
     "fileTooManyPairs": "Demasiados pares en el archivo: {n}. El máximo es {max} (véase los ajustes).",
-    "setsTitle": "Conjuntos"
+    "setsTitle": "Conjuntos",
+    "gameLabel": "Juego",
+    "rowCheckBtn": "Comprobar",
+    "rowResetBtn": "Reiniciar",
+    "rowChecksLabel": "Comprobaciones: {n}",
+    "rowReturnTitle": "Devolver la palabra",
+    "rowPoolLabel": "Match Row: las palabras de la derecha",
+    "rowPoolGaps": "Mantener los huecos",
+    "rowPoolCollapse": "Cerrar los huecos"
   },
   "languages": {
     "en": "Inglés",

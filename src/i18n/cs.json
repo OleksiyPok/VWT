@@ -64,7 +64,15 @@
     "historySizeLabel": "Sad v historii",
     "fileTooLarge": "Soubor je příliš velký (více než {kb} KB).",
     "fileTooManyPairs": "V souboru je příliš mnoho párů: {n}. Maximum je {max} (viz nastavení).",
-    "setsTitle": "Sady"
+    "setsTitle": "Sady",
+    "gameLabel": "Hra",
+    "rowCheckBtn": "Zkontrolovat",
+    "rowResetBtn": "Obnovit",
+    "rowChecksLabel": "Kontrol: {n}",
+    "rowReturnTitle": "Vrátit slovo",
+    "rowPoolLabel": "Match Row: slova vpravo",
+    "rowPoolGaps": "Ponechat mezery",
+    "rowPoolCollapse": "Zavírat mezery"
   },
   "languages": {
     "en": "Angličtina",

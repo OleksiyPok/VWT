@@ -51,6 +51,15 @@ export function createUiLabels(ctx) {
         if (text) o.textContent = text;
       });
     }
+    const rowPool = elements.rowPoolSelect;
+    if (rowPool) {
+      Array.from(rowPool.options).forEach((o) => {
+        const text = texts[o.value === "gaps" ? "rowPoolGaps" : "rowPoolCollapse"];
+        if (text) o.textContent = text;
+      });
+    }
+    // The aria-label of the tabs of the games
+    elements.gameTabs?.setAttribute("aria-label", texts.gameLabel || "Game");
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     ctx.onLabelsUpdated?.(texts);

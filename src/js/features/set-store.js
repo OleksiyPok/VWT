@@ -6,7 +6,8 @@
 // after that they are like the files of the user (they can be deleted and pushed out by newer sets).
 import { BUILTIN_SETS_DIR, BUILTIN_SETS_INDEX, MAX_SET_BYTES, SETS_KEY } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
-import { mergeChangedSet, nameFromFile, parseWordSet, samePairs, sanitizeWordSet } from "../core/wordset.js";
+import { mergeChangedSet, nameFromFile, parseWordSet, samePairs, sanitizeWordSet, viewForGame } from "../core/wordset.js";
+import { GAME_IDS } from "../core/config.js";
 
 export function createSetStore({ bus, store }) {
   let items = []; // the last used first
@@ -37,7 +38,12 @@ export function createSetStore({ bus, store }) {
   }
 
   // Others get a copy, so a change is always made here
-  const snapshot = (item) => ({ ...item, pairs: item.pairs.map((p) => [...p]), records: { ...item.records }, excluded: [...(item.excluded || [])] });
+  // The game that is chosen: position and records of the snapshot are its own
+  const activeGame = () => (GAME_IDS.includes(store.getSettings().game) ? store.getSettings().game : GAME_IDS[0]);
+  const snapshot = (item) => {
+    const view = viewForGame(item, activeGame());
+    return { ...view, pairs: item.pairs.map((p) => [...p]), excluded: [...(item.excluded || [])], progress: undefined };
+  };
   const summary = (item) => ({ id: item.id, name: item.name, langA: item.langA, langB: item.langB, pairs: item.pairs.length, source: item.source });
   const reportList = () => bus.emit(EventTypes.SETS_CHANGED, { items: items.map(summary), currentId });
 
@@ -57,6 +63,13 @@ export function createSetStore({ bus, store }) {
     Object.assign(item, change);
     write();
     bus.emit(EventTypes.SET_UPDATED, { set: snapshot(item) });
+  }
+
+  // The position and the records of one game
+  function updateProgress(game, change) {
+    const item = current();
+    if (!item || !GAME_IDS.includes(game)) return;
+    update({ progress: { ...item.progress, [game]: { ...item.progress[game], ...change } } });
   }
 
   // The set becomes the current one and the first of the history
@@ -138,16 +151,19 @@ export function createSetStore({ bus, store }) {
   }
 
   // A finished game: { position?, record?: { count, ms } }
-  bus.on(EventTypes.GAME_END, ({ completed, position, count, ms, newRecord }) => {
+  bus.on(EventTypes.GAME_END, ({ game, completed, position, count, ms, newRecord }) => {
     const item = current();
     if (!completed || !item) return;
+    const progress = item.progress[game];
+    if (!progress) return;
     const change = {};
     if (Number.isInteger(position)) change.position = position;
-    if (newRecord) change.records = { ...item.records, [count]: ms };
-    if (Object.keys(change).length) update(change);
+    if (newRecord) change.records = { ...progress.records, [count]: ms };
+    if (Object.keys(change).length) updateProgress(game, change);
   });
 
-  bus.on(EventTypes.RECORD_RESET, () => update({ records: {} }));
+  // "Reset records": the records of the chosen game
+  bus.on(EventTypes.RECORD_RESET, () => updateProgress(activeGame(), { records: {} }));
 
   // A pair is switched off / on. The last pair that is on cannot be switched off (a game needs a pair).
   bus.on(EventTypes.WORD_TOGGLE, ({ index, included }) => {
@@ -161,7 +177,12 @@ export function createSetStore({ bus, store }) {
   });
 
   // The history became shorter in the settings
+  let shownGame = null;
   bus.on(EventTypes.SETTINGS_SAVE, () => {
+    // Another game was chosen: the position and the records of that game go to the screens
+    const game = activeGame();
+    if (shownGame && game !== shownGame && current()) bus.emit(EventTypes.SET_UPDATED, { set: snapshot(current()) });
+    shownGame = game;
     if (trim()) {
       write();
       reportList();

@@ -64,7 +64,15 @@
     "historySizeLabel": "Geçmişte tutulan set sayısı",
     "fileTooLarge": "Dosya çok büyük ({kb} KB’tan fazla).",
     "fileTooManyPairs": "Dosyada çok fazla çift var: {n}. En fazla {max} olabilir (ayarlara bakın).",
-    "setsTitle": "Setler"
+    "setsTitle": "Setler",
+    "gameLabel": "Oyun",
+    "rowCheckBtn": "Kontrol et",
+    "rowResetBtn": "Sıfırla",
+    "rowChecksLabel": "Kontroller: {n}",
+    "rowReturnTitle": "Kelimeyi geri koy",
+    "rowPoolLabel": "Match Row: sağdaki kelimeler",
+    "rowPoolGaps": "Boşlukları koru",
+    "rowPoolCollapse": "Boşlukları kapat"
   },
   "languages": {
     "en": "İngilizce",

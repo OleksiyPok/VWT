@@ -64,7 +64,15 @@
     "historySizeLabel": "عدد المجموعات المحفوظة في السجل",
     "fileTooLarge": "الملف كبير جدًا (أكثر من {kb} ك.ب).",
     "fileTooManyPairs": "عدد الأزواج في الملف كبير جدًا: {n}. الحد الأقصى {max} (انظر الإعدادات).",
-    "setsTitle": "المجموعات"
+    "setsTitle": "المجموعات",
+    "gameLabel": "اللعبة",
+    "rowCheckBtn": "تحقق",
+    "rowResetBtn": "إعادة الضبط",
+    "rowChecksLabel": "عدد التحققات: {n}",
+    "rowReturnTitle": "إرجاع الكلمة",
+    "rowPoolLabel": "Match Row: الكلمات على اليمين",
+    "rowPoolGaps": "إبقاء الفراغات",
+    "rowPoolCollapse": "سد الفراغات"
   },
   "languages": {
     "en": "الإنجليزية",

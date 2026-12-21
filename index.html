@@ -115,6 +115,12 @@
             <input type="file" id="fileInput" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values" hidden />
           </div>
 
+          <!-- The games: Match Cards, Match Row (the word set is the same) -->
+          <div class="game-tabs" id="gameTabs" role="tablist" aria-label="Game">
+            <button type="button" class="game-tab" role="tab" id="gameTabCards" data-game="cards" aria-selected="true">Match Cards</button>
+            <button type="button" class="game-tab" role="tab" id="gameTabRow" data-game="row" aria-selected="false">Match Row</button>
+          </div>
+
           <!-- No word set yet -->
           <div class="section-block screen" id="screenEmpty">
             <p class="hint-text" id="emptyHint" data-i18n="emptyHint">Load a text file with pairs of words. The first line holds the two language codes, then one pair per line. The separator is a tab or a semicolon.</p>
@@ -137,6 +143,15 @@ water;вода</pre>
           <div class="screen is-hidden" id="screenPlaying">
             <div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div>
             <div class="board" id="board"></div>
+            <!-- Match Row -->
+            <div class="row-game is-hidden" id="rowGame">
+              <div class="row-checks" id="rowChecks"></div>
+              <div class="row-board" id="rowBoard"></div>
+              <div class="row-actions">
+                <button type="button" class="wide-btn primary-btn" id="rowCheckBtn" data-i18n="rowCheckBtn">Check</button>
+                <button type="button" class="wide-btn" id="rowResetBtn" data-i18n="rowResetBtn">Reset</button>
+              </div>
+            </div>
             <div class="btn-row"><button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button></div>
           </div>
 
@@ -153,6 +168,7 @@ water;вода</pre>
           <div class="section-block screen is-hidden" id="screenFinished">
             <div class="result-time" id="resultTime"></div>
             <div class="result-record" id="resultRecord"></div>
+            <div class="result-checks is-hidden" id="resultChecks"></div>
             <div class="btn-row">
               <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
               <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
@@ -250,6 +266,13 @@ water;вода</pre>
                   <select id="resultWordsSelect" class="option-select option-select-wide">
                     <option value="all" selected>All words of the file</option>
                     <option value="game">Words of the game</option>
+                  </select>
+                </div>
+                <div class="option-group">
+                  <label for="rowPoolSelect" id="labelRowPool" data-i18n="rowPoolLabel">Match Row: the words on the right</label>
+                  <select id="rowPoolSelect" class="option-select option-select-wide">
+                    <option value="gaps" selected>Keep gaps</option>
+                    <option value="collapse">Close gaps</option>
                   </select>
                 </div>
                 <label class="option-row"><input type="checkbox" class="option-checkbox" id="colorByLangCheck" /><span id="labelColorByLang" data-i18n="colorByLangLabel">Different tile colours for the two languages</span></label>

@@ -64,7 +64,15 @@
     "historySizeLabel": "Наборів в історії",
     "fileTooLarge": "Файл завеликий (понад {kb} КБ).",
     "fileTooManyPairs": "У файлі забагато пар: {n}. Найбільша кількість: {max} (див. налаштування).",
-    "setsTitle": "Набори"
+    "setsTitle": "Набори",
+    "gameLabel": "Гра",
+    "rowCheckBtn": "Перевірити",
+    "rowResetBtn": "Скинути",
+    "rowChecksLabel": "Перевірок: {n}",
+    "rowReturnTitle": "Повернути слово",
+    "rowPoolLabel": "Match Row: слова праворуч",
+    "rowPoolGaps": "Залишати порожні місця",
+    "rowPoolCollapse": "Зсувати слова"
   },
   "languages": {
     "en": "Англійська",

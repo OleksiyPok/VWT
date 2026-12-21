@@ -1,6 +1,8 @@
 {
   "uiLang": "en",
   "thema": "theme-warmorange-normal",
+  "game": "cards",
+  "rowPool": "gaps",
   "pairsCount": 8,
   "maxPairs": 50,
   "historySize": 15,

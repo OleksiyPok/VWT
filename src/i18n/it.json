@@ -64,7 +64,15 @@
     "historySizeLabel": "Set nella cronologia",
     "fileTooLarge": "Il file è troppo grande (più di {kb} KB).",
     "fileTooManyPairs": "Troppe coppie nel file: {n}. Il massimo è {max} (vedi le impostazioni).",
-    "setsTitle": "Set"
+    "setsTitle": "Set",
+    "gameLabel": "Gioco",
+    "rowCheckBtn": "Controlla",
+    "rowResetBtn": "Azzera",
+    "rowChecksLabel": "Controlli: {n}",
+    "rowReturnTitle": "Rimetti la parola",
+    "rowPoolLabel": "Match Row: le parole a destra",
+    "rowPoolGaps": "Mantieni i vuoti",
+    "rowPoolCollapse": "Chiudi i vuoti"
   },
   "languages": {
     "en": "Inglese",

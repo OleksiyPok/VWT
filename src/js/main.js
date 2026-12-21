@@ -10,6 +10,7 @@ import { createDeveloper } from "./features/developer.js";
 import { createSetStore } from "./features/set-store.js";
 import { createFileLoader } from "./features/file-loader.js";
 import { createMatch } from "./features/match.js";
+import { createMatchRow } from "./features/match-row.js";
 import { createSounds } from "./features/sounds.js";
 import { createSpeaker } from "./features/speaker.js";
 import { initSnap } from "./features/scroll-steps.js";
@@ -42,6 +43,7 @@ const App = createApp({
     setStore: createSetStore({ bus: bus, store: State }),
     fileLoader: createFileLoader({ bus: bus, store: State, ui: UI }),
     match: createMatch({ bus: bus, store: State }),
+    matchRow: createMatchRow({ bus: bus, store: State }),
     voices: createVoices({ bus: bus }),
   },
 });

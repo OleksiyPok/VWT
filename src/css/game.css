@@ -546,3 +546,131 @@ input[type="checkbox"].switch:disabled {
   max-width: 576px;
   margin-inline: auto;
 }
+
+/* The tabs of the games (Match Cards, Match Row) */
+.game-tabs {
+  display: flex;
+  gap: var(--inner-gap);
+}
+.game-tab {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+.game-tab[aria-selected="true"] {
+  color: var(--primary-text);
+  background: var(--primary);
+  border-color: var(--primary-active);
+}
+
+/* Match Row: the words of the first language with places, and the pool of the other words.
+   Narrow screen: a place stands under its word, the pool is the right half.
+   Wide screen (below): word | place | pool - three columns, one row of the pool is level with one row of the list. */
+.row-game {
+  --tile-h: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--inner-gap);
+}
+.row-checks {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.row-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--inner-gap);
+  align-items: start;
+}
+.row-list,
+.row-pool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inner-gap);
+}
+.row-list {
+  gap: 12px;
+}
+.row-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.row-place {
+  position: relative;
+}
+.row-gap {
+  height: var(--tile-h);
+}
+.tile.row-left:disabled {
+  opacity: 1;
+  color: var(--text-color);
+}
+.row-slot.is-empty {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+.row-slot:not(.is-empty):not(.is-locked) {
+  padding-inline-end: 34px;
+}
+.row-slot.is-locked,
+.row-slot.is-locked:hover {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+.row-slot.is-wrong,
+.row-slot.is-wrong:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+.row-return {
+  position: absolute;
+  inset-inline-end: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  max-width: none;
+  height: 28px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: 50%;
+}
+.row-actions {
+  display: flex;
+  gap: var(--inner-gap);
+}
+.row-actions .wide-btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+.result-checks {
+  text-align: center;
+  color: var(--text-muted);
+}
+@media (min-width: 576px) {
+  .row-main {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .row-list {
+    gap: var(--inner-gap);
+  }
+  .row-item {
+    flex-direction: row;
+    gap: var(--inner-gap);
+  }
+  .row-item > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

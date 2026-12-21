@@ -64,7 +64,15 @@
     "historySizeLabel": "Séries gardées dans l’historique",
     "fileTooLarge": "Le fichier est trop volumineux (plus de {kb} Ko).",
     "fileTooManyPairs": "Trop de paires dans le fichier : {n}. Le maximum est {max} (voir les réglages).",
-    "setsTitle": "Séries"
+    "setsTitle": "Séries",
+    "gameLabel": "Jeu",
+    "rowCheckBtn": "Vérifier",
+    "rowResetBtn": "Réinitialiser",
+    "rowChecksLabel": "Vérifications : {n}",
+    "rowReturnTitle": "Remettre le mot",
+    "rowPoolLabel": "Match Row : les mots à droite",
+    "rowPoolGaps": "Garder les trous",
+    "rowPoolCollapse": "Combler les trous"
   },
   "languages": {
     "en": "Anglais",

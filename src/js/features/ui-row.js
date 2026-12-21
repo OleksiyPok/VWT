@@ -1,0 +1,113 @@
+// The screen of Match Row: the words of the first language with a place for each, the pool of the other words.
+// On a narrow screen a place stands under its word, on a wide one beside it (see game.css); the pool is the last column.
+import { EventTypes } from "../core/event-types.js";
+
+// One size of the text for all words: the biggest one at which the longest word still fits
+const FONT_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];
+
+const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
+
+export function createUiRow(ctx) {
+  const { bus, elements: E, view } = ctx;
+
+  function tile(className, side, lang, text) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = `tile ${className}`;
+    el.dataset.side = side;
+    if (lang) el.lang = lang;
+    el.dir = "auto";
+    el.textContent = text;
+    return el;
+  }
+
+  // Draws the whole screen from the report of the game
+  function build(row) {
+    const board = E.rowBoard;
+    if (!board || !row) return;
+    const { lefts, words, slots, locked, wrong, pool, selected } = row;
+    const list = document.createElement("div");
+    list.className = "row-list";
+    lefts.forEach((left) => {
+      const item = document.createElement("div");
+      item.className = "row-item";
+      const leftTile = tile("row-left", "A", left.lang, left.text);
+      leftTile.disabled = true;
+      const place = document.createElement("div");
+      place.className = "row-place";
+      const wordId = slots[left.i];
+      const slot = wordId === null ? tile("row-slot is-empty", "B", "", "") : tile("row-slot", "B", words[wordId].lang, words[wordId].text);
+      slot.dataset.slot = left.i;
+      if (locked[left.i]) slot.classList.add("is-locked");
+      if (wrong[left.i]) slot.classList.add("is-wrong");
+      place.append(slot);
+      if (wordId !== null && !locked[left.i]) {
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "row-return";
+        back.dataset.slot = left.i;
+        back.textContent = "\u21A9";
+        back.title = view.texts.rowReturnTitle || "";
+        back.setAttribute("aria-label", view.texts.rowReturnTitle || "");
+        place.append(back);
+      }
+      item.append(leftTile, place);
+      list.append(item);
+    });
+
+    const poolEl = document.createElement("div");
+    poolEl.className = "row-pool";
+    pool.forEach((id) => {
+      if (id === null) {
+        const gap = document.createElement("div");
+        gap.className = "row-gap";
+        poolEl.append(gap);
+        return;
+      }
+      const el = tile("row-word", "B", words[id].lang, words[id].text);
+      el.dataset.word = id;
+      if (id === selected) el.classList.add("is-selected");
+      poolEl.append(el);
+    });
+
+    const main = document.createElement("div");
+    main.className = "row-main";
+    main.append(list, poolEl);
+    board.replaceChildren(main);
+    if (E.rowCheckBtn) E.rowCheckBtn.disabled = !row.canCheck;
+    if (E.rowChecks) E.rowChecks.textContent = fill(view.texts.rowChecksLabel, { n: row.checks });
+    fitText();
+  }
+
+  function clear() {
+    E.rowBoard?.replaceChildren();
+  }
+
+  // The words are shown in one size. The tiles must be on the screen to be measured.
+  function fitText() {
+    const board = E.rowBoard;
+    const list = board ? Array.from(board.querySelectorAll(".tile")) : [];
+    if (!list.length || !board.offsetParent) return;
+    const overflows = () => list.some((el) => el.scrollWidth > el.clientWidth + 1);
+    for (const size of FONT_SIZES) {
+      board.style.setProperty("--tile-font", `${size}px`);
+      if (!overflows()) break;
+    }
+  }
+
+  function bind() {
+    window.addEventListener("resize", fitText);
+    E.rowBoard?.addEventListener("click", (e) => {
+      const back = e.target.closest(".row-return");
+      if (back) return bus.emit(EventTypes.ROW_RETURN, { slot: Number(back.dataset.slot) });
+      const slot = e.target.closest(".row-slot");
+      if (slot) return bus.emit(EventTypes.ROW_SLOT, { slot: Number(slot.dataset.slot) });
+      const word = e.target.closest(".row-word");
+      if (word) bus.emit(EventTypes.ROW_WORD, { word: Number(word.dataset.word) });
+    });
+    E.rowCheckBtn?.addEventListener("click", () => bus.emit(EventTypes.ROW_CHECK));
+    E.rowResetBtn?.addEventListener("click", () => bus.emit(EventTypes.ROW_RESET));
+  }
+
+  return { build, clear, bind };
+}

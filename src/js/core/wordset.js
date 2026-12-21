@@ -6,6 +6,8 @@
 //   line 2..: a pair of words,          huis;дом
 // Empty lines are skipped. The content of the file is not checked any further.
 
+import { GAME_IDS } from "./config.js";
+
 const BOM = /^\uFEFF/;
 
 // The separator of the file is the one found in the first line
@@ -63,7 +65,7 @@ export function parseWordSet(text, fileName, limits = {}) {
 
   const name = nameFromFile(fileName);
   const id = `u:${name}:${hashText(JSON.stringify([langA, langB, pairs]))}`;
-  return { ok: true, set: { id, source: "user", path: "", name, langA, langB, pairs, position: 0, records: {}, excluded: [] } };
+  return { ok: true, set: { id, source: "user", path: "", name, langA, langB, pairs, progress: {}, excluded: [] } };
 }
 
 // A word set read back from localStorage: null if it is damaged
@@ -71,11 +73,17 @@ export function sanitizeWordSet(raw) {
   if (!raw || typeof raw !== "object" || !Array.isArray(raw.pairs)) return null;
   const pairs = raw.pairs.filter((p) => Array.isArray(p) && typeof p[0] === "string" && typeof p[1] === "string" && p[0] && p[1]).map((p) => [p[0], p[1]]);
   if (!pairs.length || typeof raw.langA !== "string" || typeof raw.langB !== "string") return null;
-  const records = {};
-  for (const [count, ms] of Object.entries(raw.records || {})) {
-    if (/^\d+$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;
+  // The progress of every game: the position in the file and the records (before the second game they were in the set itself)
+  const progress = {};
+  for (const game of GAME_IDS) {
+    const src = raw.progress?.[game] || (game === GAME_IDS[0] && !raw.progress ? raw : {});
+    const records = {};
+    for (const [count, ms] of Object.entries(src.records || {})) {
+      if (/^\d+$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;
+    }
+    const position = Number.isInteger(src.position) && src.position >= 0 ? src.position % pairs.length : 0;
+    progress[game] = { position, records };
   }
-  const position = Number.isInteger(raw.position) && raw.position >= 0 ? raw.position % pairs.length : 0;
   // Pairs that the user has switched off in the word list: places in the file, without repeats
   let excluded = Array.isArray(raw.excluded) ? [...new Set(raw.excluded.filter((i) => Number.isInteger(i) && i >= 0 && i < pairs.length))].sort((a, b) => a - b) : [];
   if (excluded.length >= pairs.length) excluded = [];
@@ -83,7 +91,13 @@ export function sanitizeWordSet(raw) {
   const path = source === "builtin" && typeof raw.path === "string" ? raw.path : "";
   const id = typeof raw.id === "string" && raw.id ? raw.id : `${source === "builtin" ? "b" : "u"}:${raw.name}`;
   const lastUsed = Number.isFinite(raw.lastUsed) ? raw.lastUsed : 0;
-  return { id, source, path, lastUsed, name: String(raw.name || "Word set"), langA: raw.langA, langB: raw.langB, pairs, position, records, excluded };
+  return { id, source, path, lastUsed, name: String(raw.name || "Word set"), langA: raw.langA, langB: raw.langB, pairs, progress, excluded };
+}
+
+// The set as the game sees it: position and records are those of the chosen game
+export function viewForGame(item, game) {
+  const p = item.progress?.[game] || { position: 0, records: {} };
+  return { ...item, position: p.position, records: { ...p.records } };
 }
 
 // The same word set after its file was changed: the progress that still fits is kept.
@@ -93,8 +107,10 @@ export function mergeChangedSet(old, fresh) {
   const off = new Set((old.excluded || []).map((i) => old.pairs[i]).filter(Boolean).map(key));
   let excluded = fresh.pairs.map((p, i) => (off.has(key(p)) ? i : -1)).filter((i) => i >= 0);
   if (excluded.length >= fresh.pairs.length) excluded = [];
-  const position = old.pairs.length === fresh.pairs.length ? old.position : 0;
-  return { ...old, name: fresh.name, langA: fresh.langA, langB: fresh.langB, pairs: fresh.pairs, excluded, position };
+  const same = old.pairs.length === fresh.pairs.length;
+  const progress = {};
+  for (const game of GAME_IDS) progress[game] = { ...old.progress[game], position: same ? old.progress[game].position : 0 };
+  return { ...old, name: fresh.name, langA: fresh.langA, langB: fresh.langB, pairs: fresh.pairs, excluded, progress };
 }
 
 export const samePairs = (a, b) => a.length === b.length && a.every((p, i) => p[0] === b[i][0] && p[1] === b[i][1]);
@@ -151,6 +167,20 @@ export function makeTiles(pairs, set, random = Math.random) {
     tiles.push({ pair, side: "B", text: b, lang: set.langB });
   });
   return shuffle(tiles, random).map((tile, id) => ({ ...tile, id }));
+}
+
+// The words of Match Row: the words of the left column are the pairs in the order of the round;
+// the pool (the right column) is the second words in an order where no word stands opposite its own pair.
+// Returns the places in the round (0..n-1) in the order of the pool.
+export function poolOrder(n, random = Math.random) {
+  const order = Array.from({ length: n }, (_, i) => i);
+  if (n < 2) return order;
+  for (let tries = 0; tries < 100; tries++) {
+    const a = shuffle(order, random);
+    if (a.every((w, i) => w !== i)) return a;
+  }
+  // Rotation by one always works
+  return order.map((_, i) => (i + 1) % n);
 }
 
 // Two tiles are a pair if they are the two words of one line of the file (also when the same word is in the file twice)

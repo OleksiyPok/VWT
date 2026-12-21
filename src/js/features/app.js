@@ -63,6 +63,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       ui.init();
       modules.fileLoader.init();
       modules.match.init();
+      modules.matchRow.init();
       // The saved word set comes after the game is ready to hear about it
       modules.setStore.init();
       modules.voices.load();
@@ -73,6 +74,14 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       store.setSettings(s);
       ui.onSettingsApplied(s);
       if (saveFromUI) store.saveSettings(s, ui.elements);
+    });
+
+    // Another game (the tabs): the choice is saved with the settings, the games switch on the event SETTINGS_SAVE
+    bus.on(EventTypes.GAME_SELECT, ({ id }) => {
+      const s = { ...store.getSettings(), game: id };
+      store.setSettings(s);
+      store.saveSettings(s, ui.elements);
+      ui.onSettingsApplied(s);
     });
 
     bus.on(EventTypes.UI_TRANSLATE, ({ lang }) => ui.updateUILabels(lang));

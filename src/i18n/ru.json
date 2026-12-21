@@ -64,7 +64,15 @@
     "historySizeLabel": "Наборов в истории",
     "fileTooLarge": "Файл слишком большой (больше {kb} КБ).",
     "fileTooManyPairs": "В файле слишком много пар: {n}. Наибольшее число: {max} (см. настройки).",
-    "setsTitle": "Наборы"
+    "setsTitle": "Наборы",
+    "gameLabel": "Игра",
+    "rowCheckBtn": "Проверить",
+    "rowResetBtn": "Сбросить",
+    "rowChecksLabel": "Проверок: {n}",
+    "rowReturnTitle": "Вернуть слово",
+    "rowPoolLabel": "Match Row: слова справа",
+    "rowPoolGaps": "Оставлять пустые места",
+    "rowPoolCollapse": "Сдвигать слова"
   },
   "languages": {
     "en": "Английский",
