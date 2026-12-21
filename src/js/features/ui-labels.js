@@ -43,14 +43,6 @@ export function createUiLabels(ctx) {
         if (text) o.textContent = text;
       });
     }
-    // Texts of the options of the select "Words on the result screen"
-    const resultWords = elements.resultWordsSelect;
-    if (resultWords) {
-      Array.from(resultWords.options).forEach((o) => {
-        const text = texts[o.value === "all" ? "resultWordsAll" : "resultWordsGame"];
-        if (text) o.textContent = text;
-      });
-    }
     const rowPool = elements.rowPoolSelect;
     if (rowPool) {
       Array.from(rowPool.options).forEach((o) => {

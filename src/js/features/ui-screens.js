@@ -64,33 +64,6 @@ export function createUiScreens(ctx, { board, row, preview }) {
       show(E.resultChecks, has);
       E.resultChecks.textContent = has ? fill(view.texts.rowChecksLabel, { n: result.checks }) : "";
     }
-    renderPairs(result.indices || []);
-  }
-
-  // The words on the result screen as right pairs (the first language on the left, the second one on the right).
-  // Setting "resultWords": "all" = all pairs of the file, the pairs of the game that is over are coloured, the others are not;
-  // "game" = only the pairs of the game. `played` = places of the pairs of the game in the file.
-  function renderPairs(played) {
-    if (!E.resultPairs || !view.set) return;
-    const inGame = new Set(played);
-    const off = new Set(view.set.excluded || []);
-    const onlyGame = store.getSettings().resultWords === "game";
-    const cell = (text, side, lang, active, excluded) => {
-      const el = document.createElement("div");
-      el.className = `pair-cell${active ? " is-played" : ""}${excluded && !active ? " is-excluded" : ""}`;
-      el.dataset.side = side;
-      el.lang = lang;
-      el.dir = "auto";
-      el.textContent = text;
-      return el;
-    };
-    const places = onlyGame ? played : view.set.pairs.map((_, i) => i);
-    E.resultPairs.replaceChildren(
-      ...places.flatMap((i) => {
-        const [a, b] = view.set.pairs[i];
-        return [cell(a, "A", view.set.langA, inGame.has(i), off.has(i)), cell(b, "B", view.set.langB, inGame.has(i), off.has(i))];
-      }),
-    );
   }
 
   // The record in the settings window: for the number of pairs that is chosen there
@@ -122,18 +95,22 @@ export function createUiScreens(ctx, { board, row, preview }) {
     show(E.screenEmpty, state === "empty");
     show(E.screenReady, state === "ready");
     show(E.preview, state === "ready");
-    show(E.screenPlaying, playing);
+    // The result screen shows the field of the finished game (it is not played any more)
+    const finished = state === "finished";
+    show(E.screenPlaying, playing || finished);
+    E.screenPlaying?.classList.toggle("is-final", finished);
     show(E.screenPaused, paused);
-    show(E.screenFinished, state === "finished");
+    show(E.screenFinished, finished);
     if (state === "ready") {
       renderReady();
       preview.build(gameId, pairsInGame());
     } else preview.clear();
     if (state === "finished") renderResult();
     // The tiles are not drawn during a pause: the words cannot be studied for free
-    if (playing && gameId === "cards") board.build(tiles, selected);
+    const shown = playing || finished;
+    if (shown && gameId === "cards") board.build(tiles, selected, finished);
     else board.clear();
-    if (playing && gameId === "row") row.build(view.game.row);
+    if (shown && gameId === "row") row.build(view.game.row, finished);
     else row.clear();
   }
 

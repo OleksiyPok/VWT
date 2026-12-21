@@ -30,7 +30,7 @@ export function createState({ bus, config }) {
 
   // A saved value that is not in the list of the select is replaced by the default
   function mergeWithDefaults(stored, defaults, els) {
-    const { uiLangSelect, orderSelect, resultWordsSelect, maxPairsSelect, historySizeSelect, rowPoolSelect } = els || {};
+    const { uiLangSelect, orderSelect, maxPairsSelect, historySizeSelect, rowPoolSelect } = els || {};
     const out = {};
     out.uiLang = stored?.uiLang && config.UI_LANGS.includes(stored.uiLang) && allowed(uiLangSelect, stored.uiLang) ? stored.uiLang : defaults?.uiLang;
     out.thema = THEME_VALUES.includes(resolveThemaKey(stored?.thema)) ? resolveThemaKey(stored.thema) : defaults?.thema;
@@ -41,7 +41,6 @@ export function createState({ bus, config }) {
     out.game = GAME_IDS.includes(stored?.game) ? stored.game : defaults?.game || GAME_IDS[0];
     out.rowPool = allowed(rowPoolSelect, stored?.rowPool) ? String(stored.rowPool) : defaults?.rowPool;
     out.order = allowed(orderSelect, stored?.order) ? String(stored.order) : defaults?.order;
-    out.resultWords = allowed(resultWordsSelect, stored?.resultWords) ? String(stored.resultWords) : defaults?.resultWords;
     const flag = (v, d) => (typeof v === "boolean" ? v : d === true);
     out.speech = flag(stored?.speech, defaults?.speech);
     // Before version 1.0.4 one switch "sounds" served both signals

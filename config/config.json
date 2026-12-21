@@ -7,7 +7,6 @@
   "maxPairs": 50,
   "historySize": 15,
   "order": "random",
-  "resultWords": "all",
   "speech": false,
   "voiceA": "",
   "voiceB": "",

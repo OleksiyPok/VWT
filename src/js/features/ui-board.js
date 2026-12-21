@@ -34,7 +34,7 @@ export function createUiBoard(ctx) {
   }
 
   // Draws the tiles (the start of a game, the end of a pause)
-  function build(tiles, selected) {
+  function build(tiles, selected, final = false) {
     clearTimers();
     const board = elements.board;
     if (!board) return;
@@ -51,6 +51,7 @@ export function createUiBoard(ctx) {
         el.dir = "auto";
         el.textContent = tile.text;
         if (tile.gone) el.classList.add("is-gone");
+        if (final) el.classList.add("is-ok");
         if (tile.id === selected) el.classList.add("is-selected");
         return el;
       }),

@@ -238,39 +238,6 @@
   pointer-events: none;
 }
 
-/* The result: the words of the game as right pairs, one pair in a row */
-.pairs-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px var(--inner-gap);
-  margin-top: 4px;
-}
-.pair-cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 4px 6px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
-  overflow-wrap: anywhere;
-  hyphens: auto;
-  background: var(--tile-bg, var(--surface-color));
-  border: 2px solid var(--success);
-  border-radius: 12px;
-}
-.pair-cell.is-excluded {
-  opacity: 0.55;
-}
-/* The words that were not in this game have no colour */
-.game-area .pair-cell:not(.is-played) {
-  color: var(--text-muted);
-  background: transparent;
-  border-color: var(--border-color);
-}
-
 /* Settings of the game (settings window) */
 .option-group {
   display: flex;
@@ -742,4 +709,18 @@ input[type="checkbox"].switch:disabled {
 }
 .preview .tile.row-slot .stripe {
   display: none;
+}
+
+/* The result screen: the field of the finished game, only to look at (no timer, no buttons, no pool) */
+#screenPlaying.is-final {
+  pointer-events: none;
+}
+#screenPlaying.is-final .timer,
+#screenPlaying.is-final .btn-row,
+#screenPlaying.is-final .row-actions,
+#screenPlaying.is-final .row-checks {
+  display: none;
+}
+.row-game.is-final .row-main {
+  grid-template-columns: minmax(0, 1fr);
 }

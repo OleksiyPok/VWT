@@ -20,6 +20,8 @@ export function createMatch({ bus, store }) {
         selected = null;
       },
       view: () => ({ tiles: tiles.map((t) => ({ ...t })), selected }),
+      // The result screen shows the field of the game: all tiles as they stood, all found
+      final: () => ({ tiles: tiles.map((t) => ({ ...t, gone: false })), selected: null }),
       reset() {
         tiles = [];
         selected = null;

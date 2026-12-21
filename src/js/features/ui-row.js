@@ -22,7 +22,7 @@ export function createUiRow(ctx) {
   }
 
   // Draws the whole screen from the report of the game
-  function build(row) {
+  function build(row, final = false) {
     const board = E.rowBoard;
     if (!board || !row) return;
     const { lefts, words, slots, locked, wrong, pool, selected } = row;
@@ -55,6 +55,7 @@ export function createUiRow(ctx) {
       list.append(item);
     });
 
+    E.rowGame?.classList.toggle("is-final", final);
     const poolEl = document.createElement("div");
     poolEl.className = "row-pool";
     pool.forEach((id) => {
@@ -72,7 +73,8 @@ export function createUiRow(ctx) {
 
     const main = document.createElement("div");
     main.className = "row-main";
-    main.append(list, poolEl);
+    main.append(list);
+    if (!final) main.append(poolEl);
     board.replaceChildren(main);
     if (E.rowCheckBtn) E.rowCheckBtn.disabled = !row.canCheck;
     if (E.rowChecks) E.rowChecks.textContent = fill(view.texts.rowChecksLabel, { n: row.checks });

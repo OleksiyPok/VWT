@@ -80,7 +80,6 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.uiLangSelect, s.uiLang, "en");
     setSelect(elements.pairsSelect, s.pairsCount, "8");
     setSelect(elements.orderSelect, s.order, "random");
-    setSelect(elements.resultWordsSelect, s.resultWords, "all");
     setSelect(elements.rowPoolSelect, s.rowPool, "gaps");
     setSelect(elements.maxPairsSelect, s.maxPairs, "50");
     setSelect(elements.historySizeSelect, s.historySize, "15");
@@ -104,7 +103,6 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       uiLang: config.UI_LANGS.includes(elements.uiLangSelect?.value) ? pick(elements.uiLangSelect, "uiLang") : current.uiLang || defaults.uiLang,
       pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
       order: pick(elements.orderSelect, "order"),
-      resultWords: pick(elements.resultWordsSelect, "resultWords"),
       rowPool: pick(elements.rowPoolSelect, "rowPool"),
       game: current.game || defaults.game,
       maxPairs: parseInt(pick(elements.maxPairsSelect, "maxPairs"), 10),
@@ -209,7 +207,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.resultWordsSelect, E.rowPoolSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.rowPoolSelect, E.colorByLangCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {

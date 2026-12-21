@@ -4,6 +4,7 @@
 //
 //   hooks.begin(round, set)  a new game starts: the game makes its own data
 //   hooks.view()             what the game adds to the report while it is played (tiles, places, ...)
+//   hooks.final()            the same for the finished game (the field of the result screen); view() if it is missing
 //   hooks.reset()            the game is dropped: its data is cleared
 //
 // Only the chosen game (setting "game") answers the commands and reports; the other one waits.
@@ -38,7 +39,7 @@ export function createGameBase({ bus, store, id, hooks }) {
       set,
       count: round ? round.pairs.length : 0,
       result,
-      ...(isPlayed() ? hooks.view() : { tiles: [], selected: null, row: null }),
+      ...(isPlayed() ? hooks.view() : state === "finished" ? (hooks.final || hooks.view)() : { tiles: [], selected: null, row: null }),
     });
   }
 

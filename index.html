@@ -145,6 +145,17 @@ water;вода</pre>
             <div id="previewBoard"></div>
           </div>
 
+          <!-- The result -->
+          <div class="section-block screen is-hidden" id="screenFinished">
+            <div class="result-time" id="resultTime"></div>
+            <div class="result-record" id="resultRecord"></div>
+            <div class="result-checks is-hidden" id="resultChecks"></div>
+            <div class="btn-row">
+              <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
+              <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
+            </div>
+          </div>
+
           <!-- The game: the timer, the tiles, "Finish" -->
           <div class="screen is-hidden" id="screenPlaying">
             <div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div>
@@ -170,18 +181,6 @@ water;вода</pre>
             </div>
           </div>
 
-          <!-- The result -->
-          <div class="section-block screen is-hidden" id="screenFinished">
-            <div class="result-time" id="resultTime"></div>
-            <div class="result-record" id="resultRecord"></div>
-            <div class="result-checks is-hidden" id="resultChecks"></div>
-            <div class="btn-row">
-              <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
-              <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
-            </div>
-            <!-- The words of the game as right pairs -->
-            <div class="pairs-list" id="resultPairs"></div>
-          </div>
         </div>
         <div class="developer" id="developer">
           <button type="button" id="developerPathBtn" title="Path to this page">Path</button>
@@ -265,13 +264,6 @@ water;вода</pre>
                   <select id="orderSelect" class="option-select option-select-wide">
                     <option value="random" selected>Random</option>
                     <option value="sequential">As in the file</option>
-                  </select>
-                </div>
-                <div class="option-group">
-                  <label for="resultWordsSelect" id="labelResultWords" data-i18n="resultWordsLabel">Words on the result screen</label>
-                  <select id="resultWordsSelect" class="option-select option-select-wide">
-                    <option value="all" selected>All words of the file</option>
-                    <option value="game">Words of the game</option>
                   </select>
                 </div>
                 <div class="option-group">

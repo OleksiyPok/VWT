@@ -20,13 +20,11 @@ export const SELECTORS = {
   // The game settings
   pairsSelect: "#pairsSelect",
   orderSelect: "#orderSelect",
-  resultWordsSelect: "#resultWordsSelect",
   speechCheck: "#speechCheck",
   soundOkCheck: "#soundOkCheck",
   soundFailCheck: "#soundFailCheck",
   colorByLangCheck: "#colorByLangCheck",
   gameArea: "#gameArea",
-  resultPairs: "#resultPairs",
   voiceASelect: "#voiceASelect",
   voiceBSelect: "#voiceBSelect",
   voiceAGroup: "#voiceAGroup",
