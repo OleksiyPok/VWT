@@ -816,6 +816,24 @@ input[type="checkbox"].switch:disabled {
   height: calc((var(--inner) - var(--line)) / 2);
   padding: 8px 16px;
 }
+/* The card does not change its colour under the mouse, only the frame (the colour of the background tires the eyes) */
+.flip-card:hover:not(:disabled),
+.flip-card:active:not(:disabled) {
+  background: var(--surface-color);
+  border-color: var(--primary);
+}
+.flip-card:disabled,
+.flip-card:disabled:hover {
+  background: var(--surface-color);
+}
+.flip-nav .small-btn {
+  font-size: 22px;
+  padding-bottom: 3px;
+}
+/* The arrows turn over in the languages written from right to left */
+[dir="rtl"] .flip-nav .small-btn {
+  transform: scaleX(-1);
+}
 .flip-card:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
@@ -836,9 +854,15 @@ input[type="checkbox"].switch:disabled {
   font-weight: 600;
   cursor: pointer;
 }
+/* The block of Flip Card is as high as the block before the start of the other games (the tabs do not make the page jump) */
+#screenReady,
+#flipOptions {
+  min-height: 142px;
+}
 #flipOptions {
   display: flex;
   flex-direction: column;
+  justify-content: space-evenly;
   gap: 4px;
 }
 
@@ -856,11 +880,11 @@ input[type="checkbox"].switch:disabled {
   margin-inline-start: auto;
 }
 .small-btn {
-  width: auto;
+  width: 92px;
   max-width: none;
   min-width: 0;
   height: 36px;
-  padding: 0 16px;
+  padding: 0;
   font-size: 15px;
   font-weight: 600;
   line-height: 1;

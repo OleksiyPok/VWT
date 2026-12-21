@@ -50,6 +50,15 @@ export function createUiLabels(ctx) {
         if (text) o.textContent = text;
       });
     }
+    // The buttons "Previous" and "Next" are arrows: the words are their names for the screen readers and the tooltips
+    [
+      [elements.flipPrevBtn, texts.flipPrevBtn],
+      [elements.flipNextBtn, texts.flipNextBtn],
+    ].forEach(([el, text]) => {
+      if (!el || !text) return;
+      el.title = text;
+      el.setAttribute("aria-label", text);
+    });
     elements.flipCard?.setAttribute("aria-label", texts.flipCardLabel || "");
     // The aria-label of the tabs of the games
     elements.gameTabs?.setAttribute("aria-label", texts.gameLabel || "Game");
