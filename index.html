@@ -146,7 +146,6 @@ water;вода</pre>
             <div class="section-block" id="flipOptions">
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
               <label class="switch-row"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
-              <div class="btn-row"><button type="button" class="wide-btn" id="flipRestartBtn" data-i18n="flipRestartBtn">Start from the beginning</button></div>
             </div>
             <button type="button" class="flip-card" id="flipCard">
               <span class="flip-strip">
@@ -155,7 +154,13 @@ water;вода</pre>
                 <span class="flip-face flip-back" id="flipBack" data-side="B"></span>
               </span>
             </button>
-            <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="flipNextBtn" data-i18n="flipNextBtn">Next</button></div>
+            <div class="flip-actions">
+              <button type="button" class="small-btn" id="flipRestartBtn" data-i18n="flipRestartBtn">Start from the beginning</button>
+              <span class="flip-nav">
+                <button type="button" class="small-btn" id="flipPrevBtn" data-i18n="flipPrevBtn">Previous</button>
+                <button type="button" class="small-btn primary-btn" id="flipNextBtn" data-i18n="flipNextBtn">Next</button>
+              </span>
+            </div>
           </div>
 
           <!-- The look of the field before the game: grey stripes instead of words, not a game -->

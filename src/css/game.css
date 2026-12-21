@@ -795,10 +795,10 @@ input[type="checkbox"].switch:disabled {
   background: var(--border-color);
 }
 .flip-face[data-side="A"] {
-  color: #1d4ed8;
+  color: #1e40af; /* dark blue */
 }
 .flip-face[data-side="B"] {
-  color: #9333ea;
+  color: #166534; /* dark green */
 }
 :root[class*="-evening"] .flip-face[data-side="A"],
 :root[class*="-night"] .flip-face[data-side="A"] {
@@ -806,7 +806,7 @@ input[type="checkbox"].switch:disabled {
 }
 :root[class*="-evening"] .flip-face[data-side="B"],
 :root[class*="-night"] .flip-face[data-side="B"] {
-  color: #d9a2ff;
+  color: #7fd69a;
 }
 /* Both words at once: the strip stays, each word has half of the card */
 .flip-card.is-both .flip-strip {
@@ -840,4 +840,32 @@ input[type="checkbox"].switch:disabled {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+/* The buttons under the card: "Start from the beginning" on one side, "Previous" and "Next" on the other; not full width */
+.flip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--inner-gap);
+}
+.flip-nav {
+  display: flex;
+  gap: var(--inner-gap);
+  margin-inline-start: auto;
+}
+.small-btn {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+.small-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

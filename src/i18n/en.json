@@ -74,7 +74,8 @@
     "flipNextBtn": "Next",
     "flipCardLabel": "Card: tap to turn over",
     "flipBothLabel": "Show both words",
-    "flipRestartBtn": "Start from the beginning"
+    "flipRestartBtn": "Start from the beginning",
+    "flipPrevBtn": "Previous"
   },
   "languages": {
     "en": "English",

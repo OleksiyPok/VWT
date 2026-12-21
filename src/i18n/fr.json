@@ -74,7 +74,8 @@
     "flipNextBtn": "Suivant",
     "flipCardLabel": "Carte : touchez pour retourner",
     "flipBothLabel": "Afficher les deux mots à la fois",
-    "flipRestartBtn": "Recommencer depuis le début"
+    "flipRestartBtn": "Recommencer depuis le début",
+    "flipPrevBtn": "Précédent"
   },
   "languages": {
     "en": "Anglais",

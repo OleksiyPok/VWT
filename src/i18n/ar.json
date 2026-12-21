@@ -74,7 +74,8 @@
     "flipNextBtn": "التالي",
     "flipCardLabel": "بطاقة: اضغط لقلبها",
     "flipBothLabel": "إظهار الكلمتين معًا",
-    "flipRestartBtn": "ابدأ من البداية"
+    "flipRestartBtn": "ابدأ من البداية",
+    "flipPrevBtn": "السابق"
   },
   "languages": {
     "en": "الإنجليزية",

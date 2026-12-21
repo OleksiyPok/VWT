@@ -74,7 +74,8 @@
     "flipNextBtn": "Дальше",
     "flipCardLabel": "Карточка: нажмите, чтобы перевернуть",
     "flipBothLabel": "Показать оба слова сразу",
-    "flipRestartBtn": "Начать с начала"
+    "flipRestartBtn": "Начать с начала",
+    "flipPrevBtn": "Назад"
   },
   "languages": {
     "en": "Английский",

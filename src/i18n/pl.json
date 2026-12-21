@@ -74,7 +74,8 @@
     "flipNextBtn": "Dalej",
     "flipCardLabel": "Karta: dotknij, aby obrócić",
     "flipBothLabel": "Pokaż oba słowa naraz",
-    "flipRestartBtn": "Zacznij od początku"
+    "flipRestartBtn": "Zacznij od początku",
+    "flipPrevBtn": "Wstecz"
   },
   "languages": {
     "en": "Angielski",

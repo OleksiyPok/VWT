@@ -74,7 +74,8 @@
     "flipNextBtn": "Další",
     "flipCardLabel": "Karta: klepnutím otočíte",
     "flipBothLabel": "Zobrazit obě slova najednou",
-    "flipRestartBtn": "Začít od začátku"
+    "flipRestartBtn": "Začít od začátku",
+    "flipPrevBtn": "Zpět"
   },
   "languages": {
     "en": "Angličtina",

@@ -11,6 +11,7 @@ export function createFlipCard({ bus, store }) {
   let set = null;
   let index = -1; // the pair on the card (place in the file)
   let turned = false; // the translation is on top
+  let history = []; // the cards that were before (for "Previous")
   let serial = 0; // grows with every new card (the screen redraws the card only when it changes)
 
   const active = () => store.getSettings().game === ID;
@@ -33,7 +34,7 @@ export function createFlipCard({ bus, store }) {
       tiles: [],
       selected: null,
       row: null,
-      flip: pair ? { key: serial, turned, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      flip: pair ? { key: serial, turned, canPrev: history.length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -42,6 +43,7 @@ export function createFlipCard({ bus, store }) {
     if (!set) return;
     const list = activeIndices(set);
     const total = set.pairs.length;
+    if (index >= 0) history = [...history.slice(-99), index];
     if (store.getSettings().order === "sequential") {
       const start = (from ?? set.position) % total;
       const usable = new Set(list);
@@ -69,6 +71,18 @@ export function createFlipCard({ bus, store }) {
     say("A");
   }
 
+  // The card that was before. In the order of the file the place goes back too, so "Next" shows the card that was left
+  function prev() {
+    if (!set || !active() || !history.length) return;
+    index = history[history.length - 1];
+    history = history.slice(0, -1);
+    if (store.getSettings().order === "sequential") bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
+    turned = false;
+    serial += 1;
+    report();
+    say("A");
+  }
+
   // "Start from the beginning": the first word of the file, the next ones follow in the order of the file
   function restart() {
     if (!set || !active() || store.getSettings().order !== "sequential") return;
@@ -87,17 +101,20 @@ export function createFlipCard({ bus, store }) {
   function init() {
     bus.on(EventTypes.FLIP_TURN, turn);
     bus.on(EventTypes.FLIP_NEXT, next);
+    bus.on(EventTypes.FLIP_PREV, prev);
     bus.on(EventTypes.FLIP_RESTART, restart);
 
     bus.on(EventTypes.SET_LOADED, ({ set: next }) => {
       set = next;
       index = -1;
+      history = [];
       if (active()) pick();
       report();
     });
     bus.on(EventTypes.SET_CLOSED, () => {
       set = null;
       index = -1;
+      history = [];
       turned = false;
       report();
     });

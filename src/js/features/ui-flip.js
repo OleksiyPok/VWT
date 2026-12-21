@@ -36,6 +36,7 @@ export function createUiFlip(ctx) {
     E.flipCard.classList.toggle("is-turned", turned);
     E.flipCard.setAttribute("aria-pressed", String(turned));
     E.flipCard.disabled = flip.both;
+    if (E.flipPrevBtn) E.flipPrevBtn.disabled = !flip.canPrev;
   }
 
   function clear() {
@@ -47,6 +48,7 @@ export function createUiFlip(ctx) {
   function bind() {
     E.flipCard?.addEventListener("click", () => bus.emit(EventTypes.FLIP_TURN));
     E.flipNextBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_NEXT));
+    E.flipPrevBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_PREV));
     E.flipRestartBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_RESTART));
   }
 

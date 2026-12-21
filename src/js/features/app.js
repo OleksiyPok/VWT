@@ -3,7 +3,7 @@ import { APP_VERSION } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
 
 export function createApp({ bus, config, langLoader, store, ui, utils, developer, modules }) {
-  // F1 opens the help window (and not the help of the browser); Esc closes the open window;
+  // F1 opens the help window (and not the help of the browser); Esc closes the open window, else leaves the game;
   // Space starts the game, goes on after a pause, or plays again
   function handleKeyControls(event) {
     const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen() || ui.isWordsModalOpen() || ui.isSetsModalOpen();
@@ -28,6 +28,8 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       else if (ui.isWordsModalOpen()) bus.emit(EventTypes.UI_WORDS_MODAL_CLOSE);
       else if (ui.isAppHelpModalOpen()) bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
       else if (ui.isSettingsModalOpen()) bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);
+      // No window is open: the game is left ("Finish", on the result screen "Close")
+      else if (["playing", "paused", "finished"].includes(ui.getScreen())) bus.emit(EventTypes.GAME_ABORT);
       return;
     }
 
