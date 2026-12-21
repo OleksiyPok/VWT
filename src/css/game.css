@@ -547,25 +547,55 @@ input[type="checkbox"].switch:disabled {
   margin-inline: auto;
 }
 
-/* The tabs of the games (Match Cards, Match Row) */
+/* The tabs of the games (Match Cards, Match Row): joined buttons, as the presets in DT */
 .game-tabs {
   display: flex;
-  gap: var(--inner-gap);
+  flex-direction: row;
+  width: 100%;
+  gap: 0;
 }
 .game-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex: 1 1 0;
   width: auto;
   max-width: none;
   min-width: 0;
-  height: 44px;
-  padding: 0 10px;
+  height: 36px;
+  padding: 0;
   font-size: 16px;
   font-weight: 700;
-  border-radius: 8px;
+  line-height: 1;
+  border-radius: 0;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.game-tab + .game-tab {
+  margin-inline-start: -2px;
+}
+.game-tab:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.game-tab:last-child {
+  border-radius: 0 6px 6px 0;
+}
+[dir="rtl"] .game-tab:first-child {
+  border-radius: 0 6px 6px 0;
+}
+[dir="rtl"] .game-tab:last-child {
+  border-radius: 6px 0 0 6px;
 }
 .game-tab[aria-selected="true"] {
+  position: relative;
+  z-index: 1;
   color: var(--primary-text);
   background: var(--primary);
+  border-color: var(--primary-active);
+}
+.game-tab[aria-selected="true"]:hover {
+  background: var(--primary-hover);
   border-color: var(--primary-active);
 }
 
@@ -596,12 +626,15 @@ input[type="checkbox"].switch:disabled {
   gap: var(--inner-gap);
 }
 .row-list {
-  gap: 12px;
+  gap: 10px;
 }
 .row-item {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding: 4px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
 }
 .row-place {
   position: relative;
@@ -668,6 +701,9 @@ input[type="checkbox"].switch:disabled {
   .row-item {
     flex-direction: row;
     gap: var(--inner-gap);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
   }
   .row-item > * {
     flex: 1 1 0;
