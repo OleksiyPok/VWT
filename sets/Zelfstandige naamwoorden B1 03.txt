@@ -1,0 +1,31 @@
+nl;en
+het evenement;event
+de tentoonstelling;exhibition
+de voorstelling;performance
+het publiek;audience
+de krant;newspaper
+het tijdschrift;magazine
+de uitzending;broadcast
+de aflevering;episode
+de advertentie;advertisement
+de reclame;advertising
+het energieverbruik;energy consumption
+de afvalverwerking;waste processing
+de uitstoot;emissions
+de opwarming;warming
+de overstroming;flood
+de droogte;drought
+de file;traffic jam
+de boete;fine
+de aangifte;tax return
+de toeslag;allowance
+de subsidie;subsidy
+de spaarrekening;savings account
+de schuld;debt
+het tekort;shortage
+het overschot;surplus
+de aanbetaling;deposit
+de offerte;quotation
+de factuur;invoice
+de levering;delivery
+de voorraad;stock

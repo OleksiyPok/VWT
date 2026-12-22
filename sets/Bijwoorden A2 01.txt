@@ -1,0 +1,31 @@
+nl;en
+meestal;usually
+eerst;first
+daarna;afterwards
+later;later
+al;already
+nog steeds;still
+eindelijk;finally
+opeens;suddenly
+vanavond;this evening
+vannacht;tonight
+morgenochtend;tomorrow morning
+overmorgen;the day after tomorrow
+eergisteren;the day before yesterday
+onlangs;recently
+binnenkort;soon
+ongeveer;approximately
+precies;exactly
+helemaal;completely
+genoeg;enough
+erg;very much
+vooral;especially
+natuurlijk;of course
+helaas;unfortunately
+gelukkig;fortunately
+terug;back
+weg;away
+vooruit;forward
+achteruit;backward
+rechtdoor;straight ahead
+dagelijks;daily

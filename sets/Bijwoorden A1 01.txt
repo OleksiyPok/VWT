@@ -1,0 +1,31 @@
+nl;en
+nu;now
+vandaag;today
+morgen;tomorrow
+gisteren;yesterday
+hier;here
+daar;there
+altijd;always
+nooit;never
+vaak;often
+soms;sometimes
+ook;also
+niet;not
+heel;very
+graag;gladly
+weer;again
+samen;together
+alleen;only
+misschien;maybe
+binnen;inside
+buiten;outside
+boven;upstairs
+beneden;downstairs
+links;on the left
+rechts;on the right
+vroeg;early
+laat;late
+straks;later on
+meteen;immediately
+overal;everywhere
+nergens;nowhere

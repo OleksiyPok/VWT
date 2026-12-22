@@ -1,0 +1,31 @@
+nl;en
+weerbarstig;unruly
+onontbeerlijk;indispensable
+doortastend;resolute
+omslachtig;cumbersome
+summier;scanty
+onverbiddelijk;relentless
+halsstarrig;stubborn
+schrijnend;harrowing
+heikel;thorny
+precair;precarious
+vluchtig;fleeting
+onomstotelijk;irrefutable
+steekhoudend;cogent
+ongegrond;unfounded
+lijvig;voluminous
+gedegen;solid (well-founded)
+voortvarend;energetic
+laakbaar;reprehensible
+lovenswaardig;praiseworthy
+ongekend;unprecedented
+alomtegenwoordig;ubiquitous
+broos;frail
+stroef;stiff (not smooth)
+berucht;notorious
+befaamd;renowned
+argwanend;suspicious
+welwillend;benevolent
+hachelijk;perilous
+tweeslachtig;ambivalent
+averechts;counterproductive

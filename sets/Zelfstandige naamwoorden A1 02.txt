@@ -1,0 +1,31 @@
+nl;en
+de neus;nose
+het oog;eye
+het oor;ear
+de mond;mouth
+de tand;tooth
+de arm;arm
+het been;leg
+de voet;foot
+de buik;belly
+de rug;back (body)
+de baby;baby
+de oma;grandmother
+de opa;grandfather
+de zoon;son
+de dochter;daughter
+het bord;plate
+de vork;fork
+het mes;knife
+de lepel;spoon
+de beker;mug
+de soep;soup
+de rijst;rice
+de suiker;sugar
+de boter;butter
+het vlees;meat
+de regen;rain
+de sneeuw;snow
+de maan;moon
+de ster;star
+de vogel;bird

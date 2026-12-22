@@ -1,0 +1,31 @@
+nl;en
+de wasmachine;washing machine
+de koelkast;fridge
+het fornuis;cooker
+de oven;oven
+de kraan;tap
+de spiegel;mirror
+de handdoek;towel
+het kussen;pillow
+de deken;blanket
+de kast;cupboard
+de la;drawer
+de vloer;floor
+het plafond;ceiling
+het dak;roof
+de schutting;fence
+de portemonnee;wallet
+de paraplu;umbrella
+de bril;glasses
+het horloge;watch
+de oplader;charger
+het toetsenbord;keyboard
+het scherm;screen
+de brievenbus;letterbox
+de postzegel;stamp
+het pakket;parcel
+de rij;queue
+de ingang;entrance
+de uitgang;exit
+het stoplicht;traffic light
+de rotonde;roundabout

@@ -1,0 +1,31 @@
+nl;en
+de aanzet;initial impetus
+de bedenking;reservation
+de beteugeling;curbing
+het blijk;token (sign)
+de dubbelzinnigheid;ambiguity
+de eenduidigheid;unambiguity
+de gedaanteverwisseling;metamorphosis
+het gelijk;being right
+de gewetensnood;crisis of conscience
+de hoogmoed;pride
+de inschikkelijkheid;compliance with others
+de kortzichtigheid;short-sightedness
+de laksheid;laxity
+het misbaar;outcry
+de ommezwaai;about-turn
+de ontvankelijkheid;receptiveness
+het overwicht;preponderance
+de rechtvaardiging;justification
+de strijdigheid;incompatibility
+de toedracht;course of events
+het tumult;commotion
+de uitwas;excess
+het vooruitzicht;prospect
+de wankelmoedigheid;wavering
+de weerklank;resonance
+de wisselvalligheid;volatility
+het zwaartepunt;centre of gravity
+de gretigheid;eagerness
+de argwaan;distrust
+het ontzag;awe

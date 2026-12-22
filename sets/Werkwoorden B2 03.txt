@@ -1,0 +1,31 @@
+nl;en
+verwerken;to process
+verstrekken;to provide
+verlenen;to grant
+toekennen;to award
+intrekken;to withdraw (revoke)
+vernietigen;to destroy
+herstellen;to restore
+vernieuwen;to renew
+samenvatten;to summarise
+onderbouwen;to back up with arguments
+weergeven;to render
+vermelden;to mention
+aanduiden;to indicate
+onderscheiden;to distinguish
+samenhangen;to be connected
+overschatten;to overestimate
+onderschatten;to underestimate
+verzwijgen;to conceal
+onthullen;to reveal
+aanklagen;to prosecute
+vrijspreken;to acquit
+veroordelen;to convict
+bemiddelen;to mediate
+ingrijpen;to intervene
+optreden;to take action
+toezien;to supervise
+aanwijzen;to designate
+benoemen;to appoint
+aftreden;to resign
+oprichten;to found

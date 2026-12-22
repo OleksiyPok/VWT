@@ -1,0 +1,31 @@
+nl;en
+de rechtszaak;lawsuit
+de uitspraak;ruling
+de verdachte;suspect
+de getuige;witness
+het bewijs;evidence
+het toezicht;supervision
+de instantie;authority (body)
+de regelgeving;regulation
+het verdrag;treaty
+de onderhandeling;negotiation
+het standpunt;point of view
+de stelling;thesis (claim)
+het betoog;argumentation
+de weerlegging;refutation
+de samenhang;coherence
+de verhouding;ratio
+het aandeel;share
+de stijging;rise
+de daling;fall
+de groei;growth
+de krimp;shrinkage
+de vraag naar;demand for
+het aanbod;supply
+de concurrentie;competition
+de winst;profit
+het verlies;loss
+de omzet;turnover
+de begroting;budget
+de uitgave;expenditure
+de opbrengst;yield

@@ -1,0 +1,31 @@
+nl;en
+aanzetten;to switch on
+uitzetten;to switch off
+opladen;to charge (a battery)
+afdrogen;to dry off
+strijken;to iron
+stofzuigen;to vacuum
+ophangen;to hang up
+uitpakken;to unpack
+inpakken;to pack
+meenemen;to take along
+terugbrengen;to bring back
+afhalen;to collect (pick up)
+ophalen;to fetch someone
+wegbrengen;to drop off
+inchecken;to check in
+parkeren;to park
+tanken;to refuel
+oversteken;to cross over
+afslaan;to turn off (a road)
+verdwalen;to get lost
+trouwen;to marry
+feliciteren;to congratulate
+trakteren;to treat (someone)
+verkouden worden;to catch a cold
+hoesten;to cough
+niezen;to sneeze
+genezen;to recover
+wegen;to weigh
+meten;to measure
+groeien;to grow
