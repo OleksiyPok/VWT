@@ -1,0 +1,31 @@
+nl;en
+zijn;to be
+hebben;to have
+gaan;to go
+komen;to come
+doen;to do
+maken;to make
+eten;to eat
+drinken;to drink
+lopen;to walk
+zitten;to sit
+staan;to stand
+liggen;to lie (down)
+zien;to see
+horen;to hear
+zeggen;to say
+heten;to be called
+spelen;to play
+koken;to cook
+wassen;to wash
+fietsen;to cycle
+rijden;to drive
+zwemmen;to swim
+zingen;to sing
+dansen;to dance
+tekenen;to draw
+bellen;to phone
+lachen;to laugh
+huilen;to cry
+willen;to want
+kunnen;to be able to

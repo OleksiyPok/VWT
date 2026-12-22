@@ -54,16 +54,11 @@ export function createUiScreens(ctx, { board, row, preview, flip }) {
   function renderResult() {
     const result = view.game.result;
     if (!result) return;
-    E.resultTime.textContent = formatTime(result.ms);
+    // The time stays in the timer of the field; the number of checks of Match Row stays above the field
+    setTimer(result.ms);
     const isNew = result.newRecord;
     E.resultRecord.dataset.new = String(isNew);
     E.resultRecord.textContent = isNew ? view.texts.newRecord || "" : `${view.texts.recordLabel || ""}: ${formatTime(result.record)}`;
-    // Match Row: the number of checks
-    if (E.resultChecks) {
-      const has = Number.isInteger(result.checks);
-      show(E.resultChecks, has);
-      E.resultChecks.textContent = has ? fill(view.texts.rowChecksLabel, { n: result.checks }) : "";
-    }
   }
 
   // The record in the settings window: for the number of pairs that is chosen there
@@ -97,8 +92,10 @@ export function createUiScreens(ctx, { board, row, preview, flip }) {
     renderRecordSettings();
     const playing = state === "playing";
     const paused = state === "paused";
-    show(E.setBlock, !playing && !paused);
-    show(E.gameTabs, !playing && !paused);
+    // The result screen keeps the layout of the game (the set and the tabs stay hidden), the field does not move
+    const inGame = playing || paused || state === "finished";
+    show(E.setBlock, !inGame);
+    show(E.gameTabs, !inGame);
     const game = store.getSettings().game;
     const gameId = game === "row" || game === "flip" ? game : "cards";
     E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));

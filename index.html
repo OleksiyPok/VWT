@@ -144,8 +144,8 @@ water;вода</pre>
           <!-- Flip Card: the block with the options, the card (the word, a line, the translation), "Next" -->
           <div class="flip-game is-hidden" id="flipGame">
             <div class="section-block" id="flipOptions">
+              <label class="switch-row flip-row1"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
-              <label class="switch-row"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
             </div>
             <button type="button" class="flip-card" id="flipCard">
               <span class="flip-strip">
@@ -169,17 +169,6 @@ water;вода</pre>
             <div id="previewBoard"></div>
           </div>
 
-          <!-- The result -->
-          <div class="section-block screen is-hidden" id="screenFinished">
-            <div class="result-time" id="resultTime"></div>
-            <div class="result-record" id="resultRecord"></div>
-            <div class="result-checks is-hidden" id="resultChecks"></div>
-            <div class="btn-row">
-              <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
-              <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
-            </div>
-          </div>
-
           <!-- The game: the timer, the tiles, "Finish" -->
           <div class="screen is-hidden" id="screenPlaying">
             <div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div>
@@ -194,6 +183,14 @@ water;вода</pre>
               </div>
             </div>
             <div class="btn-row"><button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button></div>
+            <!-- The result: under the field, in the place of "Finish" (the field stays where it was during the game) -->
+            <div class="result is-hidden" id="screenFinished">
+              <div class="result-record" id="resultRecord"></div>
+              <div class="btn-row btn-row-pair">
+                <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
+                <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
+              </div>
+            </div>
           </div>
 
           <!-- The page was hidden: the tiles are not shown -->

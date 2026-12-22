@@ -1,0 +1,31 @@
+nl;en
+de duurzaamheid;sustainability
+de vergrijzing;ageing population
+de armoede;poverty
+de welvaart;prosperity
+de ongelijkheid;inequality
+de verkiezing;election
+het kabinet;cabinet
+de gemeenteraad;city council
+de rechtspraak;administration of justice
+de handhaving;enforcement
+de maatregel;measure
+het gevaar;danger
+de bedreiging;threat
+de weerstand;resistance
+de doorbraak;breakthrough
+de vernieuwing;innovation
+het inzicht;insight
+de verwachting;expectation
+de neiging;tendency
+de houding;attitude
+het gedrag;behaviour
+de voorwaarde;condition
+de omvang;size (scope)
+de oorzaak;cause
+het verschijnsel;phenomenon
+de vaststelling;finding
+de tekortkoming;shortcoming
+de betrokkenheid;involvement
+de werkgelegenheid;employment
+de grondstof;raw material

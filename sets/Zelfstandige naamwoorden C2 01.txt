@@ -1,0 +1,31 @@
+nl;en
+de beslommering;daily worry
+de bravoure;bravado
+het conglomeraat;conglomerate
+de deemoed;humility
+het echec;fiasco
+de eigengereidheid;wilfulness
+de franje;frills
+de gril;whim
+de hachelijkheid;precariousness
+de hang;craving (inclination)
+de kift;envy
+de lankmoedigheid;forbearance
+het mededogen;compassion
+de mikmak;whole lot
+de obstinatie;obstinacy
+de onmin;falling-out
+het onbehagen;unease
+de opsmuk;embellishment
+het palet;palette
+de pendant;counterpart
+de ratjetoe;hotchpotch
+de scepsis;scepticism
+het soelaas;relief
+de teloorgang;demise
+de tijdgeest;spirit of the age
+het vernuft;ingenuity
+de wansmaak;bad taste
+de wrevel;resentment
+het zelfbeklag;self-pity
+de zweem;hint (trace)

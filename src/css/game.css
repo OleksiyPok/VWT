@@ -121,18 +121,26 @@
   direction: ltr;
   font-variant-numeric: tabular-nums;
 }
-.result-time {
-  text-align: center;
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1.2;
-  direction: ltr;
-  font-variant-numeric: tabular-nums;
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inner-gap);
+}
+.result.is-hidden {
+  display: none;
 }
 .result-record {
   text-align: center;
   font-size: 15px;
   color: var(--text-muted);
+}
+.btn-row-pair {
+  flex-direction: row;
+}
+.btn-row-pair .wide-btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
 }
 .result-record[data-new="true"] {
   font-size: 18px;
@@ -654,10 +662,6 @@ input[type="checkbox"].switch:disabled {
   width: auto;
   min-width: 0;
 }
-.result-checks {
-  text-align: center;
-  color: var(--text-muted);
-}
 @media (min-width: 576px) {
   .row-main {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -711,15 +715,15 @@ input[type="checkbox"].switch:disabled {
   display: none;
 }
 
-/* The result screen: the field of the finished game, only to look at (no timer, no buttons, no pool) */
-#screenPlaying.is-final {
-  pointer-events: none;
-}
-#screenPlaying.is-final .timer,
-#screenPlaying.is-final .btn-row,
-#screenPlaying.is-final .row-actions,
-#screenPlaying.is-final .row-checks {
+/* The result screen: the field of the finished game stays where it was, only to look at (no pool, no Check/Finish buttons);
+   the time stays in the timer, the record and the buttons are under the field in the place of "Finish" */
+#screenPlaying.is-final > .btn-row,
+#screenPlaying.is-final .row-actions {
   display: none;
+}
+#screenPlaying.is-final .board,
+#screenPlaying.is-final .row-game {
+  pointer-events: none;
 }
 .row-game.is-final .row-main {
   grid-template-columns: minmax(0, 1fr);
@@ -854,16 +858,32 @@ input[type="checkbox"].switch:disabled {
   font-weight: 600;
   cursor: pointer;
 }
-/* The block of Flip Card is as high as the block before the start of the other games (the tabs do not make the page jump) */
+/* The blocks before the start of the games and the block of Flip Card have the same height and the same rows:
+   the first row (the record / "show both words"), the switch "Random", the last row (the button "Start" / empty).
+   So the switch "Random" stays in one place when the tab is changed. */
 #screenReady,
 #flipOptions {
-  min-height: 142px;
+  height: 142px;
+  overflow: hidden;
+}
+#screenReady .stat-row,
+#flipOptions .flip-row1 {
+  height: 24px;
+  min-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 #flipOptions {
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  gap: 4px;
+  gap: var(--inner-gap);
+}
+#flipOptions .flip-row1 {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  overflow: visible;
 }
 
 /* The buttons under the card: "Start from the beginning" on one side, "Previous" and "Next" on the other; not full width */

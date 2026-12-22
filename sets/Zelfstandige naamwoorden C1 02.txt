@@ -1,0 +1,31 @@
+nl;en
+de teneur;tenor
+de tendens;trend
+de discrepantie;discrepancy
+de willekeur;arbitrariness
+de terughoudendheid;reticence
+de voortvarendheid;energetic drive
+de doortastendheid;decisiveness
+de weerbaarheid;resilience
+de kentering;turning of the tide
+de impasse;deadlock
+het manco;defect
+het euvel;fault
+de inbreuk;infringement
+de aantijging;allegation
+het verweer;defence (in argument)
+de bezinning;stocktaking
+de zelfgenoegzaamheid;complacency
+de eensgezindheid;unanimity
+de verdeeldheid;division
+de speelruimte;room for manoeuvre
+de slagkracht;effectiveness in action
+de reikwijdte;reach
+de grondslag;foundation
+het oogmerk;intent
+de beweegreden;motive
+de nasleep;aftermath
+de wildgroei;proliferation
+het knelpunt;bottleneck
+de tweespalt;discord
+de volharding;perseverance

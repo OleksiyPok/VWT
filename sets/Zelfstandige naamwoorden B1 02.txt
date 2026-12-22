@@ -1,0 +1,31 @@
+nl;en
+de ervaring;experience
+de vaardigheid;skill
+het gesprek;conversation
+de mening;opinion
+het voorstel;proposal
+het verschil;difference
+het voordeel;advantage
+het nadeel;disadvantage
+de oplossing;solution
+de fout;mistake
+de regel;rule
+de vergunning;permit
+de aanvraag;application
+de termijn;time limit
+het bedrag;amount
+de huur;rent
+de hypotheek;mortgage
+het inkomen;income
+de uitkering;benefit payment
+de werkgever;employer
+de werknemer;employee
+de vergadering;meeting
+de gezondheid;health
+de behandeling;treatment
+het medicijn;medicine
+het milieu;environment
+het verkeer;traffic
+de inwoner;resident
+de vrijwilliger;volunteer
+de ontwikkeling;development

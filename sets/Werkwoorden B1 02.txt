@@ -1,0 +1,31 @@
+nl;en
+solliciteren;to apply for a job
+aanmelden;to register
+afzeggen;to call off
+uitstellen;to postpone
+regelen;to arrange
+overleggen;to consult
+beslissen;to decide
+adviseren;to advise
+overtuigen;to convince
+klagen;to complain
+beloven;to promise
+vertrouwen;to trust
+twijfelen;to doubt
+verwachten;to expect
+schrikken;to be startled
+genieten;to enjoy
+wennen;to get used to
+besteden;to spend (time, money)
+verdienen;to earn
+uitgeven;to spend (money)
+aanschaffen;to purchase
+repareren;to repair
+vervangen;to replace
+verzamelen;to collect
+vergelijken;to compare
+samenwerken;to collaborate
+opleiden;to train (staff)
+ontslaan;to dismiss
+verzorgen;to look after
+beschermen;to protect

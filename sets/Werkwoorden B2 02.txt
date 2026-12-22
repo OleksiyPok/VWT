@@ -1,0 +1,31 @@
+nl;en
+aantonen;to demonstrate
+beoordelen;to assess
+concluderen;to conclude
+veronderstellen;to assume
+benaderen;to approach (a person, a problem)
+inschatten;to estimate
+voorspellen;to predict
+signaleren;to flag
+aankaarten;to raise (an issue)
+bespreken;to discuss
+betogen;to argue a case
+erven;to inherit
+investeren;to invest
+bezuinigen;to cut back
+heffen;to levy
+vergoeden;to reimburse
+aansporen;to urge
+belemmeren;to hinder
+bevorderen;to promote
+stimuleren;to stimulate
+verslechteren;to deteriorate
+verbeteren;to improve
+toenemen;to grow in number
+afnemen;to decline
+volstaan;to suffice
+ontbreken;to be missing
+voortvloeien;to result from
+instemmen;to agree to
+afzien van;to refrain from
+rekening houden met;to take into account

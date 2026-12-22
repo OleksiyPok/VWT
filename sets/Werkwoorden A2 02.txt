@@ -1,0 +1,31 @@
+nl;en
+opstaan;to get up
+aankleden;to get dressed
+ontbijten;to have breakfast
+schoonmaken;to clean
+opruimen;to tidy up
+bakken;to bake
+snijden;to cut
+huren;to rent
+verhuizen;to move house
+sparen;to save money
+lenen;to borrow
+ruilen;to exchange
+passen;to try on
+kiezen;to choose
+sturen;to send
+ontvangen;to receive
+invullen;to fill in
+oefenen;to practise
+herhalen;to repeat
+uitleggen;to explain
+begrijpen;to understand
+vergeten;to forget
+missen;to miss
+hopen;to hope
+voelen;to feel
+rusten;to rest
+wandelen;to stroll
+instappen;to get in
+uitstappen;to get off
+overstappen;to change (trains)
