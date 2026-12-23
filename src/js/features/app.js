@@ -33,6 +33,17 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       return;
     }
 
+    // Flip Card: the arrows to the sides change the word, up and down show / hide the translation
+    if (event.key.startsWith("Arrow") && ui.getScreen() === "study") {
+      const typing = document.activeElement?.matches("select, textarea, input:not([type='checkbox'])");
+      if (anyWindowOpen || ui.isMenuOpen() || typing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+      if (event.key === "ArrowUp" || event.key === "ArrowDown") bus.emit(EventTypes.FLIP_TURN);
+      else bus.emit(event.key === forward ? EventTypes.FLIP_NEXT : EventTypes.FLIP_PREV);
+      event.preventDefault();
+      return;
+    }
+
     // Space works when no button or field has the focus (a focused button is pressed by the browser itself)
     const free = !document.activeElement || document.activeElement === document.body;
     if (event.key === " " && free && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey) {

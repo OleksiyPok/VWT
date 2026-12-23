@@ -39,9 +39,7 @@ export function createUiBoard(ctx) {
     clearTimers();
     const board = elements.board;
     if (!board) return;
-    const cols = columnsFor(tiles.length);
-    board.style.setProperty("--cols", cols);
-    board.style.setProperty("--rows", Math.ceil(tiles.length / cols));
+    board.style.setProperty("--cols", columnsFor(tiles.length));
     board.replaceChildren(
       ...tiles.map((tile) => {
         const el = document.createElement("button");

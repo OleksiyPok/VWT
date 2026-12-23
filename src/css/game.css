@@ -172,27 +172,26 @@
   width: 0.3em;
 }
 
-/* The tiles. The number of columns and rows comes from ui-board.js (--cols, --rows) */
+/* The tiles. The number of columns comes from ui-board.js (--cols) */
 .board {
   display: grid;
   grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
   gap: var(--inner-gap);
   width: 100%;
 }
-/* Match Cards: the tiles are squares. When the rows do not fit the screen, the tiles become a little lower
-   (not lower than 0.78 of the width). --cols and --rows come from ui-board.js */
+/* Match Cards: low rectangles with sharp corners and a thick lower edge (the look is its own: Match Row has
+   rounded tiles). --cols comes from ui-board.js */
 .board {
-  --tile-max: 170px;
-  grid-template-columns: repeat(var(--cols, 2), minmax(0, var(--tile-max)));
+  --tile-h: 50px;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 180px));
   justify-content: center;
-  container-type: inline-size;
 }
 .board .tile {
-  --tile-w: min(var(--tile-max), calc((100cqi - (var(--cols, 2) - 1) * var(--inner-gap)) / var(--cols, 2)));
-  height: min(var(--tile-w), max(calc((100svh - 230px) / var(--rows, 4) - var(--inner-gap)), calc(var(--tile-w) * 0.78)));
   min-height: 0;
   overflow: hidden;
   padding-inline: 2px;
+  border-bottom-width: 5px;
+  border-radius: 3px;
 }
 /* While the size of the text is chosen, the words are not broken: a long word makes the text smaller first */
 .board.is-measuring .tile {
@@ -786,7 +785,7 @@ input[type="checkbox"].switch:disabled {
   display: none;
 }
 .flip-card {
-  --h: 220px;
+  --h: 150px;
   --line: 2px;
   --inner: calc(var(--h) - 4px);
   display: block;
@@ -800,15 +799,25 @@ input[type="checkbox"].switch:disabled {
   margin: 0;
   overflow: hidden;
   cursor: pointer;
+  /* A horizontal move belongs to the card (the next / previous word), a vertical one scrolls the page */
+  touch-action: pan-y;
+  user-select: none;
   background: var(--surface-color);
   border: 2px solid var(--border-color);
   border-radius: 15px;
   box-shadow: 0 4px 12px var(--shadow-light);
   -webkit-tap-highlight-color: transparent;
 }
-.flip-card:disabled {
+/* Both words: there is nothing to turn, but the card can still be moved to the next word */
+.flip-card.is-both {
   cursor: default;
-  opacity: 1;
+}
+/* The finger moves the card / a new card after a move comes without the turning of the strip */
+.flip-card.is-dragging {
+  cursor: grabbing;
+}
+.flip-card.is-swapping .flip-strip {
+  transition: none;
 }
 .flip-strip {
   display: flex;
@@ -825,7 +834,7 @@ input[type="checkbox"].switch:disabled {
   align-items: center;
   justify-content: center;
   height: var(--inner);
-  padding: 16px;
+  padding: 8px 16px;
   font-size: 34px;
   font-weight: 700;
   line-height: 1.2;
@@ -856,17 +865,18 @@ input[type="checkbox"].switch:disabled {
 }
 .flip-card.is-both .flip-face {
   height: calc((var(--inner) - var(--line)) / 2);
-  padding: 8px 16px;
+  padding: 2px 16px;
 }
 /* The card does not change its colour under the mouse, only the frame (the colour of the background tires the eyes) */
-.flip-card:hover:not(:disabled),
-.flip-card:active:not(:disabled) {
+.flip-card:not(.is-both):hover,
+.flip-card:not(.is-both):active {
   background: var(--surface-color);
   border-color: var(--primary);
 }
-.flip-card:disabled,
-.flip-card:disabled:hover {
+.flip-card.is-both:hover,
+.flip-card.is-both:active {
   background: var(--surface-color);
+  border-color: var(--border-color);
 }
 .flip-nav .small-btn {
   font-size: 22px;
