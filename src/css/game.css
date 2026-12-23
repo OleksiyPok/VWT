@@ -179,7 +179,7 @@
   gap: var(--inner-gap);
   width: 100%;
 }
-/* Match Cards: low rectangles with sharp corners and a thick lower edge (the look is its own: Match Row has
+/* Match Cards: low rectangles with sharp corners (the look is its own: Match Row has
    rounded tiles). --cols comes from ui-board.js */
 .board {
   --tile-h: 50px;
@@ -190,7 +190,6 @@
   min-height: 0;
   overflow: hidden;
   padding-inline: 2px;
-  border-bottom-width: 5px;
   border-radius: 3px;
 }
 /* While the size of the text is chosen, the words are not broken: a long word makes the text smaller first */
@@ -251,22 +250,18 @@
   background: var(--success-bg);
   border-color: var(--success);
 }
-/* The colours of the two languages: the letters of Flip Card and, when the setting is on, the words of the tiles */
+/* The colour of the first language: the letters of Flip Card and, when the setting is on, the words of the tiles.
+   The translation is in the colour of the theme */
 :root {
   --word-a: #1e40af; /* dark blue */
-  --word-b: #166534; /* dark green */
 }
 :root[class*="-evening"],
 :root[class*="-night"] {
   --word-a: #8ab4ff;
-  --word-b: #7fd69a;
 }
-/* Words in the colour of their language; the tiles keep one colour */
+/* Words of the first language in their colour; the tiles keep one colour */
 .game-area[data-colors="language"] .tile[data-side="A"] {
   color: var(--word-a);
-}
-.game-area[data-colors="language"] .tile[data-side="B"] {
-  color: var(--word-b);
 }
 
 /* A pair that is found: the place stays empty, the other tiles do not move */
@@ -663,6 +658,8 @@ input[type="checkbox"].switch:disabled {
   height: var(--tile-h);
 }
 .tile.row-left:disabled {
+  /* A disabled button does not report clicks: they go to the row (see ui-row.js) */
+  pointer-events: none;
   opacity: 1;
   color: var(--text-color);
 }

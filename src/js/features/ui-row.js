@@ -105,7 +105,11 @@ export function createUiRow(ctx) {
       const slot = e.target.closest(".row-slot");
       if (slot) return bus.emit(EventTypes.ROW_SLOT, { slot: Number(slot.dataset.slot) });
       const word = e.target.closest(".row-word");
-      if (word) bus.emit(EventTypes.ROW_WORD, { word: Number(word.dataset.word) });
+      if (word) return bus.emit(EventTypes.ROW_WORD, { word: Number(word.dataset.word) });
+      // A tap on the word beside a place works as a tap on the place, but only when a word of the pool is chosen
+      // (without a choice it must not send the placed word back)
+      const beside = E.rowBoard.querySelector(".row-word.is-selected") && e.target.closest(".row-item")?.querySelector(".row-slot");
+      if (beside) bus.emit(EventTypes.ROW_SLOT, { slot: Number(beside.dataset.slot) });
     });
     E.rowCheckBtn?.addEventListener("click", () => bus.emit(EventTypes.ROW_CHECK));
     E.rowResetBtn?.addEventListener("click", () => bus.emit(EventTypes.ROW_RESET));
