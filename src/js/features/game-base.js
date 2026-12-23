@@ -3,6 +3,7 @@
 // A game (match.js, match-row.js) gives the hooks and calls finish() when the last pair is done.
 //
 //   hooks.begin(round, set)  a new game starts: the game makes its own data
+//   hooks.fit(n)             (optional) the number of pairs that the game really takes instead of n
 //   hooks.view()             what the game adds to the report while it is played (tiles, places, ...)
 //   hooks.final()            the same for the finished game (the field of the result screen); view() if it is missing
 //   hooks.reset()            the game is dropped: its data is cleared
@@ -10,7 +11,7 @@
 // Only the chosen game (setting "game") answers the commands and reports; the other one waits.
 // It does not touch the page: it listens to commands and reports with events.
 import { FINISH_DELAY_MS } from "../core/config.js";
-import { pickRound } from "../core/wordset.js";
+import { activeIndices, pickRound } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 
 export function createGameBase({ bus, store, id, hooks }) {
@@ -61,7 +62,9 @@ export function createGameBase({ bus, store, id, hooks }) {
     dropGame();
     result = null;
     const settings = store.getSettings();
-    round = pickRound(set, { count: settings.pairsCount, order: settings.order });
+    // A game can adjust the number of pairs (Match Cards fills a rectangle)
+    const wanted = Math.min(settings.pairsCount, activeIndices(set).length);
+    round = pickRound(set, { count: hooks.fit ? hooks.fit(wanted) : wanted, order: settings.order });
     hooks.begin(round, set);
     setState("playing");
     bus.emit(EventTypes.TIMER_START);

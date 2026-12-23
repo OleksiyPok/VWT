@@ -446,6 +446,15 @@ input[type="checkbox"].switch:disabled {
   border-radius: 12px;
   background: var(--surface-color);
 }
+.set-row.is-selected {
+  background: var(--primary-bg-hover);
+}
+.set-row .set-check {
+  flex: none;
+  align-self: center;
+  margin-inline-start: 6px;
+  pointer-events: none;
+}
 .set-row.is-current {
   border-color: var(--primary);
   box-shadow: inset 0 0 0 2px var(--primary);

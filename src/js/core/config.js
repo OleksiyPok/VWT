@@ -1,7 +1,7 @@
 // Constants and the default settings (config/config.json).
 
 // Shown on the main screen (change it with every change of the app)
-export const APP_VERSION = "1.0.24";
+export const APP_VERSION = "1.0.25";
 
 // Key of the saved settings in localStorage
 export const STORAGE_KEY = "VWT-settings";
@@ -19,9 +19,12 @@ export const MAX_SET_BYTES = 64 * 1024;
 // The games of the app (ids): "cards" = Match Cards, "row" = Match Row. Every game keeps its own records and position in the file
 export const GAME_IDS = ["flip", "cards", "row"];
 
-// Number of pairs in one game (settings): from MIN_PAIRS to MAX_PAIRS
-export const MIN_PAIRS = 4;
-export const MAX_PAIRS = 10;
+// Number of pairs in one game (settings). Only the numbers that fill a rectangle of the tiles of Match Cards
+// in 3 or 4 columns without a gap: 8 tiles = 4x2, 12 = 3x4, 16 = 4x4, 18 = 3x6, 20 = 4x5
+// (5 pairs would be 5 columns of 70 px, 7 pairs would have a corner)
+export const PAIR_OPTIONS = [4, 6, 8, 9, 10];
+export const MIN_PAIRS = PAIR_OPTIONS[0];
+export const MAX_PAIRS = PAIR_OPTIONS[PAIR_OPTIONS.length - 1];
 
 // How long a wrong pair stays highlighted, and the flash of a right pair before it disappears (ms)
 export const MISMATCH_MS = 500;

@@ -1,9 +1,11 @@
 // The word sets and their saving to localStorage.
 //
-// The history: the sets that were used, the last used one first. Every set keeps everything that belongs to it:
+// The list of the sets: the last used one first; nothing is deleted by the program, the user deletes. Every set keeps everything that belongs to it:
 // the words, the position in the file ("as in the file" order), the records and the pairs that are switched off.
-// A built-in set (folder sets/) is one of them: at the very first start all of them are put into the history,
-// after that they are like the files of the user (they can be deleted and pushed out by newer sets).
+// A built-in set (folder sets/) is one of them: at every start the folder is read and the sets that were not
+// offered yet are put into the list (the first start: all of them; later: the new files of the folder).
+// A set that the user deleted ("seen" but not in the list) does not come back until "Restore" is pressed.
+
 import { BUILTIN_SETS_DIR, BUILTIN_SETS_INDEX, MAX_SET_BYTES, SETS_KEY } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
 import { mergeChangedSet, nameFromFile, parseWordSet, samePairs, sanitizeWordSet, viewForGame } from "../core/wordset.js";
@@ -12,28 +14,34 @@ import { GAME_IDS } from "../core/config.js";
 export function createSetStore({ bus, store }) {
   let items = []; // the last used first
   let currentId = null;
+  let seen = []; // the files of the folder that were already put into the list (once)
+  let indexFiles = []; // the files that the folder offers now (to know how many deleted sets can come back)
+  let saveFailed = false; // the message about a full storage is shown once
 
   const current = () => items.find((item) => item.id === currentId) || null;
   const limits = () => ({ maxBytes: MAX_SET_BYTES, maxPairs: Number(store.getSettings().maxPairs) || 50 });
-  const historySize = () => Math.max(1, Number(store.getSettings().historySize) || 10);
 
   function read() {
     try {
       const raw = localStorage.getItem(SETS_KEY);
-      if (raw === null) return { fresh: true, items: [], current: null };
+      if (raw === null) return { fresh: true, items: [], current: null, seen: [] };
       const data = JSON.parse(raw);
       const list = (Array.isArray(data?.items) ? data.items : []).map(sanitizeWordSet).filter(Boolean);
-      return { fresh: false, items: list, current: typeof data?.current === "string" ? data.current : null };
+      // A history from before "seen": what is in it was offered
+      const seenFiles = Array.isArray(data?.seen) ? data.seen.map(String) : list.filter((x) => x.source === "builtin" && x.id.startsWith("b:")).map((x) => x.id.slice(2));
+      return { fresh: false, items: list, current: typeof data?.current === "string" ? data.current : null, seen: seenFiles };
     } catch (e) {
-      return { fresh: false, items: [], current: null };
+      return { fresh: false, items: [], current: null, seen: [] };
     }
   }
 
   function write() {
     try {
-      localStorage.setItem(SETS_KEY, JSON.stringify({ v: 1, current: currentId, items }));
+      localStorage.setItem(SETS_KEY, JSON.stringify({ v: 1, current: currentId, seen, items }));
     } catch (e) {
       console.warn("The word sets were not saved:", e);
+      if (!saveFailed) bus.emit(EventTypes.SET_ERROR, { key: "setsSaveFailed" });
+      saveFailed = true;
     }
   }
 
@@ -44,18 +52,12 @@ export function createSetStore({ bus, store }) {
     const view = viewForGame(item, activeGame());
     return { ...view, pairs: item.pairs.map((p) => [...p]), excluded: [...(item.excluded || [])], progress: undefined };
   };
-  const summary = (item) => ({ id: item.id, name: item.name, langA: item.langA, langB: item.langB, pairs: item.pairs.length, source: item.source });
-  const reportList = () => bus.emit(EventTypes.SETS_CHANGED, { items: items.map(summary), currentId });
-
-  // The history is not longer than the setting says; the current set always stays
-  function trim() {
-    const limit = historySize();
-    if (items.length <= limit) return false;
-    const now = current();
-    const others = items.filter((x) => x !== now).slice(0, now ? limit - 1 : limit);
-    items = items.filter((x) => x === now || others.includes(x));
-    return true;
-  }
+  // Has the set something that is lost when it is deleted (records, switched-off words)?
+  const hasProgress = (item) => (item.excluded || []).length > 0 || Object.values(item.progress || {}).some((p) => Object.keys(p.records || {}).length > 0);
+  const summary = (item) => ({ id: item.id, name: item.name, langA: item.langA, langB: item.langB, pairs: item.pairs.length, source: item.source, lastUsed: item.lastUsed || 0, hasProgress: hasProgress(item) });
+  // restorable: the sets of the folder that were deleted (they can come back)
+  const restorable = () => indexFiles.filter((file) => !items.some((x) => x.id === `b:${file}`)).length;
+  const reportList = () => bus.emit(EventTypes.SETS_CHANGED, { items: items.map(summary), currentId, restorable: restorable() });
 
   function update(change) {
     const item = current();
@@ -81,7 +83,6 @@ export function createSetStore({ bus, store }) {
       item.lastUsed = Date.now();
       items = [item, ...items.filter((x) => x !== item)];
     }
-    trim();
     write();
     bus.emit(EventTypes.SET_LOADED, { set: snapshot(item), restored });
     reportList();
@@ -126,9 +127,13 @@ export function createSetStore({ bus, store }) {
     if (item) refreshBuiltin(item);
   });
 
-  bus.on(EventTypes.SET_REMOVE, ({ id }) => {
-    items = items.filter((x) => x.id !== id);
-    if (id !== currentId) {
+  // Sets are deleted (one or many). The current one may be among them: then the next set opens
+  function removeSets(ids) {
+    const gone = new Set(ids);
+    if (!items.some((x) => gone.has(x.id))) return;
+    const hadCurrent = gone.has(currentId);
+    items = items.filter((x) => !gone.has(x.id));
+    if (!hadCurrent) {
       write();
       reportList();
       return;
@@ -136,11 +141,17 @@ export function createSetStore({ bus, store }) {
     currentId = null;
     if (items.length) activate(items[0].id, true);
     else closeCurrent();
-  });
+  }
+  bus.on(EventTypes.SET_REMOVE, ({ id }) => removeSets([id]));
+  bus.on(EventTypes.SET_REMOVE_MANY, ({ ids }) => removeSets(Array.isArray(ids) ? ids : []));
 
-  bus.on(EventTypes.SETS_CLEAR, () => {
-    items = [];
-    closeCurrent();
+  // The deleted sets of the folder (and the new files of it) come back
+  bus.on(EventTypes.SETS_RESTORE, async () => {
+    seen = seen.filter((file) => items.some((x) => x.id === `b:${file}`));
+    await syncBuiltin();
+    write();
+    if (!current() && items.length) activate(items[0].id, true);
+    else reportList();
   });
 
   function closeCurrent() {
@@ -188,49 +199,58 @@ export function createSetStore({ bus, store }) {
     const game = activeGame();
     if (shownGame && game !== shownGame && current()) bus.emit(EventTypes.SET_UPDATED, { set: snapshot(current()) });
     shownGame = game;
-    if (trim()) {
-      write();
-      reportList();
-    }
   });
 
-  // The first start ever: the built-in sets are put into the history, the first of the list is opened
-  async function seed() {
+  // The folder sets/: the files that were not offered yet are read and put into the history (at the end:
+  // the sets that are used stay at the top). Returns true when something was added.
+  async function syncBuiltin() {
     try {
       const res = await fetch(BUILTIN_SETS_INDEX, { cache: "no-cache" });
-      if (!res.ok) return;
+      if (!res.ok) return false;
       const files = (await res.json())?.sets;
-      if (!Array.isArray(files)) return;
-      const found = [];
-      for (const file of files) {
-        try {
-          const path = BUILTIN_SETS_DIR + encodeURIComponent(String(file));
-          const set = await fetchBuiltin(path);
-          found.push({ ...set, id: `b:${file}`, source: "builtin", path, name: nameFromFile(String(file)) });
-        } catch (e) {
-          console.warn("A built-in word set was skipped:", file, e);
-        }
-      }
-      if (!found.length) return;
-      // The first of the list is the newest, so it is the first of the history
-      const now = Date.now();
-      items = found.map((set, i) => ({ ...sanitizeWordSet({ ...set, lastUsed: now - i }) }));
-      activate(items[0].id, true);
+      if (!Array.isArray(files)) return false;
+      indexFiles = files.map(String);
+      const before = seen.length;
+      const fresh = files.map(String).filter((file, i, all) => all.indexOf(file) === i && !seen.includes(file) && !items.some((x) => x.id === `b:${file}`));
+      // Files that are in the history already are only noted
+      seen = [...new Set([...seen, ...files.map(String).filter((file) => items.some((x) => x.id === `b:${file}`))])];
+      const loaded = await Promise.all(
+        fresh.map(async (file) => {
+          try {
+            const path = BUILTIN_SETS_DIR + encodeURIComponent(file);
+            const set = await fetchBuiltin(path);
+            return { file, entry: sanitizeWordSet({ ...set, id: `b:${file}`, source: "builtin", path, name: nameFromFile(file), lastUsed: 0 }) };
+          } catch (e) {
+            console.warn("A built-in word set was skipped:", file, e);
+            return null; // not noted: the next start tries again
+          }
+        }),
+      );
+      const added = loaded.filter((x) => x && x.entry);
+      added.forEach(({ file, entry }) => {
+        seen.push(file);
+        items.push(entry);
+      });
+      return added.length > 0 || seen.length !== before;
     } catch (e) {
-      // No index (offline): the page stays empty until the user loads a file
+      // No index (offline): the sets of the history are used
+      return false;
     }
   }
 
   // The saved history is restored when the app starts
   function init() {
     const saved = read();
-    if (saved.fresh) {
-      seed();
-      return;
-    }
     items = saved.items;
+    seen = saved.seen;
     if (saved.current && items.some((x) => x.id === saved.current)) activate(saved.current, true);
     else reportList();
+    // The folder is read at every start: the new sets appear in the list; when nothing is open, the first one is opened
+    syncBuiltin().then((changed) => {
+      if (changed) write();
+      if (changed && !current() && items.length) activate(items[0].id, true);
+      else reportList();
+    });
   }
 
   return { init };

@@ -1,6 +1,6 @@
 // The screens of the main page: empty, ready, playing, paused, finished (one is shown, the others are hidden),
 // the word set block, the timer and the record in the settings window.
-import { activeIndices, formatTime } from "../core/wordset.js";
+import { activeIndices, fitCardsCount, formatTime } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 
@@ -24,7 +24,9 @@ export function createUiScreens(ctx, { board, row, preview, flip }) {
   // The number of pairs of the next game: the setting, but not more than the file has
   function pairsInGame() {
     const wanted = Math.min(MAX_PAIRS, Math.max(MIN_PAIRS, Number(store.getSettings().pairsCount) || MIN_PAIRS));
-    return view.set ? Math.min(wanted, activeIndices(view.set).length) : wanted;
+    const n = view.set ? Math.min(wanted, activeIndices(view.set).length) : wanted;
+    // Match Cards fills a rectangle (see fitCardsCount)
+    return store.getSettings().game === "cards" ? fitCardsCount(n) : n;
   }
 
   const recordText = (count) => {

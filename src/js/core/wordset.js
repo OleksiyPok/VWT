@@ -6,7 +6,7 @@
 //   line 2..: a pair of words,          huis;дом
 // Empty lines are skipped. The content of the file is not checked any further.
 
-import { GAME_IDS } from "./config.js";
+import { GAME_IDS, PAIR_OPTIONS } from "./config.js";
 
 const BOM = /^\uFEFF/;
 
@@ -156,6 +156,13 @@ export function pickRound(set, { count, order }, random = Math.random) {
   }
   const indices = shuffle(active, random).slice(0, n);
   return { pairs: indices.map((i) => set.pairs[i]), indices, nextPosition: set.position };
+}
+
+// The number of pairs of Match Cards: the largest allowed number that is not more than wanted
+// (a set with 7 words gives 6 pairs, not a board with a corner)
+export function fitCardsCount(n) {
+  const fit = PAIR_OPTIONS.filter((x) => x <= n);
+  return fit.length ? fit[fit.length - 1] : n;
 }
 
 // The tiles of a game: both words of every pair, mixed.

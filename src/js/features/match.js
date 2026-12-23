@@ -1,6 +1,6 @@
 // The game Match Cards: the tiles with both languages mixed, two taps choose a pair.
 // The states, the timer and the records are in game-base.js.
-import { isPair, makeTiles } from "../core/wordset.js";
+import { fitCardsCount, isPair, makeTiles } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { createGameBase } from "./game-base.js";
 
@@ -14,6 +14,7 @@ export function createMatch({ bus, store }) {
     store,
     id: "cards",
     hooks: {
+      fit: fitCardsCount,
       begin(round, set) {
         tiles = makeTiles(round.pairs, set);
         left = tiles.length;

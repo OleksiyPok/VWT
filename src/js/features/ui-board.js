@@ -2,8 +2,9 @@
 import { MATCH_FLASH_MS, MISMATCH_MS } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
 
-// Columns by the number of tiles: 8 -> 2x4, 12 -> 3x4, 20 -> 4x5
-export const columnsFor = (n) => (n <= 8 ? 2 : n <= 12 ? 3 : 4);
+// Columns by the number of tiles: never fewer than 3, and the rectangle is full:
+// 8 -> 4x2, 12 -> 3x4, 16 -> 4x4, 18 -> 3x6, 20 -> 4x5 (see PAIR_OPTIONS)
+export const columnsFor = (n) => (n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : n % 5 === 0 ? 5 : 4);
 
 // One size of the text for all tiles: the biggest one at which the longest word still fits
 const FONT_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];

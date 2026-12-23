@@ -84,7 +84,6 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.orderSelect, s.order, "random");
     setSelect(elements.rowPoolSelect, s.rowPool, "gaps");
     setSelect(elements.maxPairsSelect, s.maxPairs, "50");
-    setSelect(elements.historySizeSelect, s.historySize, "15");
     if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
     if (elements.soundOkCheck) elements.soundOkCheck.checked = s.soundOk === true;
     if (elements.soundFailCheck) elements.soundFailCheck.checked = s.soundFail === true;
@@ -109,7 +108,6 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       rowPool: pick(elements.rowPoolSelect, "rowPool"),
       game: current.game || defaults.game,
       maxPairs: parseInt(pick(elements.maxPairsSelect, "maxPairs"), 10),
-      historySize: parseInt(pick(elements.historySizeSelect, "historySize"), 10),
       speech: elements.speechCheck ? elements.speechCheck.checked : current.speech === true,
       soundOk: elements.soundOkCheck ? elements.soundOkCheck.checked : current.soundOk === true,
       soundFail: elements.soundFailCheck ? elements.soundFailCheck.checked : current.soundFail === true,
@@ -212,7 +210,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.maxPairsSelect, E.historySizeSelect, E.orderSelect, E.rowPoolSelect, E.colorByLangCheck, E.flipBothCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.maxPairsSelect, E.orderSelect, E.rowPoolSelect, E.colorByLangCheck, E.flipBothCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {

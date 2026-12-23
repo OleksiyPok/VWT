@@ -76,8 +76,9 @@ export function createUiLabels(ctx) {
   }
 
   // A question with the buttons OK / Cancel: true if the answer is yes
-  function confirmAction(key) {
-    return window.confirm(view.texts[key] || key);
+  function confirmAction(key, values = {}) {
+    const text = view.texts[key] || key;
+    return window.confirm(text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m)));
   }
 
   return { updateUILabels, showAlert, confirmAction };
