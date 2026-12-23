@@ -79,7 +79,8 @@
     "setBuiltinBadge": "du dossier",
     "setsSaveFailed": "Les séries n’ont pas pu être enregistrées : le stockage du navigateur est plein. Supprimez les séries inutiles.",
     "setsManageBtn": "Gérer",
-    "setsBackBtn": "Retour"
+    "setsBackBtn": "Retour",
+    "storageUsage": "VWT occupe {own}. Mémoire du navigateur pour ce site : {all} sur environ {limit} ({percent} %)."
   },
   "languages": {
     "en": "Anglais",

@@ -4,6 +4,27 @@
 // Without sets only managing is possible (there is nothing to choose).
 import { EventTypes } from "../core/event-types.js";
 
+// The memory of the browser (localStorage) is common for all pages of one address and is about 5 million characters.
+// The browser does not tell the real limit, so it is an estimate; the size is counted in characters (about 1 byte each for Latin text).
+const STORAGE_LIMIT = 5 * 1024 * 1024;
+const sizeText = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(2)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+
+function storageUsage() {
+  try {
+    let all = 0;
+    let own = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      const size = key.length + (localStorage.getItem(key) || "").length;
+      all += size;
+      if (key.startsWith("VWT-")) own += size;
+    }
+    return { all, own };
+  } catch (e) {
+    return null;
+  }
+}
+
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
 export function createUiSets(ctx, { languageName }) {
@@ -51,6 +72,12 @@ export function createUiSets(ctx, { languageName }) {
     E.setsBackBtn?.classList.toggle("is-hidden", !items.length);
     E.setsRestoreBtn?.classList.toggle("is-hidden", !restorable);
     E.setsBar?.classList.toggle("is-hidden", !manage || !items.length);
+    const usage = manage ? storageUsage() : null;
+    E.setsStorage?.classList.toggle("is-hidden", !usage);
+    if (usage && E.setsStorage) {
+      const percent = ((usage.all / STORAGE_LIMIT) * 100).toFixed(1);
+      E.setsStorage.textContent = fill(t.storageUsage, { own: sizeText(usage.own), all: sizeText(usage.all), limit: sizeText(STORAGE_LIMIT), percent });
+    }
     if (E.setsRestoreBtn) E.setsRestoreBtn.textContent = fill(t.setsRestoreBtn, { n: restorable });
     if (E.setsDeleteBtn) {
       E.setsDeleteBtn.textContent = fill(t.setsDeleteSelected, { n: selected.size });
@@ -105,6 +132,14 @@ export function createUiSets(ctx, { languageName }) {
     );
   }
 
+  // Esc: from "Manage" back to the choice of a set. false - there is nowhere to go back (the window is closed instead)
+  function back() {
+    if (!managing || !list.items.length) return false;
+    managing = false;
+    render();
+    return true;
+  }
+
   function bind() {
     bus.on(EventTypes.SETS_CHANGED, (next) => {
       list = { restorable: 0, ...next };
@@ -133,5 +168,5 @@ export function createUiSets(ctx, { languageName }) {
     E.setsRestoreBtn?.addEventListener("click", () => bus.emit(EventTypes.SETS_RESTORE));
   }
 
-  return { isOpen, open, close, render, bind };
+  return { isOpen, open, close, back, render, bind };
 }

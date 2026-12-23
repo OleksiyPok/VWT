@@ -79,7 +79,8 @@
     "setBuiltinBadge": "de la carpeta",
     "setsSaveFailed": "No se pudieron guardar los conjuntos: el almacenamiento del navegador está lleno. Elimine los conjuntos que no necesite.",
     "setsManageBtn": "Gestionar",
-    "setsBackBtn": "Volver"
+    "setsBackBtn": "Volver",
+    "storageUsage": "VWT ocupa {own}. Memoria del navegador para este sitio: {all} de unos {limit} ({percent} %)."
   },
   "languages": {
     "en": "Inglés",

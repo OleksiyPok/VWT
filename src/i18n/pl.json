@@ -79,7 +79,8 @@
     "setBuiltinBadge": "z folderu",
     "setsSaveFailed": "Nie udało się zapisać zestawów: pamięć przeglądarki jest pełna. Usuń zbędne zestawy.",
     "setsManageBtn": "Zarządzaj",
-    "setsBackBtn": "Wstecz"
+    "setsBackBtn": "Wstecz",
+    "storageUsage": "VWT zajmuje {own}. Pamięć przeglądarki dla tej witryny: {all} z około {limit} ({percent}%)."
   },
   "languages": {
     "en": "Angielski",

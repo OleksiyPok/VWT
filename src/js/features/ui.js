@@ -232,6 +232,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
     isWordsModalOpen: words.isOpen,
     isSetsModalOpen: sets.isOpen,
+    setsBack: sets.back,
     isAboutModalOpen: appMenu.isAboutOpen,
     isMenuOpen: appMenu.isMenuOpen,
     closeMenu: appMenu.closeMenu,

@@ -79,7 +79,8 @@
     "setBuiltinBadge": "dalla cartella",
     "setsSaveFailed": "Impossibile salvare i set: la memoria del browser è piena. Elimina i set che non ti servono.",
     "setsManageBtn": "Gestisci",
-    "setsBackBtn": "Indietro"
+    "setsBackBtn": "Indietro",
+    "storageUsage": "VWT occupa {own}. Memoria del browser per questo sito: {all} su circa {limit} ({percent}%)."
   },
   "languages": {
     "en": "Inglese",

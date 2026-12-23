@@ -79,7 +79,8 @@
     "setBuiltinBadge": "aus dem Ordner",
     "setsSaveFailed": "Die Sets konnten nicht gespeichert werden: Der Browser-Speicher ist voll. Lösche nicht benötigte Sets.",
     "setsManageBtn": "Verwalten",
-    "setsBackBtn": "Zurück"
+    "setsBackBtn": "Zurück",
+    "storageUsage": "VWT belegt {own}. Browser-Speicher dieser Seite: {all} von etwa {limit} ({percent} %)."
   },
   "languages": {
     "en": "Englisch",

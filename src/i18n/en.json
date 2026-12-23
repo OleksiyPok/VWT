@@ -79,7 +79,8 @@
     "setBuiltinBadge": "from the folder",
     "setsSaveFailed": "The sets could not be saved: the storage of the browser is full. Delete sets that you do not need.",
     "setsManageBtn": "Manage",
-    "setsBackBtn": "Back"
+    "setsBackBtn": "Back",
+    "storageUsage": "VWT uses {own}. Browser memory for this site: {all} of about {limit} ({percent}%)."
   },
   "languages": {
     "en": "English",

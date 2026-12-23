@@ -24,7 +24,8 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
     if (event.key === "Escape") {
       if (ui.isMenuOpen()) ui.closeMenu();
       else if (ui.isAboutModalOpen()) bus.emit(EventTypes.UI_ABOUT_MODAL_CLOSE);
-      else if (ui.isSetsModalOpen()) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
+      // in "Manage" Esc goes back to the choice of a set, from the choice it closes the window
+      else if (ui.isSetsModalOpen()) ui.setsBack() || bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
       else if (ui.isWordsModalOpen()) bus.emit(EventTypes.UI_WORDS_MODAL_CLOSE);
       else if (ui.isAppHelpModalOpen()) bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
       else if (ui.isSettingsModalOpen()) bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);

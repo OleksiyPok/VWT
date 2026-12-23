@@ -79,7 +79,8 @@
     "setBuiltinBadge": "з папки",
     "setsSaveFailed": "Набори не вдалося зберегти: сховище браузера заповнене. Видаліть непотрібні набори.",
     "setsManageBtn": "Керувати",
-    "setsBackBtn": "Назад"
+    "setsBackBtn": "Назад",
+    "storageUsage": "VWT займає {own}. Пам’ять браузера для цього сайту: {all} із приблизно {limit} ({percent}%)."
   },
   "languages": {
     "en": "Англійська",

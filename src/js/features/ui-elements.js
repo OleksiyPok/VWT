@@ -52,6 +52,7 @@ export const SELECTORS = {
   setsManageTools: "#setsManageTools",
   setsBackBtn: "#setsBackBtn",
   setsBar: "#setsBar",
+  setsStorage: "#setsStorage",
   setsSelectAllCheck: "#setsSelectAllCheck",
   setsDeleteBtn: "#setsDeleteBtn",
   maxPairsSelect: "#maxPairsSelect",

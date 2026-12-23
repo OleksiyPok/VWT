@@ -79,7 +79,8 @@
     "setBuiltinBadge": "من المجلد",
     "setsSaveFailed": "تعذّر حفظ المجموعات: مساحة تخزين المتصفح ممتلئة. احذف المجموعات غير الضرورية.",
     "setsManageBtn": "إدارة",
-    "setsBackBtn": "رجوع"
+    "setsBackBtn": "رجوع",
+    "storageUsage": "يشغل VWT ‏{own}. ذاكرة المتصفح لهذا الموقع: {all} من نحو {limit} ({percent}%)."
   },
   "languages": {
     "en": "الإنجليزية",

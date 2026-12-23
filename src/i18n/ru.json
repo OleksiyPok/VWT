@@ -79,7 +79,8 @@
     "setBuiltinBadge": "из папки",
     "setsSaveFailed": "Наборы не удалось сохранить: хранилище браузера заполнено. Удалите ненужные наборы.",
     "setsManageBtn": "Управлять",
-    "setsBackBtn": "Назад"
+    "setsBackBtn": "Назад",
+    "storageUsage": "VWT занимает {own}. Память браузера для этого сайта: {all} из примерно {limit} ({percent}%)."
   },
   "languages": {
     "en": "Английский",
