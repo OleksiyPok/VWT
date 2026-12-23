@@ -787,26 +787,29 @@ input[type="checkbox"].switch:disabled {
 .flip-game {
   --h: 150px;
 }
-.flip-card {
+/* One block: the words in the middle, on both sides a narrow strip with a vertical line and a triangle (the buttons) */
+.flip-stage {
   --line: 2px;
   --inner: calc(var(--h) - 4px);
-  display: block;
-  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   width: 100%;
-  max-width: none;
-  min-width: 0;
   height: var(--h);
-  min-height: 0;
-  padding: 0;
-  margin: 0;
   overflow: hidden;
-  cursor: pointer;
-  /* The words of the card can be selected and copied */
-  user-select: text;
   background: var(--surface-color);
   border: 2px solid var(--border-color);
   border-radius: 15px;
   box-shadow: 0 4px 12px var(--shadow-light);
+}
+.flip-card {
+  display: block;
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  /* The words of the card can be selected and copied */
+  user-select: text;
   -webkit-tap-highlight-color: transparent;
 }
 /* Both words: there is nothing to turn */
@@ -817,32 +820,66 @@ input[type="checkbox"].switch:disabled {
 .flip-card.is-excluded .flip-face {
   opacity: 0.45;
 }
-/* The card and the two zones beside it: "Previous" on one side, "Next" on the other */
-.flip-stage {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  gap: var(--inner-gap);
-}
 .flip-zone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: auto;
   max-width: none;
   min-width: 0;
-  height: var(--h, 150px);
+  height: 100%;
   min-height: 0;
-  padding: 0 0 4px;
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1;
-  border-radius: 15px;
+  padding: 0;
+  margin: 0;
+  color: var(--border-color);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The vertical line on the side of the words, with a space above and below */
+.flip-zone::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  inset-inline-end: 0;
+  width: var(--line);
+  border-radius: 1px;
+  background: var(--border-color);
+}
+.flip-zone.is-next::after {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+/* The triangle: "Previous" points to the left, "Next" to the right (the other way in right-to-left languages) */
+.flip-tri {
+  width: 14px;
+  height: 20px;
+  background: currentColor;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.flip-zone.is-next .flip-tri {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+[dir="rtl"] .flip-tri {
+  transform: scaleX(-1);
+}
+.flip-zone:hover:not(:disabled),
+.flip-zone:active:not(:disabled) {
+  color: var(--primary);
+  background: transparent;
 }
 .flip-zone:disabled {
-  opacity: 0.45;
+  opacity: 0.35;
   cursor: not-allowed;
 }
-/* The arrows turn over in the languages written from right to left */
-[dir="rtl"] .flip-zone span {
-  display: inline-block;
-  transform: scaleX(-1);
+.flip-zone:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
 }
 .flip-strip {
   transition: none;
@@ -895,20 +932,14 @@ input[type="checkbox"].switch:disabled {
   height: calc((var(--inner) - var(--line)) / 2);
   padding: 2px 16px;
 }
-/* The card does not change its colour under the mouse, only the frame (the colour of the background tires the eyes) */
-.flip-card:not(.is-both):hover,
-.flip-card:not(.is-both):active {
-  background: var(--surface-color);
+/* The block does not change its colour under the mouse, only the frame (the colour of the background tires the eyes) */
+.flip-stage:has(.flip-card:not(.is-both):hover),
+.flip-stage:has(.flip-card:not(.is-both):active) {
   border-color: var(--primary);
-}
-.flip-card.is-both:hover,
-.flip-card.is-both:active {
-  background: var(--surface-color);
-  border-color: var(--border-color);
 }
 .flip-card:focus-visible {
   outline: 3px solid var(--primary);
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 @media (prefers-reduced-motion: reduce) {
   .flip-strip {

@@ -81,7 +81,7 @@
     "setsManageBtn": "Beheren",
     "setsBackBtn": "Terug",
     "storageUsage": "VWT gebruikt {own}. Browsergeheugen van deze site: {all} van ongeveer {limit} ({percent}%).",
-    "flipExcludeLabel": "Woord uitsluiten (geleerd)"
+    "flipIncludeLabel": "Woord gebruiken"
   },
   "languages": {
     "en": "Engels",

@@ -81,7 +81,7 @@
     "setsManageBtn": "Керувати",
     "setsBackBtn": "Назад",
     "storageUsage": "VWT займає {own}. Пам’ять браузера для цього сайту: {all} із приблизно {limit} ({percent}%).",
-    "flipExcludeLabel": "Виключити слово (вивчено)"
+    "flipIncludeLabel": "Використовувати слово"
   },
   "languages": {
     "en": "Англійська",

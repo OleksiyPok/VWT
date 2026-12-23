@@ -149,7 +149,7 @@ water;вода</pre>
               <button type="button" class="small-btn flip-restart" id="flipRestartBtn" data-i18n="flipRestartBtn">Restart</button>
             </div>
             <div class="flip-stage">
-              <button type="button" class="flip-zone" id="flipPrevBtn" aria-label="Previous"><span aria-hidden="true">&lsaquo;</span></button>
+              <button type="button" class="flip-zone" id="flipPrevBtn" aria-label="Previous"><span class="flip-tri" aria-hidden="true"></span></button>
               <div class="flip-card" id="flipCard" role="button" tabindex="0">
                 <span class="flip-strip">
                   <span class="flip-face flip-front" id="flipFront" data-side="A"></span>
@@ -157,11 +157,9 @@ water;вода</pre>
                   <span class="flip-face flip-back" id="flipBack" data-side="B"></span>
                 </span>
               </div>
-              <button type="button" class="flip-zone primary-btn" id="flipNextBtn" aria-label="Next"><span aria-hidden="true">&rsaquo;</span></button>
+              <button type="button" class="flip-zone is-next" id="flipNextBtn" aria-label="Next"><span class="flip-tri" aria-hidden="true"></span></button>
             </div>
-            <div class="section-block" id="flipExclude">
-              <label class="switch-row"><input type="checkbox" class="switch" id="flipExcludeCheck" /><span data-i18n="flipExcludeLabel">Exclude the word (learned)</span></label>
-            </div>
+            <label class="switch-row flip-include"><input type="checkbox" class="switch" id="flipIncludeCheck" /><span data-i18n="flipIncludeLabel">Use the word</span></label>
           </div>
 
           <!-- The look of the field before the game: grey stripes instead of words, not a game -->

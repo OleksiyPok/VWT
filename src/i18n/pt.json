@@ -81,7 +81,7 @@
     "setsManageBtn": "Gerir",
     "setsBackBtn": "Voltar",
     "storageUsage": "O VWT ocupa {own}. Memória do navegador para este site: {all} de cerca de {limit} ({percent}%).",
-    "flipExcludeLabel": "Excluir a palavra (aprendida)"
+    "flipIncludeLabel": "Usar a palavra"
   },
   "languages": {
     "en": "Inglês",

@@ -39,12 +39,12 @@ export function createUiFlip(ctx) {
     E.flipCard.setAttribute("aria-pressed", String(turned));
     E.flipCard.setAttribute("aria-disabled", String(flip.both));
     if (E.flipPrevBtn) E.flipPrevBtn.disabled = !flip.canPrev;
-    // "Exclude the word": the same switch as in the list of words (the last word that is on cannot be switched off)
+    // "Use the word": the same switch as in the list of words (on = the word is in the game; the last one that is on stays on)
     E.flipCard.classList.toggle("is-excluded", flip.excluded);
-    if (E.flipExcludeCheck) {
-      E.flipExcludeCheck.dataset.index = String(flip.index);
-      E.flipExcludeCheck.checked = flip.excluded;
-      E.flipExcludeCheck.disabled = !flip.excluded && !flip.canExclude;
+    if (E.flipIncludeCheck) {
+      E.flipIncludeCheck.dataset.index = String(flip.index);
+      E.flipIncludeCheck.checked = !flip.excluded;
+      E.flipIncludeCheck.disabled = !flip.excluded && !flip.canExclude;
     }
   }
 
@@ -83,9 +83,9 @@ export function createUiFlip(ctx) {
 
   function bind() {
     bindCard();
-    E.flipExcludeCheck?.addEventListener("change", () => {
-      const index = Number(E.flipExcludeCheck.dataset.index);
-      if (Number.isInteger(index)) bus.emit(EventTypes.WORD_TOGGLE, { index, included: !E.flipExcludeCheck.checked });
+    E.flipIncludeCheck?.addEventListener("change", () => {
+      const index = Number(E.flipIncludeCheck.dataset.index);
+      if (Number.isInteger(index)) bus.emit(EventTypes.WORD_TOGGLE, { index, included: E.flipIncludeCheck.checked });
     });
     E.flipNextBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_NEXT));
     E.flipPrevBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_PREV));

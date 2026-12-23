@@ -81,7 +81,7 @@
     "setsManageBtn": "Spravovat",
     "setsBackBtn": "Zpět",
     "storageUsage": "VWT zabírá {own}. Paměť prohlížeče pro tento web: {all} z asi {limit} ({percent} %).",
-    "flipExcludeLabel": "Vyloučit slovo (naučené)"
+    "flipIncludeLabel": "Použít slovo"
   },
   "languages": {
     "en": "Angličtina",

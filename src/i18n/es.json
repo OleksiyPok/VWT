@@ -81,7 +81,7 @@
     "setsManageBtn": "Gestionar",
     "setsBackBtn": "Volver",
     "storageUsage": "VWT ocupa {own}. Memoria del navegador para este sitio: {all} de unos {limit} ({percent} %).",
-    "flipExcludeLabel": "Excluir la palabra (aprendida)"
+    "flipIncludeLabel": "Usar la palabra"
   },
   "languages": {
     "en": "Inglés",
