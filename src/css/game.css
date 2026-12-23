@@ -980,6 +980,24 @@ input[type="checkbox"].switch:disabled {
     padding: 0 8px;
   }
 }
+/* "Restart" stands in the place of "Start", beside the row "Random", as high as that row */
+#flipOptions > .flip-restart {
+  grid-column: 2;
+  grid-row: 2;
+  width: auto;
+  min-width: 100px;
+  height: 100%;
+  padding: 0 12px;
+}
+#flipOptions > .flip-restart.is-hidden {
+  display: none;
+}
+@media (max-width: 359px) {
+  #flipOptions > .flip-restart {
+    min-width: 72px;
+    padding: 0 8px;
+  }
+}
 #flipOptions .flip-row1 {
   display: flex;
   align-items: center;

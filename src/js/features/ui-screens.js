@@ -77,13 +77,13 @@ export function createUiScreens(ctx, { board, row, preview, flip }) {
   }
 
   // The switches "Random" (the ready screen of the games, Flip Card) show the order of the settings:
-  // on = random, off = as in the file. "Start from the beginning" has a sense only in the order of the file.
+  // on = random, off = as in the file. "Restart" has a sense only in the order of the file: it is hidden when "Random" is on.
   function renderOrder() {
     const random = store.getSettings().order !== "sequential";
     document.querySelectorAll("[data-order-switch]").forEach((el) => {
       el.checked = random;
     });
-    if (E.flipRestartBtn) E.flipRestartBtn.disabled = random;
+    E.flipRestartBtn?.classList.toggle("is-hidden", random);
   }
 
   // Which screen is on: everything is drawn from view.game and view.set
