@@ -1,6 +1,7 @@
-// The window "Sets": one list of the word sets (the last used one first).
-// A click on the name opens the set; the checkboxes select sets, "Delete selected" deletes them (the only way to delete).
-// "Restore" brings back the deleted sets of the folder. Here is also the button that loads a file.
+// The window "Sets" has two views of one list of the word sets (the last used one first).
+// Choosing: a click on a set opens it. The button "Manage" switches to managing.
+// Managing: checkboxes, "Delete selected", "Load file", "Restore" (the deleted sets of the folder), "Back".
+// Without sets only managing is possible (there is nothing to choose).
 import { EventTypes } from "../core/event-types.js";
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
@@ -9,11 +10,13 @@ export function createUiSets(ctx, { languageName }) {
   const { bus, elements: E, view } = ctx;
   let list = { items: [], currentId: null, restorable: 0 };
   let selected = new Set();
+  let managing = false;
 
   const isOpen = () => !E.setsAppModal?.classList.contains("hidden");
   const open = () => E.setsAppModal?.classList.remove("hidden");
   const close = () => {
     E.setsAppModal?.classList.add("hidden");
+    managing = false;
     selected = new Set();
     render();
   };
@@ -39,9 +42,15 @@ export function createUiSets(ctx, { languageName }) {
     const t = view.texts;
     const { items, currentId, restorable } = list;
     selected = new Set([...selected].filter((id) => items.some((x) => x.id === id)));
+    // Without sets there is nothing to choose: only managing (load a file, restore) makes sense
+    const manage = managing || !items.length;
+    if (!manage) selected = new Set();
     E.setsEmpty?.classList.toggle("is-hidden", items.length > 0);
-    E.setsBar?.classList.toggle("is-hidden", items.length === 0);
-    E.setsTools?.classList.toggle("is-hidden", !restorable);
+    E.setsViewTools?.classList.toggle("is-hidden", manage);
+    E.setsManageTools?.classList.toggle("is-hidden", !manage);
+    E.setsBackBtn?.classList.toggle("is-hidden", !items.length);
+    E.setsRestoreBtn?.classList.toggle("is-hidden", !restorable);
+    E.setsBar?.classList.toggle("is-hidden", !manage || !items.length);
     if (E.setsRestoreBtn) E.setsRestoreBtn.textContent = fill(t.setsRestoreBtn, { n: restorable });
     if (E.setsDeleteBtn) {
       E.setsDeleteBtn.textContent = fill(t.setsDeleteSelected, { n: selected.size });
@@ -69,21 +78,28 @@ export function createUiSets(ctx, { languageName }) {
         if (item.lastUsed) parts.push(dateText(item.lastUsed));
         meta.textContent = parts.filter(Boolean).join(" \u00B7 ");
         openBtn.append(name, meta);
-        const pick = document.createElement("label");
-        pick.className = "set-pick";
-        const check = document.createElement("input");
-        check.type = "checkbox";
-        check.className = "set-check";
-        check.checked = selected.has(item.id);
-        check.setAttribute("aria-label", item.name);
-        check.addEventListener("change", () => {
-          if (check.checked) selected.add(item.id);
-          else selected.delete(item.id);
-          render();
-        });
-        pick.append(check);
-        openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
-        row.append(pick, openBtn);
+        if (manage) {
+          const pick = document.createElement("label");
+          pick.className = "set-pick";
+          const check = document.createElement("input");
+          check.type = "checkbox";
+          check.className = "set-check";
+          check.checked = selected.has(item.id);
+          check.setAttribute("aria-label", item.name);
+          const toggle = (on) => {
+            if (on) selected.add(item.id);
+            else selected.delete(item.id);
+            render();
+          };
+          check.addEventListener("change", () => toggle(check.checked));
+          // while managing, a click on the name also only marks the set (nothing opens)
+          openBtn.addEventListener("click", () => toggle(!selected.has(item.id)));
+          pick.append(check);
+          row.append(pick, openBtn);
+        } else {
+          openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
+          row.append(openBtn);
+        }
         return row;
       }),
     );
@@ -97,6 +113,14 @@ export function createUiSets(ctx, { languageName }) {
     // A set was opened (or a file loaded): the window is not needed any more
     bus.on(EventTypes.SET_LOADED, ({ restored }) => {
       if (!restored && isOpen()) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
+    });
+    E.setsManageBtn?.addEventListener("click", () => {
+      managing = true;
+      render();
+    });
+    E.setsBackBtn?.addEventListener("click", () => {
+      managing = false;
+      render();
     });
     E.setsSelectAllCheck?.addEventListener("change", () => {
       selected = E.setsSelectAllCheck.checked ? new Set(list.items.map((x) => x.id)) : new Set();

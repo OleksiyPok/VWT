@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Restaurer les séries du dossier ({n})",
     "setsDeleteConfirm": "Supprimer {n} série(s) ? Leurs records et les mots désactivés seront perdus.",
     "setBuiltinBadge": "du dossier",
-    "setsSaveFailed": "Les séries n’ont pas pu être enregistrées : le stockage du navigateur est plein. Supprimez les séries inutiles."
+    "setsSaveFailed": "Les séries n’ont pas pu être enregistrées : le stockage du navigateur est plein. Supprimez les séries inutiles.",
+    "setsManageBtn": "Gérer",
+    "setsBackBtn": "Retour"
   },
   "languages": {
     "en": "Anglais",

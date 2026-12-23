@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Sets uit de map terugzetten ({n})",
     "setsDeleteConfirm": "{n} set(s) verwijderen? Hun records en uitgeschakelde woorden gaan verloren.",
     "setBuiltinBadge": "uit de map",
-    "setsSaveFailed": "De sets konden niet worden opgeslagen: de opslag van de browser is vol. Verwijder sets die je niet nodig hebt."
+    "setsSaveFailed": "De sets konden niet worden opgeslagen: de opslag van de browser is vol. Verwijder sets die je niet nodig hebt.",
+    "setsManageBtn": "Beheren",
+    "setsBackBtn": "Terug"
   },
   "languages": {
     "en": "Engels",

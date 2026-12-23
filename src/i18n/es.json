@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Restaurar conjuntos de la carpeta ({n})",
     "setsDeleteConfirm": "¿Eliminar {n} conjunto(s)? Se perderán sus récords y las palabras desactivadas.",
     "setBuiltinBadge": "de la carpeta",
-    "setsSaveFailed": "No se pudieron guardar los conjuntos: el almacenamiento del navegador está lleno. Elimine los conjuntos que no necesite."
+    "setsSaveFailed": "No se pudieron guardar los conjuntos: el almacenamiento del navegador está lleno. Elimine los conjuntos que no necesite.",
+    "setsManageBtn": "Gestionar",
+    "setsBackBtn": "Volver"
   },
   "languages": {
     "en": "Inglés",

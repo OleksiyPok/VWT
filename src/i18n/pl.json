@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Przywróć zestawy z folderu ({n})",
     "setsDeleteConfirm": "Usunąć zestawy ({n})? Ich rekordy i wyłączone słowa zostaną utracone.",
     "setBuiltinBadge": "z folderu",
-    "setsSaveFailed": "Nie udało się zapisać zestawów: pamięć przeglądarki jest pełna. Usuń zbędne zestawy."
+    "setsSaveFailed": "Nie udało się zapisać zestawów: pamięć przeglądarki jest pełna. Usuń zbędne zestawy.",
+    "setsManageBtn": "Zarządzaj",
+    "setsBackBtn": "Wstecz"
   },
   "languages": {
     "en": "Angielski",

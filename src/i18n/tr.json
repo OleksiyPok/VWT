@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Klasördeki setleri geri yükle ({n})",
     "setsDeleteConfirm": "{n} set silinsin mi? Rekorları ve kapatılan kelimeler kaybolacak.",
     "setBuiltinBadge": "klasörden",
-    "setsSaveFailed": "Setler kaydedilemedi: tarayıcı depolama alanı dolu. İhtiyacınız olmayan setleri silin."
+    "setsSaveFailed": "Setler kaydedilemedi: tarayıcı depolama alanı dolu. İhtiyacınız olmayan setleri silin.",
+    "setsManageBtn": "Yönet",
+    "setsBackBtn": "Geri"
   },
   "languages": {
     "en": "İngilizce",

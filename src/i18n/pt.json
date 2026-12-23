@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Restaurar conjuntos da pasta ({n})",
     "setsDeleteConfirm": "Eliminar {n} conjunto(s)? Os seus recordes e as palavras desativadas serão perdidos.",
     "setBuiltinBadge": "da pasta",
-    "setsSaveFailed": "Não foi possível guardar os conjuntos: o armazenamento do navegador está cheio. Elimine os conjuntos de que não precisa."
+    "setsSaveFailed": "Não foi possível guardar os conjuntos: o armazenamento do navegador está cheio. Elimine os conjuntos de que não precisa.",
+    "setsManageBtn": "Gerir",
+    "setsBackBtn": "Voltar"
   },
   "languages": {
     "en": "Inglês",

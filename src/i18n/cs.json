@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Obnovit sady ze složky ({n})",
     "setsDeleteConfirm": "Smazat sady ({n})? Jejich rekordy a vypnutá slova budou ztraceny.",
     "setBuiltinBadge": "ze složky",
-    "setsSaveFailed": "Sady se nepodařilo uložit: úložiště prohlížeče je plné. Smažte sady, které nepotřebujete."
+    "setsSaveFailed": "Sady se nepodařilo uložit: úložiště prohlížeče je plné. Smažte sady, které nepotřebujete.",
+    "setsManageBtn": "Spravovat",
+    "setsBackBtn": "Zpět"
   },
   "languages": {
     "en": "Angličtina",

@@ -77,7 +77,9 @@
     "setsRestoreBtn": "Ripristina i set della cartella ({n})",
     "setsDeleteConfirm": "Eliminare {n} set? I loro record e le parole disattivate andranno persi.",
     "setBuiltinBadge": "dalla cartella",
-    "setsSaveFailed": "Impossibile salvare i set: la memoria del browser è piena. Elimina i set che non ti servono."
+    "setsSaveFailed": "Impossibile salvare i set: la memoria del browser è piena. Elimina i set che non ti servono.",
+    "setsManageBtn": "Gestisci",
+    "setsBackBtn": "Indietro"
   },
   "languages": {
     "en": "Inglese",
