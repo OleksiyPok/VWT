@@ -80,7 +80,8 @@
     "setsSaveFailed": "Набори не вдалося зберегти: сховище браузера заповнене. Видаліть непотрібні набори.",
     "setsManageBtn": "Керувати",
     "setsBackBtn": "Назад",
-    "storageUsage": "VWT займає {own}. Пам’ять браузера для цього сайту: {all} із приблизно {limit} ({percent}%)."
+    "storageUsage": "VWT займає {own}. Пам’ять браузера для цього сайту: {all} із приблизно {limit} ({percent}%).",
+    "flipExcludeLabel": "Виключити слово (вивчено)"
   },
   "languages": {
     "en": "Англійська",

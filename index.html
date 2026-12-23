@@ -148,18 +148,19 @@ water;вода</pre>
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
               <button type="button" class="small-btn flip-restart" id="flipRestartBtn" data-i18n="flipRestartBtn">Restart</button>
             </div>
-            <button type="button" class="flip-card" id="flipCard">
-              <span class="flip-strip">
-                <span class="flip-face flip-front" id="flipFront" data-side="A"></span>
-                <span class="flip-line"></span>
-                <span class="flip-face flip-back" id="flipBack" data-side="B"></span>
-              </span>
-            </button>
-            <div class="flip-actions">
-              <span class="flip-nav">
-                <button type="button" class="small-btn" id="flipPrevBtn" aria-label="Previous">&larr;</button>
-                <button type="button" class="small-btn primary-btn" id="flipNextBtn" aria-label="Next">&rarr;</button>
-              </span>
+            <div class="flip-stage">
+              <button type="button" class="flip-zone" id="flipPrevBtn" aria-label="Previous"><span aria-hidden="true">&lsaquo;</span></button>
+              <div class="flip-card" id="flipCard" role="button" tabindex="0">
+                <span class="flip-strip">
+                  <span class="flip-face flip-front" id="flipFront" data-side="A"></span>
+                  <span class="flip-line"></span>
+                  <span class="flip-face flip-back" id="flipBack" data-side="B"></span>
+                </span>
+              </div>
+              <button type="button" class="flip-zone primary-btn" id="flipNextBtn" aria-label="Next"><span aria-hidden="true">&rsaquo;</span></button>
+            </div>
+            <div class="section-block" id="flipExclude">
+              <label class="switch-row"><input type="checkbox" class="switch" id="flipExcludeCheck" /><span data-i18n="flipExcludeLabel">Exclude the word (learned)</span></label>
             </div>
           </div>
 

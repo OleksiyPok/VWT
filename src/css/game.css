@@ -784,8 +784,10 @@ input[type="checkbox"].switch:disabled {
 .flip-game.is-hidden {
   display: none;
 }
-.flip-card {
+.flip-game {
   --h: 150px;
+}
+.flip-card {
   --line: 2px;
   --inner: calc(var(--h) - 4px);
   display: block;
@@ -799,24 +801,50 @@ input[type="checkbox"].switch:disabled {
   margin: 0;
   overflow: hidden;
   cursor: pointer;
-  /* A horizontal move belongs to the card (the next / previous word), a vertical one scrolls the page */
-  touch-action: pan-y;
-  user-select: none;
+  /* The words of the card can be selected and copied */
+  user-select: text;
   background: var(--surface-color);
   border: 2px solid var(--border-color);
   border-radius: 15px;
   box-shadow: 0 4px 12px var(--shadow-light);
   -webkit-tap-highlight-color: transparent;
 }
-/* Both words: there is nothing to turn, but the card can still be moved to the next word */
+/* Both words: there is nothing to turn */
 .flip-card.is-both {
   cursor: default;
 }
-/* The finger moves the card / a new card after a move comes without the turning of the strip */
-.flip-card.is-dragging {
-  cursor: grabbing;
+/* The word is learned (switched off in the list of words): the card is dimmed as the row in the list */
+.flip-card.is-excluded .flip-face {
+  opacity: 0.45;
 }
-.flip-card.is-swapping .flip-strip {
+/* The card and the two zones beside it: "Previous" on one side, "Next" on the other */
+.flip-stage {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: var(--inner-gap);
+}
+.flip-zone {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  height: var(--h, 150px);
+  min-height: 0;
+  padding: 0 0 4px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 15px;
+}
+.flip-zone:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* The arrows turn over in the languages written from right to left */
+[dir="rtl"] .flip-zone span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+.flip-strip {
   transition: none;
 }
 .flip-strip {
@@ -877,14 +905,6 @@ input[type="checkbox"].switch:disabled {
 .flip-card.is-both:active {
   background: var(--surface-color);
   border-color: var(--border-color);
-}
-.flip-nav .small-btn {
-  font-size: 22px;
-  padding-bottom: 3px;
-}
-/* The arrows turn over in the languages written from right to left */
-[dir="rtl"] .flip-nav .small-btn {
-  transform: scaleX(-1);
 }
 .flip-card:focus-visible {
   outline: 3px solid var(--primary);
@@ -1005,19 +1025,6 @@ input[type="checkbox"].switch:disabled {
   overflow: visible;
 }
 
-/* The buttons under the card: "Start from the beginning" on one side, "Previous" and "Next" on the other; not full width */
-.flip-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--inner-gap);
-}
-.flip-nav {
-  display: flex;
-  gap: var(--inner-gap);
-  margin-inline-start: auto;
-}
 .small-btn {
   width: 92px;
   max-width: none;

@@ -80,7 +80,8 @@
     "setsSaveFailed": "Les séries n’ont pas pu être enregistrées : le stockage du navigateur est plein. Supprimez les séries inutiles.",
     "setsManageBtn": "Gérer",
     "setsBackBtn": "Retour",
-    "storageUsage": "VWT occupe {own}. Mémoire du navigateur pour ce site : {all} sur environ {limit} ({percent} %)."
+    "storageUsage": "VWT occupe {own}. Mémoire du navigateur pour ce site : {all} sur environ {limit} ({percent} %).",
+    "flipExcludeLabel": "Exclure le mot (appris)"
   },
   "languages": {
     "en": "Anglais",

@@ -80,7 +80,8 @@
     "setsSaveFailed": "Sady se nepodařilo uložit: úložiště prohlížeče je plné. Smažte sady, které nepotřebujete.",
     "setsManageBtn": "Spravovat",
     "setsBackBtn": "Zpět",
-    "storageUsage": "VWT zabírá {own}. Paměť prohlížeče pro tento web: {all} z asi {limit} ({percent} %)."
+    "storageUsage": "VWT zabírá {own}. Paměť prohlížeče pro tento web: {all} z asi {limit} ({percent} %).",
+    "flipExcludeLabel": "Vyloučit slovo (naučené)"
   },
   "languages": {
     "en": "Angličtina",

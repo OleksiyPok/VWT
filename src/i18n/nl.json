@@ -80,7 +80,8 @@
     "setsSaveFailed": "De sets konden niet worden opgeslagen: de opslag van de browser is vol. Verwijder sets die je niet nodig hebt.",
     "setsManageBtn": "Beheren",
     "setsBackBtn": "Terug",
-    "storageUsage": "VWT gebruikt {own}. Browsergeheugen van deze site: {all} van ongeveer {limit} ({percent}%)."
+    "storageUsage": "VWT gebruikt {own}. Browsergeheugen van deze site: {all} van ongeveer {limit} ({percent}%).",
+    "flipExcludeLabel": "Woord uitsluiten (geleerd)"
   },
   "languages": {
     "en": "Engels",

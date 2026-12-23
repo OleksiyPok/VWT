@@ -80,7 +80,8 @@
     "setsSaveFailed": "Setler kaydedilemedi: tarayıcı depolama alanı dolu. İhtiyacınız olmayan setleri silin.",
     "setsManageBtn": "Yönet",
     "setsBackBtn": "Geri",
-    "storageUsage": "VWT {own} yer kaplıyor. Bu site için tarayıcı belleği: yaklaşık {limit} içinden {all} (%{percent})."
+    "storageUsage": "VWT {own} yer kaplıyor. Bu site için tarayıcı belleği: yaklaşık {limit} içinden {all} (%{percent}).",
+    "flipExcludeLabel": "Kelimeyi hariç tut (öğrenildi)"
   },
   "languages": {
     "en": "İngilizce",

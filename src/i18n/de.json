@@ -80,7 +80,8 @@
     "setsSaveFailed": "Die Sets konnten nicht gespeichert werden: Der Browser-Speicher ist voll. Lösche nicht benötigte Sets.",
     "setsManageBtn": "Verwalten",
     "setsBackBtn": "Zurück",
-    "storageUsage": "VWT belegt {own}. Browser-Speicher dieser Seite: {all} von etwa {limit} ({percent} %)."
+    "storageUsage": "VWT belegt {own}. Browser-Speicher dieser Seite: {all} von etwa {limit} ({percent} %).",
+    "flipExcludeLabel": "Wort ausschließen (gelernt)"
   },
   "languages": {
     "en": "Englisch",

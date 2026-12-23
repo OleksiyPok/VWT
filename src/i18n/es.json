@@ -80,7 +80,8 @@
     "setsSaveFailed": "No se pudieron guardar los conjuntos: el almacenamiento del navegador está lleno. Elimine los conjuntos que no necesite.",
     "setsManageBtn": "Gestionar",
     "setsBackBtn": "Volver",
-    "storageUsage": "VWT ocupa {own}. Memoria del navegador para este sitio: {all} de unos {limit} ({percent} %)."
+    "storageUsage": "VWT ocupa {own}. Memoria del navegador para este sitio: {all} de unos {limit} ({percent} %).",
+    "flipExcludeLabel": "Excluir la palabra (aprendida)"
   },
   "languages": {
     "en": "Inglés",

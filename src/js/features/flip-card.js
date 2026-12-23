@@ -34,7 +34,7 @@ export function createFlipCard({ bus, store }) {
       tiles: [],
       selected: null,
       row: null,
-      flip: pair ? { key: serial, turned, canPrev: history.length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      flip: pair ? { key: serial, index, excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: history.length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -121,6 +121,7 @@ export function createFlipCard({ bus, store }) {
     // The position or the switches of the words changed: the card stays, the new data are used by the next card
     bus.on(EventTypes.SET_UPDATED, ({ set: next }) => {
       set = next;
+      report(); // the switch "Exclude the word" follows the list of words
     });
     // The game was chosen (the card is taken if there is none), the order was changed: the button shows it
     bus.on(EventTypes.SETTINGS_SAVE, () => {

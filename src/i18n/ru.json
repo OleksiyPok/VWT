@@ -80,7 +80,8 @@
     "setsSaveFailed": "Наборы не удалось сохранить: хранилище браузера заполнено. Удалите ненужные наборы.",
     "setsManageBtn": "Управлять",
     "setsBackBtn": "Назад",
-    "storageUsage": "VWT занимает {own}. Память браузера для этого сайта: {all} из примерно {limit} ({percent}%)."
+    "storageUsage": "VWT занимает {own}. Память браузера для этого сайта: {all} из примерно {limit} ({percent}%).",
+    "flipExcludeLabel": "Исключить слово (выучено)"
   },
   "languages": {
     "en": "Английский",
