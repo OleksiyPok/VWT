@@ -39,6 +39,12 @@ export function createUiFlip(ctx) {
     E.flipCard.setAttribute("aria-pressed", String(turned));
     E.flipCard.setAttribute("aria-disabled", String(flip.both));
     if (E.flipPrevBtn) E.flipPrevBtn.disabled = !flip.canPrev;
+    if (E.flipNextBtn) E.flipNextBtn.disabled = !flip.canNext;
+    // The number of the word in the file, only in the order of the file
+    if (E.flipCounter) {
+      E.flipCounter.classList.toggle("is-hidden", !flip.sequential);
+      E.flipCounter.textContent = flip.sequential ? `${flip.number} / ${flip.total}` : "";
+    }
     // "Use the word": the same switch as in the list of words (on = the word is in the game; the last one that is on stays on)
     E.flipCard.classList.toggle("is-excluded", flip.excluded);
     if (E.flipIncludeCheck) {

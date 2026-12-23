@@ -877,6 +877,17 @@ input[type="checkbox"].switch:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
+/* The number of the word in the file (the order of the file only) beside the switch of the word */
+.flip-include {
+  align-items: center;
+}
+.flip-counter {
+  margin-inline-start: auto;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted, var(--text-color));
+}
 .flip-zone:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: -3px;
@@ -921,8 +932,9 @@ input[type="checkbox"].switch:disabled {
 .flip-face[data-side="A"] {
   color: var(--word-a);
 }
+/* The translation is in the colour of the theme: it is the base language and does not stand out */
 .flip-face[data-side="B"] {
-  color: var(--word-b);
+  color: var(--text-color);
 }
 /* Both words at once: the strip stays, each word has half of the card */
 .flip-card.is-both .flip-strip {

@@ -22,6 +22,12 @@ export function createFlipCard({ bus, store }) {
     bus.emit(EventTypes.SPEAK, side === "A" ? { text: a, lang: set.langA, side } : { text: b, lang: set.langB, side });
   };
 
+  // In the order of the file the study ends at the last word: there is no going on from it to the first one
+  function canNext() {
+    if (store.getSettings().order !== "sequential") return true;
+    return activeIndices(set).some((i) => i > index);
+  }
+
   function report() {
     if (!active()) return;
     const pair = set && index >= 0 ? set.pairs[index] : null;
@@ -34,7 +40,7 @@ export function createFlipCard({ bus, store }) {
       tiles: [],
       selected: null,
       row: null,
-      flip: pair ? { key: serial, index, excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: history.length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      flip: pair ? { key: serial, index, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: history.length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -65,7 +71,7 @@ export function createFlipCard({ bus, store }) {
   }
 
   function next() {
-    if (!set || !active()) return;
+    if (!set || !active() || index < 0 || !canNext()) return;
     pick();
     report();
     say("A");
