@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Použít tento pár ve hře",
     "setsBtn": "Sady",
     "setsEmpty": "Zatím žádné sady. Načtěte soubor.",
-    "setRemoveTitle": "Smazat sadu",
     "maxPairsLabel": "Největší počet párů v sadě",
     "fileTooLarge": "Soubor je příliš velký (více než {kb} KB).",
     "fileTooManyPairs": "V souboru je příliš mnoho párů: {n}. Maximum je {max} (viz nastavení).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Zobrazit obě slova najednou",
     "flipRestartBtn": "Znovu",
     "flipPrevBtn": "Zpět",
-    "setsSelectBtn": "Vybrat",
     "setsSelectAll": "Vybrat vše",
     "setsDeleteSelected": "Smazat vybrané ({n})",
     "setsRestoreBtn": "Obnovit sady ze složky ({n})",
     "setsDeleteConfirm": "Smazat sady ({n})? Jejich rekordy a vypnutá slova budou ztraceny.",
     "setBuiltinBadge": "ze složky",
-    "setsSaveFailed": "Sady se nepodařilo uložit: úložiště prohlížeče je plné. Smažte sady, které nepotřebujete.",
-    "setsCancelBtn": "Zrušit"
+    "setsSaveFailed": "Sady se nepodařilo uložit: úložiště prohlížeče je plné. Smažte sady, které nepotřebujete."
   },
   "languages": {
     "en": "Angličtina",

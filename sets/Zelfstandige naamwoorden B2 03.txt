@@ -1,31 +1,31 @@
 nl;en
-de rechtszaak;lawsuit
-de uitspraak;ruling
-de verdachte;suspect
-de getuige;witness
-het bewijs;evidence
-het toezicht;supervision
-de instantie;authority (body)
-de regelgeving;regulation
-het verdrag;treaty
-de onderhandeling;negotiation
-het standpunt;point of view
-de stelling;thesis (claim)
-het betoog;argumentation
-de weerlegging;refutation
-de samenhang;coherence
-de verhouding;ratio
-het aandeel;share
-de stijging;rise
-de daling;fall
-de groei;growth
-de krimp;shrinkage
-de vraag naar;demand for
-het aanbod;supply
-de concurrentie;competition
-de winst;profit
-het verlies;loss
-de omzet;turnover
-de begroting;budget
-de uitgave;expenditure
-de opbrengst;yield
+het bezwaar;objection
+de som;sum
+de filosofie;philosophy
+het dialect;dialect
+de hoogleraar;professor
+het misbruik;abuse of power or goods
+het ontwerp;design
+de migrant;migrant
+de balans;balance
+de democratie;democracy
+de specerij;spice
+de knuffel;cuddly toy
+de factor;factor
+het besef;awareness
+de discipline;discipline
+het voorwerp;object
+de kern;core
+de mislukking;failure
+de schilderkunst;art of painting
+het kanaal;canal
+de ondergang;downfall
+de bedenker;inventor
+de uitkomst;outcome
+de collectie;collection
+de aard;nature
+de laag;layer
+de context;context
+de atleet;athlete
+de oprichting;founding
+de leverancier;supplier

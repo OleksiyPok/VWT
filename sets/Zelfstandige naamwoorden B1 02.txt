@@ -1,31 +1,31 @@
 nl;en
-de ervaring;experience
-de vaardigheid;skill
-het gesprek;conversation
-de mening;opinion
-het voorstel;proposal
-het verschil;difference
-het voordeel;advantage
-het nadeel;disadvantage
-de oplossing;solution
-de fout;mistake
-de regel;rule
-de vergunning;permit
-de aanvraag;application
-de termijn;time limit
-het bedrag;amount
-de huur;rent
-de hypotheek;mortgage
-het inkomen;income
-de uitkering;benefit payment
-de werkgever;employer
-de werknemer;employee
-de vergadering;meeting
-de gezondheid;health
-de behandeling;treatment
-het medicijn;medicine
-het milieu;environment
-het verkeer;traffic
-de inwoner;resident
-de vrijwilliger;volunteer
-de ontwikkeling;development
+de aflevering;episode
+de reclame;advertising
+het energieverbruik;energy consumption
+de afvalverwerking;waste processing
+de uitstoot;emissions
+de opwarming;warming
+de overstroming;flood
+de droogte;drought
+de toeslag;allowance
+de subsidie;subsidy
+de spaarrekening;savings account
+het tekort;shortage
+het overschot;surplus
+de offerte;quotation
+de factuur;invoice
+de levering;delivery
+het vooroordeel;prejudice
+de samenwerking;cooperation
+de invloed;influence
+de eis;requirement
+de uitdaging;challenge
+het vermogen;ability
+de ambitie;ambition
+het belang;importance
+de bevoegdheid;authority
+het onderscheid;distinction
+de bijdrage;contribution
+de overeenkomst;agreement
+de uitzondering;exception
+het beleid;policy

@@ -1,0 +1,31 @@
+nl;en
+het idee;idea
+de zee;sea
+het haar;hair
+de leerling;pupil
+de dokter;doctor
+het antwoord;answer
+de soort;kind (sort)
+het hoofdstuk;chapter
+de reis;journey
+de informatie;information
+de kerk;church
+de euro;euro
+de les;lesson
+de minuut;minute
+het plan;plan
+de vriendin;female friend
+de muziek;music
+het strand;beach
+de slaapkamer;bedroom
+de klas;class
+de ochtend;morning
+de thee;tea
+het bier;beer
+de kleur;colour
+de fles;bottle
+het product;product
+de website;website
+de organisatie;organisation
+de kaart;map
+de telefoon;telephone

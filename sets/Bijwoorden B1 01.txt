@@ -1,31 +1,31 @@
 nl;en
+onlangs;recently
 tegenwoordig;nowadays
-vroeger;formerly
-intussen;meanwhile
 voortdurend;constantly
 regelmatig;regularly
 zelden;seldom
 hoogstens;at most
-minstens;at least
-tenminste;at any rate
 waarschijnlijk;probably
 blijkbaar;apparently
-inderdaad;indeed
-trouwens;by the way
-bovendien;moreover
-toch;nevertheless
-daarom;therefore
-anders;otherwise
-namelijk;namely
-zelfs;even
 slechts;merely
 nauwelijks;hardly
 tamelijk;fairly
-nogal;rather
 uiteindelijk;eventually
 onmiddellijk;at once
-tegelijk;at the same time
-opnieuw;anew
-vanzelf;by itself
 expres;on purpose
 per ongeluk;by accident
+echter;however
+daarentegen;on the other hand
+sindsdien;since then
+eveneens;likewise
+enigszins;somewhat
+overigens;incidentally
+uiteraard;naturally
+tenslotte;after all
+weliswaar;admittedly
+daarmee;with that
+erop;on it
+daarbij;in addition
+omhoog;upwards
+immers;for
+midden;in the middle

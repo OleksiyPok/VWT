@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Dieses Paar im Spiel verwenden",
     "setsBtn": "Sets",
     "setsEmpty": "Noch keine Sets. Lade eine Datei.",
-    "setRemoveTitle": "Set löschen",
     "maxPairsLabel": "Größte Anzahl Paare in einem Set",
     "fileTooLarge": "Die Datei ist zu groß (mehr als {kb} KB).",
     "fileTooManyPairs": "Zu viele Paare in der Datei: {n}. Das Maximum ist {max} (siehe Einstellungen).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Beide Wörter gleichzeitig zeigen",
     "flipRestartBtn": "Neu",
     "flipPrevBtn": "Zurück",
-    "setsSelectBtn": "Auswählen",
     "setsSelectAll": "Alle auswählen",
     "setsDeleteSelected": "Auswahl löschen ({n})",
     "setsRestoreBtn": "Sets aus dem Ordner wiederherstellen ({n})",
     "setsDeleteConfirm": "{n} Set(s) löschen? Ihre Rekorde und ausgeschalteten Wörter gehen verloren.",
     "setBuiltinBadge": "aus dem Ordner",
-    "setsSaveFailed": "Die Sets konnten nicht gespeichert werden: Der Browser-Speicher ist voll. Lösche nicht benötigte Sets.",
-    "setsCancelBtn": "Abbrechen"
+    "setsSaveFailed": "Die Sets konnten nicht gespeichert werden: Der Browser-Speicher ist voll. Lösche nicht benötigte Sets."
   },
   "languages": {
     "en": "Englisch",

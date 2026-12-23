@@ -1,31 +1,31 @@
 nl;en
-pakken;to grab
-leggen;to lay down
-zetten;to put (upright)
 rennen;to run
-springen;to jump
 vallen;to fall
 gooien;to throw
-vangen;to catch
-duwen;to push
 trekken;to pull
 dragen;to carry
-douchen;to shower
 poetsen;to polish (brush)
-winkelen;to shop
-tellen;to count
-noemen;to name
-groeten;to greet
 bedanken;to thank
-kussen;to kiss
-knuffelen;to hug
-fluiten;to whistle
-vliegen;to fly
-varen;to sail
 regenen;to rain
-sneeuwen;to snow
-waaien;to blow (wind)
 schijnen;to shine
-kloppen;to knock
-drukken;to press
-draaien;to turn
+wonen;to live (reside)
+werken;to work
+leren;to learn
+spreken;to speak
+kopen;to buy
+verkopen;to sell
+betalen;to pay
+vragen;to ask
+antwoorden;to answer
+beginnen;to begin
+stoppen;to stop
+wachten;to wait
+helpen;to help
+denken;to think
+kennen;to know (a person)
+weten;to know (a fact)
+vinden;to find
+zoeken;to look for
+nemen;to take
+geven;to give
+brengen;to bring

@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Utiliser cette paire dans le jeu",
     "setsBtn": "Séries",
     "setsEmpty": "Aucune série pour l’instant. Chargez un fichier.",
-    "setRemoveTitle": "Supprimer la série",
     "maxPairsLabel": "Nombre maximal de paires dans une série",
     "fileTooLarge": "Le fichier est trop volumineux (plus de {kb} Ko).",
     "fileTooManyPairs": "Trop de paires dans le fichier : {n}. Le maximum est {max} (voir les réglages).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Afficher les deux mots à la fois",
     "flipRestartBtn": "Début",
     "flipPrevBtn": "Précédent",
-    "setsSelectBtn": "Sélectionner",
     "setsSelectAll": "Tout sélectionner",
     "setsDeleteSelected": "Supprimer la sélection ({n})",
     "setsRestoreBtn": "Restaurer les séries du dossier ({n})",
     "setsDeleteConfirm": "Supprimer {n} série(s) ? Leurs records et les mots désactivés seront perdus.",
     "setBuiltinBadge": "du dossier",
-    "setsSaveFailed": "Les séries n’ont pas pu être enregistrées : le stockage du navigateur est plein. Supprimez les séries inutiles.",
-    "setsCancelBtn": "Annuler"
+    "setsSaveFailed": "Les séries n’ont pas pu être enregistrées : le stockage du navigateur est plein. Supprimez les séries inutiles."
   },
   "languages": {
     "en": "Anglais",

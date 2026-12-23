@@ -1,31 +1,31 @@
 nl;en
-onderhandelen;to negotiate
-beschuldigen;to accuse
-beïnvloeden;to influence
+knuffelen;to hug
+aanzetten;to switch on
+wegen;to weigh
+overwinnen;to overcome
+uitvinden;to invent
+opzeggen;to terminate (a contract)
+verlengen;to extend
 benadrukken;to emphasise
 bijdragen;to contribute
 bevestigen;to confirm
 vaststellen;to establish
-overwegen;to consider
 nastreven;to pursue
-voorkomen;to prevent
 vermoeden;to suspect
-verwijzen;to refer
 verduidelijken;to clarify
 afwijzen;to reject
-aanpassen;to adjust
-handhaven;to enforce
-verzoeken;to request
-ondernemen;to undertake
-onderzoeken;to investigate
-beperken;to limit
-uitbreiden;to expand
 naleven;to comply with
-verhogen;to increase
-verminderen;to reduce
-bereiken;to achieve
-ondersteunen;to support
 toelichten;to elaborate
-waarschuwen;to warn
-vertegenwoordigen;to represent
 afhandelen;to handle
+aantonen;to demonstrate
+veronderstellen;to assume
+benaderen;to approach (a person, a problem)
+inschatten;to estimate
+signaleren;to flag
+aankaarten;to raise (an issue)
+betogen;to argue a case
+vergoeden;to reimburse
+aansporen;to urge
+belemmeren;to hinder
+bevorderen;to promote
+verslechteren;to deteriorate

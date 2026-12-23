@@ -1,0 +1,31 @@
+nl;en
+blokkeren;to block
+kalmeren;to calm down
+inhuren;to hire in
+verdringen;to push aside
+beëindigen;to terminate
+garanderen;to guarantee
+verkrijgen;to acquire (get hold of)
+verwijderen;to remove
+negeren;to ignore
+worstelen;to struggle
+promoten;to promote
+constateren;to observe (establish)
+afspelen;to play back
+definiëren;to define
+voorafgaan;to precede
+verantwoorden;to account for
+vergroten;to enlarge
+aanbrengen;to affix
+uitlenen;to lend out
+inloggen;to log in
+doorbreken;to break through
+karakteriseren;to typify
+vergezellen;to escort
+fungeren;to act as
+verontrusten;to alarm
+afbreken;to demolish
+inlichten;to notify
+domineren;to dominate
+uitkijken;to look out
+selecteren;to select

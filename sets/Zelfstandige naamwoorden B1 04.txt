@@ -1,0 +1,31 @@
+nl;en
+het gezicht;face
+de eeuw;century
+de plaats;place
+het stuk;piece
+de kapitein;captain
+de heer;gentleman
+het deel;part
+de student;student
+de dood;death
+de groep;group
+het aantal;number (quantity)
+de kant;side
+de regering;government
+de minister;minister
+de samenleving;society
+de dienst;service
+de discussie;discussion
+de media;media
+de situatie;situation
+de titel;title
+het feit;fact
+de actie;action
+de sigaret;cigarette
+het artikel;article
+het thema;theme
+de assistent;assistant
+de basis;basis
+het initiatief;initiative
+de conclusie;conclusion
+de handel;trade

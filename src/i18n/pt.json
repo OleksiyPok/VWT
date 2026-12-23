@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Usar este par no jogo",
     "setsBtn": "Conjuntos",
     "setsEmpty": "Ainda não há conjuntos. Carregue um ficheiro.",
-    "setRemoveTitle": "Eliminar o conjunto",
     "maxPairsLabel": "Número máximo de pares num conjunto",
     "fileTooLarge": "O ficheiro é demasiado grande (mais de {kb} KB).",
     "fileTooManyPairs": "Demasiados pares no ficheiro: {n}. O máximo é {max} (veja as definições).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Mostrar as duas palavras ao mesmo tempo",
     "flipRestartBtn": "Início",
     "flipPrevBtn": "Anterior",
-    "setsSelectBtn": "Selecionar",
     "setsSelectAll": "Selecionar tudo",
     "setsDeleteSelected": "Excluir selecionados ({n})",
     "setsRestoreBtn": "Restaurar conjuntos da pasta ({n})",
     "setsDeleteConfirm": "Eliminar {n} conjunto(s)? Os seus recordes e as palavras desativadas serão perdidos.",
     "setBuiltinBadge": "da pasta",
-    "setsSaveFailed": "Não foi possível guardar os conjuntos: o armazenamento do navegador está cheio. Elimine os conjuntos de que não precisa.",
-    "setsCancelBtn": "Cancelar"
+    "setsSaveFailed": "Não foi possível guardar os conjuntos: o armazenamento do navegador está cheio. Elimine os conjuntos de que não precisa."
   },
   "languages": {
     "en": "Inglês",

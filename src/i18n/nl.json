@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Dit paar in het spel gebruiken",
     "setsBtn": "Sets",
     "setsEmpty": "Nog geen sets. Laad een bestand.",
-    "setRemoveTitle": "Set verwijderen",
     "maxPairsLabel": "Maximaal aantal paren in een set",
     "fileTooLarge": "Het bestand is te groot (meer dan {kb} KB).",
     "fileTooManyPairs": "Te veel paren in het bestand: {n}. Het maximum is {max} (zie de instellingen).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Beide woorden tegelijk tonen",
     "flipRestartBtn": "Opnieuw",
     "flipPrevBtn": "Vorige",
-    "setsSelectBtn": "Selecteren",
     "setsSelectAll": "Alles selecteren",
     "setsDeleteSelected": "Selectie verwijderen ({n})",
     "setsRestoreBtn": "Sets uit de map terugzetten ({n})",
     "setsDeleteConfirm": "{n} set(s) verwijderen? Hun records en uitgeschakelde woorden gaan verloren.",
     "setBuiltinBadge": "uit de map",
-    "setsSaveFailed": "De sets konden niet worden opgeslagen: de opslag van de browser is vol. Verwijder sets die je niet nodig hebt.",
-    "setsCancelBtn": "Annuleren"
+    "setsSaveFailed": "De sets konden niet worden opgeslagen: de opslag van de browser is vol. Verwijder sets die je niet nodig hebt."
   },
   "languages": {
     "en": "Engels",

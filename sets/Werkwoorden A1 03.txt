@@ -1,0 +1,31 @@
+nl;en
+schrijven;to write
+lezen;to read
+luisteren;to listen
+kijken;to look
+slapen;to sleep
+schoonmaken;to clean
+verhuizen;to move house
+passen;to try on
+sturen;to send
+begrijpen;to understand
+overstappen;to change (trains)
+strijken;to iron
+trouwen;to marry
+feliciteren;to congratulate
+vertellen;to tell
+controleren;to check
+gebruiken;to use
+vertrekken;to depart
+worden;to become
+moeten;to have to
+zullen;shall
+krijgen;to receive (get)
+laten;to let
+houden;to hold
+blijven;to stay
+mogen;to be allowed to
+volgen;to follow
+praten;to talk
+lijken;to seem
+leven;to be alive

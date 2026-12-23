@@ -1,0 +1,31 @@
+nl;en
+het kantoor;office
+de hulp;help
+de foto;photo
+de activiteit;activity
+de ruimte;space
+de kus;kiss
+de haven;harbour
+het eiland;island
+het papier;paper
+de groet;greeting
+de honger;hunger
+de stok;stick
+het weekend;weekend
+de relatie;relationship
+de televisie;television
+het centrum;centre
+het park;park
+de geschiedenis;history
+het afscheid;farewell
+de badkamer;bathroom
+het adres;address
+het plezier;pleasure
+de woonkamer;living room
+het zwembad;swimming pool
+het balkon;balcony
+het vliegtuig;aeroplane
+het project;project
+het noorden;north
+het huishouden;household
+de leraar;teacher

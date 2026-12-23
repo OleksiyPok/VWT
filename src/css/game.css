@@ -449,11 +449,38 @@ input[type="checkbox"].switch:disabled {
 .set-row.is-selected {
   background: var(--primary-bg-hover);
 }
-.set-row .set-check {
+.set-pick {
+  display: flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.set-pick input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+}
+.set-row .set-pick {
   align-self: center;
-  margin-inline-start: 6px;
-  pointer-events: none;
+}
+.sets-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--inner-gap);
+  padding-inline: 4px;
+}
+.sets-bar .sets-all {
+  justify-content: flex-start;
+  font-weight: 700;
+}
+.sets-bar .wide-btn {
+  min-width: 0;
 }
 .set-row.is-current {
   border-color: var(--primary);
@@ -477,8 +504,7 @@ input[type="checkbox"].switch:disabled {
   border-radius: 8px;
   cursor: pointer;
 }
-.set-open:hover,
-.set-remove:hover {
+.set-open:hover {
   background: var(--primary-bg-hover);
 }
 .set-row-name {
@@ -491,25 +517,6 @@ input[type="checkbox"].switch:disabled {
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
-.set-remove {
-  flex: none;
-  width: 36px;
-  max-width: none;
-  border-width: 0;
-  align-self: center;
-  height: 36px;
-  padding: 0;
-  font-size: 16px;
-  color: var(--text-muted);
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.set-remove:hover {
-  color: var(--text-color);
-}
-
 /* The window "Sets": its buttons are compact and centred */
 .sets-body .btn-row {
   flex-direction: row;

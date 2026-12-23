@@ -2,12 +2,10 @@ nl;en
 nu;now
 vandaag;today
 morgen;tomorrow
-gisteren;yesterday
 hier;here
 daar;there
 altijd;always
 nooit;never
-vaak;often
 soms;sometimes
 ook;also
 niet;not
@@ -27,5 +25,7 @@ vroeg;early
 laat;late
 straks;later on
 meteen;immediately
-overal;everywhere
 nergens;nowhere
+eerst;first
+daarna;afterwards
+al;already

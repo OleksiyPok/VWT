@@ -5,6 +5,7 @@
   "rowPool": "gaps",
   "pairsCount": 8,
   "maxPairs": 50,
+  "historySize": 100,
   "order": "random",
   "speech": false,
   "voiceA": "",

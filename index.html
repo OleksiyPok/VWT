@@ -144,8 +144,8 @@ water;вода</pre>
           <!-- Flip Card: the block with the options, the card (the word, a line, the translation), "Next" -->
           <div class="flip-game is-hidden" id="flipGame">
             <div class="section-block" id="flipOptions">
-              <label class="switch-row flip-row1"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
+              <label class="switch-row"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
             </div>
             <button type="button" class="flip-card" id="flipCard">
               <span class="flip-strip">
@@ -169,6 +169,17 @@ water;вода</pre>
             <div id="previewBoard"></div>
           </div>
 
+          <!-- The result -->
+          <div class="section-block screen is-hidden" id="screenFinished">
+            <div class="result-time" id="resultTime"></div>
+            <div class="result-record" id="resultRecord"></div>
+            <div class="result-checks is-hidden" id="resultChecks"></div>
+            <div class="btn-row">
+              <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
+              <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
+            </div>
+          </div>
+
           <!-- The game: the timer, the tiles, "Finish" -->
           <div class="screen is-hidden" id="screenPlaying">
             <div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div>
@@ -183,14 +194,6 @@ water;вода</pre>
               </div>
             </div>
             <div class="btn-row"><button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button></div>
-            <!-- The result: under the field, in the place of "Finish" (the field stays where it was during the game) -->
-            <div class="result is-hidden" id="screenFinished">
-              <div class="result-record" id="resultRecord"></div>
-              <div class="btn-row btn-row-pair">
-                <button type="button" class="wide-btn primary-btn" id="againBtn" data-i18n="againBtn">Again</button>
-                <button type="button" class="wide-btn" id="closeBtn" data-i18n="closeBtn">Close</button>
-              </div>
-            </div>
           </div>
 
           <!-- The page was hidden: the tiles are not shown -->
@@ -250,7 +253,9 @@ water;вода</pre>
                   <label for="pairsSelect" id="labelPairs" data-i18n="pairsLabel">Pairs in a game</label>
                   <select id="pairsSelect" class="option-select">
                     <option value="4">4</option>
+                    <option value="5">5</option>
                     <option value="6">6</option>
+                    <option value="7">7</option>
                     <option value="8" selected>8</option>
                     <option value="9">9</option>
                     <option value="10">10</option>
@@ -266,6 +271,17 @@ water;вода</pre>
                     <option value="200">200</option>
                     <option value="300">300</option>
                     <option value="500">500</option>
+                  </select>
+                </div>
+                <div class="option-group">
+                  <label for="historySizeSelect" id="labelHistorySize" data-i18n="historySizeLabel">Sets kept in the history</label>
+                  <select id="historySizeSelect" class="option-select">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="15" selected>15</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="100">100</option>
                   </select>
                 </div>
                 <div class="option-group">
@@ -360,17 +376,11 @@ water;вода</pre>
           <div class="btn-row">
             <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
           </div>
-          <div class="btn-row" id="setsTools">
-            <button type="button" class="wide-btn is-hidden" id="setsSelectBtn" data-i18n="setsSelectBtn">Select</button>
-            <button type="button" class="wide-btn is-hidden" id="setsRestoreBtn"></button>
-          </div>
-          <div class="btn-row is-hidden" id="setsSelectTools">
-            <button type="button" class="wide-btn" id="setsSelectAllBtn" data-i18n="setsSelectAll">Select all</button>
-            <button type="button" class="wide-btn primary-btn" id="setsDeleteBtn" disabled></button>
-            <button type="button" class="wide-btn" id="setsCancelBtn" data-i18n="setsCancelBtn">Cancel</button>
-          </div>
           <p class="hint-text is-hidden" id="setsEmpty" data-i18n="setsEmpty">No sets yet. Load a file.</p>
           <div class="sets-list" id="setsList"></div>
+          <div class="btn-row">
+            <button type="button" class="wide-btn is-hidden" id="clearSetsBtn" data-i18n="clearSetsBtn">Clear history</button>
+          </div>
         </div>
       </div>
     </div>

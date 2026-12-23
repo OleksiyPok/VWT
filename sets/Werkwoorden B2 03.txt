@@ -1,31 +1,31 @@
 nl;en
-verwerken;to process
-verstrekken;to provide
-verlenen;to grant
-toekennen;to award
-intrekken;to withdraw (revoke)
-vernietigen;to destroy
-herstellen;to restore
-vernieuwen;to renew
-samenvatten;to summarise
-onderbouwen;to back up with arguments
-weergeven;to render
-vermelden;to mention
-aanduiden;to indicate
-onderscheiden;to distinguish
-samenhangen;to be connected
-overschatten;to overestimate
-onderschatten;to underestimate
-verzwijgen;to conceal
-onthullen;to reveal
-aanklagen;to prosecute
-vrijspreken;to acquit
-veroordelen;to convict
-bemiddelen;to mediate
-ingrijpen;to intervene
-optreden;to take action
-toezien;to supervise
-aanwijzen;to designate
-benoemen;to appoint
-aftreden;to resign
-oprichten;to found
+afschaffen;to abolish
+beheren;to manage
+pleiten;to plead
+voltooien;to complete
+bekennen;to confess
+meedelen;to inform
+opmerken;to remark
+verplaatsen;to move (something)
+koppelen;to link
+verkiezen;to prefer
+afwijken;to deviate
+verenigen;to unite
+inspireren;to inspire
+indelen;to classify
+associëren;to associate
+functioneren;to function
+vertonen;to display
+stichten;to found
+opbrengen;to fetch (a price)
+afronden;to round off
+zich afvragen;to wonder
+versterken;to strengthen
+introduceren;to introduce
+uitroepen;to exclaim
+imiteren;to imitate
+dateren;to date from
+vereren;to venerate
+aanvragen;to apply for
+besmetten;to infect
+lesgeven;to teach

@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Usa questa coppia nel gioco",
     "setsBtn": "Set",
     "setsEmpty": "Ancora nessun set. Carica un file.",
-    "setRemoveTitle": "Elimina il set",
     "maxPairsLabel": "Numero massimo di coppie in un set",
     "fileTooLarge": "Il file è troppo grande (più di {kb} KB).",
     "fileTooManyPairs": "Troppe coppie nel file: {n}. Il massimo è {max} (vedi le impostazioni).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Mostra entrambe le parole insieme",
     "flipRestartBtn": "Inizio",
     "flipPrevBtn": "Indietro",
-    "setsSelectBtn": "Seleziona",
     "setsSelectAll": "Seleziona tutto",
     "setsDeleteSelected": "Elimina selezionati ({n})",
     "setsRestoreBtn": "Ripristina i set della cartella ({n})",
     "setsDeleteConfirm": "Eliminare {n} set? I loro record e le parole disattivate andranno persi.",
     "setBuiltinBadge": "dalla cartella",
-    "setsSaveFailed": "Impossibile salvare i set: la memoria del browser è piena. Elimina i set che non ti servono.",
-    "setsCancelBtn": "Annulla"
+    "setsSaveFailed": "Impossibile salvare i set: la memoria del browser è piena. Elimina i set che non ti servono."
   },
   "languages": {
     "en": "Inglese",

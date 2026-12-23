@@ -1,0 +1,2 @@
+Level assignment of the A1-B2 sets is based on NT2Lex (Tack et al., 2018), https://github.com/anaistack/NT2Lex, CC BY-NC-SA 4.0.
+Translations are not part of NT2Lex. C1, C2 and Telwoorden sets were not derived from NT2Lex.

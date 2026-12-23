@@ -1,31 +1,31 @@
 nl;en
-wonen;to live (reside)
-werken;to work
-leren;to learn
-spreken;to speak
-kopen;to buy
-verkopen;to sell
-betalen;to pay
+koken;to cook
+zingen;to sing
+tekenen;to draw
+springen;to jump
+vangen;to catch
+duwen;to push
+douchen;to shower
+winkelen;to shop
+tellen;to count
+noemen;to name
+groeten;to greet
+kussen;to kiss
+fluiten;to whistle
+vliegen;to fly
+varen;to sail
+sneeuwen;to snow
+waaien;to blow (wind)
+kloppen;to knock
+drukken;to press
+draaien;to turn
 reizen;to travel
-vragen;to ask
-antwoorden;to answer
-beginnen;to begin
-stoppen;to stop
-wachten;to wait
-helpen;to help
-denken;to think
-kennen;to know (a person)
-weten;to know (a fact)
-vinden;to find
-zoeken;to look for
-nemen;to take
-geven;to give
-brengen;to bring
 halen;to fetch
 openen;to open
 sluiten;to close
-schrijven;to write
-lezen;to read
-luisteren;to listen
-kijken;to look
-slapen;to sleep
+opstaan;to get up
+aankleden;to get dressed
+ontbijten;to have breakfast
+opruimen;to tidy up
+bakken;to bake
+snijden;to cut

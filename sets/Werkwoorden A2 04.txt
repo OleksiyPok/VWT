@@ -1,0 +1,31 @@
+nl;en
+klagen;to complain
+beloven;to promise
+vertrouwen;to trust
+twijfelen;to doubt
+verwachten;to expect
+schrikken;to be startled
+genieten;to enjoy
+wennen;to get used to
+besteden;to spend (time, money)
+verdienen;to earn
+uitgeven;to spend (money)
+repareren;to repair
+verzamelen;to collect
+ontslaan;to dismiss
+verzorgen;to look after
+beschermen;to protect
+opgeven;to give up
+nadenken;to reflect
+bedenken;to think up
+uitzoeken;to find out
+zich vergissen;to be mistaken
+zich haasten;to hurry
+zich vervelen;to be bored
+zich schamen;to be ashamed
+zich ergeren;to be annoyed
+zich inschrijven;to enrol
+storten;to deposit
+opnemen;to withdraw (money)
+terugbetalen;to repay
+troosten;to comfort

@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Bu çifti oyunda kullan",
     "setsBtn": "Setler",
     "setsEmpty": "Henüz set yok. Bir dosya yükleyin.",
-    "setRemoveTitle": "Seti sil",
     "maxPairsLabel": "Bir sette en fazla çift sayısı",
     "fileTooLarge": "Dosya çok büyük ({kb} KB’tan fazla).",
     "fileTooManyPairs": "Dosyada çok fazla çift var: {n}. En fazla {max} olabilir (ayarlara bakın).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "İki kelimeyi birlikte göster",
     "flipRestartBtn": "Başa dön",
     "flipPrevBtn": "Önceki",
-    "setsSelectBtn": "Seç",
     "setsSelectAll": "Tümünü seç",
     "setsDeleteSelected": "Seçilenleri sil ({n})",
     "setsRestoreBtn": "Klasördeki setleri geri yükle ({n})",
     "setsDeleteConfirm": "{n} set silinsin mi? Rekorları ve kapatılan kelimeler kaybolacak.",
     "setBuiltinBadge": "klasörden",
-    "setsSaveFailed": "Setler kaydedilemedi: tarayıcı depolama alanı dolu. İhtiyacınız olmayan setleri silin.",
-    "setsCancelBtn": "İptal"
+    "setsSaveFailed": "Setler kaydedilemedi: tarayıcı depolama alanı dolu. İhtiyacınız olmayan setleri silin."
   },
   "languages": {
     "en": "İngilizce",

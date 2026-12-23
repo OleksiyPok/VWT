@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Używaj tej pary w grze",
     "setsBtn": "Zestawy",
     "setsEmpty": "Brak zestawów. Wczytaj plik.",
-    "setRemoveTitle": "Usuń zestaw",
     "maxPairsLabel": "Największa liczba par w zestawie",
     "fileTooLarge": "Plik jest za duży (ponad {kb} KB).",
     "fileTooManyPairs": "Za dużo par w pliku: {n}. Maksimum to {max} (zobacz ustawienia).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Pokaż oba słowa naraz",
     "flipRestartBtn": "Od nowa",
     "flipPrevBtn": "Wstecz",
-    "setsSelectBtn": "Zaznacz",
     "setsSelectAll": "Zaznacz wszystko",
     "setsDeleteSelected": "Usuń zaznaczone ({n})",
     "setsRestoreBtn": "Przywróć zestawy z folderu ({n})",
     "setsDeleteConfirm": "Usunąć zestawy ({n})? Ich rekordy i wyłączone słowa zostaną utracone.",
     "setBuiltinBadge": "z folderu",
-    "setsSaveFailed": "Nie udało się zapisać zestawów: pamięć przeglądarki jest pełna. Usuń zbędne zestawy.",
-    "setsCancelBtn": "Anuluj"
+    "setsSaveFailed": "Nie udało się zapisać zestawów: pamięć przeglądarki jest pełna. Usuń zbędne zestawy."
   },
   "languages": {
     "en": "Angielski",

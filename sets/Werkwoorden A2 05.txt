@@ -1,0 +1,31 @@
+nl;en
+plagen;to tease
+verrassen;to surprise
+onderhandelen;to negotiate
+beschuldigen;to accuse
+voorkomen;to prevent
+aanpassen;to adjust
+onderzoeken;to investigate
+verhogen;to increase
+verminderen;to reduce
+bereiken;to achieve
+waarschuwen;to warn
+voorspellen;to predict
+bespreken;to discuss
+erven;to inherit
+heffen;to levy
+stimuleren;to stimulate
+afnemen;to decline
+instemmen;to agree to
+intrekken;to withdraw (revoke)
+veroordelen;to convict
+schreeuwen;to shout
+duren;to last
+verbazen;to amaze
+roepen;to call out
+knikken;to nod
+bestaan;to exist
+slaan;to hit
+gebeuren;to happen
+stellen;to pose
+hoeven;to need to

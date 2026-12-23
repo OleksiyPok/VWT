@@ -1,6 +1,6 @@
-// The window "Sets": the list of the word sets (the last used one first). A click on a set opens it, "x" deletes it.
-// "Select" turns on the selection: several sets are deleted at once. "Restore" brings back the deleted sets of the folder.
-// Here is also the button that loads a file.
+// The window "Sets": one list of the word sets (the last used one first).
+// A click on the name opens the set; the checkboxes select sets, "Delete selected" deletes them (the only way to delete).
+// "Restore" brings back the deleted sets of the folder. Here is also the button that loads a file.
 import { EventTypes } from "../core/event-types.js";
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
@@ -8,21 +8,15 @@ const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, 
 export function createUiSets(ctx, { languageName }) {
   const { bus, elements: E, view } = ctx;
   let list = { items: [], currentId: null, restorable: 0 };
-  let selecting = false;
   let selected = new Set();
 
   const isOpen = () => !E.setsAppModal?.classList.contains("hidden");
   const open = () => E.setsAppModal?.classList.remove("hidden");
   const close = () => {
     E.setsAppModal?.classList.add("hidden");
-    stopSelecting();
-  };
-
-  function stopSelecting() {
-    selecting = false;
     selected = new Set();
     render();
-  }
+  };
 
   const dateText = (ms) => {
     try {
@@ -37,7 +31,7 @@ export function createUiSets(ctx, { languageName }) {
     if (!ids.length) return;
     const lost = list.items.filter((x) => ids.includes(x.id) && x.hasProgress).length;
     if (lost && !ctx.confirmAction("setsDeleteConfirm", { n: ids.length })) return;
-    bus.emit(ids.length === 1 ? EventTypes.SET_REMOVE : EventTypes.SET_REMOVE_MANY, ids.length === 1 ? { id: ids[0] } : { ids });
+    bus.emit(EventTypes.SET_REMOVE_MANY, { ids });
   }
 
   function render() {
@@ -45,18 +39,18 @@ export function createUiSets(ctx, { languageName }) {
     const t = view.texts;
     const { items, currentId, restorable } = list;
     selected = new Set([...selected].filter((id) => items.some((x) => x.id === id)));
-    if (selecting && !items.length) selecting = false;
     E.setsEmpty?.classList.toggle("is-hidden", items.length > 0);
-    E.setsTools?.classList.toggle("is-hidden", selecting);
-    E.setsSelectBtn?.classList.toggle("is-hidden", items.length === 0);
-    E.setsRestoreBtn?.classList.toggle("is-hidden", !restorable);
+    E.setsBar?.classList.toggle("is-hidden", items.length === 0);
+    E.setsTools?.classList.toggle("is-hidden", !restorable);
     if (E.setsRestoreBtn) E.setsRestoreBtn.textContent = fill(t.setsRestoreBtn, { n: restorable });
-    E.setsSelectTools?.classList.toggle("is-hidden", !selecting);
     if (E.setsDeleteBtn) {
       E.setsDeleteBtn.textContent = fill(t.setsDeleteSelected, { n: selected.size });
       E.setsDeleteBtn.disabled = selected.size === 0;
     }
-    E.setsList.classList.toggle("is-selecting", selecting);
+    if (E.setsSelectAllCheck) {
+      E.setsSelectAllCheck.checked = items.length > 0 && selected.size === items.length;
+      E.setsSelectAllCheck.indeterminate = selected.size > 0 && selected.size < items.length;
+    }
     E.setsList.replaceChildren(
       ...items.map((item) => {
         const row = document.createElement("div");
@@ -75,32 +69,21 @@ export function createUiSets(ctx, { languageName }) {
         if (item.lastUsed) parts.push(dateText(item.lastUsed));
         meta.textContent = parts.filter(Boolean).join(" \u00B7 ");
         openBtn.append(name, meta);
-        if (selecting) {
-          const check = document.createElement("input");
-          check.type = "checkbox";
-          check.className = "set-check";
-          check.checked = selected.has(item.id);
-          check.tabIndex = -1;
-          check.setAttribute("aria-hidden", "true");
-          const toggle = () => {
-            if (selected.has(item.id)) selected.delete(item.id);
-            else selected.add(item.id);
-            render();
-          };
-          openBtn.addEventListener("click", toggle);
-          row.append(check, openBtn);
-        } else {
-          openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
-          const removeBtn = document.createElement("button");
-          removeBtn.type = "button";
-          removeBtn.className = "set-remove";
-          removeBtn.dataset.id = item.id;
-          removeBtn.textContent = "\u2715";
-          removeBtn.title = t.setRemoveTitle || "";
-          removeBtn.setAttribute("aria-label", t.setRemoveTitle || "");
-          removeBtn.addEventListener("click", () => remove([item.id]));
-          row.append(openBtn, removeBtn);
-        }
+        const pick = document.createElement("label");
+        pick.className = "set-pick";
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.className = "set-check";
+        check.checked = selected.has(item.id);
+        check.setAttribute("aria-label", item.name);
+        check.addEventListener("change", () => {
+          if (check.checked) selected.add(item.id);
+          else selected.delete(item.id);
+          render();
+        });
+        pick.append(check);
+        openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
+        row.append(pick, openBtn);
         return row;
       }),
     );
@@ -115,23 +98,13 @@ export function createUiSets(ctx, { languageName }) {
     bus.on(EventTypes.SET_LOADED, ({ restored }) => {
       if (!restored && isOpen()) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
     });
-    E.setsSelectBtn?.addEventListener("click", () => {
-      selecting = true;
-      selected = new Set();
-      render();
-    });
-    // "Cancel": the selection is dropped, nothing is deleted
-    E.setsCancelBtn?.addEventListener("click", stopSelecting);
-    E.setsSelectAllBtn?.addEventListener("click", () => {
-      selected = selected.size === list.items.length ? new Set() : new Set(list.items.map((x) => x.id));
+    E.setsSelectAllCheck?.addEventListener("change", () => {
+      selected = E.setsSelectAllCheck.checked ? new Set(list.items.map((x) => x.id)) : new Set();
       render();
     });
     E.setsDeleteBtn?.addEventListener("click", () => {
       const ids = [...selected];
       remove(ids);
-      // The sets that were deleted are not selected any more; the selection stays on while there are sets
-      selected = new Set();
-      render();
     });
     E.setsRestoreBtn?.addEventListener("click", () => bus.emit(EventTypes.SETS_RESTORE));
   }

@@ -28,7 +28,6 @@ export const EventTypes = Object.freeze({
   // The user chose a set of the history: { id }
   SET_OPEN: "set:open",
   // Delete one set from the history: { id }; delete the whole history
-  SET_REMOVE: "set:remove",
   SET_REMOVE_MANY: "set:removeMany", // { ids }
   SETS_RESTORE: "set:restore", // the deleted sets of the folder come back
   // The history changed (a new order, a set added or deleted): { items: [{ id, name, langA, langB, pairs, source }], currentId }

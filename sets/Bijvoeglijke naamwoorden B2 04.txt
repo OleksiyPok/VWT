@@ -1,0 +1,31 @@
+nl;en
+intens;intense
+noordelijk;northern
+innovatief;innovative
+soortgelijk;similar
+radicaal;radical
+tijdig;timely
+gerechtelijk;judicial
+uiterlijk;outward
+psychologisch;psychological
+onbewust;unconscious
+afstandelijk;distant (aloof)
+regulier;regular
+visueel;visual
+zakelijk;businesslike
+interactief;interactive
+permanent;permanent
+reëel;real (realistic)
+literair;literary
+verticaal;vertical
+ultiem;ultimate
+federaal;federal
+revolutionair;revolutionary
+extern;external
+spontaan;spontaneous
+gelijktijdig;simultaneous
+nadrukkelijk;emphatic
+zuidelijk;southern
+intern;internal
+gewelddadig;violent
+kunstmatig;artificial

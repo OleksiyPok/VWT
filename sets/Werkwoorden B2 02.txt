@@ -1,31 +1,31 @@
 nl;en
-aantonen;to demonstrate
-beoordelen;to assess
-concluderen;to conclude
-veronderstellen;to assume
-benaderen;to approach (a person, a problem)
-inschatten;to estimate
-voorspellen;to predict
-signaleren;to flag
-aankaarten;to raise (an issue)
-bespreken;to discuss
-betogen;to argue a case
-erven;to inherit
-investeren;to invest
-bezuinigen;to cut back
-heffen;to levy
-vergoeden;to reimburse
-aansporen;to urge
-belemmeren;to hinder
-bevorderen;to promote
-stimuleren;to stimulate
-verslechteren;to deteriorate
-verbeteren;to improve
-toenemen;to grow in number
-afnemen;to decline
 volstaan;to suffice
 ontbreken;to be missing
 voortvloeien;to result from
-instemmen;to agree to
 afzien van;to refrain from
 rekening houden met;to take into account
+verstrekken;to provide
+verlenen;to grant
+toekennen;to award
+vernietigen;to destroy
+herstellen;to restore
+vernieuwen;to renew
+samenvatten;to summarise
+onderbouwen;to back up with arguments
+weergeven;to render
+samenhangen;to be connected
+overschatten;to overestimate
+onderschatten;to underestimate
+verzwijgen;to conceal
+onthullen;to reveal
+vrijspreken;to acquit
+bemiddelen;to mediate
+toezien;to supervise
+aftreden;to resign
+integreren;to integrate
+ondervragen;to interrogate
+verkennen;to explore
+aanspreken;to address
+beoefenen;to practise (a sport)
+klikken;to click
+vervullen;to fulfil

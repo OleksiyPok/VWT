@@ -1,0 +1,31 @@
+nl;en
+het fruit;fruit
+de collega;colleague
+de koelkast;fridge
+de kast;cupboard
+de vloer;floor
+het horloge;watch
+de file;traffic jam
+de mens;human being
+het jaar;year
+het land;country
+het uur;hour
+de keer;time (occasion)
+het leven;life
+het paar;pair
+de beet;bite
+de naam;name
+de familie;relatives
+het ding;thing
+de boot;boat
+het probleem;problem
+de brief;letter
+de meneer;sir
+de vraag;question
+de taal;language
+de maand;month
+de grond;ground
+de baas;boss
+de avond;evening
+de stem;voice
+de mevrouw;madam

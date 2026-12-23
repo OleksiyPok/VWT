@@ -1,0 +1,31 @@
+nl;en
+eindeloos;endless
+openlijk;overt
+ecologisch;ecological
+horizontaal;horizontal
+arabisch;Arabic
+uiteenlopend;widely varying
+willekeurig;arbitrary
+moeizaam;laborious
+grootscheeps;large-scale
+vertrouwd;familiar
+kleurrijk;colourful
+daadwerkelijk;actual
+realistisch;realistic
+intiem;intimate
+magisch;magical
+tolerant;tolerant
+verschuldigd;owed
+functioneel;functional
+optimaal;optimal
+uitzonderlijk;exceptional
+godsdienstig;devout
+dramatisch;dramatic
+vijandig;hostile
+verkrijgbaar;obtainable
+gevarieerd;varied
+extreem;extreme
+onterecht;unjust
+toenmalig;then (at the time)
+grimmig;grim
+talrijk;numerous

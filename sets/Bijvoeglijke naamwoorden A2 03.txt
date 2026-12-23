@@ -1,0 +1,31 @@
+nl;en
+vorig;previous
+los;loose
+verliefd;in love
+kwaad;angry (cross)
+sociaal;social
+direct;direct
+laag;low
+half;half
+slim;clever
+bezig;occupied
+vriendelijk;friendly
+enorm;enormous
+raar;weird
+plotseling;sudden
+officieel;official
+voorzichtig;careful
+gemiddeld;average
+stom;stupid
+europees;European
+populair;popular
+modern;modern
+geweldig;great
+ernstig;serious (grave)
+woedend;furious
+somber;gloomy
+stevig;sturdy
+actief;active
+kalm;calm
+licht;light
+dichtbij;nearby

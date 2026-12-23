@@ -142,7 +142,6 @@ export function createSetStore({ bus, store }) {
     if (items.length) activate(items[0].id, true);
     else closeCurrent();
   }
-  bus.on(EventTypes.SET_REMOVE, ({ id }) => removeSets([id]));
   bus.on(EventTypes.SET_REMOVE_MANY, ({ ids }) => removeSets(Array.isArray(ids) ? ids : []));
 
   // The deleted sets of the folder (and the new files of it) come back

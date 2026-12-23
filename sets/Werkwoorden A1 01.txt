@@ -16,16 +16,16 @@ horen;to hear
 zeggen;to say
 heten;to be called
 spelen;to play
-koken;to cook
 wassen;to wash
 fietsen;to cycle
 rijden;to drive
 zwemmen;to swim
-zingen;to sing
 dansen;to dance
-tekenen;to draw
 bellen;to phone
 lachen;to laugh
 huilen;to cry
 willen;to want
 kunnen;to be able to
+pakken;to grab
+leggen;to lay down
+zetten;to put (upright)

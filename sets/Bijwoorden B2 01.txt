@@ -1,31 +1,31 @@
 nl;en
-echter;however
+rechtdoor;straight ahead
 desondanks;in spite of that
-daarentegen;on the other hand
 bijgevolg;consequently
 kennelijk;evidently
 vermoedelijk;presumably
 ogenschijnlijk;seemingly
 voorheen;previously
-voortaan;from now on
-sindsdien;since then
 destijds;at that time
-onderweg;on the way
 grotendeels;largely
 deels;partly
 uitsluitend;exclusively
 hoofdzakelijk;mainly
-eveneens;likewise
-enigszins;somewhat
 geenszins;by no means
 allerminst;not in the least
 zodoende;in this way
 derhalve;hence
-overigens;incidentally
-uiteraard;naturally
 aanvankelijk;initially
-vervolgens;subsequently
-tenslotte;after all
 kortom;in short
-weliswaar;admittedly
 althans;at least that is
+ongetwijfeld;undoubtedly
+hooguit;at the very most
+driemaal;three times
+tweemaal;twice
+voort;onwards
+hiervan;of this
+waaraan;to which
+zopas;just a moment ago
+daaruit;from that
+doorgaans;as a rule
+tussenbeide;in between

@@ -1,0 +1,31 @@
+nl;en
+namelijk;namely
+zelfs;even
+nogal;rather
+tegelijk;at the same time
+vanzelf;by itself
+voortaan;from now on
+onderweg;on the way
+vervolgens;subsequently
+ongeveer;approximately
+helemaal;completely
+genoeg;enough
+terug;back
+weg;away
+toch;nevertheless
+daarom;therefore
+anders;otherwise
+opnieuw;anew
+even;for a moment
+steeds;all the time
+net;just now
+eens;once
+toen;back then
+nou;well then
+ineens;all of a sudden
+juist;precisely
+ooit;ever
+zeer;highly
+daardoor;because of that
+neer;down
+daarvoor;before that

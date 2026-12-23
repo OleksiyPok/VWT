@@ -1,31 +1,31 @@
 nl;en
-overwinnen;to overcome
-volhouden;to keep going
-opgeven;to give up
-nadenken;to reflect
-bedenken;to think up
-uitvinden;to invent
-uitzoeken;to find out
-nagaan;to verify
-opvallen;to stand out
-tegenvallen;to disappoint
-meevallen;to turn out better than expected
-zich vergissen;to be mistaken
-zich aanstellen;to make a fuss
-zich haasten;to hurry
-zich vervelen;to be bored
-zich schamen;to be ashamed
-zich ergeren;to be annoyed
-zich inschrijven;to enrol
-opzeggen;to terminate (a contract)
-verlengen;to extend
-overmaken;to transfer (money)
-afschrijven;to debit
-storten;to deposit
-opnemen;to withdraw (money)
-terugbetalen;to repay
-ruzie maken;to quarrel
-goedmaken;to make up for
-troosten;to comfort
-plagen;to tease
-verrassen;to surprise
+wijzen;to point
+geloven;to believe
+klinken;to sound
+tonen;to show
+behoren;to belong
+dienen;to serve
+verklaren;to declare
+produceren;to produce
+creëren;to create
+betrekken;to involve
+interesseren;to interest
+voldoen;to satisfy
+vestigen;to establish oneself
+starten;to start
+lijden;to suffer
+publiceren;to publish
+verspreiden;to spread
+uitvoeren;to carry out
+bevinden;to be located
+beheersen;to master
+beschouwen;to regard
+terechtkomen;to end up
+verbinden;to connect
+beschikken;to have at one's disposal
+opleveren;to yield
+vermijden;to avoid
+bevatten;to contain
+plaatsvinden;to take place
+aantrekken;to attract
+ervaren;to experience

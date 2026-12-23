@@ -1,31 +1,31 @@
 nl;en
-de overheid;government
+de korting;discount
+de brievenbus;letterbox
+de sollicitatie;job application
+de aangifte;tax return
 de wetgeving;legislation
-de maatschappij;society
-de economie;economy
 de werkloosheid;unemployment
-de belangstelling;interest
 de afhankelijkheid;dependence
-het vooroordeel;prejudice
-de samenwerking;cooperation
-de invloed;influence
 de aanpak;approach
-de eis;requirement
 de verplichting;obligation
-de uitdaging;challenge
-het vermogen;ability
-de ambitie;ambition
-de waarde;value
-het belang;importance
 het streven;aim
-de bevoegdheid;authority
 de naleving;compliance
-het onderscheid;distinction
-de bijdrage;contribution
-de overeenkomst;agreement
-de uitzondering;exception
 het gebrek;lack
-het beleid;policy
-de omstandigheid;circumstance
-de aandacht;attention
-de gelegenheid;opportunity
+de duurzaamheid;sustainability
+de ongelijkheid;inequality
+de gemeenteraad;city council
+de rechtspraak;administration of justice
+de handhaving;enforcement
+de bedreiging;threat
+de vernieuwing;innovation
+de neiging;tendency
+het verschijnsel;phenomenon
+de vaststelling;finding
+de tekortkoming;shortcoming
+de betrokkenheid;involvement
+de rechtszaak;lawsuit
+de verdachte;suspect
+het toezicht;supervision
+de regelgeving;regulation
+het verdrag;treaty
+het betoog;argumentation

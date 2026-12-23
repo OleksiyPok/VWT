@@ -1,31 +1,31 @@
 nl;en
-het evenement;event
-de tentoonstelling;exhibition
-de voorstelling;performance
-het publiek;audience
-de krant;newspaper
-het tijdschrift;magazine
-de uitzending;broadcast
-de aflevering;episode
-de advertentie;advertisement
-de reclame;advertising
-het energieverbruik;energy consumption
-de afvalverwerking;waste processing
-de uitstoot;emissions
-de opwarming;warming
-de overstroming;flood
-de droogte;drought
-de file;traffic jam
-de boete;fine
-de aangifte;tax return
-de toeslag;allowance
-de subsidie;subsidy
-de spaarrekening;savings account
-de schuld;debt
-het tekort;shortage
-het overschot;surplus
-de aanbetaling;deposit
-de offerte;quotation
-de factuur;invoice
-de levering;delivery
-de voorraad;stock
+de omstandigheid;circumstance
+de gelegenheid;opportunity
+de vergrijzing;ageing population
+de armoede;poverty
+de welvaart;prosperity
+de verkiezing;election
+het kabinet;cabinet
+de maatregel;measure
+de weerstand;resistance
+de doorbraak;breakthrough
+het inzicht;insight
+de houding;attitude
+het gedrag;behaviour
+de omvang;size (scope)
+de werkgelegenheid;employment
+de grondstof;raw material
+de uitspraak;ruling
+de getuige;witness
+de instantie;authority (body)
+de onderhandeling;negotiation
+het standpunt;point of view
+de stelling;thesis (claim)
+de verhouding;ratio
+het aandeel;share
+de stijging;rise
+de daling;fall
+de groei;growth
+het aanbod;supply
+de concurrentie;competition
+het verlies;loss

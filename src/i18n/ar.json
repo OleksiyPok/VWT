@@ -54,7 +54,6 @@
     "wordSwitchTitle": "استخدم هذا الزوج في اللعبة",
     "setsBtn": "المجموعات",
     "setsEmpty": "لا توجد مجموعات بعد. حمّل ملفًا.",
-    "setRemoveTitle": "حذف المجموعة",
     "maxPairsLabel": "أكبر عدد من الأزواج في المجموعة",
     "fileTooLarge": "الملف كبير جدًا (أكثر من {kb} ك.ب).",
     "fileTooManyPairs": "عدد الأزواج في الملف كبير جدًا: {n}. الحد الأقصى {max} (انظر الإعدادات).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "إظهار الكلمتين معًا",
     "flipRestartBtn": "من البداية",
     "flipPrevBtn": "السابق",
-    "setsSelectBtn": "تحديد",
     "setsSelectAll": "تحديد الكل",
     "setsDeleteSelected": "حذف المحدد ({n})",
     "setsRestoreBtn": "استعادة مجموعات المجلد ({n})",
     "setsDeleteConfirm": "حذف {n} من المجموعات؟ ستُفقد أرقامها القياسية والكلمات المعطّلة.",
     "setBuiltinBadge": "من المجلد",
-    "setsSaveFailed": "تعذّر حفظ المجموعات: مساحة تخزين المتصفح ممتلئة. احذف المجموعات غير الضرورية.",
-    "setsCancelBtn": "إلغاء"
+    "setsSaveFailed": "تعذّر حفظ المجموعات: مساحة تخزين المتصفح ممتلئة. احذف المجموعات غير الضرورية."
   },
   "languages": {
     "en": "الإنجليزية",

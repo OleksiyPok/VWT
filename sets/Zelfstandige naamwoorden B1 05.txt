@@ -1,0 +1,31 @@
+nl;en
+de lezer;reader
+het effect;effect
+het kenmerk;characteristic
+het geweld;violence
+de vereniging;association
+de samenvatting;summary
+de reactie;reaction
+de taak;task
+de inlichting;piece of information
+het materiaal;material
+de norm;norm
+de deelnemer;participant
+het parlement;parliament
+het bestuur;management board
+het verband;connection
+de identiteit;identity
+het examen;exam
+de controle;check
+de ambtenaar;civil servant
+de consument;consumer
+de partner;partner
+de kwaliteit;quality
+de generatie;generation
+het zuiden;south
+het systeem;system
+de bestemming;destination
+de regio;region
+de bezoeker;visitor
+de campagne;campaign
+de behoefte;need

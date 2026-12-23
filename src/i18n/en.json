@@ -54,7 +54,6 @@
     "wordSwitchTitle": "Use this pair in the game",
     "setsBtn": "Sets",
     "setsEmpty": "No sets yet. Load a file.",
-    "setRemoveTitle": "Delete the set",
     "maxPairsLabel": "Largest number of pairs in a set",
     "fileTooLarge": "The file is too large (more than {kb} KB).",
     "fileTooManyPairs": "Too many pairs in the file: {n}. The largest number is {max} (see the settings).",
@@ -73,14 +72,12 @@
     "flipBothLabel": "Show both words",
     "flipRestartBtn": "Restart",
     "flipPrevBtn": "Previous",
-    "setsSelectBtn": "Select",
     "setsSelectAll": "Select all",
     "setsDeleteSelected": "Delete selected ({n})",
     "setsRestoreBtn": "Restore folder sets ({n})",
     "setsDeleteConfirm": "Delete {n} set(s)? Their records and switched-off words will be lost.",
     "setBuiltinBadge": "from the folder",
-    "setsSaveFailed": "The sets could not be saved: the storage of the browser is full. Delete sets that you do not need.",
-    "setsCancelBtn": "Cancel"
+    "setsSaveFailed": "The sets could not be saved: the storage of the browser is full. Delete sets that you do not need."
   },
   "languages": {
     "en": "English",

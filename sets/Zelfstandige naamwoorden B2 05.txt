@@ -1,0 +1,31 @@
+nl;en
+de meningsuiting;expression of opinion
+de verrijking;enrichment
+de ladder;ladder
+de vlieg;fly
+de luchthaven;airport
+de crèche;day nursery
+het symptoom;symptom
+het imago;public image
+de sterkte;strength
+het standbeeld;statue
+de transparantie;transparency
+de vervalsing;forgery
+de hittegolf;heatwave
+de legende;legend
+de kerktoren;church tower
+de grafiek;graph
+de cliënt;client
+de opkomst;rise (emergence)
+de werkgroep;working group
+de natie;nation
+het tarief;tariff
+de woordenschat;vocabulary
+de kenner;connoisseur
+het behoud;preservation
+het handboek;handbook
+het object;object (item)
+de brochure;brochure
+de nachtmerrie;nightmare
+de vloek;curse
+het gerucht;rumour

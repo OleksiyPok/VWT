@@ -1,31 +1,31 @@
 nl;en
+de vertraging;delay
+de wasmachine;washing machine
+de kraan;tap
+het scherm;screen
 de herinnering;memory
-de uitleg;explanation
-de reden;reason
 het gevolg;consequence
-de kans;chance
-het doel;goal
-de gewoonte;habit
-het onderwerp;subject
 de mogelijkheid;possibility
-de omgeving;surroundings
 de verantwoordelijkheid;responsibility
-de bijeenkomst;gathering
-het besluit;decision
 de vooruitgang;progress
-het stadhuis;town hall
-de belasting;tax
 de verzekering;insurance
 het gezelschap;company
-het onderzoek;research
-de opleiding;education
-de sollicitatie;job application
 de vacature;vacancy
 het contract;contract
-de klacht;complaint
 de storing;malfunction
-de rekening;bill
-het bericht;message
-het gebruik;use
-de toekomst;future
-het verleden;past
+de vaardigheid;skill
+de mening;opinion
+het voorstel;proposal
+het nadeel;disadvantage
+de vergunning;permit
+de aanvraag;application
+de termijn;time limit
+het bedrag;amount
+de hypotheek;mortgage
+het inkomen;income
+de uitkering;benefit payment
+de behandeling;treatment
+het milieu;environment
+het evenement;event
+de tentoonstelling;exhibition
+het tijdschrift;magazine

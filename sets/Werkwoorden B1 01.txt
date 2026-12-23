@@ -1,31 +1,31 @@
 nl;en
-ontdekken;to discover
-vertellen;to tell
-herinneren;to remind
-zich herinneren;to remember
-controleren;to check
-veranderen;to change
-gebruiken;to use
-proberen;to try
-lukken;to succeed
-mislukken;to fail
+uitzetten;to switch off
+afdrogen;to dry off
+stofzuigen;to vacuum
+uitpakken;to unpack
+inchecken;to check in
+trakteren;to treat (someone)
+meten;to measure
 afhangen van;to depend on
-ontwikkelen;to develop
-bewijzen;to prove
-merken;to notice
 beweren;to claim
 toestaan;to allow
-verbieden;to forbid
-weigeren;to refuse
 accepteren;to accept
 erkennen;to admit
-bedoelen;to intend
 zorgen voor;to take care of
-deelnemen;to take part
-uitnodigen;to invite
-bestellen;to order
 annuleren;to cancel
-reserveren;to book
-vertrekken;to depart
-aankomen;to arrive
 terugkeren;to return
+afzeggen;to call off
+overleggen;to consult
+adviseren;to advise
+aanschaffen;to purchase
+vervangen;to replace
+vergelijken;to compare
+samenwerken;to collaborate
+opleiden;to train (staff)
+volhouden;to keep going
+nagaan;to verify
+opvallen;to stand out
+tegenvallen;to disappoint
+meevallen;to turn out better than expected
+zich aanstellen;to make a fuss
+overmaken;to transfer (money)
