@@ -79,9 +79,9 @@ export function createUiFlip(ctx) {
       if (e.pointerType === "mouse") timer = setTimeout(turn, MOUSE_TAP_MS);
       else turn();
     });
-    // From the keyboard: Enter or Space on the card
+    // From the keyboard: Enter on the card (Space switches the word off / on)
     card.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.key !== "Enter") return;
       e.preventDefault();
       bus.emit(EventTypes.FLIP_TURN);
     });

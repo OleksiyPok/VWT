@@ -847,9 +847,9 @@ input[type="checkbox"].switch:disabled {
   top: 12px;
   bottom: 12px;
   inset-inline-end: 0;
-  width: var(--line);
-  border-radius: 1px;
+  width: 1px;
   background: var(--border-color);
+  opacity: 0.45;
 }
 .flip-zone.is-next::after {
   inset-inline-end: auto;
@@ -879,7 +879,10 @@ input[type="checkbox"].switch:disabled {
 }
 /* The number of the word in the file (the order of the file only) beside the switch of the word */
 .flip-include {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--inner-gap);
 }
 .flip-counter {
   margin-inline-start: auto;

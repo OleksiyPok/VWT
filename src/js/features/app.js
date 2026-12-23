@@ -45,6 +45,13 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       return;
     }
 
+    // Flip Card: Space switches the word off (learned) / on, wherever the focus is (not in a field of text)
+    if (event.key === " " && ui.getScreen() === "study" && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey && !document.activeElement?.matches("select, textarea, input:not([type='checkbox'])")) {
+      event.preventDefault();
+      if (!event.repeat) bus.emit(EventTypes.FLIP_TOGGLE_WORD);
+      return;
+    }
+
     // Space works when no button or field has the focus (a focused button is pressed by the browser itself)
     const free = !document.activeElement || document.activeElement === document.body;
     if (event.key === " " && free && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey) {
@@ -120,6 +127,10 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
 
     window.addEventListener("pagehide", () => bus.emit(EventTypes.APP_CLOSED));
     document.addEventListener("keydown", handleKeyControls);
+    // A button or a switch is pressed by Space when the key goes up: in Flip Card this must not happen
+    document.addEventListener("keyup", (e) => {
+      if (e.key === " " && ui.getScreen() === "study" && !ui.isSettingsModalOpen() && !ui.isSetsModalOpen() && !ui.isWordsModalOpen() && !ui.isAppHelpModalOpen() && !ui.isAboutModalOpen() && !ui.isMenuOpen()) e.preventDefault();
+    });
 
     bus.emit(EventTypes.APP_INIT);
   }

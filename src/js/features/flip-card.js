@@ -22,6 +22,10 @@ export function createFlipCard({ bus, store }) {
     bus.emit(EventTypes.SPEAK, side === "A" ? { text: a, lang: set.langA, side } : { text: b, lang: set.langB, side });
   };
 
+  // The words that were switched off do not come back, also with "Previous" (only the list of words brings them back)
+  const isOff = (i) => (set?.excluded || []).includes(i);
+  const cleanHistory = () => history.filter((i) => !isOff(i));
+
   // In the order of the file the study ends at the last word: there is no going on from it to the first one
   function canNext() {
     if (store.getSettings().order !== "sequential") return true;
@@ -40,7 +44,7 @@ export function createFlipCard({ bus, store }) {
       tiles: [],
       selected: null,
       row: null,
-      flip: pair ? { key: serial, index, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: history.length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      flip: pair ? { key: serial, index, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: cleanHistory().length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -79,7 +83,9 @@ export function createFlipCard({ bus, store }) {
 
   // The card that was before. In the order of the file the place goes back too, so "Next" shows the card that was left
   function prev() {
-    if (!set || !active() || !history.length) return;
+    if (!set || !active()) return;
+    history = cleanHistory();
+    if (!history.length) return;
     index = history[history.length - 1];
     history = history.slice(0, -1);
     if (store.getSettings().order === "sequential") bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
@@ -104,7 +110,14 @@ export function createFlipCard({ bus, store }) {
     say(turned ? "B" : "A");
   }
 
+  // The key Space: the word is switched off (learned) or on, as the switch in the list of words
+  function toggleWord() {
+    if (!set || index < 0 || !active()) return;
+    bus.emit(EventTypes.WORD_TOGGLE, { index, included: isOff(index) });
+  }
+
   function init() {
+    bus.on(EventTypes.FLIP_TOGGLE_WORD, toggleWord);
     bus.on(EventTypes.FLIP_TURN, turn);
     bus.on(EventTypes.FLIP_NEXT, next);
     bus.on(EventTypes.FLIP_PREV, prev);
