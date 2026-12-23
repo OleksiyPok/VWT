@@ -47,7 +47,7 @@
     "aboutDescription": "Aprende palabras de un idioma extranjero: carga un archivo con pares de palabras y empareja cada una con su pareja lo más rápido que puedas.",
     "soundOkLabel": "Sonido para un par correcto",
     "soundFailLabel": "Sonido para un par incorrecto",
-    "colorByLangLabel": "Colores de ficha distintos para los dos idiomas",
+    "colorByLangLabel": "Colores distintos para las palabras de los dos idiomas",
     "wordsBtn": "Palabras del conjunto",
     "wordsTitle": "Palabras del conjunto",
     "wordsInGame": "En el juego: {n} de {total}",

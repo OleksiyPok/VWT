@@ -172,12 +172,34 @@
   width: 0.3em;
 }
 
-/* The tiles. The number of columns and the height come from ui-board.js (--cols, --tile-h) */
+/* The tiles. The number of columns and rows comes from ui-board.js (--cols, --rows) */
 .board {
   display: grid;
   grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
   gap: var(--inner-gap);
   width: 100%;
+}
+/* Match Cards: the tiles are squares. When the rows do not fit the screen, the tiles become a little lower
+   (not lower than 0.78 of the width). --cols and --rows come from ui-board.js */
+.board {
+  --tile-max: 170px;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, var(--tile-max)));
+  justify-content: center;
+  container-type: inline-size;
+}
+.board .tile {
+  --tile-w: min(var(--tile-max), calc((100cqi - (var(--cols, 2) - 1) * var(--inner-gap)) / var(--cols, 2)));
+  height: min(var(--tile-w), max(calc((100svh - 230px) / var(--rows, 4) - var(--inner-gap)), calc(var(--tile-w) * 0.78)));
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 2px;
+}
+/* While the size of the text is chosen, the words are not broken: a long word makes the text smaller first */
+.board.is-measuring .tile {
+  display: block;
+  padding-inline: 4px 0;
+  overflow-wrap: normal;
+  hyphens: manual;
 }
 .tile {
   display: flex;
@@ -230,14 +252,22 @@
   background: var(--success-bg);
   border-color: var(--success);
 }
-/* Tiles in the colour of their language: two slightly different tints (the states below are stronger) */
-.game-area[data-colors="language"] [data-side="A"] {
-  --tile-bg: color-mix(in oklab, var(--surface-color) 84%, #3b82f6);
-  --tile-bg-hover: color-mix(in oklab, var(--surface-color) 76%, #3b82f6);
+/* The colours of the two languages: the letters of Flip Card and, when the setting is on, the words of the tiles */
+:root {
+  --word-a: #1e40af; /* dark blue */
+  --word-b: #166534; /* dark green */
 }
-.game-area[data-colors="language"] [data-side="B"] {
-  --tile-bg: color-mix(in oklab, var(--surface-color) 84%, #a855f7);
-  --tile-bg-hover: color-mix(in oklab, var(--surface-color) 76%, #a855f7);
+:root[class*="-evening"],
+:root[class*="-night"] {
+  --word-a: #8ab4ff;
+  --word-b: #7fd69a;
+}
+/* Words in the colour of their language; the tiles keep one colour */
+.game-area[data-colors="language"] .tile[data-side="A"] {
+  color: var(--word-a);
+}
+.game-area[data-colors="language"] .tile[data-side="B"] {
+  color: var(--word-b);
 }
 
 /* A pair that is found: the place stays empty, the other tiles do not move */
@@ -815,18 +845,10 @@ input[type="checkbox"].switch:disabled {
   background: var(--border-color);
 }
 .flip-face[data-side="A"] {
-  color: #1e40af; /* dark blue */
+  color: var(--word-a);
 }
 .flip-face[data-side="B"] {
-  color: #166534; /* dark green */
-}
-:root[class*="-evening"] .flip-face[data-side="A"],
-:root[class*="-night"] .flip-face[data-side="A"] {
-  color: #8ab4ff;
-}
-:root[class*="-evening"] .flip-face[data-side="B"],
-:root[class*="-night"] .flip-face[data-side="B"] {
-  color: #7fd69a;
+  color: var(--word-b);
 }
 /* Both words at once: the strip stays, each word has half of the card */
 .flip-card.is-both .flip-strip {
@@ -874,13 +896,27 @@ input[type="checkbox"].switch:disabled {
   font-weight: 600;
   cursor: pointer;
 }
-/* The blocks before the start of the games and the block of Flip Card have the same height and the same rows:
-   the first row (the record / "show both words"), the switch "Random", the last row (the button "Start" / empty).
-   So the switch "Random" stays in one place when the tab is changed. */
+/* The blocks before the start of the games and the block of Flip Card have the same height and the same two rows:
+   the first row (the record / "show both words") and the switch "Random". So the switch "Random" stays in one place
+   when the tab is changed. The button "Start" stands beside the two rows. */
 #screenReady,
 #flipOptions {
-  height: 142px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 24px 34px;
+  column-gap: 12px;
+  row-gap: var(--inner-gap);
+  height: 90px;
   overflow: hidden;
+}
+#screenReady.is-hidden {
+  display: none;
+}
+#screenReady > .stat-row,
+#screenReady > .switch-row,
+#flipOptions > .switch-row {
+  grid-column: 1;
+  min-width: 0;
 }
 #screenReady .stat-row,
 #flipOptions .flip-row1 {
@@ -890,10 +926,49 @@ input[type="checkbox"].switch:disabled {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#flipOptions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--inner-gap);
+#screenReady .stat-row {
+  justify-content: flex-start;
+  gap: 8px;
+}
+#screenReady .stat-label {
+  font-size: 15px;
+}
+#screenReady .stat-value {
+  flex: none;
+  font-size: 18px;
+}
+#screenReady .stat-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#screenReady > .btn-row {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+#screenReady > .btn-row .wide-btn {
+  width: auto;
+  min-width: 100px;
+  height: 100%;
+}
+/* A very narrow screen: the record and its value still fit beside "Start" */
+@media (max-width: 359px) {
+  #screenReady {
+    column-gap: 8px;
+  }
+  #screenReady .stat-row {
+    gap: 4px;
+  }
+  #screenReady .stat-label {
+    font-size: 13px;
+  }
+  #screenReady .stat-value {
+    font-size: 14px;
+  }
+  #screenReady > .btn-row .wide-btn {
+    min-width: 72px;
+    padding: 0 8px;
+  }
 }
 #flipOptions .flip-row1 {
   display: flex;

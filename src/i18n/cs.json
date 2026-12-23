@@ -47,7 +47,7 @@
     "aboutDescription": "Učte se slovíčka cizího jazyka: načtěte soubor s dvojicemi slov a co nejrychleji je spojte.",
     "soundOkLabel": "Zvuk pro správnou dvojici",
     "soundFailLabel": "Zvuk pro špatnou dvojici",
-    "colorByLangLabel": "Různé barvy dlaždic pro oba jazyky",
+    "colorByLangLabel": "Různé barvy slov pro oba jazyky",
     "wordsBtn": "Slova sady",
     "wordsTitle": "Slova sady",
     "wordsInGame": "Ve hře: {n} z {total}",

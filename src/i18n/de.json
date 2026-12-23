@@ -47,7 +47,7 @@
     "aboutDescription": "Lerne Wörter einer Fremdsprache: Lade eine Datei mit Wortpaaren und ordne sie so schnell wie möglich zu.",
     "soundOkLabel": "Ton bei richtigem Paar",
     "soundFailLabel": "Ton bei falschem Paar",
-    "colorByLangLabel": "Unterschiedliche Kachelfarben für die beiden Sprachen",
+    "colorByLangLabel": "Verschiedene Wortfarben für die beiden Sprachen",
     "wordsBtn": "Wörter des Sets",
     "wordsTitle": "Wörter des Sets",
     "wordsInGame": "Im Spiel: {n} von {total}",

@@ -47,7 +47,7 @@
     "aboutDescription": "Ucz się słów obcego języka: wczytaj plik z parami słów i połącz je jak najszybciej.",
     "soundOkLabel": "Dźwięk dla poprawnej pary",
     "soundFailLabel": "Dźwięk dla błędnej pary",
-    "colorByLangLabel": "Różne kolory kafelków dla dwóch języków",
+    "colorByLangLabel": "Różne kolory słów dla dwóch języków",
     "wordsBtn": "Słowa zestawu",
     "wordsTitle": "Słowa zestawu",
     "wordsInGame": "W grze: {n} z {total}",

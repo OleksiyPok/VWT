@@ -47,7 +47,7 @@
     "aboutDescription": "Leer woorden van een vreemde taal: laad een bestand met woordparen en koppel ze zo snel mogelijk.",
     "soundOkLabel": "Geluid bij een juist paar",
     "soundFailLabel": "Geluid bij een fout paar",
-    "colorByLangLabel": "Verschillende tegelkleuren voor de twee talen",
+    "colorByLangLabel": "Verschillende woordkleuren voor de twee talen",
     "wordsBtn": "Woorden van de set",
     "wordsTitle": "Woorden van de set",
     "wordsInGame": "In het spel: {n} van {total}",

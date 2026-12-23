@@ -47,7 +47,7 @@
     "aboutDescription": "Learn words of a foreign language: load a file with pairs of words and match them as fast as you can.",
     "soundOkLabel": "Sound for a right pair",
     "soundFailLabel": "Sound for a wrong pair",
-    "colorByLangLabel": "Different tile colours for the two languages",
+    "colorByLangLabel": "Different word colours for the two languages",
     "wordsBtn": "Words of the set",
     "wordsTitle": "Words of the set",
     "wordsInGame": "In the game: {n} of {total}",

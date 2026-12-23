@@ -22,8 +22,9 @@ export function createUiPreview(ctx) {
     const total = count * 2;
     const el = document.createElement("div");
     el.className = "board";
-    el.style.setProperty("--cols", columnsFor(total));
-    el.style.setProperty("--tile-h", total > 12 ? "56px" : "64px");
+    const cols = columnsFor(total);
+    el.style.setProperty("--cols", cols);
+    el.style.setProperty("--rows", Math.ceil(total / cols));
     el.append(...Array.from({ length: total }, (_, i) => tile(i * 3)));
     return el;
   }

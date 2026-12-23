@@ -39,8 +39,9 @@ export function createUiBoard(ctx) {
     clearTimers();
     const board = elements.board;
     if (!board) return;
-    board.style.setProperty("--cols", columnsFor(tiles.length));
-    board.style.setProperty("--tile-h", tiles.length > 12 ? "56px" : "64px");
+    const cols = columnsFor(tiles.length);
+    board.style.setProperty("--cols", cols);
+    board.style.setProperty("--rows", Math.ceil(tiles.length / cols));
     board.replaceChildren(
       ...tiles.map((tile) => {
         const el = document.createElement("button");
@@ -66,10 +67,13 @@ export function createUiBoard(ctx) {
     const list = board ? Array.from(board.children) : [];
     if (!list.length || !board.offsetParent) return;
     const overflows = () => list.some((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
+    board.classList.add("is-measuring");
     for (const size of FONT_SIZES) {
       board.style.setProperty("--tile-font", `${size}px`);
       if (!overflows()) break;
     }
+    // A word that does not fit even in the smallest size is broken
+    board.classList.remove("is-measuring");
   }
 
   function clear() {

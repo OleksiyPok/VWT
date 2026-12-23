@@ -47,7 +47,7 @@
     "aboutDescription": "Apprenez les mots d'une langue étrangère : chargez un fichier de paires de mots et associez-les le plus vite possible.",
     "soundOkLabel": "Son pour une paire correcte",
     "soundFailLabel": "Son pour une paire incorrecte",
-    "colorByLangLabel": "Couleurs de tuiles différentes pour les deux langues",
+    "colorByLangLabel": "Couleurs de mots différentes pour les deux langues",
     "wordsBtn": "Mots de la série",
     "wordsTitle": "Mots de la série",
     "wordsInGame": "Dans le jeu : {n} sur {total}",
