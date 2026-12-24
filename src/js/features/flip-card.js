@@ -12,6 +12,8 @@ export function createFlipCard({ bus, store }) {
   let index = -1; // the pair on the card (place in the file)
   let turned = false; // the translation is on top
   let history = []; // the cards that were before (for "Previous")
+  // Where the card goes when the word changes: 1 - forward (to the left), -1 - back, 2 - "Restart" (dissolves), 0 - no movement (a set was opened)
+  let moveDir = 0;
   let serial = 0; // grows with every new card (the screen redraws the card only when it changes)
 
   const active = () => store.getSettings().game === ID;
@@ -44,7 +46,7 @@ export function createFlipCard({ bus, store }) {
       tiles: [],
       selected: null,
       row: null,
-      flip: pair ? { key: serial, index, pairs: set.pairs, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: cleanHistory().length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      flip: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: cleanHistory().length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -76,6 +78,7 @@ export function createFlipCard({ bus, store }) {
 
   function next() {
     if (!set || !active() || index < 0 || !canNext()) return;
+    moveDir = 1;
     pick();
     report();
     say("A");
@@ -86,6 +89,7 @@ export function createFlipCard({ bus, store }) {
     if (!set || !active()) return;
     history = cleanHistory();
     if (!history.length) return;
+    moveDir = -1;
     index = history[history.length - 1];
     history = history.slice(0, -1);
     if (store.getSettings().order === "sequential") bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
@@ -98,6 +102,9 @@ export function createFlipCard({ bus, store }) {
   // "Start from the beginning": the first word of the file, the next ones follow in the order of the file
   function restart() {
     if (!set || !active() || store.getSettings().order !== "sequential") return;
+    // Already on the first word: nothing happens (no move, no change of the history)
+    if (index === activeIndices(set)[0]) return;
+    moveDir = 2; // not a move to a side: the old word dissolves, the first one appears
     pick(0);
     report();
     say("A");
@@ -127,6 +134,7 @@ export function createFlipCard({ bus, store }) {
       set = next;
       index = -1;
       history = [];
+      moveDir = 0;
       if (active()) pick();
       report();
     });
@@ -145,7 +153,10 @@ export function createFlipCard({ bus, store }) {
     // The game was chosen (the card is taken if there is none), the order was changed: the button shows it
     bus.on(EventTypes.SETTINGS_SAVE, () => {
       if (!active()) return;
-      if (set && index < 0) pick();
+      if (set && index < 0) {
+        moveDir = 0;
+        pick();
+      }
       report();
     });
   }

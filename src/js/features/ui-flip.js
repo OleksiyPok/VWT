@@ -5,6 +5,9 @@
 import { EventTypes } from "../core/event-types.js";
 
 const MOVE_MS = 520; // a little more than the transition in game.css
+const FADE_MS = 160; // "Restart": the old word dissolves, the first one appears at once
+const SLIDE_MS = 420; // the sideways move to the next / previous word
+const SLIDE_EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
 const FONT_MAX = 34; // px, as in game.css
 const FONT_MIN = 11;
 
@@ -15,6 +18,9 @@ export function createUiFlip(ctx) {
   let key = null; // the card that is drawn
   let backTimer = 0;
   let lastFlip = null;
+  let pending = null; // the change of the words that waits until the card has gone down to the word
+  let fading = null; // "Restart": { anim, finish }
+  let sliding = null; // the move to the next word: { ghost, vline, animations }
 
   function face(el, side) {
     if (!el) return;
@@ -73,15 +79,23 @@ export function createUiFlip(ctx) {
     const turned = flip.turned && !flip.both;
     if (flip.key !== key) {
       key = flip.key;
-      clearTimeout(backTimer);
-      face(E.flipFront, { ...flip.front, side: "A" });
-      const back = () => face(E.flipBack, { ...flip.back, side: "B" });
-      // The card goes down to the new word: the new translation is put below only when the strip has left it
-      if (wasTurned && !turned && !flip.both) backTimer = setTimeout(back, MOVE_MS);
-      else back();
+      settle();
+      const apply = () => {
+        pending = null;
+        face(E.flipFront, { ...flip.front, side: "A" });
+        face(E.flipBack, { ...flip.back, side: "B" });
+      };
+      const moves = flip.dir !== 0 && E.flipCard.offsetWidth > 0 && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (!moves) apply();
+      else if (flip.dir === 2) fade(apply, turned);
+      else if (wasTurned && !turned && !flip.both) {
+        // The translation is on the screen: first the card goes down to the word (the old one), then it moves sideways
+        pending = apply;
+        backTimer = setTimeout(() => slide(flip.dir, apply), MOVE_MS);
+      } else slide(flip.dir, apply);
     }
     E.flipCard.classList.toggle("is-both", flip.both);
-    E.flipCard.classList.toggle("is-turned", turned);
+    if (!fading) E.flipCard.classList.toggle("is-turned", turned);
     lastFlip = flip;
     fit(flip);
     E.flipCard.setAttribute("aria-pressed", String(turned));
@@ -102,9 +116,63 @@ export function createUiFlip(ctx) {
     }
   }
 
+  // The new word comes from the side: the old word, the vertical line and the new word move as one strip (dir 1: to the left)
+  function slide(dir, apply) {
+    const card = E.flipCard;
+    const strip = card.querySelector(".flip-strip");
+    const width = card.clientWidth;
+    const ghost = document.createElement("div");
+    ghost.className = "flip-ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    const old = strip.cloneNode(true);
+    old.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    ghost.append(old);
+    const vline = document.createElement("div");
+    vline.className = "flip-vline";
+    vline.setAttribute("aria-hidden", "true");
+    card.append(ghost, vline);
+    apply();
+    const opts = { duration: SLIDE_MS, easing: SLIDE_EASING };
+    const line = 2;
+    const run = (el, from, to) => el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], opts);
+    const animations = [run(ghost, 0, -dir * width), run(strip, dir * width, 0), run(vline, dir > 0 ? width : -line, dir > 0 ? -line : width)];
+    sliding = { ghost, vline, animations };
+    animations[0].onfinish = () => settle();
+  }
+
+  // "Restart": the word and the translation dissolve, the first word appears at once (a sideways move would run through the whole file)
+  function fade(apply, turned) {
+    const card = E.flipCard;
+    const strip = card.querySelector(".flip-strip");
+    card.classList.add("is-instant"); // the strip does not go down slowly
+    const anim = strip.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: "ease-out", fill: "forwards" });
+    const finish = () => {
+      fading = null;
+      apply();
+      card.classList.toggle("is-turned", lastFlip ? lastFlip.turned && !lastFlip.both : turned);
+      card.classList.remove("is-instant");
+      anim.cancel();
+    };
+    fading = { anim, finish };
+    anim.onfinish = finish;
+  }
+
+  // Ends the move at once (a new word came, or the card is cleared): the ghost goes, a delayed change is made
+  function settle() {
+    clearTimeout(backTimer);
+    if (fading) fading.finish();
+    if (pending) pending();
+    if (sliding) {
+      sliding.animations.forEach((a) => a.cancel());
+      sliding.ghost.remove();
+      sliding.vline.remove();
+      sliding = null;
+    }
+  }
+
   function clear() {
     key = null;
-    clearTimeout(backTimer);
+    settle();
     E.flipCard?.classList.remove("is-turned");
   }
 

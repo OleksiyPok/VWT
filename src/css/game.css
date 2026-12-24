@@ -865,10 +865,14 @@ input[type="checkbox"].switch:disabled {
 [dir="rtl"] .flip-tri {
   transform: scaleX(-1);
 }
-/* Only while it is pressed: nothing stays highlighted after the use, both arrows look the same */
+/* The general rule button:hover colours the background; on a phone the "hover" stays after a tap, so it is switched off here.
+   Only while it is pressed the triangle changes: nothing stays highlighted after the use, both arrows look the same */
+.flip-zone:hover,
+.flip-zone:active {
+  background: transparent;
+}
 .flip-zone:active:not(:disabled) {
   color: var(--primary);
-  background: transparent;
 }
 .flip-zone:disabled {
   opacity: 0.35;
@@ -893,13 +897,13 @@ input[type="checkbox"].switch:disabled {
   outline-offset: -3px;
 }
 .flip-strip {
-  transition: none;
-}
-.flip-strip {
   display: flex;
   flex-direction: column;
   width: 100%;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flip-card.is-instant .flip-strip {
+  transition: none;
 }
 .flip-card.is-turned .flip-strip {
   transform: translateY(calc(-1 * (var(--inner) + var(--line))));
@@ -937,6 +941,23 @@ input[type="checkbox"].switch:disabled {
 /* The translation is in the colour of the theme: it is the base language and does not stand out */
 .flip-face[data-side="B"] {
   color: var(--text-color);
+}
+/* The move to the next / previous word: the old word, the vertical line and the new word go as one strip */
+.flip-ghost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flip-vline {
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 0;
+  width: var(--line);
+  border-radius: 1px;
+  background: var(--border-color);
+  pointer-events: none;
 }
 /* Both words at once: the strip stays, each word has half of the card */
 .flip-card.is-both .flip-strip {
