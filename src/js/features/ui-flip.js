@@ -8,7 +8,7 @@ const QUICK_MS = 240; // the card goes down to the word before the sideways move
 const FADE_MS = 160; // "Restart": the old word dissolves, the first one appears at once
 const SLIDE_MS = 420; // the sideways move to the next / previous word
 const SLIDE_EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
-const FONT_MAX = 34; // px, as in game.css
+const FONT_MAX = 34; // px, as in game.css; "--flip-font-max" of the card changes it
 const FONT_MIN = 11;
 
 const MOUSE_TAP_MS = 250; // the mouse waits for a second click (a double click selects a word, it does not turn the card)
@@ -42,9 +42,10 @@ export function createUiFlip(ctx) {
     const width = face.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const height = face.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     if (width <= 0 || height <= 0) return; // the card is not shown
-    if (fitted && fitted.pairs === flip.pairs && fitted.width === width && fitted.height === height) return;
+    const max = Number(getComputedStyle(E.flipCard).getPropertyValue("--flip-font-max")) || FONT_MAX;
+    if (fitted && fitted.pairs === flip.pairs && fitted.width === width && fitted.height === height && fitted.max === max) return;
     const texts = flip.pairs.flat().map((t) => String(t).trim().split(/\s+/));
-    let size = FONT_MAX;
+    let size = max;
     let tight = false;
     for (; size >= FONT_MIN; size--) {
       canvas.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
@@ -68,7 +69,7 @@ export function createUiFlip(ctx) {
       size = FONT_MIN;
       tight = true;
     }
-    fitted = { pairs: flip.pairs, width, height, size };
+    fitted = { pairs: flip.pairs, width, height, max, size };
     E.flipCard.style.setProperty("--flip-font", `${size}px`);
     E.flipCard.classList.toggle("is-tight", tight);
   }

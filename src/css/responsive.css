@@ -49,3 +49,35 @@
     gap: 16px;
   }
 }
+
+/* A wide screen (a computer, a phone held sideways): the games take more of the width and the words are bigger */
+@media (orientation: landscape) and (min-width: 576px) {
+  .layout {
+    max-width: 1200px;
+  }
+
+  .flip-card {
+    --flip-font-max: 72;
+  }
+
+  .board {
+    --tile-font-max: 32;
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  }
+}
+
+/* A wide screen that is also high (a computer): the card and the tiles are higher too */
+@media (orientation: landscape) and (min-width: 576px) and (min-height: 600px) {
+  .flip-game {
+    --h: 260px;
+  }
+
+  .flip-card {
+    --flip-font-max: 120;
+  }
+
+  .board {
+    --tile-h: 88px;
+    --tile-font-max: 44;
+  }
+}
