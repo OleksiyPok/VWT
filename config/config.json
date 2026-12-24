@@ -1,7 +1,7 @@
 {
   "uiLang": "en",
   "thema": "theme-warmorange-normal",
-  "game": "cards",
+  "game": "flip",
   "rowPool": "gaps",
   "pairsCount": 8,
   "maxPairs": 50,

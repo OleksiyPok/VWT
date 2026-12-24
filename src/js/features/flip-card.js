@@ -34,6 +34,12 @@ export function createFlipCard({ bus, store }) {
     return activeIndices(set).some((i) => i > index);
   }
 
+  // "Previous": in the order of the file it is the word before this one in the file (whatever was before the switch from "random"),
+  // at random it is the card that was shown before
+  const sequential = () => store.getSettings().order === "sequential";
+  const before = () => (set ? activeIndices(set).filter((i) => i < index) : []);
+  const canPrev = () => (sequential() ? before().length > 0 : cleanHistory().length > 0);
+
   function report() {
     if (!active()) return;
     const pair = set && index >= 0 ? set.pairs[index] : null;
@@ -46,7 +52,7 @@ export function createFlipCard({ bus, store }) {
       tiles: [],
       selected: null,
       row: null,
-      flip: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: cleanHistory().length > 0, both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      flip: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: canPrev(), both: store.getSettings().flipBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -79,7 +85,7 @@ export function createFlipCard({ bus, store }) {
   function next() {
     if (!set || !active() || index < 0 || !canNext()) return;
     moveDir = 1;
-    pick();
+    pick(sequential() ? index + 1 : null); // in the order of the file it goes on from this word, not from the saved place
     report();
     say("A");
   }
@@ -87,12 +93,15 @@ export function createFlipCard({ bus, store }) {
   // The card that was before. In the order of the file the place goes back too, so "Next" shows the card that was left
   function prev() {
     if (!set || !active()) return;
-    history = cleanHistory();
-    if (!history.length) return;
+    if (!canPrev()) return;
     moveDir = -1;
-    index = history[history.length - 1];
-    history = history.slice(0, -1);
-    if (store.getSettings().order === "sequential") bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
+    if (sequential()) index = before().pop();
+    else {
+      history = cleanHistory();
+      index = history[history.length - 1];
+      history = history.slice(0, -1);
+    }
+    if (sequential()) bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
     turned = false;
     serial += 1;
     report();
@@ -156,6 +165,10 @@ export function createFlipCard({ bus, store }) {
       if (set && index < 0) {
         moveDir = 0;
         pick();
+      }
+      // Switched from "random" to the order of the file: the saved place follows the card on the screen
+      if (set && index >= 0 && sequential() && set.position !== (index + 1) % set.pairs.length) {
+        bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
       }
       report();
     });

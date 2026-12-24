@@ -844,9 +844,10 @@ input[type="checkbox"].switch:disabled {
   top: 12px;
   bottom: 12px;
   inset-inline-end: 0;
-  width: 1.5px;
+  /* A whole number of pixels: with 1.5px the two lines were drawn 1px and 2px wide */
+  width: 2px;
   background: var(--border-color);
-  opacity: 0.55;
+  opacity: 0.42;
 }
 .flip-zone.is-next::after {
   inset-inline-end: auto;
