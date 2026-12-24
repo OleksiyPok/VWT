@@ -5,12 +5,16 @@
 import { EventTypes } from "../core/event-types.js";
 
 const MOVE_MS = 520; // a little more than the transition in game.css
+const FONT_MAX = 34; // px, as in game.css
+const FONT_MIN = 11;
+
 const MOUSE_TAP_MS = 250; // the mouse waits for a second click (a double click selects a word, it does not turn the card)
 
 export function createUiFlip(ctx) {
   const { bus, elements: E } = ctx;
   let key = null; // the card that is drawn
   let backTimer = 0;
+  let lastFlip = null;
 
   function face(el, side) {
     if (!el) return;
@@ -18,7 +22,49 @@ export function createUiFlip(ctx) {
     el.lang = side.lang || "";
     el.dir = "auto";
     el.textContent = side.text;
-    el.classList.toggle("is-long", side.text.length > 22);
+  }
+
+  // One size of the letters for all the words of the set: the biggest one at which every word of the set stands on one line
+  // (the words are not broken; a phrase may go to the next line between its words) and the lines stay in the height of the card.
+  const canvas = document.createElement("canvas").getContext("2d");
+  let fitted = null; // { pairs, width, height, size }
+
+  function fit(flip) {
+    const face = E.flipFront;
+    if (!face || !canvas || !flip.pairs) return;
+    const style = getComputedStyle(face);
+    const width = face.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const height = face.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    if (width <= 0 || height <= 0) return; // the card is not shown
+    if (fitted && fitted.pairs === flip.pairs && fitted.width === width && fitted.height === height) return;
+    const texts = flip.pairs.flat().map((t) => String(t).trim().split(/\s+/));
+    let size = FONT_MAX;
+    let tight = false;
+    for (; size >= FONT_MIN; size--) {
+      canvas.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+      const space = canvas.measureText(" ").width;
+      const fits = texts.every((words) => {
+        let lines = 1;
+        let line = 0;
+        for (const w of words) {
+          const wide = canvas.measureText(w).width;
+          if (wide > width) return false;
+          if (line && line + space + wide > width) {
+            lines += 1;
+            line = wide;
+          } else line += (line ? space : 0) + wide;
+        }
+        return lines * size * 1.2 <= height;
+      });
+      if (fits) break;
+    }
+    if (size < FONT_MIN) {
+      size = FONT_MIN;
+      tight = true;
+    }
+    fitted = { pairs: flip.pairs, width, height, size };
+    E.flipCard.style.setProperty("--flip-font", `${size}px`);
+    E.flipCard.classList.toggle("is-tight", tight);
   }
 
   function build(flip) {
@@ -36,6 +82,8 @@ export function createUiFlip(ctx) {
     }
     E.flipCard.classList.toggle("is-both", flip.both);
     E.flipCard.classList.toggle("is-turned", turned);
+    lastFlip = flip;
+    fit(flip);
     E.flipCard.setAttribute("aria-pressed", String(turned));
     E.flipCard.setAttribute("aria-disabled", String(flip.both));
     if (E.flipPrevBtn) E.flipPrevBtn.disabled = !flip.canPrev;
@@ -93,8 +141,15 @@ export function createUiFlip(ctx) {
       const index = Number(E.flipIncludeCheck.dataset.index);
       if (Number.isInteger(index)) bus.emit(EventTypes.WORD_TOGGLE, { index, included: E.flipIncludeCheck.checked });
     });
-    E.flipNextBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_NEXT));
-    E.flipPrevBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_PREV));
+    // The card has another size (turn of the phone, the window): the size of the letters is counted again
+    if (window.ResizeObserver && E.flipCard) new ResizeObserver(() => lastFlip && fit(lastFlip)).observe(E.flipCard);
+    // After a click with the mouse or a finger the button does not stay in the focus: both arrows look the same
+    const press = (type) => (e) => {
+      bus.emit(type);
+      if (e.detail > 0) e.currentTarget.blur();
+    };
+    E.flipNextBtn?.addEventListener("click", press(EventTypes.FLIP_NEXT));
+    E.flipPrevBtn?.addEventListener("click", press(EventTypes.FLIP_PREV));
     E.flipRestartBtn?.addEventListener("click", () => bus.emit(EventTypes.FLIP_RESTART));
   }
 

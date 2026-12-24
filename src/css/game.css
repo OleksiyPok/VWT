@@ -789,7 +789,7 @@ input[type="checkbox"].switch:disabled {
   --line: 2px;
   --inner: calc(var(--h) - 4px);
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
   width: 100%;
   height: var(--h);
   overflow: hidden;
@@ -865,7 +865,7 @@ input[type="checkbox"].switch:disabled {
 [dir="rtl"] .flip-tri {
   transform: scaleX(-1);
 }
-.flip-zone:hover:not(:disabled),
+/* Only while it is pressed: nothing stays highlighted after the use, both arrows look the same */
 .flip-zone:active:not(:disabled) {
   color: var(--primary);
   background: transparent;
@@ -910,16 +910,18 @@ input[type="checkbox"].switch:disabled {
   align-items: center;
   justify-content: center;
   height: var(--inner);
-  padding: 8px 16px;
-  font-size: 34px;
+  padding: 8px 12px;
+  /* One size for all the words of the set (ui-flip.js): the longest word still stands on one line */
+  font-size: var(--flip-font, 34px);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: normal;
+  hyphens: none;
 }
-.flip-face.is-long {
-  font-size: 24px;
+/* Only when even the smallest size is not enough, a word may be broken */
+.flip-card.is-tight .flip-face {
+  overflow-wrap: anywhere;
 }
 .flip-line {
   flex: none;
@@ -942,7 +944,7 @@ input[type="checkbox"].switch:disabled {
 }
 .flip-card.is-both .flip-face {
   height: calc((var(--inner) - var(--line)) / 2);
-  padding: 2px 16px;
+  padding: 2px 12px;
 }
 /* The block does not change its colour under the mouse, only the frame (the colour of the background tires the eyes) */
 .flip-stage:has(.flip-card:not(.is-both):hover),
