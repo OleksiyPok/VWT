@@ -665,6 +665,12 @@ input[type="checkbox"].switch:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--inner-gap);
+  /* Each column scrolls by itself, the other one stays: with many words the page does not have to move
+     between a word on the right and its place on the left */
+  max-height: max(240px, calc(100dvh - 340px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
 }
 .row-list {
   gap: 10px;
@@ -963,8 +969,9 @@ input[type="checkbox"].switch:disabled {
   width: 60%;
   height: var(--line);
   margin: 0 auto;
-  border-radius: 1px;
+  /* The same line as beside the arrows */
   background: var(--border-color);
+  opacity: 0.42;
 }
 .flip-face[data-side="A"] {
   color: var(--word-a);
