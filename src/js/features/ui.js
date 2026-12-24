@@ -42,11 +42,12 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const screens = createUiScreens(ctx, { board, row, preview, flip });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx, { languageName: screens.languageName });
-  const sets = createUiSets(ctx, { languageName: screens.languageName });
+  const sets = createUiSets(ctx, { languageName: screens.languageName, onManage: () => modalHistory.deeper() });
   const settingsWindow = createModals({ elements, onOpen: () => screens.render() });
   theme.renderThemeSelectOptions();
 
   const modalHistory = createModalHistory({
+    stepBack: () => sets.back(),
     isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen() || sets.isOpen(),
     closeAll: () => {
       words.close();
@@ -58,6 +59,13 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     },
   });
   const { updateUILabels, showAlert, confirmAction } = labels;
+
+  // false - there is no view to go back to
+  const setsBack = () => {
+    if (!sets.canBack()) return false;
+    modalHistory.back();
+    return true;
+  };
 
   const setSelect = (select, value, fallback) => {
     if (!select) return;
@@ -132,6 +140,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     words.bind();
     sets.bind();
     E.setsBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETS_MODAL_OPEN));
+    E.setsBackBtn?.addEventListener("click", () => setsBack() || bus.emit(EventTypes.UI_SETS_MODAL_CLOSE));
     E.setsAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETS_MODAL_CLOSE));
     E.setsAppModal?.addEventListener("click", (e) => {
       if (e.target === E.setsAppModal) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
@@ -232,7 +241,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
     isWordsModalOpen: words.isOpen,
     isSetsModalOpen: sets.isOpen,
-    setsBack: sets.back,
+    setsBack,
     isAboutModalOpen: appMenu.isAboutOpen,
     isMenuOpen: appMenu.isMenuOpen,
     closeMenu: appMenu.closeMenu,

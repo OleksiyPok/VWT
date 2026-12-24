@@ -553,7 +553,33 @@ input[type="checkbox"].switch:disabled {
   height: 40px;
   padding: 0 22px;
 }
-
+.sets-tools {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--inner-gap);
+}
+.sets-tools .btn-row {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-end;
+}
+.sets-body .modal-back-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 16px;
+}
+.modal-back-btn::before {
+  content: "\2039";
+  font-size: 20px;
+  line-height: 1;
+}
+[dir="rtl"] .modal-back-btn::before {
+  content: "\203A";
+}
 /* The windows with lists: like the settings window (full screen on wide viewports), the text is a column of the same width */
 .words-body > *,
 .sets-body > * {

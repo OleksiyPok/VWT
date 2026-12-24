@@ -359,13 +359,15 @@ water;вода</pre>
           <button type="button" id="setsAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
         </div>
         <div class="app-modal-body sets-body" id="setsBody">
-          <div class="btn-row" id="setsViewTools">
-            <button type="button" class="wide-btn" id="setsManageBtn" data-i18n="setsManageBtn">Manage</button>
-          </div>
-          <div class="btn-row is-hidden" id="setsManageTools">
-            <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
-            <button type="button" class="wide-btn is-hidden" id="setsRestoreBtn"></button>
-            <button type="button" class="wide-btn" id="setsBackBtn" data-i18n="setsBackBtn">Back</button>
+          <div class="sets-tools">
+            <button type="button" class="wide-btn modal-back-btn" id="setsBackBtn" data-i18n="setsBackBtn">Back</button>
+            <div class="btn-row" id="setsViewTools">
+              <button type="button" class="wide-btn" id="setsManageBtn" data-i18n="setsManageBtn">Manage</button>
+            </div>
+            <div class="btn-row is-hidden" id="setsManageTools">
+              <button type="button" class="wide-btn is-hidden" id="setsRestoreBtn"></button>
+              <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+            </div>
           </div>
           <div class="sets-bar is-hidden" id="setsBar">
             <label class="set-pick sets-all">

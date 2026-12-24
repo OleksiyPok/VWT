@@ -1,6 +1,7 @@
 // The window "Sets" has two views of one list of the word sets (the last used one first).
 // Choosing: a click on a set opens it. The button "Manage" switches to managing.
-// Managing: checkboxes, "Delete selected", "Load file", "Restore" (the deleted sets of the folder), "Back".
+// Managing: checkboxes, "Delete selected", "Load file", "Restore" (the deleted sets of the folder).
+// "Back" (in the header) goes from managing to choosing, from choosing to the main page.
 // Without sets only managing is possible (there is nothing to choose).
 import { EventTypes } from "../core/event-types.js";
 
@@ -27,7 +28,7 @@ function storageUsage() {
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiSets(ctx, { languageName }) {
+export function createUiSets(ctx, { languageName, onManage }) {
   const { bus, elements: E, view } = ctx;
   let list = { items: [], currentId: null, restorable: 0 };
   let selected = new Set();
@@ -69,7 +70,6 @@ export function createUiSets(ctx, { languageName }) {
     E.setsEmpty?.classList.toggle("is-hidden", items.length > 0);
     E.setsViewTools?.classList.toggle("is-hidden", manage);
     E.setsManageTools?.classList.toggle("is-hidden", !manage);
-    E.setsBackBtn?.classList.toggle("is-hidden", !items.length);
     E.setsRestoreBtn?.classList.toggle("is-hidden", !restorable);
     E.setsBar?.classList.toggle("is-hidden", !manage || !items.length);
     const usage = manage ? storageUsage() : null;
@@ -132,9 +132,11 @@ export function createUiSets(ctx, { languageName }) {
     );
   }
 
-  // Esc: from "Manage" back to the choice of a set. false - there is nowhere to go back (the window is closed instead)
+  const canBack = () => managing && list.items.length > 0;
+
+  // From "Manage" back to the choice of a set. false - there is nowhere to go back (the window is closed instead)
   function back() {
-    if (!managing || !list.items.length) return false;
+    if (!canBack()) return false;
     managing = false;
     render();
     return true;
@@ -152,10 +154,7 @@ export function createUiSets(ctx, { languageName }) {
     E.setsManageBtn?.addEventListener("click", () => {
       managing = true;
       render();
-    });
-    E.setsBackBtn?.addEventListener("click", () => {
-      managing = false;
-      render();
+      onManage?.();
     });
     E.setsSelectAllCheck?.addEventListener("change", () => {
       selected = E.setsSelectAllCheck.checked ? new Set(list.items.map((x) => x.id)) : new Set();
@@ -168,5 +167,5 @@ export function createUiSets(ctx, { languageName }) {
     E.setsRestoreBtn?.addEventListener("click", () => bus.emit(EventTypes.SETS_RESTORE));
   }
 
-  return { isOpen, open, close, back, render, bind };
+  return { isOpen, open, close, canBack, back, render, bind };
 }
