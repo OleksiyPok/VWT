@@ -100,15 +100,17 @@ export function createUiScreens(ctx, { board, row, preview, flip, onGameActive }
     show(E.setBlock, !inGame);
     show(E.gameTabs, !inGame);
     const game = store.getSettings().game;
-    const gameId = game === "row" || game === "flip" ? game : "cards";
+    const gameId = ["flip", "quiz", "row"].includes(game) ? game : "cards";
     E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));
     show(E.board, gameId === "cards");
     show(E.rowGame, gameId === "row");
     show(E.screenEmpty, state === "empty");
     show(E.flipGame, state === "study");
+    show(E.quizGame, state === "quiz");
     if (state === "study") flip.build(view.game.flip);
     else flip.clear();
     show(E.screenReady, state === "ready");
+    show(E.previewBar, state === "ready");
     show(E.preview, state === "ready");
     // The result screen shows the field of the finished game (it is not played any more)
     const finished = state === "finished";

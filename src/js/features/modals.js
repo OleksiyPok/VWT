@@ -16,8 +16,9 @@ export function createModals({ elements, onOpen }) {
 //   "game"   - a game is on the screen (play, pause, result): Back leaves the game
 //   "window" - a window is open: Back closes it
 //   "deeper" - a view inside a window (Manage): Back returns to the window first
+//   "full"   - the full screen: Back leaves it
 // Without a level Back works as usual (it leaves the page). Closing with the cross, the backdrop or Esc removes the entries too.
-export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame }) {
+export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame, leaveFull }) {
   const levels = [];
   let ignore = 0; // the "popstate" events that we caused ourselves with history.back() / go()
 
@@ -34,6 +35,16 @@ export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame })
     history.go(-count);
   };
 
+  const level = (kind, active) => {
+    const at = levels.lastIndexOf(kind);
+    if (active && at < 0) {
+      if (!windowLevels()) push(kind);
+    } else if (!active && at >= 0) {
+      if (at === levels.length - 1) drop(1);
+      else levels[at] = "dead";
+    }
+  };
+
   window.addEventListener("popstate", () => {
     if (ignore) {
       ignore -= 1;
@@ -46,7 +57,8 @@ export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame })
       if (levels[levels.length - 1] === "window") drop(1);
     } else if (kind === "window") closeAll();
     else if (kind === "game") leaveGame();
-    else if (kind === "dead") history.back(); // a game that ended under a window: its entry is only passed through
+    else if (kind === "full") leaveFull();
+    else if (kind === "dead") history.back(); // a level that ended under another one: its entry is only passed through
   });
 
   return {
@@ -66,13 +78,10 @@ export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame })
     },
     // The game is on the screen (true) or not (false)
     game(active) {
-      const at = levels.lastIndexOf("game");
-      if (active && at < 0) {
-        if (!windowLevels()) push("game");
-      } else if (!active && at >= 0) {
-        if (at === levels.length - 1) drop(1);
-        else levels[at] = "dead";
-      }
+      level("game", active);
+    },
+    full(active) {
+      level("full", active);
     },
   };
 }

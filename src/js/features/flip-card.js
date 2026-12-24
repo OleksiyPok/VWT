@@ -18,10 +18,10 @@ export function createFlipCard({ bus, store }) {
 
   const active = () => store.getSettings().game === ID;
 
-  const say = (side) => {
+  const say = (side, force = false) => {
     if (!set || index < 0) return;
     const [a, b] = set.pairs[index];
-    bus.emit(EventTypes.SPEAK, side === "A" ? { text: a, lang: set.langA, side } : { text: b, lang: set.langB, side });
+    bus.emit(EventTypes.SPEAK, side === "A" ? { text: a, lang: set.langA, side, force } : { text: b, lang: set.langB, side, force });
   };
 
   // The words that were switched off do not come back, also with "Previous" (only the list of words brings them back)
@@ -135,6 +135,10 @@ export function createFlipCard({ bus, store }) {
   function init() {
     bus.on(EventTypes.FLIP_TOGGLE_WORD, toggleWord);
     bus.on(EventTypes.FLIP_TURN, turn);
+    // The button "Pronounce": the word that is on top of the card
+    bus.on(EventTypes.SPEAK_AGAIN, () => {
+      if (active()) say(turned && store.getSettings().flipBoth !== true ? "B" : "A", true);
+    });
     bus.on(EventTypes.FLIP_NEXT, next);
     bus.on(EventTypes.FLIP_PREV, prev);
     bus.on(EventTypes.FLIP_RESTART, restart);

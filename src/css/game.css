@@ -1043,7 +1043,8 @@ input[type="checkbox"].switch:disabled {
    the first row (the record / "show both words") and the switch "Random". So the switch "Random" stays in one place
    when the tab is changed. The button "Start" stands beside the two rows. */
 #screenReady,
-#flipOptions {
+#flipOptions,
+#quizOptions {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 24px 34px;
@@ -1057,7 +1058,8 @@ input[type="checkbox"].switch:disabled {
 }
 #screenReady > .stat-row,
 #screenReady > .switch-row,
-#flipOptions > .switch-row {
+#flipOptions > .switch-row,
+#quizOptions > .switch-row {
   grid-column: 1;
   min-width: 0;
 }
@@ -1151,4 +1153,68 @@ input[type="checkbox"].switch:disabled {
 .small-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+#quizOptions > .switch-row {
+  grid-row: 2;
+}
+.quiz-game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+.quiz-game.is-hidden {
+  display: none;
+}
+
+/* The row above the field of every game: full screen, the timer or the counter, pronounce */
+.game-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.game-bar.is-hidden {
+  display: none;
+}
+.game-bar-mid {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+.game-bar-mid .flip-counter {
+  margin: 0;
+  font-size: 18px;
+}
+.game-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+}
+.game-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.game-btn:disabled {
+  opacity: 0.45;
+}
+
+/* Full screen: only the game */
+body.is-full .titles-container,
+body.is-full .layout > h5,
+body.is-full #settingsRow,
+body.is-full #setBlock,
+body.is-full #gameTabs,
+body.is-full #developer {
+  display: none;
 }

@@ -12,6 +12,7 @@ import { createFileLoader } from "./features/file-loader.js";
 import { createMatch } from "./features/match.js";
 import { createMatchRow } from "./features/match-row.js";
 import { createFlipCard } from "./features/flip-card.js";
+import { createQuiz } from "./features/quiz.js";
 import { createSounds } from "./features/sounds.js";
 import { createSpeaker } from "./features/speaker.js";
 import { initSnap } from "./features/scroll-steps.js";
@@ -46,6 +47,7 @@ const App = createApp({
     match: createMatch({ bus: bus, store: State }),
     matchRow: createMatchRow({ bus: bus, store: State }),
     flipCard: createFlipCard({ bus: bus, store: State }),
+    quiz: createQuiz({ bus: bus, store: State }),
     voices: createVoices({ bus: bus }),
   },
 });

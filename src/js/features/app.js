@@ -31,6 +31,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       else if (ui.isSettingsModalOpen()) bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);
       // No window is open: the game is left ("Finish", on the result screen "Close")
       else if (["playing", "paused", "finished"].includes(ui.getScreen())) bus.emit(EventTypes.GAME_ABORT);
+      else ui.leaveFullscreen();
       return;
     }
 
@@ -86,6 +87,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       modules.match.init();
       modules.matchRow.init();
       modules.flipCard.init();
+      modules.quiz.init();
       // The saved word set comes after the game is ready to hear about it
       modules.setStore.init();
       modules.voices.load();

@@ -89,6 +89,10 @@ export const EventTypes = Object.freeze({
 
   // A tile was tapped (not removed): the word can be pronounced: { text, lang, side }
   SPEAK: "audio:speak",
+  // The button "Pronounce": the word is said also when "Speech" is off
+  SPEAK_AGAIN: "audio:speakAgain",
+  // Whether there is a tapped word to say again: { ready }
+  SPEAK_READY: "audio:speakReady",
   // The voices of the browser: { voices: [{ name, lang }] }
   VOICES_LOADED: "voices:loaded",
   VOICES_CHANGED: "voices:changed",

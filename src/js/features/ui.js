@@ -15,6 +15,7 @@ import { cacheElements, createUiContext } from "./ui-elements.js";
 import { createModalHistory, createModals } from "./modals.js";
 import { createTheme } from "./theme.js";
 import { createAppMenu } from "./app-menu.js";
+import { createFullscreen } from "./fullscreen.js";
 
 export function createUI({ bus, store, config, langLoader, utils }) {
   const ctx = createUiContext({ bus, store, config, utils, langLoader });
@@ -27,6 +28,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     selects.render();
     words.sync();
     sets.render();
+    fullscreen.updateButtons();
+    updateSpeakLabels(texts);
   };
   const { elements } = ctx;
 
@@ -45,10 +48,19 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const sets = createUiSets(ctx, { languageName: screens.languageName, onManage: () => modalHistory.deeper() });
   const settingsWindow = createModals({ elements, onOpen: () => screens.render() });
   theme.renderThemeSelectOptions();
+  const fullscreen = createFullscreen({ onChange: (on) => modalHistory.full(on), getTexts: () => ctx.view.texts });
+  const updateSpeakLabels = (texts) => {
+    if (!texts.speakBtn) return;
+    document.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.title = texts.speakBtn;
+      btn.setAttribute("aria-label", texts.speakBtn);
+    });
+  };
 
   const modalHistory = createModalHistory({
     stepBack: () => sets.back(),
     leaveGame: () => bus.emit(EventTypes.GAME_ABORT),
+    leaveFull: () => fullscreen.leave(),
     isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen() || sets.isOpen(),
     closeAll: () => {
       words.close();
@@ -136,6 +148,17 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     board.bind();
     row.bind();
     flip.bind();
+    fullscreen.bind();
+    document.querySelectorAll("[data-speak]").forEach((btn) =>
+      btn.addEventListener("click", (e) => {
+        bus.emit(EventTypes.SPEAK_AGAIN);
+        if (e.detail > 0) btn.blur();
+      }),
+    );
+    bus.on(EventTypes.SPEAK_READY, ({ ready }) => {
+      const btn = E.screenPlaying?.querySelector("[data-speak]");
+      if (btn) btn.disabled = !ready;
+    });
     screens.bind();
     selects.bind();
     words.bind();
@@ -243,6 +266,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     isWordsModalOpen: words.isOpen,
     isSetsModalOpen: sets.isOpen,
     setsBack,
+    leaveFullscreen: fullscreen.leave,
     isAboutModalOpen: appMenu.isAboutOpen,
     isMenuOpen: appMenu.isMenuOpen,
     closeMenu: appMenu.closeMenu,

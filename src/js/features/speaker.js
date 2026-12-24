@@ -17,8 +17,19 @@ export function createSpeaker({ bus, store }) {
     return [...exact, ...candidates].find((v) => v.default) || exact[0] || candidates[0] || null;
   }
 
-  function speak({ text, lang, side }) {
-    if (!synth || !store.getSettings().speech) return;
+  // The last tapped word of the matching games (the button "Pronounce" says it again)
+  let last = null;
+  let game = store.getSettings().game;
+  const matching = () => ["cards", "row"].includes(store.getSettings().game);
+
+  function keep(word) {
+    last = word;
+    bus.emit(EventTypes.SPEAK_READY, { ready: Boolean(word) });
+  }
+
+  function speak({ text, lang, side, force }) {
+    if (matching() && !force) keep({ text, lang, side });
+    if (!synth || (!force && !store.getSettings().speech)) return;
     try {
       synth.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
@@ -38,6 +49,17 @@ export function createSpeaker({ bus, store }) {
   };
 
   bus.on(EventTypes.SPEAK, speak);
+  bus.on(EventTypes.SPEAK_AGAIN, () => {
+    if (matching() && last) speak({ ...last, force: true });
+  });
+  bus.on(EventTypes.GAME_START, () => keep(null));
+  bus.on(EventTypes.GAME_ABORT, () => keep(null));
+  bus.on(EventTypes.SET_LOADED, () => keep(null));
+  bus.on(EventTypes.SETTINGS_SAVE, () => {
+    if (store.getSettings().game === game) return;
+    game = store.getSettings().game;
+    keep(null);
+  });
   bus.on(EventTypes.GAME_END, stop);
   bus.on(EventTypes.GAME_PAUSE, stop);
 }
