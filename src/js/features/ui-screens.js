@@ -7,7 +7,7 @@ import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 // "{n} pairs" + { n: 8 }
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiScreens(ctx, { board, row, preview, flip }) {
+export function createUiScreens(ctx, { board, row, preview, flip, onGameActive }) {
   const { bus, elements: E, view, utils, store } = ctx;
 
   const names = {};
@@ -96,6 +96,7 @@ export function createUiScreens(ctx, { board, row, preview, flip }) {
     const paused = state === "paused";
     // The result screen keeps the layout of the game (the set and the tabs stay hidden), the field does not move
     const inGame = playing || paused || state === "finished";
+    onGameActive?.(inGame); // "Back" of the phone leaves the game, as Esc does
     show(E.setBlock, !inGame);
     show(E.gameTabs, !inGame);
     const game = store.getSettings().game;

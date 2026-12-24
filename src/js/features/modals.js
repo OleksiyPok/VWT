@@ -12,46 +12,67 @@ export function createModals({ elements, onOpen }) {
   return { isSettingsModalOpen, openSettingsModal, closeSettingsModal };
 }
 
-// An open window owns one history entry, so the "Back" button of the browser / phone closes the window
-// first (back to the main page) and only the next "Back" leaves the page. Without a window Back works as usual.
-// A view inside a window (deeper) owns one more entry: "Back" returns from it to the window first.
-// Closing with the cross, the backdrop or Esc also removes the history entries.
-export function createModalHistory({ isAnyOpen, closeAll, stepBack }) {
-  let depth = 0;
+// The "Back" button of the browser / phone goes level by level, as Esc does: the entries of the history are a stack.
+//   "game"   - a game is on the screen (play, pause, result): Back leaves the game
+//   "window" - a window is open: Back closes it
+//   "deeper" - a view inside a window (Manage): Back returns to the window first
+// Without a level Back works as usual (it leaves the page). Closing with the cross, the backdrop or Esc removes the entries too.
+export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame }) {
+  const levels = [];
+  let ignore = 0; // the "popstate" events that we caused ourselves with history.back() / go()
 
-  // "Back" pressed while a window is open: the entry is already gone, only the screen follows.
-  window.addEventListener("popstate", () => {
-    if (!depth) return;
-    depth -= 1;
-    if (depth && stepBack()) return;
-    closeAll();
-    if (depth) {
-      depth = 0;
-      history.back();
-    }
-  });
-
-  const push = () => {
-    depth += 1;
-    history.pushState({ appModal: depth }, "");
+  const push = (kind) => {
+    levels.push(kind);
+    history.pushState({ appLevel: levels.length }, "");
   };
+  const windowLevels = () => levels.filter((k) => k === "window" || k === "deeper").length;
+  // Takes the top levels away (they are already gone from the screen) and the entries of the history with them
+  const drop = (count) => {
+    if (count <= 0) return;
+    levels.splice(levels.length - count, count);
+    ignore += 1;
+    history.go(-count);
+  };
+
+  window.addEventListener("popstate", () => {
+    if (ignore) {
+      ignore -= 1;
+      return;
+    }
+    const kind = levels.pop();
+    if (kind === "deeper") {
+      if (stepBack()) return;
+      closeAll();
+      if (levels[levels.length - 1] === "window") drop(1);
+    } else if (kind === "window") closeAll();
+    else if (kind === "game") leaveGame();
+    else if (kind === "dead") history.back(); // a game that ended under a window: its entry is only passed through
+  });
 
   return {
     opened() {
-      if (!depth) push();
+      if (!levels.includes("window")) push("window");
     },
     deeper() {
-      if (depth === 1) push();
+      if (levels[levels.length - 1] === "window") push("deeper");
     },
     back() {
-      if (depth > 1) history.back();
+      if (levels[levels.length - 1] === "deeper") history.back();
       else stepBack();
     },
     closed() {
-      if (!depth || isAnyOpen()) return;
-      const steps = depth;
-      depth = 0;
-      history.go(-steps);
+      if (!windowLevels() || isAnyOpen()) return;
+      drop(windowLevels());
+    },
+    // The game is on the screen (true) or not (false)
+    game(active) {
+      const at = levels.lastIndexOf("game");
+      if (active && at < 0) {
+        if (!windowLevels()) push("game");
+      } else if (!active && at >= 0) {
+        if (at === levels.length - 1) drop(1);
+        else levels[at] = "dead";
+      }
     },
   };
 }
