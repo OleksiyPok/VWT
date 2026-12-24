@@ -665,12 +665,16 @@ input[type="checkbox"].switch:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--inner-gap);
-  /* Each column scrolls by itself, the other one stays: with many words the page does not have to move
-     between a word on the right and its place on the left */
-  max-height: max(240px, calc(100dvh - 340px));
+}
+/* The left column is a part of the page and scrolls with it. The right one (the words to place) stays on the screen:
+   it moves with the page only until the top of the field and not lower than the buttons under the left column
+   (it stays inside its grid row, which ends where the buttons begin). If it is higher than the screen, it scrolls itself. */
+.row-pool {
+  position: sticky;
+  top: 8px;
+  max-height: calc(var(--vh, 1vh) * 100 - 16px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 2px;
 }
 .row-list {
   gap: 10px;
