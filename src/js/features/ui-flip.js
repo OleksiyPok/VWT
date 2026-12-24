@@ -4,7 +4,7 @@
 // The next / previous word: the zones on both sides of the card (and the arrows of the keyboard). The words can be selected.
 import { EventTypes } from "../core/event-types.js";
 
-const MOVE_MS = 520; // a little more than the transition in game.css
+const QUICK_MS = 240; // the card goes down to the word before the sideways move (an arrow was pressed)
 const FADE_MS = 160; // "Restart": the old word dissolves, the first one appears at once
 const SLIDE_MS = 420; // the sideways move to the next / previous word
 const SLIDE_EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
@@ -91,7 +91,11 @@ export function createUiFlip(ctx) {
       else if (wasTurned && !turned && !flip.both) {
         // The translation is on the screen: first the card goes down to the word (the old one), then it moves sideways
         pending = apply;
-        backTimer = setTimeout(() => slide(flip.dir, apply), MOVE_MS);
+        E.flipCard.classList.add("is-quick");
+        backTimer = setTimeout(() => {
+          E.flipCard.classList.remove("is-quick");
+          slide(flip.dir, apply);
+        }, QUICK_MS);
       } else slide(flip.dir, apply);
     }
     E.flipCard.classList.toggle("is-both", flip.both);
@@ -160,6 +164,7 @@ export function createUiFlip(ctx) {
   // Ends the move at once (a new word came, or the card is cleared): the ghost goes, a delayed change is made
   function settle() {
     clearTimeout(backTimer);
+    E.flipCard?.classList.remove("is-quick");
     if (fading) fading.finish();
     if (pending) pending();
     if (sliding) {

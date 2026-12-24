@@ -844,9 +844,9 @@ input[type="checkbox"].switch:disabled {
   top: 12px;
   bottom: 12px;
   inset-inline-end: 0;
-  width: 1px;
+  width: 1.5px;
   background: var(--border-color);
-  opacity: 0.45;
+  opacity: 0.55;
 }
 .flip-zone.is-next::after {
   inset-inline-end: auto;
@@ -902,6 +902,10 @@ input[type="checkbox"].switch:disabled {
   width: 100%;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
+/* An arrow was pressed while the translation is shown: the card goes down to the word faster than after a tap on the card */
+.flip-card.is-quick .flip-strip {
+  transition-duration: 0.22s;
+}
 .flip-card.is-instant .flip-strip {
   transition: none;
 }
@@ -954,9 +958,9 @@ input[type="checkbox"].switch:disabled {
   top: 18%;
   bottom: 18%;
   left: 0;
-  width: var(--line);
-  border-radius: 1px;
+  width: 1px;
   background: var(--border-color);
+  opacity: 0.45;
   pointer-events: none;
 }
 /* Both words at once: the strip stays, each word has half of the card */
