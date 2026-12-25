@@ -171,6 +171,15 @@
   body.is-full .flip-tri {
     scale: 2;
   }
+
+  body.is-full .flip-card:not(.is-both)::after {
+    width: 40px;
+    height: 28px;
+  }
+
+  body.is-full .flip-card:not(.is-both) .flip-face {
+    padding-block: 40px;
+  }
 }
 
 @media (min-width: 576px) and (min-height: 501px) and (orientation: landscape) {

@@ -973,6 +973,28 @@ input[type="checkbox"].switch:disabled {
 .flip-card.is-tight .flip-face {
   overflow-wrap: anywhere;
 }
+/* The triangle inside the card: down to the translation, up back to the word (none with both words) */
+.flip-card:not(.is-both)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 20px;
+  height: 14px;
+  translate: -50% 0;
+  background: var(--primary);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+.flip-card.is-turned:not(.is-both)::after {
+  top: 6px;
+  bottom: auto;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+/* The same room above and below the word: it stays in the middle and does not touch the triangle */
+.flip-card:not(.is-both) .flip-face {
+  padding-block: 22px;
+}
 .flip-line {
   flex: none;
   width: 60%;
