@@ -81,3 +81,100 @@
     --tile-font-max: 44;
   }
 }
+
+/* Full screen on a big screen: the field takes the whole width and height, the tiles, the card and the words grow with it */
+@media (min-width: 576px) and (min-height: 501px) {
+  body.is-full .layout {
+    max-width: none;
+    padding-inline: 16px;
+  }
+
+  body.is-full .game-area {
+    min-height: calc(100dvh - 24px);
+  }
+
+  body.is-full .game-btn {
+    width: 60px;
+    height: 60px;
+  }
+
+  body.is-full .game-btn svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  body.is-full .timer {
+    font-size: 52px;
+  }
+
+  body.is-full .wide-btn {
+    height: 56px;
+    font-size: 20px;
+  }
+
+  /* Match Cards: the rows share the height that is left */
+  body.is-full #screenPlaying:not(.is-hidden),
+  body.is-full #preview:not(.is-hidden),
+  body.is-full #previewBoard {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  body.is-full #screenPlaying:not(.is-hidden),
+  body.is-full #preview:not(.is-hidden) {
+    min-height: 360px;
+  }
+
+  body.is-full .board {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-auto-rows: minmax(0, 1fr);
+    --tile-font-max: 160;
+  }
+
+  body.is-full .board .tile {
+    height: 100%;
+  }
+
+  /* Match Row: the height of a tile follows from the number of the pairs */
+  body.is-full .row-game {
+    --tile-h: max(44px, calc((100dvh - 290px) / var(--rows, 8) - 10px));
+  }
+
+  body.is-full #rowBoard {
+    --tile-font-max: 96;
+  }
+
+  body.is-full .row-pool {
+    max-height: none;
+  }
+
+  body.is-full .preview .tile .stripe {
+    height: max(8px, 1.6vh);
+  }
+
+  /* Flip Card */
+  body.is-full .flip-game {
+    --h: max(200px, calc(100dvh - 250px));
+  }
+
+  body.is-full .flip-card {
+    --flip-font-max: 320;
+  }
+
+  body.is-full .flip-stage {
+    grid-template-columns: 80px minmax(0, 1fr) 80px;
+  }
+
+  body.is-full .flip-tri {
+    scale: 2;
+  }
+}
+
+@media (min-width: 576px) and (min-height: 501px) and (orientation: landscape) {
+  body.is-full .board {
+    grid-template-columns: repeat(var(--cols-wide, 4), minmax(0, 1fr));
+  }
+}

@@ -1,6 +1,7 @@
 // The screen of Match Row: the words of the first language with a place for each, the pool of the other words.
 // On a narrow screen a place stands under its word, on a wide one beside it (see game.css); the pool is the last column.
 import { EventTypes } from "../core/event-types.js";
+import { largerSizes } from "./larger-text.js";
 
 // One size of the text for all words: the biggest one at which the longest word still fits
 const FONT_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];
@@ -75,6 +76,7 @@ export function createUiRow(ctx) {
     main.className = "row-main";
     main.append(list);
     if (!final) main.append(poolEl);
+    board.style.setProperty("--rows", lefts.length);
     board.replaceChildren(main);
     if (E.rowCheckBtn) E.rowCheckBtn.disabled = !row.canCheck;
     if (E.rowChecks) E.rowChecks.textContent = fill(view.texts.rowChecksLabel, { n: row.checks });
@@ -91,13 +93,16 @@ export function createUiRow(ctx) {
     const list = board ? Array.from(board.querySelectorAll(".tile")) : [];
     if (!list.length || !board.offsetParent) return;
     const overflows = () => list.some((el) => el.scrollWidth > el.clientWidth + 1);
-    for (const size of FONT_SIZES) {
+    const narrowest = list.reduce((a, b) => (b.clientWidth < a.clientWidth ? b : a));
+    // 42px: the padding and the button that sends a placed word back
+    for (const size of [...largerSizes(board, narrowest, view.set?.pairs, 42), ...FONT_SIZES]) {
       board.style.setProperty("--tile-font", `${size}px`);
       if (!overflows()) break;
     }
   }
 
   function bind() {
+    if (window.ResizeObserver && E.rowBoard) new ResizeObserver(fitText).observe(E.rowBoard);
     window.addEventListener("resize", fitText);
     E.rowBoard?.addEventListener("click", (e) => {
       const back = e.target.closest(".row-return");

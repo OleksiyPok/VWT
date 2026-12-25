@@ -1,10 +1,13 @@
 // The tiles: drawing, selection, the flash of a right pair and the red mark of a wrong one.
 import { MATCH_FLASH_MS, MISMATCH_MS } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
+import { largerSizes } from "./larger-text.js";
 
 // Columns by the number of tiles: never fewer than 3, and the rectangle is full:
 // 8 -> 4x2, 12 -> 3x4, 16 -> 4x4, 18 -> 3x6, 20 -> 4x5 (see PAIR_OPTIONS)
 export const columnsFor = (n) => (n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : n % 5 === 0 ? 5 : 4);
+// The same rectangle lying down, for a full screen that is wider than high: 18 -> 6x3, 20 -> 5x4
+export const columnsForWide = (n) => (n % 3 === 0 && n > 12 ? 6 : n % 5 === 0 ? 5 : 4);
 
 // One size of the text for all tiles: the biggest one at which the longest word still fits
 const FONT_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];
@@ -40,6 +43,7 @@ export function createUiBoard(ctx) {
     const board = elements.board;
     if (!board) return;
     board.style.setProperty("--cols", columnsFor(tiles.length));
+    board.style.setProperty("--cols-wide", columnsForWide(tiles.length));
     board.replaceChildren(
       ...tiles.map((tile) => {
         const el = document.createElement("button");
@@ -59,39 +63,6 @@ export function createUiBoard(ctx) {
     fitText();
   }
 
-  const canvas = document.createElement("canvas").getContext("2d");
-
-  // A screen with "--tile-font-max" allows bigger text: the biggest size (up to it) at which every word of the whole set
-  // fits into a tile, so the size is the same in every game of the set
-  function largerSizes(board, tile) {
-    const max = Number(getComputedStyle(board).getPropertyValue("--tile-font-max"));
-    const pairs = ctx.view.set?.pairs;
-    if (!max || !pairs || !canvas) return [];
-    const style = getComputedStyle(tile);
-    const width = tile.clientWidth - 8;
-    const height = tile.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-    const texts = pairs.flat().map((t) => String(t).trim().split(/\s+/));
-    const fits = (size) => {
-      canvas.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
-      const space = canvas.measureText(" ").width;
-      return texts.every((words) => {
-        let lines = 1;
-        let line = 0;
-        for (const w of words) {
-          const wide = canvas.measureText(w).width;
-          if (wide > width) return false;
-          if (line && line + space + wide > width) {
-            lines += 1;
-            line = wide;
-          } else line += (line ? space : 0) + wide;
-        }
-        return lines * size * 1.15 <= height;
-      });
-    };
-    for (let size = max; size > FONT_SIZES[0]; size--) if (fits(size)) return [size];
-    return [];
-  }
-
   // The words of a game are shown in one size. The tiles must be on the screen to be measured.
   function fitText() {
     const board = elements.board;
@@ -99,7 +70,7 @@ export function createUiBoard(ctx) {
     if (!list.length || !board.offsetParent) return;
     const overflows = () => list.some((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
     board.classList.add("is-measuring");
-    for (const size of [...largerSizes(board, list[0]), ...FONT_SIZES]) {
+    for (const size of [...largerSizes(board, list[0], ctx.view.set?.pairs, 8), ...FONT_SIZES]) {
       board.style.setProperty("--tile-font", `${size}px`);
       if (!overflows()) break;
     }
@@ -113,7 +84,8 @@ export function createUiBoard(ctx) {
   }
 
   function bind() {
-    // The width of the tiles changes with the window: the size is chosen again
+    // The size of the tiles changes with the window and with the full screen: the size of the text is chosen again
+    if (window.ResizeObserver && elements.board) new ResizeObserver(fitText).observe(elements.board);
     window.addEventListener("resize", fitText);
     elements.board?.addEventListener("click", (e) => {
       const el = e.target.closest(".tile");

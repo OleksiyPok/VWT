@@ -1,6 +1,6 @@
 // The look of the field before the game: the same places and sizes as in the game, but grey stripes instead of the words.
 // It is only a picture (not a game): the tiles do not react, the words are not shown.
-import { columnsFor } from "./ui-board.js";
+import { columnsFor, columnsForWide } from "./ui-board.js";
 
 // The lengths of the stripes (% of the tile): different, so it looks like words
 const STRIPES = [62, 46, 74, 54, 68, 40, 58, 70];
@@ -23,6 +23,7 @@ export function createUiPreview(ctx) {
     const el = document.createElement("div");
     el.className = "board";
     el.style.setProperty("--cols", columnsFor(total));
+    el.style.setProperty("--cols-wide", columnsForWide(total));
     el.append(...Array.from({ length: total }, (_, i) => tile(i * 3)));
     return el;
   }
@@ -30,6 +31,7 @@ export function createUiPreview(ctx) {
   function row(count) {
     const game = document.createElement("div");
     game.className = "row-game";
+    game.style.setProperty("--rows", count);
     const main = document.createElement("div");
     main.className = "row-main";
     const list = document.createElement("div");
