@@ -101,18 +101,21 @@ export function createUiRow(ctx) {
     }
   }
 
-  // The right column is "floating" while it stands still on the screen (the page moves under it). Then scrolling it must not
-  // move the page: the page may be moved by it only together with the column (see .is-floating in game.css).
+  // Where the right column is now decides who a scroll over it moves (classes are used by game.css):
+  // - riding: it stands at its natural place and goes with the page, its own scroll is off, so the page scrolls;
+  // - floating: it stands still on the screen, it scrolls itself and never moves the page;
+  // - otherwise (the buttons under the left column hold it): it scrolls itself first, then the page goes on.
   function markFloating() {
     const pool = E.rowBoard?.querySelector(".row-pool");
     const main = E.rowBoard?.querySelector(".row-main");
     const scroller = document.querySelector(".scroll-container");
     if (!pool || !main || !scroller || !pool.offsetParent) return;
-    const top = parseFloat(getComputedStyle(pool).top) || 0;
+    const top = (parseFloat(getComputedStyle(pool).top) || 0) + 0.5;
     const p = pool.getBoundingClientRect();
-    const floating =
-      p.top - scroller.getBoundingClientRect().top <= top + 0.5 && p.bottom < main.getBoundingClientRect().bottom - 0.5;
-    pool.classList.toggle("is-floating", floating);
+    const atTop = p.top - scroller.getBoundingClientRect().top <= top;
+    const held = p.bottom >= main.getBoundingClientRect().bottom - 0.5;
+    pool.classList.toggle("is-floating", atTop && !held);
+    pool.classList.toggle("is-riding", !atTop && pool.scrollTop <= 0);
   }
 
   function bind() {
@@ -122,6 +125,7 @@ export function createUiRow(ctx) {
       markFloating();
     });
     document.querySelector(".scroll-container")?.addEventListener("scroll", markFloating, { passive: true });
+    E.rowBoard?.addEventListener("scroll", markFloating, { passive: true, capture: true });
     if (E.rowBoard) new MutationObserver(markFloating).observe(E.rowBoard, { childList: true, subtree: true });
     E.rowBoard?.addEventListener("click", (e) => {
       const back = e.target.closest(".row-return");

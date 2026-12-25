@@ -681,6 +681,10 @@ input[type="checkbox"].switch:disabled {
 .row-pool.is-floating {
   overscroll-behavior: contain;
 }
+/* At its natural place the column goes with the page: a scroll over it scrolls the page */
+.row-pool.is-riding {
+  overflow-y: hidden;
+}
 /* The words keep their height when the column is lower than the list: it scrolls, they are not squeezed */
 .row-pool > * {
   flex: none;
