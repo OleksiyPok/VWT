@@ -589,48 +589,93 @@ input[type="checkbox"].switch:disabled {
 }
 
 /* The tabs of the games (Match Cards, Match Row): joined buttons, as the presets in DT */
-.game-tabs {
+.game-switch {
+  position: relative;
   display: flex;
-  flex-direction: row;
+  gap: var(--inner-gap);
   width: 100%;
-  gap: 0;
 }
+.game-arrow,
+.game-current,
 .game-tab {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex: 1 1 0;
-  width: auto;
   max-width: none;
-  min-width: 0;
-  height: 36px;
-  padding: 0;
+  padding: 0 8px;
   font-size: 16px;
   font-weight: 700;
-  line-height: 1;
-  border-radius: 0;
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+  line-height: 1.1;
 }
-.game-tab + .game-tab {
-  margin-inline-start: -2px;
+.game-arrow,
+.game-current {
+  height: 36px;
 }
-.game-tab:first-child {
-  border-radius: 6px 0 0 6px;
+.game-arrow {
+  flex: none;
+  width: 48px;
+  padding: 0;
 }
-.game-tab:last-child {
-  border-radius: 0 6px 6px 0;
+.game-arrow-tri {
+  border-block: 7px solid transparent;
+  border-inline-end: 10px solid currentColor;
 }
-[dir="rtl"] .game-tab:first-child {
-  border-radius: 0 6px 6px 0;
+.game-arrow.is-next .game-arrow-tri {
+  border-inline-end: 0;
+  border-inline-start: 10px solid currentColor;
 }
-[dir="rtl"] .game-tab:last-child {
-  border-radius: 6px 0 0 6px;
+.game-current {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 10px;
+  color: var(--primary-text);
+  background: var(--primary);
+  border-color: var(--primary-active);
+}
+.game-current:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-active);
+}
+.game-caret {
+  flex: none;
+  border-inline: 6px solid transparent;
+  border-top: 8px solid currentColor;
+}
+.game-current[aria-expanded="true"] .game-caret {
+  border-top: 0;
+  border-bottom: 8px solid currentColor;
+}
+.game-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+}
+.game-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 65vh;
+  padding: 6px;
+  overflow-y: auto;
+  background: var(--primary-bg);
+  border: 2px solid var(--primary-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.game-backdrop[hidden],
+.game-list[hidden] {
+  display: none;
+}
+.game-tab {
+  flex: none;
+  width: 100%;
+  min-height: 44px;
 }
 .game-tab[aria-selected="true"] {
-  position: relative;
-  z-index: 1;
   color: var(--primary-text);
   background: var(--primary);
   border-color: var(--primary-active);

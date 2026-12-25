@@ -13,6 +13,7 @@ import { createUiWords } from "./ui-words.js";
 import { createUiSets } from "./ui-sets.js";
 import { cacheElements, createUiContext } from "./ui-elements.js";
 import { createModalHistory, createModals } from "./modals.js";
+import { createGameSwitch } from "./game-switch.js";
 import { createTheme } from "./theme.js";
 import { createAppMenu } from "./app-menu.js";
 import { createFullscreen } from "./fullscreen.js";
@@ -42,7 +43,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const row = createUiRow(ctx);
   const preview = createUiPreview(ctx);
   const flip = createUiFlip(ctx);
-  const screens = createUiScreens(ctx, { board, row, preview, flip, onGameActive: (active) => modalHistory.game(active), forceFull: (on) => fullscreen.force(on) });
+  const gameSwitch = createGameSwitch(ctx, { onToggle: (on) => modalHistory.list(on) });
+  const screens = createUiScreens(ctx, { board, row, preview, flip, gameSwitch, onGameActive: (active) => modalHistory.game(active), forceFull: (on) => fullscreen.force(on) });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx, { languageName: screens.languageName });
   const sets = createUiSets(ctx, { languageName: screens.languageName, onManage: () => modalHistory.deeper() });
@@ -64,6 +66,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     stepBack: () => sets.back(),
     leaveGame: () => bus.emit(EventTypes.GAME_ABORT),
     leaveFull: () => fullscreen.leave(),
+    leaveList: () => gameSwitch.close(),
     isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen() || sets.isOpen(),
     closeAll: () => {
       words.close();
@@ -163,6 +166,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       if (btn) btn.disabled = !ready;
     });
     screens.bind();
+    gameSwitch.bind();
     selects.bind();
     words.bind();
     sets.bind();
@@ -273,6 +277,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     isAboutModalOpen: appMenu.isAboutOpen,
     isMenuOpen: appMenu.isMenuOpen,
     closeMenu: appMenu.closeMenu,
+    isGameListOpen: gameSwitch.isOpen,
+    closeGameList: gameSwitch.close,
     init,
   };
 }

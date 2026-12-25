@@ -8,6 +8,13 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
   function handleKeyControls(event) {
     const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen() || ui.isWordsModalOpen() || ui.isSetsModalOpen();
 
+    // The list of the games is open: Esc closes it, the other keys belong to the list
+    if (ui.isGameListOpen()) {
+      if (event.key === "Escape" || event.key === "F1") event.preventDefault();
+      if (event.key === "Escape") ui.closeGameList();
+      return;
+    }
+
     if (event.key === "F1") {
       event.preventDefault();
       if (!anyWindowOpen) bus.emit(EventTypes.UI_HELP_MODAL_OPEN);
@@ -141,7 +148,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
     document.addEventListener("keydown", handleKeyControls);
     // A button or a switch is pressed by Space when the key goes up: in Flip Card this must not happen
     document.addEventListener("keyup", (e) => {
-      if (e.key === " " && ui.getScreen() === "study" && !ui.isSettingsModalOpen() && !ui.isSetsModalOpen() && !ui.isWordsModalOpen() && !ui.isAppHelpModalOpen() && !ui.isAboutModalOpen() && !ui.isMenuOpen()) e.preventDefault();
+      if (e.key === " " && ui.getScreen() === "study" && !ui.isSettingsModalOpen() && !ui.isSetsModalOpen() && !ui.isWordsModalOpen() && !ui.isAppHelpModalOpen() && !ui.isAboutModalOpen() && !ui.isMenuOpen() && !ui.isGameListOpen()) e.preventDefault();
     });
 
     bus.emit(EventTypes.APP_INIT);

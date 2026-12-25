@@ -128,11 +128,17 @@
           </div>
 
           <!-- The games (the word set is the same) -->
-          <div class="game-tabs" id="gameTabs" role="tablist" aria-label="Game">
-            <button type="button" class="game-tab" role="tab" id="gameTabFlip" data-game="flip" aria-selected="false">Flip Card</button>
-            <button type="button" class="game-tab" role="tab" id="gameTabQuiz" data-game="quiz" aria-selected="false">Quiz</button>
-            <button type="button" class="game-tab" role="tab" id="gameTabRow" data-game="row" aria-selected="false">Match Row</button>
-            <button type="button" class="game-tab" role="tab" id="gameTabCards" data-game="cards" aria-selected="false">Match Cards</button>
+          <div class="game-switch" id="gameTabs" role="group" aria-label="Game">
+            <button type="button" class="game-arrow" id="gamePrevBtn" aria-label="Previous"><span class="game-arrow-tri" aria-hidden="true"></span></button>
+            <button type="button" class="game-current" id="gameMenuBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="gameList"><span class="game-name" id="gameName"></span><span class="game-caret" aria-hidden="true"></span></button>
+            <button type="button" class="game-arrow is-next" id="gameNextBtn" aria-label="Next"><span class="game-arrow-tri" aria-hidden="true"></span></button>
+            <div class="game-backdrop" id="gameBackdrop" hidden></div>
+            <div class="game-list" id="gameList" role="listbox" aria-label="Game" hidden>
+              <button type="button" class="game-tab" role="option" id="gameTabFlip" data-game="flip" aria-selected="false">Flip Card</button>
+              <button type="button" class="game-tab" role="option" id="gameTabQuiz" data-game="quiz" aria-selected="false">Quiz</button>
+              <button type="button" class="game-tab" role="option" id="gameTabRow" data-game="row" aria-selected="false">Match Row</button>
+              <button type="button" class="game-tab" role="option" id="gameTabCards" data-game="cards" aria-selected="false">Match Cards</button>
+            </div>
           </div>
 
           <!-- No word set yet -->

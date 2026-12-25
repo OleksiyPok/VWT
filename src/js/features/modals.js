@@ -18,7 +18,7 @@ export function createModals({ elements, onOpen }) {
 //   "deeper" - a view inside a window (Manage): Back returns to the window first
 //   "full"   - the full screen: Back leaves it
 // Without a level Back works as usual (it leaves the page). Closing with the cross, the backdrop or Esc removes the entries too.
-export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame, leaveFull }) {
+export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame, leaveFull, leaveList }) {
   const levels = [];
   let ignore = 0; // the "popstate" events that we caused ourselves with history.back() / go()
 
@@ -58,6 +58,7 @@ export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame, l
     } else if (kind === "window") closeAll();
     else if (kind === "game") leaveGame();
     else if (kind === "full") leaveFull();
+    else if (kind === "list") leaveList();
     else if (kind === "dead") history.back(); // a level that ended under another one: its entry is only passed through
   });
 
@@ -82,6 +83,10 @@ export function createModalHistory({ isAnyOpen, closeAll, stepBack, leaveGame, l
     },
     full(active) {
       level("full", active);
+    },
+    // The list of the games is open (true) or closed (false)
+    list(active) {
+      level("list", active);
     },
   };
 }
