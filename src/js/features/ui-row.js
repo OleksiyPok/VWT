@@ -77,13 +77,19 @@ export function createUiRow(ctx) {
     main.append(list);
     if (!final) main.append(poolEl);
     board.style.setProperty("--rows", lefts.length);
+    const first = !board.firstChild;
+    if (E.rowEnd) list.append(E.rowEnd);
     board.replaceChildren(main);
-    if (E.rowCheckBtn) E.rowCheckBtn.disabled = !row.canCheck;
+    E.rowFloat?.classList.toggle("is-hidden", final || !row.canCheck);
+    layout();
+    if (first && !final) showField();
     if (E.rowChecks) E.rowChecks.textContent = fill(view.texts.rowChecksLabel, { n: row.checks });
     fitText();
   }
 
   function clear() {
+    if (E.rowEnd) E.rowGame?.append(E.rowEnd);
+    E.rowFloat?.classList.add("is-hidden");
     E.rowBoard?.replaceChildren();
   }
 
@@ -101,86 +107,34 @@ export function createUiRow(ctx) {
     }
   }
 
-  // Where the right column is now decides who a scroll over it moves (classes are used by game.css):
-  // - riding: it stands at its natural place and goes with the page, its own scroll is off, so the page scrolls;
-  // - floating: it stands still on the screen, it scrolls itself and never moves the page;
-  // - otherwise (the buttons under the left column hold it): it scrolls itself first, then the page goes on.
-  function markFloating() {
-    const pool = E.rowBoard?.querySelector(".row-pool");
-    const main = E.rowBoard?.querySelector(".row-main");
+  // Both columns have the height of the screen that is left under the bar of the game and scroll each by itself
+  // (the page does not move when they are scrolled, see game.css)
+  function layout() {
+    const board = E.rowBoard;
     const scroller = document.querySelector(".scroll-container");
-    if (!pool || !main || !scroller || !pool.offsetParent) return;
-    const top = (parseFloat(getComputedStyle(pool).top) || 0) + 0.5;
-    const p = pool.getBoundingClientRect();
-    const atTop = p.top - scroller.getBoundingClientRect().top <= top;
-    const held = p.bottom >= main.getBoundingClientRect().bottom - 0.5;
-    pool.classList.toggle("is-floating", atTop && !held);
-    pool.classList.toggle("is-riding", !atTop && pool.scrollTop <= 0);
-    return atTop && !held;
+    if (!board || !scroller || !board.offsetParent || E.rowGame?.classList.contains("is-final")) return;
+    const bar = E.screenPlaying?.querySelector(".game-bar");
+    const head = board.getBoundingClientRect().top - (bar || board).getBoundingClientRect().top;
+    board.style.setProperty("--row-h", `${Math.max(220, Math.floor(scroller.clientHeight - head - 12))}px`);
   }
 
-  // A scroll that began over the right column may move the page only while the column moves too. When the column
-  // stops (it has become "floating"), the page stops with it, even if the finger or the wheel goes on.
-  let fromPool = false;
-  let lockTop = null;
-  let idleTimer = 0;
-  let lastTop = 0;
-  // The page position where the column began to stand still (the scroll event comes a few pixels later)
-  function boundary(scroller) {
-    const pool = E.rowBoard.querySelector(".row-pool");
-    const main = E.rowBoard.querySelector(".row-main");
-    const now = scroller.scrollTop;
-    const top = parseFloat(getComputedStyle(pool).top) || 0;
-    const base = scroller.getBoundingClientRect().top;
-    const over =
-      now < lastTop
-        ? main.getBoundingClientRect().bottom - pool.getBoundingClientRect().bottom
-        : -(top - (main.getBoundingClientRect().top - base));
-    return now < lastTop ? now + Math.max(0, over) : now - Math.max(0, -over);
-  }
-  function onPageScroll(e) {
-    const floating = markFloating();
-    const scroller = e.currentTarget;
-    if (fromPool && floating && lockTop === null) lockTop = boundary(scroller);
-    lastTop = scroller.scrollTop;
-    if (lockTop !== null) scroller.scrollTop = lockTop;
-    scheduleIdle();
-  }
-  function scheduleIdle() {
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => {
-      lockTop = null;
-      fromPool = false;
-    }, 300);
-  }
-  function poolGestureStart() {
-    fromPool = true;
-    lockTop = null;
-    lastTop = document.querySelector(".scroll-container")?.scrollTop || 0;
-    clearTimeout(idleTimer);
-  }
-  function poolWheel() {
-    if (!fromPool) {
-      lockTop = null;
-      lastTop = document.querySelector(".scroll-container")?.scrollTop || 0;
-    }
-    fromPool = true;
-    scheduleIdle();
+  // At the start of the game the bar of the game goes to the top of the screen, the field has all the rest
+  function showField() {
+    const scroller = document.querySelector(".scroll-container");
+    const bar = E.screenPlaying?.querySelector(".game-bar");
+    if (!scroller || !bar) return;
+    scroller.scrollTop += bar.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 4;
   }
 
   function bind() {
-    if (window.ResizeObserver && E.rowBoard) new ResizeObserver(fitText).observe(E.rowBoard);
+    if (window.ResizeObserver && E.rowBoard) new ResizeObserver(() => {
+        layout();
+        fitText();
+      }).observe(E.rowBoard);
     window.addEventListener("resize", () => {
+      layout();
       fitText();
-      markFloating();
     });
-    document.querySelector(".scroll-container")?.addEventListener("scroll", onPageScroll, { passive: true });
-    E.rowBoard?.addEventListener("touchstart", (e) => (e.target.closest(".row-pool") ? poolGestureStart() : (fromPool = false)), { passive: true });
-    E.rowBoard?.addEventListener("touchend", scheduleIdle, { passive: true });
-    E.rowBoard?.addEventListener("touchcancel", scheduleIdle, { passive: true });
-    E.rowBoard?.addEventListener("wheel", (e) => (e.target.closest(".row-pool") ? poolWheel() : (fromPool = false)), { passive: true });
-    E.rowBoard?.addEventListener("scroll", markFloating, { passive: true, capture: true });
-    if (E.rowBoard) new MutationObserver(markFloating).observe(E.rowBoard, { childList: true, subtree: true });
     E.rowBoard?.addEventListener("click", (e) => {
       const back = e.target.closest(".row-return");
       if (back) return bus.emit(EventTypes.ROW_RETURN, { slot: Number(back.dataset.slot) });

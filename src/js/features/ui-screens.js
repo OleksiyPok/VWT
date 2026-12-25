@@ -104,6 +104,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, onGameActive }
     E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));
     show(E.board, gameId === "cards");
     show(E.rowGame, gameId === "row");
+    E.screenPlaying?.classList.toggle("is-row", gameId === "row");
     show(E.screenEmpty, state === "empty");
     show(E.flipGame, state === "study");
     show(E.quizGame, state === "quiz");
@@ -169,7 +170,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, onGameActive }
     E.startBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.againBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.resumeBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_RESUME));
-    [E.finishBtn, E.pausedFinishBtn, E.closeBtn].forEach((btn) => btn?.addEventListener("click", () => bus.emit(EventTypes.GAME_ABORT)));
+    [E.finishBtn, E.rowFinishBtn, E.pausedFinishBtn, E.closeBtn].forEach((btn) => btn?.addEventListener("click", () => bus.emit(EventTypes.GAME_ABORT)));
     E.resetRecordBtn?.addEventListener("click", () => {
       if (ctx.confirmAction("resetRecordConfirm")) bus.emit(EventTypes.RECORD_RESET);
     });

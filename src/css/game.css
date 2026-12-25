@@ -666,28 +666,44 @@ input[type="checkbox"].switch:disabled {
   flex-direction: column;
   gap: var(--inner-gap);
 }
-/* The left column is a part of the page and scrolls with it. The right one (the words to place) stays on the screen:
-   it moves with the page only until the top of the field and not lower than the buttons under the left column
-   (it stays inside its grid row, which ends where the buttons begin). If it is higher than the screen, it scrolls itself. */
-.row-pool {
-  position: sticky;
-  top: 8px;
-  max-height: calc(var(--vh, 1vh) * 100 - 16px);
+/* Each column scrolls by itself inside the height of the screen (--row-h is set by the script); the page stays.
+   The columns are not squeezed: the words keep their height. */
+#rowGame:not(.is-final) .row-main {
+  height: var(--row-h, auto);
+  align-items: stretch;
+}
+#rowGame:not(.is-final) .row-list,
+#rowGame:not(.is-final) .row-pool {
+  min-height: 0;
   overflow-y: auto;
-  /* Scrolling inside the column goes on to the page when the column has reached its end (the default of the browser) */
-  overscroll-behavior: auto;
-}
-/* While the column stands still on the screen, scrolling it never moves the page */
-.row-pool.is-floating {
   overscroll-behavior: contain;
+  /* The place under the floating "Check" */
+  padding-bottom: 64px;
+  scrollbar-width: thin;
 }
-/* At its natural place the column goes with the page: a scroll over it scrolls the page */
-.row-pool.is-riding {
-  overflow-y: hidden;
-}
-/* The words keep their height when the column is lower than the list: it scrolls, they are not squeezed */
-.row-pool > * {
+#rowGame:not(.is-final) .row-list > *,
+#rowGame:not(.is-final) .row-pool > * {
   flex: none;
+}
+#rowGame {
+  position: relative;
+}
+.row-float {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 2;
+  width: min(60%, 260px);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 10px var(--shadow-light));
+}
+/* Until the end of the left column "Reset" and "Finish" wait in the game block */
+#rowGame > .row-actions {
+  display: none;
+}
+/* Match Row has its own "Finish" at the end of the left column */
+#screenPlaying.is-row > .btn-row {
+  display: none;
 }
 .row-list {
   gap: 10px;

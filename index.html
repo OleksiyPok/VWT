@@ -217,9 +217,14 @@ water;вода</pre>
             <div class="row-game is-hidden" id="rowGame">
               <div class="row-checks" id="rowChecks"></div>
               <div class="row-board" id="rowBoard"></div>
-              <div class="row-actions">
+              <!-- "Check" floats over the bottom of the field and is shown only when there is something to check -->
+              <div class="row-float is-hidden" id="rowFloat">
                 <button type="button" class="wide-btn primary-btn" id="rowCheckBtn" data-i18n="rowCheckBtn">Check</button>
+              </div>
+              <!-- "Reset" and "Finish" stand at the end of the left column (the script moves this block there) -->
+              <div class="row-actions" id="rowEnd">
                 <button type="button" class="wide-btn" id="rowResetBtn" data-i18n="rowResetBtn">Reset</button>
+                <button type="button" class="wide-btn" id="rowFinishBtn" data-i18n="finishBtn">Finish</button>
               </div>
             </div>
             <div class="btn-row"><button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button></div>
