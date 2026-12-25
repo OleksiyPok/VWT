@@ -85,6 +85,7 @@ export const SELECTORS = {
   rowBoard: "#rowBoard",
   rowChecks: "#rowChecks",
   rowEnd: "#rowEnd",
+  barFinishBtn: "#barFinishBtn",
   rowFinishBtn: "#rowFinishBtn",
   rowCheckBtn: "#rowCheckBtn",
   rowResetBtn: "#rowResetBtn",

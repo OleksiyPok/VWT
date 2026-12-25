@@ -721,7 +721,8 @@ input[type="checkbox"].switch:disabled {
 #rowGame:not(.is-final) .row-pool {
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  /* The script decides when the page may follow a column (ui-row.js: both columns at the same edge) */
+  overscroll-behavior: auto;
   padding-bottom: 12px;
   scrollbar-width: thin;
 }
@@ -729,16 +730,35 @@ input[type="checkbox"].switch:disabled {
 #rowGame:not(.is-final) .row-pool > * {
   flex: none;
 }
-/* Both columns are at their first lines: a pull down moves the page (shows the head of the page) */
-#rowGame.is-top .row-list,
-#rowGame.is-top .row-pool {
-  overscroll-behavior: auto;
+/* The page is not at the field (the foot is shown): the columns do not scroll, a finger on them moves the page */
+#rowGame.is-held .row-list,
+#rowGame.is-held .row-pool {
+  overflow-y: hidden;
 }
-/* Until the end of the left column "Reset" and "Finish" wait in the game block */
-#rowGame > .row-actions {
-  display: none;
+/* The page stops at the field or at the foot of Match Row, never between */
+body.is-row-playing .scroll-container {
+  scroll-snap-type: y mandatory;
 }
-/* Word Rows has its own "Finish" at the end of the left column */
+body.is-row-playing:not(.is-full) .layout {
+  scroll-snap-align: start;
+}
+body.is-row-playing #screenPlaying .game-bar {
+  scroll-snap-align: start;
+}
+body.is-row-playing .row-foot {
+  scroll-snap-align: end;
+}
+/* Under both columns: "Check" and "Reset" by halves, "Finish" over the whole width */
+.row-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--inner-gap);
+  margin-top: 4px;
+}
+.row-foot #rowFinishBtn {
+  grid-column: 1 / -1;
+}
+/* Word Rows has its own "Finish" under the columns */
 #screenPlaying.is-row > .btn-row {
   display: none;
 }
@@ -758,12 +778,6 @@ input[type="checkbox"].switch:disabled {
 }
 .row-gap {
   height: var(--tile-h);
-}
-.tile.row-left:disabled {
-  /* A disabled button does not report clicks: they go to the row (see ui-row.js) */
-  pointer-events: none;
-  opacity: 1;
-  color: var(--text-color);
 }
 .row-slot.is-empty {
   background: transparent;
@@ -796,14 +810,6 @@ input[type="checkbox"].switch:disabled {
   font-size: 16px;
   line-height: 1;
   border-radius: 50%;
-}
-.row-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--inner-gap);
-}
-.row-actions .wide-btn {
-  flex: none;
 }
 @media (min-width: 576px) {
   .row-main {
@@ -861,7 +867,7 @@ input[type="checkbox"].switch:disabled {
 /* The result screen: the field of the finished game stays where it was, only to look at (no pool, no Check/Finish buttons);
    the time stays in the timer, the record and the buttons are under the field in the place of "Finish" */
 #screenPlaying.is-final > .btn-row,
-#screenPlaying.is-final .row-actions {
+#screenPlaying.is-final .row-foot {
   display: none;
 }
 #screenPlaying.is-final .board,
@@ -1282,12 +1288,35 @@ input[type="checkbox"].switch:disabled {
   opacity: 0.45;
 }
 
-/* A small phone: no button of the full screen in Word Pairs and Word Rows (the round is played in it anyway); the place stays */
+/* The bar of the round: the timer stays in the middle whatever the width of the buttons at the sides */
+#screenPlaying .game-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+#screenPlaying .game-bar > .game-btn:not([data-speak]) {
+  justify-self: start;
+}
+#screenPlaying .game-bar > [data-speak] {
+  justify-self: end;
+}
+.game-btn-text {
+  display: none;
+  width: auto;
+  padding: 0 14px;
+  font-size: 15px;
+}
+/* A small phone: no button of the full screen in Word Pairs and Word Rows (the round is played in it anyway);
+   in its place "Finish" (there is no other way out of the full screen) */
 @media (pointer: coarse) and ((max-width: 575px) or (max-height: 500px)) {
-  #previewBar [data-fullscreen],
-  #screenPlaying [data-fullscreen] {
+  #previewBar [data-fullscreen] {
     visibility: hidden;
     pointer-events: none;
+  }
+  #screenPlaying [data-fullscreen] {
+    display: none;
+  }
+  #screenPlaying:not(.is-final) .game-btn-text {
+    display: flex;
   }
 }
 

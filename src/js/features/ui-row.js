@@ -33,7 +33,7 @@ export function createUiRow(ctx) {
       const item = document.createElement("div");
       item.className = "row-item";
       const leftTile = tile("row-left", "A", left.lang, left.text);
-      leftTile.disabled = true;
+      leftTile.dataset.left = left.i;
       const place = document.createElement("div");
       place.className = "row-place";
       const wordId = slots[left.i];
@@ -78,18 +78,16 @@ export function createUiRow(ctx) {
     if (!final) main.append(poolEl);
     board.style.setProperty("--rows", lefts.length);
     const first = !board.firstChild;
-    if (E.rowEnd) list.append(E.rowEnd);
     board.replaceChildren(main);
     if (E.rowCheckBtn) E.rowCheckBtn.disabled = !row.canCheck;
-    layout();
-    markTop();
-    if (first && !final) showField();
     if (E.rowChecks) E.rowChecks.textContent = fill(view.texts.rowChecksLabel, { n: row.checks });
+    layout();
+    markEdges();
+    if (first && !final) showField();
     fitText();
   }
 
   function clear() {
-    if (E.rowEnd) E.rowGame?.append(E.rowEnd);
     E.rowBoard?.replaceChildren();
   }
 
@@ -118,10 +116,55 @@ export function createUiRow(ctx) {
     board.style.setProperty("--row-h", `${Math.max(220, Math.floor(scroller.clientHeight - head - 12))}px`);
   }
 
-  // Both columns show their first lines: the finger pulling down takes the page with it (the columns are not "held" then)
-  function markTop() {
-    const cols = E.rowBoard ? Array.from(E.rowBoard.querySelectorAll(".row-list, .row-pool")) : [];
-    E.rowGame?.classList.toggle("is-top", cols.every((c) => c.scrollTop <= 0));
+  const columns = () => (E.rowBoard ? Array.from(E.rowBoard.querySelectorAll(".row-list, .row-pool")) : []);
+  const atTop = () => columns().every((c) => c.scrollTop <= 1);
+  const atEnd = () => columns().every((c) => c.scrollTop + c.clientHeight >= c.scrollHeight - 1);
+  const scroller = () => document.querySelector(".scroll-container");
+  // The page position at which the bar of the game is at the top of the screen (the field fills the screen)
+  const fieldTop = () => {
+    const sc = scroller();
+    const bar = E.screenPlaying?.querySelector(".game-bar");
+    return sc && bar ? Math.round(sc.scrollTop + bar.getBoundingClientRect().top - sc.getBoundingClientRect().top) : 0;
+  };
+
+  // The page is away from the field (the foot or the head is shown): the columns are held, a finger on them moves the page
+  function markEdges() {
+    const sc = scroller();
+    if (!sc || !E.rowGame || E.rowGame.classList.contains("is-final")) return;
+    E.rowGame.classList.toggle("is-held", Math.abs(sc.scrollTop - fieldTop()) > 2);
+  }
+
+  // A finger or a wheel on the columns moves the page only to the side where both columns have come to the end:
+  // down (to the foot) when both are at their end, up (to the head) when both are at their start.
+  // A short column "is at both edges", so the long one decides.
+  let home = 0; // the page position where the gesture began (the field)
+  let fromColumn = false;
+  let idle = 0;
+  let last = 0;
+  function begin(e) {
+    const sc = scroller();
+    fromColumn = Boolean(e.target.closest(".row-list, .row-pool")) && !E.rowGame.classList.contains("is-held");
+    last = sc.scrollTop;
+    home = fieldTop();
+    clearTimeout(idle);
+  }
+  function settle() {
+    clearTimeout(idle);
+    idle = setTimeout(() => (fromColumn = false), 350);
+  }
+  function onPageScroll() {
+    const sc = scroller();
+    const top = sc.scrollTop;
+    if (fromColumn && E.rowGame && !E.rowGame.classList.contains("is-final")) {
+      const dir = top - last;
+      // The page was at the field: it may leave it only to the side that is allowed now
+      if ((dir > 0 && Math.abs(last - home) < 1 && !atEnd()) || (dir < 0 && Math.abs(last - home) < 1 && !atTop())) {
+        sc.scrollTop = home;
+        return;
+      }
+    }
+    last = top;
+    markEdges();
   }
 
   // At the start of the game the bar of the game goes to the top of the screen, the field has all the rest
@@ -129,11 +172,23 @@ export function createUiRow(ctx) {
     const scroller = document.querySelector(".scroll-container");
     const bar = E.screenPlaying?.querySelector(".game-bar");
     if (!scroller || !bar) return;
-    scroller.scrollTop += bar.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 4;
+    scroller.scrollTop += bar.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
   }
 
   function bind() {
-    E.rowBoard?.addEventListener("scroll", markTop, { passive: true, capture: true });
+    E.rowBoard?.addEventListener("scroll", markEdges, { passive: true, capture: true });
+    scroller()?.addEventListener("scroll", onPageScroll, { passive: true });
+    E.rowBoard?.addEventListener("touchstart", begin, { passive: true });
+    E.rowBoard?.addEventListener("touchend", settle, { passive: true });
+    E.rowBoard?.addEventListener("touchcancel", settle, { passive: true });
+    E.rowBoard?.addEventListener(
+      "wheel",
+      (e) => {
+        if (!fromColumn) begin(e);
+        settle();
+      },
+      { passive: true },
+    );
     if (window.ResizeObserver && E.rowBoard) new ResizeObserver(() => {
         layout();
         fitText();
@@ -143,6 +198,14 @@ export function createUiRow(ctx) {
       fitText();
     });
     E.rowBoard?.addEventListener("click", (e) => {
+      const left = e.target.closest(".row-left");
+      if (left) {
+        // with a chosen word of the pool a tap on a word of the first language is a tap on its place (that says the word too)
+        const place = E.rowBoard.querySelector(".row-word.is-selected") && left.closest(".row-item")?.querySelector(".row-slot");
+        if (place) bus.emit(EventTypes.ROW_SLOT, { slot: Number(place.dataset.slot) });
+        else bus.emit(EventTypes.ROW_LEFT, { index: Number(left.dataset.left) });
+        return;
+      }
       const back = e.target.closest(".row-return");
       if (back) return bus.emit(EventTypes.ROW_RETURN, { slot: Number(back.dataset.slot) });
       const slot = e.target.closest(".row-slot");

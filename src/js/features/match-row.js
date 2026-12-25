@@ -70,15 +70,22 @@ export function createMatchRow({ bus, store }) {
 
   const playing = () => base.active() && base.isPlaying();
 
-  // A word of the pool: chosen (and pronounced) or the choice is removed
+  // Only the words of the first language are pronounced (the words of the pool are the translations and the answers)
+  const sayLeft = (i) => {
+    const left = lefts[i];
+    if (left) bus.emit(EventTypes.SPEAK, { text: left.text, lang: left.lang, side: "A" });
+  };
+  bus.on(EventTypes.ROW_LEFT, ({ index }) => {
+    if (playing()) sayLeft(index);
+  });
+
+  // A word of the pool: chosen or the choice is removed
   bus.on(EventTypes.ROW_WORD, ({ word }) => {
     if (!playing() || !pool.includes(word)) return;
     if (selected === word) {
       selected = null;
     } else {
       selected = word;
-      const w = words[word];
-      bus.emit(EventTypes.SPEAK, { text: w.text, lang: w.lang, side: "B" });
     }
     base.report();
   });
@@ -86,7 +93,9 @@ export function createMatchRow({ bus, store }) {
   // A place: the chosen word goes there (a word that was there goes back to the pool);
   // without a chosen word the word of the place goes back to the pool
   bus.on(EventTypes.ROW_SLOT, ({ slot }) => {
-    if (!playing() || locked[slot] === undefined || locked[slot]) return;
+    if (!playing() || locked[slot] === undefined) return;
+    sayLeft(slot); // the word of the first language of this place
+    if (locked[slot]) return;
     const old = slots[slot];
     if (selected !== null) {
       takeFromPool(selected);

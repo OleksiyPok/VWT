@@ -220,6 +220,8 @@ water;вода</pre>
           <div class="screen is-hidden" id="screenPlaying">
             <div class="game-bar">
               <button type="button" class="game-btn" data-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
+              <!-- Instead of the full screen button on a small phone, where the round is played in the full screen only -->
+              <button type="button" class="game-btn game-btn-text" id="barFinishBtn" data-i18n="finishBtn">Finish</button>
               <div class="game-bar-mid"><div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div></div>
               <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce" disabled><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
             </div>
@@ -228,8 +230,8 @@ water;вода</pre>
             <div class="row-game is-hidden" id="rowGame">
               <div class="row-checks" id="rowChecks"></div>
               <div class="row-board" id="rowBoard"></div>
-              <!-- "Check", "Reset" and "Finish" stand at the end of the left column (the script moves this block there) -->
-              <div class="row-actions" id="rowEnd">
+              <!-- Under both columns: the page is scrolled to it when both columns are at their end -->
+              <div class="row-foot" id="rowEnd">
                 <button type="button" class="wide-btn primary-btn" id="rowCheckBtn" data-i18n="rowCheckBtn">Check</button>
                 <button type="button" class="wide-btn" id="rowResetBtn" data-i18n="rowResetBtn">Reset</button>
                 <button type="button" class="wide-btn" id="rowFinishBtn" data-i18n="finishBtn">Finish</button>

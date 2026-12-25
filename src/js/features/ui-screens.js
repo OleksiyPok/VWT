@@ -109,6 +109,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, on
     show(E.board, gameId === "cards");
     show(E.rowGame, gameId === "row");
     E.screenPlaying?.classList.toggle("is-row", gameId === "row");
+    document.body.classList.toggle("is-row-playing", gameId === "row" && playing);
     show(E.screenEmpty, state === "empty");
     show(E.flipGame, state === "study");
     show(E.quizGame, state === "quiz");
@@ -174,7 +175,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, on
     E.startBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.againBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.resumeBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_RESUME));
-    [E.finishBtn, E.rowFinishBtn, E.pausedFinishBtn, E.closeBtn].forEach((btn) => btn?.addEventListener("click", () => bus.emit(EventTypes.GAME_ABORT)));
+    [E.finishBtn, E.barFinishBtn, E.rowFinishBtn, E.pausedFinishBtn, E.closeBtn].forEach((btn) => btn?.addEventListener("click", () => bus.emit(EventTypes.GAME_ABORT)));
     E.resetRecordBtn?.addEventListener("click", () => {
       if (ctx.confirmAction("resetRecordConfirm")) bus.emit(EventTypes.RECORD_RESET);
     });

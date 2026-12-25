@@ -54,6 +54,7 @@ export const EventTypes = Object.freeze({
   GAME_SELECT: "game:select", // the user chose a game: { id } (one of GAME_IDS)
   // Word Rows (the pool = the words on the right): a word of the pool or a place was tapped, "Check", "Reset all"
   ROW_WORD: "row:word", // { word } word = place in the round of the pair the word belongs to
+  ROW_LEFT: "row:left", // { index } a word of the first language is tapped (it is pronounced)
   ROW_SLOT: "row:slot", // { slot }
   ROW_RETURN: "row:return", // { slot } the word of the place goes back to the pool
   ROW_CHECK: "row:check",
