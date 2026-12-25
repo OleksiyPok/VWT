@@ -80,8 +80,9 @@ export function createUiRow(ctx) {
     const first = !board.firstChild;
     if (E.rowEnd) list.append(E.rowEnd);
     board.replaceChildren(main);
-    E.rowFloat?.classList.toggle("is-hidden", final || !row.canCheck);
+    if (E.rowCheckBtn) E.rowCheckBtn.disabled = !row.canCheck;
     layout();
+    markTop();
     if (first && !final) showField();
     if (E.rowChecks) E.rowChecks.textContent = fill(view.texts.rowChecksLabel, { n: row.checks });
     fitText();
@@ -89,7 +90,6 @@ export function createUiRow(ctx) {
 
   function clear() {
     if (E.rowEnd) E.rowGame?.append(E.rowEnd);
-    E.rowFloat?.classList.add("is-hidden");
     E.rowBoard?.replaceChildren();
   }
 
@@ -118,6 +118,12 @@ export function createUiRow(ctx) {
     board.style.setProperty("--row-h", `${Math.max(220, Math.floor(scroller.clientHeight - head - 12))}px`);
   }
 
+  // Both columns show their first lines: the finger pulling down takes the page with it (the columns are not "held" then)
+  function markTop() {
+    const cols = E.rowBoard ? Array.from(E.rowBoard.querySelectorAll(".row-list, .row-pool")) : [];
+    E.rowGame?.classList.toggle("is-top", cols.every((c) => c.scrollTop <= 0));
+  }
+
   // At the start of the game the bar of the game goes to the top of the screen, the field has all the rest
   function showField() {
     const scroller = document.querySelector(".scroll-container");
@@ -127,6 +133,7 @@ export function createUiRow(ctx) {
   }
 
   function bind() {
+    E.rowBoard?.addEventListener("scroll", markTop, { passive: true, capture: true });
     if (window.ResizeObserver && E.rowBoard) new ResizeObserver(() => {
         layout();
         fitText();

@@ -75,7 +75,6 @@ export const SELECTORS = {
   rowGame: "#rowGame",
   rowBoard: "#rowBoard",
   rowChecks: "#rowChecks",
-  rowFloat: "#rowFloat",
   rowEnd: "#rowEnd",
   rowFinishBtn: "#rowFinishBtn",
   rowCheckBtn: "#rowCheckBtn",
