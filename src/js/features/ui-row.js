@@ -6,6 +6,9 @@ import { largerSizes } from "./larger-text.js";
 // One size of the text for all words: the biggest one at which the longest word still fits
 const FONT_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];
 
+// The bar of the game stands this far from the top of the screen at the field (the buttons are fully seen, not at the very edge)
+const TOP_GAP = 12;
+
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
 export function createUiRow(ctx) {
@@ -78,7 +81,10 @@ export function createUiRow(ctx) {
     if (!final) main.append(poolEl);
     board.style.setProperty("--rows", lefts.length);
     const first = !board.firstChild;
+    // A tap changes the words, not the place where the columns are scrolled to
+    const scrolled = columns().map((c) => c.scrollTop);
     board.replaceChildren(main);
+    if (!first) columns().forEach((c, i) => (c.scrollTop = scrolled[i] || 0));
     if (E.rowCheckBtn) E.rowCheckBtn.disabled = !row.canCheck;
     if (E.rowChecks) E.rowChecks.textContent = fill(view.texts.rowChecksLabel, { n: row.checks });
     layout();
@@ -113,7 +119,7 @@ export function createUiRow(ctx) {
     if (!board || !scroller || !board.offsetParent || E.rowGame?.classList.contains("is-final")) return;
     const bar = E.screenPlaying?.querySelector(".game-bar");
     const head = board.getBoundingClientRect().top - (bar || board).getBoundingClientRect().top;
-    board.style.setProperty("--row-h", `${Math.max(220, Math.floor(scroller.clientHeight - head - 12))}px`);
+    board.style.setProperty("--row-h", `${Math.max(220, Math.floor(scroller.clientHeight - head - TOP_GAP - 12))}px`);
   }
 
   const columns = () => (E.rowBoard ? Array.from(E.rowBoard.querySelectorAll(".row-list, .row-pool")) : []);
@@ -124,7 +130,7 @@ export function createUiRow(ctx) {
   const fieldTop = () => {
     const sc = scroller();
     const bar = E.screenPlaying?.querySelector(".game-bar");
-    return sc && bar ? Math.round(sc.scrollTop + bar.getBoundingClientRect().top - sc.getBoundingClientRect().top) : 0;
+    return sc && bar ? Math.round(sc.scrollTop + bar.getBoundingClientRect().top - sc.getBoundingClientRect().top - TOP_GAP) : 0;
   };
 
   // The page is away from the field (the foot or the head is shown): the columns are held, a finger on them moves the page
@@ -172,7 +178,7 @@ export function createUiRow(ctx) {
     const scroller = document.querySelector(".scroll-container");
     const bar = E.screenPlaying?.querySelector(".game-bar");
     if (!scroller || !bar) return;
-    scroller.scrollTop += bar.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+    scroller.scrollTop += bar.getBoundingClientRect().top - scroller.getBoundingClientRect().top - TOP_GAP;
   }
 
   function bind() {
@@ -193,10 +199,22 @@ export function createUiRow(ctx) {
         layout();
         fitText();
       }).observe(E.rowBoard);
-    window.addEventListener("resize", () => {
+    // The height of the screen changed (the bars of the browser, the full screen): the field is measured again
+    // and the page stays at the field or at the foot, where it was
+    const remeasure = () => {
+      const sc = scroller();
+      if (!sc || !E.rowGame || E.rowGame.classList.contains("is-final") || !E.rowBoard?.offsetParent) return;
+      const atFoot = sc.scrollTop > fieldTop() + 2;
       layout();
       fitText();
-    });
+      requestAnimationFrame(() => {
+        sc.scrollTop = atFoot ? sc.scrollHeight : fieldTop();
+        markEdges();
+      });
+    };
+    window.addEventListener("resize", remeasure);
+    window.visualViewport?.addEventListener("resize", remeasure);
+    document.addEventListener("fullscreenchange", remeasure);
     E.rowBoard?.addEventListener("click", (e) => {
       const left = e.target.closest(".row-left");
       if (left) {

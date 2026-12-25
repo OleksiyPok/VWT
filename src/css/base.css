@@ -40,6 +40,8 @@ body {
 }
 .scroll-container {
   height: calc(var(--vh, 1vh) * 100);
+  /* The visible height: it follows the bars of the browser that come and go */
+  height: 100dvh;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;

@@ -744,6 +744,8 @@ body.is-row-playing:not(.is-full) .layout {
 }
 body.is-row-playing #screenPlaying .game-bar {
   scroll-snap-align: start;
+  /* The bar stops under the edge of the screen, not at it (the same 12px as in the other games) */
+  scroll-margin-top: 12px;
 }
 body.is-row-playing .row-foot {
   scroll-snap-align: end;
@@ -1318,6 +1320,14 @@ body.is-row-playing .row-foot {
   #screenPlaying:not(.is-final) .game-btn-text {
     display: flex;
   }
+}
+
+/* Full screen: no band of the page under the screen, the game goes down to its very edge */
+body.is-full {
+  padding-bottom: 0;
+}
+body.is-full .row-foot {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Full screen: only the game */
