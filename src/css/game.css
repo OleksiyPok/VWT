@@ -1261,6 +1261,14 @@ body.is-full #developer {
   display: none;
   gap: var(--inner-gap);
 }
+.flip-size-value {
+  align-self: center;
+  min-width: 3ch;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
 .flip-size .game-btn {
   gap: 4px;
   font-size: 18px;

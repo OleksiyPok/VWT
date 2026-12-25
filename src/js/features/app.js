@@ -21,6 +21,16 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       return;
     }
 
+    // F presses the button of the full screen, where there is one. The physical key, so it works in every keyboard layout
+    if (event.code === "KeyF" && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+      const typing = document.activeElement?.matches("select, textarea, input:not([type='checkbox'])");
+      const button = [...document.querySelectorAll("[data-fullscreen]")].find((el) => el.offsetParent);
+      if (!button || anyWindowOpen || ui.isMenuOpen() || typing || event.repeat) return;
+      event.preventDefault();
+      button.click();
+      return;
+    }
+
     if (event.key === "Escape") {
       if (ui.isMenuOpen()) ui.closeMenu();
       else if (ui.isAboutModalOpen()) bus.emit(EventTypes.UI_ABOUT_MODAL_CLOSE);

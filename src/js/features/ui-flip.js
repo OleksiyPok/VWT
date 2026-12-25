@@ -86,6 +86,7 @@ export function createUiFlip(ctx) {
     while (size > auto && !fits(own, size, style, width, height)) size--;
     E.flipCard.style.setProperty("--flip-font", `${size}px`);
     E.flipCard.classList.toggle("is-tight", fitted.tight);
+    if (E.flipSizeValue) E.flipSizeValue.textContent = String(size);
     if (E.flipSmallerBtn) E.flipSmallerBtn.disabled = size <= FONT_MIN;
     if (E.flipLargerBtn) E.flipLargerBtn.disabled = !fits(own, size + 1, style, width, height);
   }
