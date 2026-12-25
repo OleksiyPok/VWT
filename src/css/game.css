@@ -677,6 +677,10 @@ input[type="checkbox"].switch:disabled {
   /* Scrolling inside the column goes on to the page when the column has reached its end (the default of the browser) */
   overscroll-behavior: auto;
 }
+/* While the column stands still on the screen, scrolling it never moves the page */
+.row-pool.is-floating {
+  overscroll-behavior: contain;
+}
 /* The words keep their height when the column is lower than the list: it scrolls, they are not squeezed */
 .row-pool > * {
   flex: none;

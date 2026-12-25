@@ -101,9 +101,28 @@ export function createUiRow(ctx) {
     }
   }
 
+  // The right column is "floating" while it stands still on the screen (the page moves under it). Then scrolling it must not
+  // move the page: the page may be moved by it only together with the column (see .is-floating in game.css).
+  function markFloating() {
+    const pool = E.rowBoard?.querySelector(".row-pool");
+    const main = E.rowBoard?.querySelector(".row-main");
+    const scroller = document.querySelector(".scroll-container");
+    if (!pool || !main || !scroller || !pool.offsetParent) return;
+    const top = parseFloat(getComputedStyle(pool).top) || 0;
+    const p = pool.getBoundingClientRect();
+    const floating =
+      p.top - scroller.getBoundingClientRect().top <= top + 0.5 && p.bottom < main.getBoundingClientRect().bottom - 0.5;
+    pool.classList.toggle("is-floating", floating);
+  }
+
   function bind() {
     if (window.ResizeObserver && E.rowBoard) new ResizeObserver(fitText).observe(E.rowBoard);
-    window.addEventListener("resize", fitText);
+    window.addEventListener("resize", () => {
+      fitText();
+      markFloating();
+    });
+    document.querySelector(".scroll-container")?.addEventListener("scroll", markFloating, { passive: true });
+    if (E.rowBoard) new MutationObserver(markFloating).observe(E.rowBoard, { childList: true, subtree: true });
     E.rowBoard?.addEventListener("click", (e) => {
       const back = e.target.closest(".row-return");
       if (back) return bus.emit(EventTypes.ROW_RETURN, { slot: Number(back.dataset.slot) });
