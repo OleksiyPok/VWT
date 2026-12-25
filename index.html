@@ -161,10 +161,13 @@ water;вода</pre>
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
               <button type="button" class="small-btn flip-restart" id="flipRestartBtn" data-i18n="flipRestartBtn">Restart</button>
             </div>
-            <div class="game-bar">
-              <button type="button" class="game-btn" data-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
-              <div class="game-bar-mid"><span class="flip-counter" id="flipCounter"></span></div>
-              <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce"><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
+            <div class="flip-include">
+              <label class="switch-row"><input type="checkbox" class="switch" id="flipIncludeCheck" /><span data-i18n="flipIncludeLabel">Show the word</span></label>
+              <div class="flip-size">
+                <button type="button" class="game-btn" id="flipSmallerBtn" aria-label="Smaller letters" title="Smaller letters">A<span class="size-tri is-down" aria-hidden="true"></span></button>
+                <span class="flip-size-value" id="flipSizeValue"></span>
+                <button type="button" class="game-btn" id="flipLargerBtn" aria-label="Larger letters" title="Larger letters">A<span class="size-tri" aria-hidden="true"></span></button>
+              </div>
             </div>
             <div class="flip-stage">
               <button type="button" class="flip-zone" id="flipPrevBtn" aria-label="Previous"><span class="flip-tri" aria-hidden="true"></span></button>
@@ -177,13 +180,10 @@ water;вода</pre>
               </div>
               <button type="button" class="flip-zone is-next" id="flipNextBtn" aria-label="Next"><span class="flip-tri" aria-hidden="true"></span></button>
             </div>
-            <div class="flip-include">
-              <label class="switch-row"><input type="checkbox" class="switch" id="flipIncludeCheck" /><span data-i18n="flipIncludeLabel">Show the word</span></label>
-              <div class="flip-size">
-                <button type="button" class="game-btn" id="flipSmallerBtn" aria-label="Smaller letters" title="Smaller letters">A<span class="size-tri is-down" aria-hidden="true"></span></button>
-                <span class="flip-size-value" id="flipSizeValue"></span>
-                <button type="button" class="game-btn" id="flipLargerBtn" aria-label="Larger letters" title="Larger letters">A<span class="size-tri" aria-hidden="true"></span></button>
-              </div>
+            <div class="game-bar">
+              <button type="button" class="game-btn" data-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
+              <div class="game-bar-mid"><span class="flip-counter" id="flipCounter"></span></div>
+              <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce"><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
             </div>
           </div>
 

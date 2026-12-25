@@ -1292,6 +1292,6 @@ body.is-full .game-area {
 body.is-full .flip-game {
   flex: 1;
 }
-body.is-full .flip-include {
+body.is-full .flip-game > .game-bar {
   margin-top: auto;
 }
