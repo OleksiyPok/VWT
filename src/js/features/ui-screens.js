@@ -7,7 +7,7 @@ import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 // "{n} pairs" + { n: 8 }
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, onGameActive, forceFull }) {
+export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwitch, onGameActive, forceFull }) {
   const { bus, elements: E, view, utils, store } = ctx;
 
   const names = {};
@@ -115,6 +115,8 @@ export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, on
     show(E.quizGame, state === "quiz");
     if (state === "study") flip.build(view.game.flip);
     else flip.clear();
+    if (state === "quiz") quiz.build(view.game.quiz);
+    else quiz.clear();
     show(E.screenReady, state === "ready");
     show(E.previewBar, state === "ready");
     show(E.preview, state === "ready");

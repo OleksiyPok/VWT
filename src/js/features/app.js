@@ -63,6 +63,20 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       return;
     }
 
+    // Word Choice: the keys 1-4 choose a translation, Enter / the arrow to the side goes on at once after the answer
+    if (ui.getScreen() === "quiz" && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey && !document.activeElement?.matches("select, textarea, input:not([type='checkbox'])")) {
+      if (/^[1-4]$/.test(event.key)) {
+        bus.emit(EventTypes.QUIZ_CHOOSE, { option: Number(event.key) - 1 });
+        event.preventDefault();
+        return;
+      }
+      if (event.key === "Enter" || event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        bus.emit(EventTypes.QUIZ_NEXT);
+        event.preventDefault();
+        return;
+      }
+    }
+
     // Word Cards: Space switches the word off (learned) / on, wherever the focus is (not in a field of text)
     if (event.key === " " && ui.getScreen() === "study" && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey && !document.activeElement?.matches("select, textarea, input:not([type='checkbox'])")) {
       event.preventDefault();

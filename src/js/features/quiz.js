@@ -1,26 +1,177 @@
-// The game Word Choice: one of four translations of a word is chosen.
-// For now it has only what all games share: the word set, the order of the words and the buttons above the field.
+// The game Word Choice: a word of the first language and four translations, one of them is right.
+// A tap on a translation shows at once if it is right (the right one is marked, a wrong one too), then the next word comes by itself.
+// As Word Cards it is for learning: no timer, no result screen, no records. It does not use game-base.js.
+// The order of the words ("random" / as in the file) and the words that are switched off work as in Word Cards.
+import { activeIndices } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 
 const ID = "quiz";
+const OPTIONS = 4;
+const RIGHT_MS = 800; // after a right answer the next word comes
+const WRONG_MS = 1800; // after a wrong one the right word is seen a little longer
+
+const shuffle = (list) => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
 
 export function createQuiz({ bus, store }) {
   let set = null;
+  let index = -1; // the pair of the question (place in the file)
+  let question = null; // { options: [pair index], correct: place of the right one in options, chosen: place or null }
+  let right = 0;
+  let wrong = 0;
+  let serial = 0; // grows with every new question
+  let timer = 0;
+
+  const active = () => store.getSettings().game === ID;
+  const sequential = () => store.getSettings().order === "sequential";
+
+  // The translations to choose from: the right one and up to three others (different words), mixed
+  function makeQuestion() {
+    const text = (i) => String(set.pairs[i][1]).trim().toLowerCase();
+    const wanted = activeIndices(set).filter((i) => i !== index);
+    const others = shuffle([...wanted, ...set.pairs.map((_, i) => i).filter((i) => i !== index && !wanted.includes(i))]);
+    const picked = [];
+    const seen = new Set([text(index)]);
+    for (const i of others) {
+      if (picked.length >= OPTIONS - 1) break;
+      if (seen.has(text(i))) continue;
+      seen.add(text(i));
+      picked.push(i);
+    }
+    const options = shuffle([index, ...picked]);
+    question = { options, correct: options.indexOf(index), chosen: null };
+  }
 
   function report() {
-    if (store.getSettings().game !== ID) return;
-    bus.emit(EventTypes.GAME_STATE, { game: ID, state: set ? "quiz" : "empty", set, count: 0, result: null, tiles: [], selected: null, row: null });
+    if (!active()) return;
+    const pair = set && index >= 0 ? set.pairs[index] : null;
+    bus.emit(EventTypes.GAME_STATE, {
+      game: ID,
+      state: set ? "quiz" : "empty",
+      set,
+      count: 0,
+      result: null,
+      tiles: [],
+      selected: null,
+      row: null,
+      quiz:
+        pair && question
+          ? {
+              key: serial,
+              number: index + 1,
+              total: set.pairs.length,
+              word: { text: pair[0], lang: set.langA },
+              options: question.options.map((i) => ({ text: set.pairs[i][1], lang: set.langB })),
+              correct: question.correct,
+              chosen: question.chosen,
+              right,
+              wrong,
+              sequential: sequential(),
+            }
+          : null,
+    });
+  }
+
+  // The next word: the order of the file goes on from the saved place, "random" takes any other word
+  function pick(from = null) {
+    if (!set) return;
+    clearTimeout(timer);
+    const list = activeIndices(set);
+    const total = set.pairs.length;
+    if (!list.length) {
+      index = -1;
+      question = null;
+      return;
+    }
+    if (sequential()) {
+      const start = (from ?? set.position) % total;
+      const usable = new Set(list);
+      for (let k = 0; k < total; k++) {
+        const i = (start + k) % total;
+        if (usable.has(i)) {
+          index = i;
+          break;
+        }
+      }
+      bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % total });
+    } else {
+      const others = list.filter((i) => i !== index);
+      const source = others.length ? others : list;
+      index = source[Math.floor(Math.random() * source.length)];
+    }
+    makeQuestion();
+    serial += 1;
+  }
+
+  function say(force = false) {
+    if (!set || index < 0) return;
+    bus.emit(EventTypes.SPEAK, { text: set.pairs[index][0], lang: set.langA, side: "A", force });
+  }
+
+  function next() {
+    if (!set || !active() || index < 0) return;
+    pick(sequential() ? index + 1 : null);
+    report();
+    say();
+  }
+
+  function choose({ option }) {
+    if (!set || !active() || !question || question.chosen !== null || !(option >= 0 && option < question.options.length)) return;
+    question.chosen = option;
+    const ok = option === question.correct;
+    if (ok) right += 1;
+    else wrong += 1;
+    bus.emit(ok ? EventTypes.MATCH_OK : EventTypes.MATCH_FAIL, { ids: [index] });
+    report();
+    clearTimeout(timer);
+    timer = setTimeout(next, ok ? RIGHT_MS : WRONG_MS);
   }
 
   function init() {
-    const use = ({ set: next }) => {
+    bus.on(EventTypes.QUIZ_CHOOSE, choose);
+    bus.on(EventTypes.QUIZ_NEXT, () => {
+      // A tap after the answer does not wait for the timer
+      if (question?.chosen !== null) next();
+    });
+    // The button "Pronounce": the word of the question
+    bus.on(EventTypes.SPEAK_AGAIN, () => active() && say(true));
+
+    bus.on(EventTypes.SET_LOADED, ({ set: next }) => {
       set = next;
+      index = -1;
+      question = null;
+      right = 0;
+      wrong = 0;
+      if (active()) pick();
       report();
-    };
-    bus.on(EventTypes.SET_LOADED, use);
-    bus.on(EventTypes.SET_UPDATED, use);
-    bus.on(EventTypes.SET_CLOSED, () => use({ set: null }));
-    bus.on(EventTypes.SETTINGS_SAVE, report);
+    });
+    bus.on(EventTypes.SET_CLOSED, () => {
+      clearTimeout(timer);
+      set = null;
+      index = -1;
+      question = null;
+      report();
+    });
+    // The switches of the words changed: the question stays, the next one uses the new data
+    bus.on(EventTypes.SET_UPDATED, ({ set: updated }) => {
+      set = updated;
+      report();
+    });
+    // The game was chosen (the word is taken if there is none), the order was changed
+    bus.on(EventTypes.SETTINGS_SAVE, () => {
+      if (!active()) return clearTimeout(timer);
+      if (set && index < 0) pick();
+      if (set && index >= 0 && sequential() && set.position !== (index + 1) % set.pairs.length) {
+        bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
+      }
+      report();
+    });
   }
 
   return { init };

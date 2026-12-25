@@ -198,10 +198,12 @@ water;вода</pre>
             <div class="section-block" id="quizOptions">
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
             </div>
+            <div class="quiz-card" id="quizCard"><span class="quiz-word" id="quizWord" data-side="A"></span></div>
+            <div class="quiz-choices" id="quizChoices"></div>
             <div class="game-bar">
               <button type="button" class="game-btn" data-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
-              <div class="game-bar-mid"></div>
-              <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce" disabled><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
+              <div class="game-bar-mid"><span class="flip-counter" id="quizCounter"></span></div>
+              <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce"><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
             </div>
           </div>
 
