@@ -116,6 +116,56 @@ export function createUiRow(ctx) {
     const held = p.bottom >= main.getBoundingClientRect().bottom - 0.5;
     pool.classList.toggle("is-floating", atTop && !held);
     pool.classList.toggle("is-riding", !atTop && pool.scrollTop <= 0);
+    return atTop && !held;
+  }
+
+  // A scroll that began over the right column may move the page only while the column moves too. When the column
+  // stops (it has become "floating"), the page stops with it, even if the finger or the wheel goes on.
+  let fromPool = false;
+  let lockTop = null;
+  let idleTimer = 0;
+  let lastTop = 0;
+  // The page position where the column began to stand still (the scroll event comes a few pixels later)
+  function boundary(scroller) {
+    const pool = E.rowBoard.querySelector(".row-pool");
+    const main = E.rowBoard.querySelector(".row-main");
+    const now = scroller.scrollTop;
+    const top = parseFloat(getComputedStyle(pool).top) || 0;
+    const base = scroller.getBoundingClientRect().top;
+    const over =
+      now < lastTop
+        ? main.getBoundingClientRect().bottom - pool.getBoundingClientRect().bottom
+        : -(top - (main.getBoundingClientRect().top - base));
+    return now < lastTop ? now + Math.max(0, over) : now - Math.max(0, -over);
+  }
+  function onPageScroll(e) {
+    const floating = markFloating();
+    const scroller = e.currentTarget;
+    if (fromPool && floating && lockTop === null) lockTop = boundary(scroller);
+    lastTop = scroller.scrollTop;
+    if (lockTop !== null) scroller.scrollTop = lockTop;
+    scheduleIdle();
+  }
+  function scheduleIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      lockTop = null;
+      fromPool = false;
+    }, 300);
+  }
+  function poolGestureStart() {
+    fromPool = true;
+    lockTop = null;
+    lastTop = document.querySelector(".scroll-container")?.scrollTop || 0;
+    clearTimeout(idleTimer);
+  }
+  function poolWheel() {
+    if (!fromPool) {
+      lockTop = null;
+      lastTop = document.querySelector(".scroll-container")?.scrollTop || 0;
+    }
+    fromPool = true;
+    scheduleIdle();
   }
 
   function bind() {
@@ -124,7 +174,11 @@ export function createUiRow(ctx) {
       fitText();
       markFloating();
     });
-    document.querySelector(".scroll-container")?.addEventListener("scroll", markFloating, { passive: true });
+    document.querySelector(".scroll-container")?.addEventListener("scroll", onPageScroll, { passive: true });
+    E.rowBoard?.addEventListener("touchstart", (e) => (e.target.closest(".row-pool") ? poolGestureStart() : (fromPool = false)), { passive: true });
+    E.rowBoard?.addEventListener("touchend", scheduleIdle, { passive: true });
+    E.rowBoard?.addEventListener("touchcancel", scheduleIdle, { passive: true });
+    E.rowBoard?.addEventListener("wheel", (e) => (e.target.closest(".row-pool") ? poolWheel() : (fromPool = false)), { passive: true });
     E.rowBoard?.addEventListener("scroll", markFloating, { passive: true, capture: true });
     if (E.rowBoard) new MutationObserver(markFloating).observe(E.rowBoard, { childList: true, subtree: true });
     E.rowBoard?.addEventListener("click", (e) => {
