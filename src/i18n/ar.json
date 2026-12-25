@@ -63,7 +63,7 @@
     "rowResetBtn": "إعادة الضبط",
     "rowChecksLabel": "عدد التحققات: {n}",
     "rowReturnTitle": "إرجاع الكلمة",
-    "rowPoolLabel": "Match Row: الكلمات على اليمين",
+    "rowPoolLabel": "Word Rows: الكلمات على اليمين",
     "rowPoolGaps": "إبقاء الفراغات",
     "rowPoolCollapse": "سد الفراغات",
     "previewTimer": "اضغط «ابدأ»",

@@ -179,7 +179,7 @@
   gap: var(--inner-gap);
   width: 100%;
 }
-/* Match Cards: low rectangles with sharp corners (the look is its own: Match Row has
+/* Word Pairs: low rectangles with sharp corners (the look is its own: Word Rows has
    rounded tiles). --cols comes from ui-board.js */
 .board {
   --tile-h: 50px;
@@ -250,7 +250,7 @@
   background: var(--success-bg);
   border-color: var(--success);
 }
-/* The colour of the first language: the letters of Flip Card and, when the setting is on, the words of the tiles.
+/* The colour of the first language: the letters of Word Cards and, when the setting is on, the words of the tiles.
    The translation is in the colour of the theme */
 :root {
   --word-a: #1e40af; /* dark blue */
@@ -588,7 +588,7 @@ input[type="checkbox"].switch:disabled {
   margin-inline: auto;
 }
 
-/* The tabs of the games (Match Cards, Match Row): joined buttons, as the presets in DT */
+/* The tabs of the games (Word Pairs, Word Rows): joined buttons, as the presets in DT */
 .game-switch {
   position: relative;
   display: flex;
@@ -685,7 +685,7 @@ input[type="checkbox"].switch:disabled {
   border-color: var(--primary-active);
 }
 
-/* Match Row: the words of the first language with places, and the pool of the other words.
+/* Word Rows: the words of the first language with places, and the pool of the other words.
    Narrow screen: a place stands under its word, the pool is the right half.
    Wide screen (below): word | place | pool - three columns, one row of the pool is level with one row of the list. */
 .row-game {
@@ -738,7 +738,7 @@ input[type="checkbox"].switch:disabled {
 #rowGame > .row-actions {
   display: none;
 }
-/* Match Row has its own "Finish" at the end of the left column */
+/* Word Rows has its own "Finish" at the end of the left column */
 #screenPlaying.is-row > .btn-row {
   display: none;
 }
@@ -872,7 +872,7 @@ input[type="checkbox"].switch:disabled {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Flip Card: the card is a window on a strip (the word, a thin line, the translation).
+/* Word Cards: the card is a window on a strip (the word, a thin line, the translation).
    The strip moves up and down; the language is shown by the colour of the letters. */
 .flip-game {
   display: flex;
@@ -1112,7 +1112,7 @@ input[type="checkbox"].switch:disabled {
   font-weight: 600;
   cursor: pointer;
 }
-/* The blocks before the start of the games and the block of Flip Card have the same height and the same two rows:
+/* The blocks before the start of the games and the block of Word Cards have the same height and the same two rows:
    the first row (the record / "show both words") and the switch "Random". So the switch "Random" stays in one place
    when the tab is changed. The button "Start" stands beside the two rows. */
 #screenReady,
@@ -1282,7 +1282,7 @@ input[type="checkbox"].switch:disabled {
   opacity: 0.45;
 }
 
-/* A small phone: no button of the full screen in Match Cards and Match Row (the round is played in it anyway); the place stays */
+/* A small phone: no button of the full screen in Word Pairs and Word Rows (the round is played in it anyway); the place stays */
 @media (pointer: coarse) and ((max-width: 575px) or (max-height: 500px)) {
   #previewBar [data-fullscreen],
   #screenPlaying [data-fullscreen] {

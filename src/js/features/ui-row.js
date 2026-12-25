@@ -1,4 +1,4 @@
-// The screen of Match Row: the words of the first language with a place for each, the pool of the other words.
+// The screen of Word Rows: the words of the first language with a place for each, the pool of the other words.
 // On a narrow screen a place stands under its word, on a wide one beside it (see game.css); the pool is the last column.
 import { EventTypes } from "../core/event-types.js";
 import { largerSizes } from "./larger-text.js";

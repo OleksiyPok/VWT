@@ -1,4 +1,4 @@
-// The screen of Flip Card: the card is a window on a strip: the word, a thin line, the translation.
+// The screen of Word Cards: the card is a window on a strip: the word, a thin line, the translation.
 // A tap moves the strip up (the word leaves, the line and the translation follow), the next tap moves it down.
 // With "both words" the strip is not moved: the two words stand one above the other with the line between.
 // The next / previous word: the zones on both sides of the card (and the arrows of the keyboard). The words can be selected.

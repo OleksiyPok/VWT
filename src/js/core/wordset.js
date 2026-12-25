@@ -158,7 +158,7 @@ export function pickRound(set, { count, order }, random = Math.random) {
   return { pairs: indices.map((i) => set.pairs[i]), indices, nextPosition: set.position };
 }
 
-// The number of pairs of Match Cards: the largest allowed number that is not more than wanted
+// The number of pairs of Word Pairs: the largest allowed number that is not more than wanted
 // (a set with 7 words gives 6 pairs, not a board with a corner)
 export function fitCardsCount(n) {
   const fit = PAIR_OPTIONS.filter((x) => x <= n);
@@ -176,7 +176,7 @@ export function makeTiles(pairs, set, random = Math.random) {
   return shuffle(tiles, random).map((tile, id) => ({ ...tile, id }));
 }
 
-// The words of Match Row: the words of the left column are the pairs in the order of the round;
+// The words of Word Rows: the words of the left column are the pairs in the order of the round;
 // the pool (the right column) is the second words in an order where no word stands opposite its own pair.
 // Returns the places in the round (0..n-1) in the order of the pool.
 export function poolOrder(n, random = Math.random) {

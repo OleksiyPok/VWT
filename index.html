@@ -134,10 +134,10 @@
             <button type="button" class="game-arrow is-next" id="gameNextBtn" aria-label="Next"><span class="game-arrow-tri" aria-hidden="true"></span></button>
             <div class="game-backdrop" id="gameBackdrop" hidden></div>
             <div class="game-list" id="gameList" role="listbox" aria-label="Game" hidden>
-              <button type="button" class="game-tab" role="option" id="gameTabFlip" data-game="flip" aria-selected="false">Flip Card</button>
-              <button type="button" class="game-tab" role="option" id="gameTabQuiz" data-game="quiz" aria-selected="false">Quiz</button>
-              <button type="button" class="game-tab" role="option" id="gameTabRow" data-game="row" aria-selected="false">Match Row</button>
-              <button type="button" class="game-tab" role="option" id="gameTabCards" data-game="cards" aria-selected="false">Match Cards</button>
+              <button type="button" class="game-tab" role="option" id="gameTabFlip" data-game="flip" aria-selected="false">Word Cards</button>
+              <button type="button" class="game-tab" role="option" id="gameTabQuiz" data-game="quiz" aria-selected="false">Word Choice</button>
+              <button type="button" class="game-tab" role="option" id="gameTabRow" data-game="row" aria-selected="false">Word Rows</button>
+              <button type="button" class="game-tab" role="option" id="gameTabCards" data-game="cards" aria-selected="false">Word Pairs</button>
             </div>
           </div>
 
@@ -160,7 +160,7 @@ water;вода</pre>
             <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button></div>
           </div>
 
-          <!-- Flip Card: the block with the options, the card (the word, a line, the translation), "Next" -->
+          <!-- Word Cards: the block with the options, the card (the word, a line, the translation), "Next" -->
           <div class="flip-game is-hidden" id="flipGame">
             <div class="section-block" id="flipOptions">
               <label class="switch-row flip-row1"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
@@ -193,7 +193,7 @@ water;вода</pre>
             </div>
           </div>
 
-          <!-- Quiz: one of four translations is chosen -->
+          <!-- Word Choice: one of four translations is chosen -->
           <div class="quiz-game is-hidden" id="quizGame">
             <div class="section-block" id="quizOptions">
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
@@ -224,7 +224,7 @@ water;вода</pre>
               <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce" disabled><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
             </div>
             <div class="board" id="board"></div>
-            <!-- Match Row -->
+            <!-- Word Rows -->
             <div class="row-game is-hidden" id="rowGame">
               <div class="row-checks" id="rowChecks"></div>
               <div class="row-board" id="rowBoard"></div>
@@ -329,7 +329,7 @@ water;вода</pre>
                   </select>
                 </div>
                 <div class="option-group">
-                  <label for="rowPoolSelect" id="labelRowPool" data-i18n="rowPoolLabel">Match Row: the words on the right</label>
+                  <label for="rowPoolSelect" id="labelRowPool" data-i18n="rowPoolLabel">Word Rows: the words on the right</label>
                   <select id="rowPoolSelect" class="option-select option-select-wide">
                     <option value="gaps" selected>Keep gaps</option>
                     <option value="collapse">Close gaps</option>

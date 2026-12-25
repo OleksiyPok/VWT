@@ -63,7 +63,7 @@
     "rowResetBtn": "Azzera",
     "rowChecksLabel": "Controlli: {n}",
     "rowReturnTitle": "Rimetti la parola",
-    "rowPoolLabel": "Match Row: le parole a destra",
+    "rowPoolLabel": "Word Rows: le parole a destra",
     "rowPoolGaps": "Mantieni i vuoti",
     "rowPoolCollapse": "Chiudi i vuoti",
     "previewTimer": "Premi Avvia",

@@ -63,7 +63,7 @@
     "rowResetBtn": "Repor",
     "rowChecksLabel": "Verificações: {n}",
     "rowReturnTitle": "Devolver a palavra",
-    "rowPoolLabel": "Match Row: as palavras à direita",
+    "rowPoolLabel": "Word Rows: as palavras à direita",
     "rowPoolGaps": "Manter os espaços",
     "rowPoolCollapse": "Fechar os espaços",
     "previewTimer": "Toque em Iniciar",

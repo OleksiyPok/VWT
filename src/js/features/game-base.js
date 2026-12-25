@@ -62,7 +62,7 @@ export function createGameBase({ bus, store, id, hooks }) {
     dropGame();
     result = null;
     const settings = store.getSettings();
-    // A game can adjust the number of pairs (Match Cards fills a rectangle)
+    // A game can adjust the number of pairs (Word Pairs fills a rectangle)
     const wanted = Math.min(settings.pairsCount, activeIndices(set).length);
     round = pickRound(set, { count: hooks.fit ? hooks.fit(wanted) : wanted, order: settings.order });
     hooks.begin(round, set);
@@ -97,7 +97,7 @@ export function createGameBase({ bus, store, id, hooks }) {
     bus.emit(EventTypes.TIMER_RESUME);
   }
 
-  // All pairs are done. `extra` is added to the result (Match Row: the number of checks)
+  // All pairs are done. `extra` is added to the result (Word Rows: the number of checks)
   function finish(extra = {}) {
     finishing = true;
     bus.emit(EventTypes.TIMER_STOP);

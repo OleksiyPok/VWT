@@ -25,7 +25,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, on
   function pairsInGame() {
     const wanted = Math.min(MAX_PAIRS, Math.max(MIN_PAIRS, Number(store.getSettings().pairsCount) || MIN_PAIRS));
     const n = view.set ? Math.min(wanted, activeIndices(view.set).length) : wanted;
-    // Match Cards fills a rectangle (see fitCardsCount)
+    // Word Pairs fills a rectangle (see fitCardsCount)
     return store.getSettings().game === "cards" ? fitCardsCount(n) : n;
   }
 
@@ -56,7 +56,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, on
   function renderResult() {
     const result = view.game.result;
     if (!result) return;
-    // The time stays in the timer of the field; the number of checks of Match Row stays above the field
+    // The time stays in the timer of the field; the number of checks of Word Rows stays above the field
     setTimer(result.ms);
     const isNew = result.newRecord;
     E.resultRecord.dataset.new = String(isNew);
@@ -76,7 +76,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, on
     el?.classList.toggle("is-hidden", !visible);
   }
 
-  // The switches "Random" (the ready screen of the games, Flip Card) show the order of the settings:
+  // The switches "Random" (the ready screen of the games, Word Cards) show the order of the settings:
   // on = random, off = as in the file. "Restart" has a sense only in the order of the file: it is hidden when "Random" is on.
   function renderOrder() {
     const random = store.getSettings().order !== "sequential";
@@ -101,7 +101,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, gameSwitch, on
     show(E.gameTabs, !inGame);
     const game = store.getSettings().game;
     const gameId = ["flip", "quiz", "row"].includes(game) ? game : "cards";
-    // On a small phone the rounds of Match Cards and Match Row are played only in the full screen (there is no button for it)
+    // On a small phone the rounds of Word Pairs and Word Rows are played only in the full screen (there is no button for it)
     forceFull?.(inGame && ["cards", "row"].includes(gameId) && window.matchMedia("(pointer: coarse) and ((max-width: 575px) or (max-height: 500px))").matches);
     E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));
     gameSwitch.update();

@@ -172,7 +172,7 @@ export function createSetStore({ bus, store }) {
     if (Object.keys(change).length) updateProgress(game, change);
   });
 
-  // A game without a result (Flip Card) saves only its place in the file
+  // A game without a result (Word Cards) saves only its place in the file
   bus.on(EventTypes.GAME_PROGRESS, ({ game, position }) => {
     if (Number.isInteger(position) && position >= 0) updateProgress(game, { position });
   });

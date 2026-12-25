@@ -1,7 +1,7 @@
 // Constants and the default settings (config/config.json).
 
 // Shown on the main screen (change it with every change of the app)
-export const APP_VERSION = "1.1.1";
+export const APP_VERSION = "1.1.2";
 
 // Key of the saved settings in localStorage
 export const STORAGE_KEY = "VWT-settings";
@@ -16,10 +16,10 @@ export const BUILTIN_SETS_INDEX = "sets/index.json";
 // A file with the words is refused above this size (bytes); the largest number of pairs is a setting (MAX_PAIRS_OPTIONS)
 export const MAX_SET_BYTES = 64 * 1024;
 
-// The games of the app (ids): "flip" = Flip Card, "quiz" = Quiz, "cards" = Match Cards, "row" = Match Row. Every game keeps its own records and position in the file
+// The games of the app (ids): "flip" = Word Cards, "quiz" = Word Choice, "cards" = Word Pairs, "row" = Word Rows. Every game keeps its own records and position in the file
 export const GAME_IDS = ["flip", "quiz", "cards", "row"];
 
-// Number of pairs in one game (settings). Only the numbers that fill a rectangle of the tiles of Match Cards
+// Number of pairs in one game (settings). Only the numbers that fill a rectangle of the tiles of Word Pairs
 // in 3 or 4 columns without a gap: 8 tiles = 4x2, 12 = 3x4, 16 = 4x4, 18 = 3x6, 20 = 4x5
 // (5 pairs would be 5 columns of 70 px, 7 pairs would have a corner)
 export const PAIR_OPTIONS = [4, 6, 8, 9, 10];

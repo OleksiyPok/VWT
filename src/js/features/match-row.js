@@ -1,4 +1,4 @@
-// The game Match Row: the words of the first language stand in a column, every one has a place;
+// The game Word Rows: the words of the first language stand in a column, every one has a place;
 // the words of the second language (the pool) are put on the places by two taps (a word, then a place).
 // "Check" shows which words are in the right places: they are locked, the wrong ones are marked.
 // The states, the timer and the records are in game-base.js.

@@ -52,14 +52,14 @@ export const EventTypes = Object.freeze({
   GAME_ABORT: "game:abort", // "Finish" (the result is not saved) and "Close"
   TILE_TAP: "game:tileTap", // { id }
   GAME_SELECT: "game:select", // the user chose a game: { id } (one of GAME_IDS)
-  // Match Row (the pool = the words on the right): a word of the pool or a place was tapped, "Check", "Reset all"
+  // Word Rows (the pool = the words on the right): a word of the pool or a place was tapped, "Check", "Reset all"
   ROW_WORD: "row:word", // { word } word = place in the round of the pair the word belongs to
   ROW_SLOT: "row:slot", // { slot }
   ROW_RETURN: "row:return", // { slot } the word of the place goes back to the pool
   ROW_CHECK: "row:check",
   ROW_RESET: "row:reset",
 
-  // Flip Card: the card is turned, the next card; the order of the words is chosen on the button of the game
+  // Word Cards: the card is turned, the next card; the order of the words is chosen on the button of the game
   FLIP_TURN: "flip:turn",
   FLIP_NEXT: "flip:next",
   FLIP_PREV: "flip:prev",

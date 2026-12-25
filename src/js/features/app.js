@@ -52,7 +52,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       return;
     }
 
-    // Flip Card: the arrows to the sides change the word, up and down show / hide the translation
+    // Word Cards: the arrows to the sides change the word, up and down show / hide the translation
     if (event.key.startsWith("Arrow") && ui.getScreen() === "study") {
       const typing = document.activeElement?.matches("select, textarea, input:not([type='checkbox'])");
       if (anyWindowOpen || ui.isMenuOpen() || typing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -63,7 +63,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       return;
     }
 
-    // Flip Card: Space switches the word off (learned) / on, wherever the focus is (not in a field of text)
+    // Word Cards: Space switches the word off (learned) / on, wherever the focus is (not in a field of text)
     if (event.key === " " && ui.getScreen() === "study" && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey && !document.activeElement?.matches("select, textarea, input:not([type='checkbox'])")) {
       event.preventDefault();
       if (!event.repeat) bus.emit(EventTypes.FLIP_TOGGLE_WORD);
@@ -125,7 +125,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       ui.onSettingsApplied(s);
     });
 
-    // The order of the words (the button of Flip Card): the same setting as in the settings window
+    // The order of the words (the button of Word Cards): the same setting as in the settings window
     bus.on(EventTypes.ORDER_SELECT, ({ order }) => {
       if (order !== "random" && order !== "sequential") return;
       const s = { ...store.getSettings(), order };
@@ -146,7 +146,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
 
     window.addEventListener("pagehide", () => bus.emit(EventTypes.APP_CLOSED));
     document.addEventListener("keydown", handleKeyControls);
-    // A button or a switch is pressed by Space when the key goes up: in Flip Card this must not happen
+    // A button or a switch is pressed by Space when the key goes up: in Word Cards this must not happen
     document.addEventListener("keyup", (e) => {
       if (e.key === " " && ui.getScreen() === "study" && !ui.isSettingsModalOpen() && !ui.isSetsModalOpen() && !ui.isWordsModalOpen() && !ui.isAppHelpModalOpen() && !ui.isAboutModalOpen() && !ui.isMenuOpen() && !ui.isGameListOpen()) e.preventDefault();
     });

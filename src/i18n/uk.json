@@ -63,7 +63,7 @@
     "rowResetBtn": "Скинути",
     "rowChecksLabel": "Перевірок: {n}",
     "rowReturnTitle": "Повернути слово",
-    "rowPoolLabel": "Match Row: слова праворуч",
+    "rowPoolLabel": "Word Rows: слова праворуч",
     "rowPoolGaps": "Залишати порожні місця",
     "rowPoolCollapse": "Зсувати слова",
     "previewTimer": "Натисніть «Старт»",

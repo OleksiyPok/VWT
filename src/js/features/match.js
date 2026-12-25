@@ -1,4 +1,4 @@
-// The game Match Cards: the tiles with both languages mixed, two taps choose a pair.
+// The game Word Pairs: the tiles with both languages mixed, two taps choose a pair.
 // The states, the timer and the records are in game-base.js.
 import { fitCardsCount, isPair, makeTiles } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";

@@ -63,7 +63,7 @@
     "rowResetBtn": "Сбросить",
     "rowChecksLabel": "Проверок: {n}",
     "rowReturnTitle": "Вернуть слово",
-    "rowPoolLabel": "Match Row: слова справа",
+    "rowPoolLabel": "Word Rows: слова справа",
     "rowPoolGaps": "Оставлять пустые места",
     "rowPoolCollapse": "Сдвигать слова",
     "previewTimer": "Нажмите «Старт»",

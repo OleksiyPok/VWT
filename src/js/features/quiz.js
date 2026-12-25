@@ -1,4 +1,4 @@
-// The game Quiz: one of four translations of a word is chosen.
+// The game Word Choice: one of four translations of a word is chosen.
 // For now it has only what all games share: the word set, the order of the words and the buttons above the field.
 import { EventTypes } from "../core/event-types.js";
 

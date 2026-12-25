@@ -1,4 +1,4 @@
-// The game Flip Card: one card with a word, a tap shows the translation under it, "Next" shows the next word.
+// The game Word Cards: one card with a word, a tap shows the translation under it, "Next" shows the next word.
 // With "show both words" the card has both words at once.
 // For the first learning of the words: no timer, no result, no records. It does not use game-base.js:
 // it has no "ready" and "finished" screens, only the card.

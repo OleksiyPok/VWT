@@ -63,7 +63,7 @@
     "rowResetBtn": "Obnovit",
     "rowChecksLabel": "Kontrol: {n}",
     "rowReturnTitle": "Vrátit slovo",
-    "rowPoolLabel": "Match Row: slova vpravo",
+    "rowPoolLabel": "Word Rows: slova vpravo",
     "rowPoolGaps": "Ponechat mezery",
     "rowPoolCollapse": "Zavírat mezery",
     "previewTimer": "Stiskněte Start",

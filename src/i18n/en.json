@@ -63,7 +63,7 @@
     "rowResetBtn": "Reset",
     "rowChecksLabel": "Checks: {n}",
     "rowReturnTitle": "Return the word",
-    "rowPoolLabel": "Match Row: the words on the right",
+    "rowPoolLabel": "Word Rows: the words on the right",
     "rowPoolGaps": "Keep gaps",
     "rowPoolCollapse": "Close gaps",
     "previewTimer": "Press Start",
