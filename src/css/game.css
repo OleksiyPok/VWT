@@ -1246,6 +1246,15 @@ input[type="checkbox"].switch:disabled {
   opacity: 0.45;
 }
 
+/* A small phone: no button of the full screen in Match Cards and Match Row (the round is played in it anyway); the place stays */
+@media (pointer: coarse) and ((max-width: 575px) or (max-height: 500px)) {
+  #previewBar [data-fullscreen],
+  #screenPlaying [data-fullscreen] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 /* Full screen: only the game */
 body.is-full .titles-container,
 body.is-full .layout > h5,

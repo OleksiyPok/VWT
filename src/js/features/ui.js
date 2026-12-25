@@ -42,7 +42,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const row = createUiRow(ctx);
   const preview = createUiPreview(ctx);
   const flip = createUiFlip(ctx);
-  const screens = createUiScreens(ctx, { board, row, preview, flip, onGameActive: (active) => modalHistory.game(active) });
+  const screens = createUiScreens(ctx, { board, row, preview, flip, onGameActive: (active) => modalHistory.game(active), forceFull: (on) => fullscreen.force(on) });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx, { languageName: screens.languageName });
   const sets = createUiSets(ctx, { languageName: screens.languageName, onManage: () => modalHistory.deeper() });

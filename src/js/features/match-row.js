@@ -15,9 +15,8 @@ export function createMatchRow({ bus, store }) {
   let pool = []; // the words that wait: ids; in the mode "gaps" a taken word leaves null
   let selected = null; // id of the chosen word of the pool
   let checks = 0;
+  let home = []; // home[id] = the cell of the word in the pool at the start (the mode "gaps" brings it back there)
   let collapse = false; // the setting "rowPool": the pool closes its gaps
-
-  const randomInt = (n) => Math.floor(Math.random() * n);
 
   function takeFromPool(id) {
     const at = pool.indexOf(id);
@@ -26,14 +25,10 @@ export function createMatchRow({ bus, store }) {
     else pool[at] = null;
   }
 
-  // A word goes back to the pool: to a free cell (gaps) or to any place between the words (collapse)
+  // A word goes back to the pool: to its own cell (gaps) or to the end (collapse)
   function returnToPool(id) {
-    if (collapse) {
-      pool.splice(randomInt(pool.length + 1), 0, id);
-      return;
-    }
-    const free = pool.map((w, at) => (w === null ? at : -1)).filter((at) => at >= 0);
-    pool[free[randomInt(free.length)]] = id;
+    if (collapse) pool.push(id);
+    else pool[home[id]] = id;
   }
 
   const canCheck = () => slots.some((w, i) => w !== null && !locked[i] && !wrong[i]);
@@ -51,6 +46,8 @@ export function createMatchRow({ bus, store }) {
         locked = Array(n).fill(false);
         wrong = Array(n).fill(false);
         pool = poolOrder(n);
+        home = [];
+        pool.forEach((id, at) => (home[id] = at));
         selected = null;
         checks = 0;
         collapse = store.getSettings().rowPool === "collapse";

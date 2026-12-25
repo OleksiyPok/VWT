@@ -7,7 +7,7 @@ import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 // "{n} pairs" + { n: 8 }
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiScreens(ctx, { board, row, preview, flip, onGameActive }) {
+export function createUiScreens(ctx, { board, row, preview, flip, onGameActive, forceFull }) {
   const { bus, elements: E, view, utils, store } = ctx;
 
   const names = {};
@@ -101,6 +101,8 @@ export function createUiScreens(ctx, { board, row, preview, flip, onGameActive }
     show(E.gameTabs, !inGame);
     const game = store.getSettings().game;
     const gameId = ["flip", "quiz", "row"].includes(game) ? game : "cards";
+    // On a small phone the rounds of Match Cards and Match Row are played only in the full screen (there is no button for it)
+    forceFull?.(inGame && ["cards", "row"].includes(gameId) && window.matchMedia("(pointer: coarse) and ((max-width: 575px) or (max-height: 500px))").matches);
     E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));
     show(E.board, gameId === "cards");
     show(E.rowGame, gameId === "row");
