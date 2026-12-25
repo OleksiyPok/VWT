@@ -59,6 +59,14 @@ export function createUiLabels(ctx) {
       el.title = text;
       el.setAttribute("aria-label", text);
     });
+    [
+      [elements.flipSmallerBtn, texts.fontSmallerBtn],
+      [elements.flipLargerBtn, texts.fontLargerBtn],
+    ].forEach(([el, text]) => {
+      if (!el || !text) return;
+      el.title = text;
+      el.setAttribute("aria-label", text);
+    });
     elements.flipCard?.setAttribute("aria-label", texts.flipCardLabel || "");
     // The aria-label of the tabs of the games
     elements.gameTabs?.setAttribute("aria-label", texts.gameLabel || "Game");

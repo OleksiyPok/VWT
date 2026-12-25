@@ -959,11 +959,8 @@ input[type="checkbox"].switch:disabled {
   width: 100%;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* An arrow was pressed while the translation is shown: the card goes down to the word faster than after a tap on the card */
-.flip-card.is-quick .flip-strip {
-  transition-duration: 0.22s;
-}
-.flip-card.is-instant .flip-strip {
+.flip-card.is-instant .flip-strip,
+.flip-card.is-changing .flip-strip {
   transition: none;
 }
 .flip-card.is-turned .flip-strip {
@@ -1026,22 +1023,16 @@ input[type="checkbox"].switch:disabled {
 .flip-face[data-side="B"] {
   color: var(--text-color);
 }
-/* The move to the next / previous word: the old word, the vertical line and the new word go as one strip */
+/* The word that goes away while the next / previous one appears */
 .flip-ghost {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
-.flip-vline {
-  position: absolute;
-  top: 18%;
-  bottom: 18%;
-  left: 0;
-  width: 1px;
-  background: var(--border-color);
-  opacity: 0.45;
-  pointer-events: none;
+/* No lines while the word is changed */
+.flip-card.is-changing .flip-line {
+  visibility: hidden;
 }
 /* Both words at once: the strip stays, each word has half of the card */
 .flip-card.is-both .flip-strip {
@@ -1263,4 +1254,36 @@ body.is-full #setBlock,
 body.is-full #gameTabs,
 body.is-full #developer {
   display: none;
+}
+
+/* The buttons of the size of the letters: only in the full screen, at its bottom beside the switch */
+.flip-size {
+  display: none;
+  gap: var(--inner-gap);
+}
+.flip-size .game-btn {
+  gap: 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.size-tri {
+  width: 10px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.size-tri.is-down {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+body.is-full .flip-size {
+  display: flex;
+}
+body.is-full .game-area {
+  min-height: calc(100dvh - 24px);
+}
+body.is-full .flip-game {
+  flex: 1;
+}
+body.is-full .flip-include {
+  margin-top: auto;
 }

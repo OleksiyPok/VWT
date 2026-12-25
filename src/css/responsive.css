@@ -157,7 +157,7 @@
 
   /* Flip Card */
   body.is-full .flip-game {
-    --h: max(200px, calc(100dvh - 250px));
+    --h: max(200px, calc(100dvh - 280px));
   }
 
   body.is-full .flip-card {
@@ -185,5 +185,12 @@
 @media (min-width: 576px) and (min-height: 501px) and (orientation: landscape) {
   body.is-full .board {
     grid-template-columns: repeat(var(--cols-wide, 4), minmax(0, 1fr));
+  }
+}
+
+/* Full screen of a phone held sideways: the card leaves room for the row under it */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.is-full .flip-game {
+    --h: clamp(100px, calc(100dvh - 236px), 150px);
   }
 }

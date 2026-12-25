@@ -84,7 +84,9 @@
     "setsManageBtn": "Verwalten",
     "setsBackBtn": "Zurück",
     "storageUsage": "VWT belegt {own}. Browser-Speicher dieser Seite: {all} von etwa {limit} ({percent} %).",
-    "flipIncludeLabel": "Wort verwenden"
+    "fontSmallerBtn": "Kleinere Schrift",
+    "fontLargerBtn": "Größere Schrift",
+    "flipIncludeLabel": "Wort anzeigen"
   },
   "languages": {
     "en": "Englisch",

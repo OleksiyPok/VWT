@@ -84,7 +84,9 @@
     "setsManageBtn": "Yönet",
     "setsBackBtn": "Geri",
     "storageUsage": "VWT {own} yer kaplıyor. Bu site için tarayıcı belleği: yaklaşık {limit} içinden {all} (%{percent}).",
-    "flipIncludeLabel": "Kelimeyi kullan"
+    "fontSmallerBtn": "Küçük yazı",
+    "fontLargerBtn": "Büyük yazı",
+    "flipIncludeLabel": "Kelimeyi göster"
   },
   "languages": {
     "en": "İngilizce",

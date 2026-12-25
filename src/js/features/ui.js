@@ -48,7 +48,10 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const sets = createUiSets(ctx, { languageName: screens.languageName, onManage: () => modalHistory.deeper() });
   const settingsWindow = createModals({ elements, onOpen: () => screens.render() });
   theme.renderThemeSelectOptions();
-  const fullscreen = createFullscreen({ onChange: (on) => modalHistory.full(on), getTexts: () => ctx.view.texts });
+  const fullscreen = createFullscreen({ onChange: (on) => {
+    modalHistory.full(on);
+    flip.refit();
+  }, getTexts: () => ctx.view.texts });
   const updateSpeakLabels = (texts) => {
     if (!texts.speakBtn) return;
     document.querySelectorAll("[data-speak]").forEach((btn) => {
