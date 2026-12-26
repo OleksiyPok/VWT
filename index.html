@@ -197,6 +197,15 @@ water;вода</pre>
           <div class="quiz-game is-hidden" id="quizGame">
             <div class="section-block" id="quizOptions">
               <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
+              <button type="button" class="small-btn flip-restart" id="quizRestartBtn" data-i18n="flipRestartBtn">Restart</button>
+            </div>
+            <div class="flip-include">
+              <label class="switch-row"><input type="checkbox" class="switch" id="quizIncludeCheck" /><span data-i18n="flipIncludeLabel">Show the word</span></label>
+              <div class="flip-size">
+                <button type="button" class="game-btn" id="quizSmallerBtn" aria-label="Smaller letters" title="Smaller letters">A<span class="size-tri is-down" aria-hidden="true"></span></button>
+                <span class="flip-size-value" id="quizSizeValue"></span>
+                <button type="button" class="game-btn" id="quizLargerBtn" aria-label="Larger letters" title="Larger letters">A<span class="size-tri" aria-hidden="true"></span></button>
+              </div>
             </div>
             <div class="quiz-card" id="quizCard"><span class="quiz-word" id="quizWord" data-side="A"></span></div>
             <div class="quiz-choices" id="quizChoices"></div>

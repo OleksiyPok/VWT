@@ -70,6 +70,11 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
         event.preventDefault();
         return;
       }
+      if (event.key === " ") {
+        if (!event.repeat) bus.emit(EventTypes.QUIZ_TOGGLE_WORD);
+        event.preventDefault();
+        return;
+      }
       if (event.key === "Enter" || event.key === "ArrowRight" || event.key === "ArrowLeft") {
         bus.emit(EventTypes.QUIZ_NEXT);
         event.preventDefault();

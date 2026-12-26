@@ -67,6 +67,8 @@ export const EventTypes = Object.freeze({
   FLIP_TOGGLE_WORD: "flip:toggleWord", // the key Space: switch the word on the card off / on
   FLIP_RESTART: "flip:restart", // "Start from the beginning": the first word of the file
   QUIZ_CHOOSE: "quiz:choose", // { option } one of the translations is tapped
+  QUIZ_RESTART: "quiz:restart", // the first word of the file, the score from zero (order of the file only)
+  QUIZ_TOGGLE_WORD: "quiz:toggleWord", // Space: the word is switched off / on
   QUIZ_NEXT: "quiz:next", // a tap on the field after the answer: the next word at once
   ORDER_SELECT: "game:orderSelect", // { order: "random" | "sequential" }
   // The place in the file of a game without a result is saved: { game, position }

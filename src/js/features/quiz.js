@@ -29,6 +29,7 @@ export function createQuiz({ bus, store }) {
   let timer = 0;
 
   const active = () => store.getSettings().game === ID;
+  const isOff = (i) => (set?.excluded || []).includes(i);
   const sequential = () => store.getSettings().order === "sequential";
 
   // The translations to choose from: the right one and up to three others (different words), mixed
@@ -64,8 +65,11 @@ export function createQuiz({ bus, store }) {
         pair && question
           ? {
               key: serial,
+              index,
               number: index + 1,
               total: set.pairs.length,
+              excluded: isOff(index),
+              canExclude: set.pairs.length - (set.excluded || []).length > 1, // the last word that is on stays on
               word: { text: pair[0], lang: set.langA },
               options: question.options.map((i) => ({ text: set.pairs[i][1], lang: set.langB })),
               correct: question.correct,
@@ -84,11 +88,7 @@ export function createQuiz({ bus, store }) {
     clearTimeout(timer);
     const list = activeIndices(set);
     const total = set.pairs.length;
-    if (!list.length) {
-      index = -1;
-      question = null;
-      return;
-    }
+    if (!list.length) return; // everything is switched off: the question stays
     if (sequential()) {
       const start = (from ?? set.position) % total;
       const usable = new Set(list);
@@ -133,7 +133,22 @@ export function createQuiz({ bus, store }) {
     timer = setTimeout(next, ok ? RIGHT_MS : WRONG_MS);
   }
 
+  // "Restart": the first word of the file and the score from zero. Nothing happens when it is so already
+  function restart() {
+    if (!set || !active() || !sequential()) return;
+    if (index === activeIndices(set)[0] && right + wrong === 0 && question?.chosen === null) return;
+    right = 0;
+    wrong = 0;
+    pick(0);
+    report();
+    say();
+  }
+
   function init() {
+    bus.on(EventTypes.QUIZ_RESTART, restart);
+    bus.on(EventTypes.QUIZ_TOGGLE_WORD, () => {
+      if (set && index >= 0 && active()) bus.emit(EventTypes.WORD_TOGGLE, { index, included: isOff(index) });
+    });
     bus.on(EventTypes.QUIZ_CHOOSE, choose);
     bus.on(EventTypes.QUIZ_NEXT, () => {
       // A tap after the answer does not wait for the timer

@@ -84,6 +84,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwit
       el.checked = random;
     });
     E.flipRestartBtn?.classList.toggle("is-hidden", random);
+    E.quizRestartBtn?.classList.toggle("is-hidden", random);
   }
 
   // Which screen is on: everything is drawn from view.game and view.set

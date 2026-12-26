@@ -62,6 +62,8 @@ export function createUiLabels(ctx) {
     [
       [elements.flipSmallerBtn, texts.fontSmallerBtn],
       [elements.flipLargerBtn, texts.fontLargerBtn],
+      [elements.quizSmallerBtn, texts.fontSmallerBtn],
+      [elements.quizLargerBtn, texts.fontLargerBtn],
     ].forEach(([el, text]) => {
       if (!el || !text) return;
       el.title = text;

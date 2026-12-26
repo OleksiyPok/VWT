@@ -1197,7 +1197,8 @@ body.is-row-playing .row-foot {
   }
 }
 /* "Restart" stands in the place of "Start", beside the row "Random", as high as that row */
-#flipOptions > .flip-restart {
+#flipOptions > .flip-restart,
+#quizOptions > .flip-restart {
   grid-column: 2;
   grid-row: 2;
   width: auto;
@@ -1205,11 +1206,13 @@ body.is-row-playing .row-foot {
   height: 100%;
   padding: 0 12px;
 }
-#flipOptions > .flip-restart.is-hidden {
+#flipOptions > .flip-restart.is-hidden,
+#quizOptions > .flip-restart.is-hidden {
   display: none;
 }
 @media (max-width: 359px) {
-  #flipOptions > .flip-restart {
+  #flipOptions > .flip-restart,
+  #quizOptions > .flip-restart {
     min-width: 72px;
     padding: 0 8px;
   }
@@ -1261,7 +1264,7 @@ body.is-row-playing .row-foot {
   user-select: text;
 }
 .quiz-word {
-  font-size: clamp(22px, 7vw, 34px);
+  font-size: var(--quiz-font, clamp(22px, 7vw, 34px));
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -1279,7 +1282,7 @@ body.is-row-playing .row-foot {
   height: auto;
   min-height: 56px;
   padding: 8px 40px;
-  font-size: 18px;
+  font-size: var(--quiz-option-font, 18px);
 }
 .quiz-key {
   position: absolute;
@@ -1294,6 +1297,19 @@ body.is-row-playing .row-foot {
 .quiz-option.is-ok:disabled,
 .quiz-option.is-error:disabled {
   opacity: 1;
+}
+/* The word is switched off in the list: the card is dimmed as the row in the list */
+.quiz-card.is-excluded .quiz-word {
+  opacity: 0.45;
+}
+body.is-full .quiz-game {
+  flex: 1;
+}
+body.is-full .quiz-card {
+  flex: 1 1 auto;
+}
+body.is-full .quiz-game > .game-bar {
+  margin-top: auto;
 }
 .quiz-game.is-answered .quiz-card {
   cursor: pointer;
