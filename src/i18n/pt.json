@@ -86,7 +86,8 @@
     "storageUsage": "O VWT ocupa {own}. Memória do navegador para este site: {all} de cerca de {limit} ({percent}%).",
     "fontSmallerBtn": "Letra menor",
     "fontLargerBtn": "Letra maior",
-    "flipIncludeLabel": "Mostrar a palavra"
+    "flipIncludeLabel": "Mostrar a palavra",
+    "gameSettingsTitle": "Configurações do jogo"
   },
   "languages": {
     "en": "Inglês",

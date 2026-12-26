@@ -86,7 +86,8 @@
     "storageUsage": "يشغل VWT ‏{own}. ذاكرة المتصفح لهذا الموقع: {all} من نحو {limit} ({percent}%).",
     "fontSmallerBtn": "خط أصغر",
     "fontLargerBtn": "خط أكبر",
-    "flipIncludeLabel": "إظهار الكلمة"
+    "flipIncludeLabel": "إظهار الكلمة",
+    "gameSettingsTitle": "إعدادات اللعبة"
   },
   "languages": {
     "en": "الإنجليزية",

@@ -49,8 +49,9 @@ export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwit
 
   function renderReady() {
     const count = pairsInGame();
-    E.readyRecordLabel.textContent = fill(view.texts.recordPairsLabel, { n: count });
+    E.readyRecordLabel.textContent = view.texts.recordLabel;
     E.readyRecordValue.textContent = recordText(count);
+    E.readyPairsLabel.textContent = fill(view.texts.pairsCountText, { n: count });
   }
 
   function renderResult() {

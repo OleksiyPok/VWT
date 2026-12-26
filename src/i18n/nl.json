@@ -86,7 +86,8 @@
     "storageUsage": "VWT gebruikt {own}. Browsergeheugen van deze site: {all} van ongeveer {limit} ({percent}%).",
     "fontSmallerBtn": "Kleinere letters",
     "fontLargerBtn": "Grotere letters",
-    "flipIncludeLabel": "Woord tonen"
+    "flipIncludeLabel": "Woord tonen",
+    "gameSettingsTitle": "Spelinstellingen"
   },
   "languages": {
     "en": "Engels",

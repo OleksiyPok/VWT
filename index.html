@@ -151,21 +151,26 @@ water;вода</pre>
           </div>
 
           <!-- Before the game -->
-          <div class="section-block screen is-hidden" id="screenReady">
-            <div class="stat-row">
-              <span class="stat-label" id="readyRecordLabel"></span>
-              <span class="stat-value" id="readyRecordValue"></span>
+          <div class="section-block screen game-head is-hidden" id="screenReady">
+            <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
+            <div class="game-info">
+              <div class="stat-row">
+                <span class="stat-label" id="readyRecordLabel"></span>
+                <span class="stat-value" id="readyRecordValue"></span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label" id="readyPairsLabel"></span>
+              </div>
             </div>
-            <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
-            <div class="btn-row"><button type="button" class="wide-btn primary-btn" id="startBtn" data-i18n="startBtn">Start</button></div>
+            <button type="button" class="wide-btn primary-btn game-action" id="startBtn" data-i18n="startBtn">Start</button>
           </div>
 
           <!-- Word Cards: the block with the options, the card (the word, a line, the translation), "Next" -->
           <div class="flip-game is-hidden" id="flipGame">
-            <div class="section-block" id="flipOptions">
-              <label class="switch-row flip-row1"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
-              <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
-              <button type="button" class="small-btn flip-restart" id="flipRestartBtn" data-i18n="flipRestartBtn">Restart</button>
+            <div class="section-block game-head" id="flipOptions">
+              <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
+              <div class="game-info"></div>
+              <button type="button" class="wide-btn primary-btn game-action" id="flipRestartBtn" data-i18n="flipRestartBtn">Restart</button>
             </div>
             <div class="flip-include">
               <label class="switch-row"><input type="checkbox" class="switch" id="flipIncludeCheck" /><span data-i18n="flipIncludeLabel">Show the word</span></label>
@@ -195,9 +200,10 @@ water;вода</pre>
 
           <!-- Word Choice: one of four translations is chosen -->
           <div class="quiz-game is-hidden" id="quizGame">
-            <div class="section-block" id="quizOptions">
-              <label class="switch-row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
-              <button type="button" class="small-btn flip-restart" id="quizRestartBtn" data-i18n="flipRestartBtn">Restart</button>
+            <div class="section-block game-head" id="quizOptions">
+              <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
+              <div class="game-info"></div>
+              <button type="button" class="wide-btn primary-btn game-action" id="quizRestartBtn" data-i18n="flipRestartBtn">Restart</button>
             </div>
             <div class="flip-include">
               <label class="switch-row"><input type="checkbox" class="switch" id="quizIncludeCheck" /><span data-i18n="flipIncludeLabel">Show the word</span></label>
@@ -272,6 +278,20 @@ water;вода</pre>
         <div class="developer" id="developer">
           <button type="button" id="developerPathBtn" title="Path to this page">Path</button>
           <button type="button" id="developerClearBtn" title="Clear the saved settings of this app">Clear LS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameSettingsModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameSettingsTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="gameSettingsTitle" data-app="VWT">Game settings</h2>
+          <button type="button" id="gameSettingsCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="app-modal-body game-settings-body">
+          <div class="game-settings-name" id="gameSettingsName"></div>
+          <label class="switch-row" data-games="flip"><input type="checkbox" class="switch" id="flipBothCheck" /><span data-i18n="flipBothLabel">Show both words</span></label>
+          <label class="switch-row" data-games="flip quiz cards row"><input type="checkbox" class="switch" data-order-switch /><span data-i18n="orderRandom">Random</span></label>
         </div>
       </div>
     </div>

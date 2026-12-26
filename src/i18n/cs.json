@@ -86,7 +86,8 @@
     "storageUsage": "VWT zabírá {own}. Paměť prohlížeče pro tento web: {all} z asi {limit} ({percent} %).",
     "fontSmallerBtn": "Menší písmo",
     "fontLargerBtn": "Větší písmo",
-    "flipIncludeLabel": "Zobrazovat slovo"
+    "flipIncludeLabel": "Zobrazovat slovo",
+    "gameSettingsTitle": "Nastavení hry"
   },
   "languages": {
     "en": "Angličtina",

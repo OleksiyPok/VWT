@@ -86,7 +86,8 @@
     "storageUsage": "VWT занимает {own}. Память браузера для этого сайта: {all} из примерно {limit} ({percent}%).",
     "fontSmallerBtn": "Уменьшить шрифт",
     "fontLargerBtn": "Увеличить шрифт",
-    "flipIncludeLabel": "Показывать слово"
+    "flipIncludeLabel": "Показывать слово",
+    "gameSettingsTitle": "Настройки игры"
   },
   "languages": {
     "en": "Английский",

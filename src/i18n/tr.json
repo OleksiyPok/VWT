@@ -86,7 +86,8 @@
     "storageUsage": "VWT {own} yer kaplıyor. Bu site için tarayıcı belleği: yaklaşık {limit} içinden {all} (%{percent}).",
     "fontSmallerBtn": "Küçük yazı",
     "fontLargerBtn": "Büyük yazı",
-    "flipIncludeLabel": "Kelimeyi göster"
+    "flipIncludeLabel": "Kelimeyi göster",
+    "gameSettingsTitle": "Oyun ayarları"
   },
   "languages": {
     "en": "İngilizce",

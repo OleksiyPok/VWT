@@ -86,7 +86,8 @@
     "storageUsage": "VWT uses {own}. Browser memory for this site: {all} of about {limit} ({percent}%).",
     "fontSmallerBtn": "Smaller letters",
     "fontLargerBtn": "Larger letters",
-    "flipIncludeLabel": "Show the word"
+    "flipIncludeLabel": "Show the word",
+    "gameSettingsTitle": "Game settings"
   },
   "languages": {
     "en": "English",

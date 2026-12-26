@@ -8,6 +8,7 @@ import { createUiRow } from "./ui-row.js";
 import { createUiPreview } from "./ui-preview.js";
 import { createUiFlip } from "./ui-flip.js";
 import { createUiQuiz } from "./ui-quiz.js";
+import { createUiGameSettings } from "./ui-game-settings.js";
 import { createUiScreens } from "./ui-screens.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createUiWords } from "./ui-words.js";
@@ -45,6 +46,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const preview = createUiPreview(ctx);
   const flip = createUiFlip(ctx);
   const quiz = createUiQuiz(ctx);
+  const gameSettings = createUiGameSettings(ctx);
   const gameSwitch = createGameSwitch(ctx, { onToggle: (on) => modalHistory.list(on) });
   const screens = createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwitch, onGameActive: (active) => modalHistory.game(active), forceFull: (on) => fullscreen.force(on) });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
@@ -57,6 +59,12 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     flip.refit();
   }, getTexts: () => ctx.view.texts });
   const updateSpeakLabels = (texts) => {
+    if (texts.gameSettingsTitle) {
+      document.querySelectorAll("[data-game-settings]").forEach((btn) => {
+        btn.title = texts.gameSettingsTitle;
+        btn.setAttribute("aria-label", texts.gameSettingsTitle);
+      });
+    }
     if (!texts.speakBtn) return;
     document.querySelectorAll("[data-speak]").forEach((btn) => {
       btn.title = texts.speakBtn;
@@ -69,8 +77,9 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     leaveGame: () => bus.emit(EventTypes.GAME_ABORT),
     leaveFull: () => fullscreen.leave(),
     leaveList: () => gameSwitch.close(),
-    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen() || sets.isOpen(),
+    isAnyOpen: () => gameSettings.isOpen() || help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen() || words.isOpen() || sets.isOpen(),
     closeAll: () => {
+      gameSettings.close();
       words.close();
       sets.close();
       appMenu.closeAbout();
@@ -226,6 +235,19 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       settingsWindow.openSettingsModal();
       modalHistory.opened();
     });
+    bus.on(EventTypes.UI_GAME_SETTINGS_OPEN, () => {
+      gameSettings.open();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_GAME_SETTINGS_CLOSE, () => {
+      gameSettings.close();
+      modalHistory.closed();
+    });
+    document.querySelectorAll("[data-game-settings]").forEach((btn) => btn.addEventListener("click", () => bus.emit(EventTypes.UI_GAME_SETTINGS_OPEN)));
+    E.gameSettingsCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_GAME_SETTINGS_CLOSE));
+    E.gameSettingsModal?.addEventListener("click", (e) => {
+      if (e.target === E.gameSettingsModal) bus.emit(EventTypes.UI_GAME_SETTINGS_CLOSE);
+    });
     bus.on(EventTypes.UI_ABOUT_MODAL_OPEN, () => {
       appMenu.openAbout();
       modalHistory.opened();
@@ -273,6 +295,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     getScreen: () => ctx.view.game.state,
     isAppHelpModalOpen: help.isAppHelpModalOpen,
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
+    isGameSettingsOpen: gameSettings.isOpen,
     isWordsModalOpen: words.isOpen,
     isSetsModalOpen: sets.isOpen,
     setsBack,

@@ -1120,108 +1120,85 @@ body.is-row-playing .row-foot {
   font-weight: 600;
   cursor: pointer;
 }
-/* The blocks before the start of the games and the block of Word Cards have the same height and the same two rows:
-   the first row (the record / "show both words") and the switch "Random". So the switch "Random" stays in one place
-   when the tab is changed. The button "Start" stands beside the two rows. */
-#screenReady,
-#flipOptions,
-#quizOptions {
+/* The block of every game above the field: the button of the settings of the game, two rows of information
+   (the record and the pairs; the other games have none) and the button "Start" / "Restart" - the same size in all games */
+.game-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 24px 34px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
   column-gap: 12px;
-  row-gap: var(--inner-gap);
-  height: 90px;
+  height: 76px;
   overflow: hidden;
 }
-#screenReady.is-hidden {
+.game-head.is-hidden {
   display: none;
 }
-#screenReady > .stat-row,
-#screenReady > .switch-row,
-#flipOptions > .switch-row,
-#quizOptions > .switch-row {
-  grid-column: 1;
+.game-gear {
+  align-self: center;
+}
+.game-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--inner-gap);
   min-width: 0;
 }
-#screenReady .stat-row,
-#flipOptions .flip-row1 {
+.game-info .stat-row {
+  justify-content: flex-start;
+  gap: 8px;
   height: 24px;
   min-height: 24px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#screenReady .stat-row {
-  justify-content: flex-start;
-  gap: 8px;
-}
-#screenReady .stat-label {
+.game-info .stat-label {
+  min-width: 0;
+  overflow: hidden;
   font-size: 15px;
+  text-overflow: ellipsis;
 }
-#screenReady .stat-value {
+.game-info .stat-value {
   flex: none;
   font-size: 18px;
 }
-#screenReady .stat-label {
+.game-action {
+  width: 116px;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  height: 56px;
+  padding: 0 8px;
+  font-size: 16px;
 }
-#screenReady > .btn-row {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-#screenReady > .btn-row .wide-btn {
-  width: auto;
-  min-width: 100px;
-  height: 100%;
-}
-/* A very narrow screen: the record and its value still fit beside "Start" */
-@media (max-width: 359px) {
-  #screenReady {
-    column-gap: 8px;
-  }
-  #screenReady .stat-row {
-    gap: 4px;
-  }
-  #screenReady .stat-label {
-    font-size: 13px;
-  }
-  #screenReady .stat-value {
-    font-size: 14px;
-  }
-  #screenReady > .btn-row .wide-btn {
-    min-width: 72px;
-    padding: 0 8px;
-  }
-}
-/* "Restart" stands in the place of "Start", beside the row "Random", as high as that row */
-#flipOptions > .flip-restart,
-#quizOptions > .flip-restart {
-  grid-column: 2;
-  grid-row: 2;
-  width: auto;
-  min-width: 100px;
-  height: 100%;
-  padding: 0 12px;
-}
-#flipOptions > .flip-restart.is-hidden,
-#quizOptions > .flip-restart.is-hidden {
+.game-action.is-hidden {
   display: none;
 }
+/* A very narrow screen */
 @media (max-width: 359px) {
-  #flipOptions > .flip-restart,
-  #quizOptions > .flip-restart {
-    min-width: 72px;
-    padding: 0 8px;
+  .game-head {
+    column-gap: 8px;
+  }
+  .game-info .stat-label {
+    font-size: 13px;
+  }
+  .game-info .stat-value {
+    font-size: 14px;
+  }
+  .game-action {
+    width: 92px;
   }
 }
-#flipOptions .flip-row1 {
+/* The window of the settings of the game */
+.game-settings-body {
   display: flex;
-  align-items: center;
-  padding: 0;
-  overflow: visible;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+.game-settings-name {
+  font-weight: 700;
+  color: var(--primary);
+}
+.game-settings-body [data-games].is-off {
+  display: none;
 }
 
 .small-btn {
@@ -1239,9 +1216,6 @@ body.is-row-playing .row-foot {
   cursor: not-allowed;
 }
 
-#quizOptions > .switch-row {
-  grid-row: 2;
-}
 .quiz-game {
   display: flex;
   flex-direction: column;
