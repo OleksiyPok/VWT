@@ -1294,15 +1294,6 @@ body.is-row-playing .row-foot {
 .quiz-card.is-excluded .quiz-word {
   opacity: 0.45;
 }
-body.is-full .quiz-game {
-  flex: 1;
-}
-body.is-full .quiz-card {
-  flex: 1 1 auto;
-}
-body.is-full .quiz-game > .game-bar {
-  margin-top: auto;
-}
 .quiz-game.is-answered .quiz-card {
   cursor: pointer;
 }
@@ -1429,10 +1420,4 @@ body.is-full #developer {
 }
 body.is-full .game-area {
   min-height: calc(100dvh - 24px);
-}
-body.is-full .flip-game {
-  flex: 1;
-}
-body.is-full .flip-game > .game-bar {
-  margin-top: auto;
 }
