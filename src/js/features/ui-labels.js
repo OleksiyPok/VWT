@@ -35,21 +35,6 @@ export function createUiLabels(ctx) {
       el.title = text;
       el.setAttribute("aria-label", text);
     });
-    // Texts of the options of the order select
-    const order = elements.orderSelect;
-    if (order) {
-      Array.from(order.options).forEach((o) => {
-        const text = texts[o.value === "random" ? "orderRandom" : "orderSequential"];
-        if (text) o.textContent = text;
-      });
-    }
-    const rowPool = elements.rowPoolSelect;
-    if (rowPool) {
-      Array.from(rowPool.options).forEach((o) => {
-        const text = texts[o.value === "gaps" ? "rowPoolGaps" : "rowPoolCollapse"];
-        if (text) o.textContent = text;
-      });
-    }
     // The buttons "Previous" and "Next" are arrows: the words are their names for the screen readers and the tooltips
     [
       [elements.flipPrevBtn, texts.flipPrevBtn],

@@ -1,18 +1,38 @@
 // The window of the settings of one game: the switches that belong to the game on the screen (data-games of the rows).
 // The button with the gear stands in the block of every game above the field.
+// Every switch with data-game-setting is one setting of the game that is chosen (it is kept apart for every game).
+import { EventTypes } from "../core/event-types.js";
+
 export function createUiGameSettings(ctx) {
-  const { elements: E } = ctx;
+  const { bus, store, elements: E } = ctx;
 
   const isOpen = () => Boolean(E.gameSettingsModal) && !E.gameSettingsModal.classList.contains("hidden");
+  const inputs = () => (E.gameSettingsModal ? Array.from(E.gameSettingsModal.querySelectorAll("[data-game-setting]")) : []);
+  // A switch that stands for two values ("gaps" / "collapse") has them in data-on / data-off
+  const valueOf = (el) => (el.dataset.on ? (el.checked ? el.dataset.on : el.dataset.off) : el.checked);
+
+  // The switches show the settings of the game that is chosen now
+  function refresh() {
+    const settings = store.getSettings();
+    inputs().forEach((el) => {
+      const value = settings[el.dataset.gameSetting];
+      el.checked = el.dataset.on ? value === el.dataset.on : value === true;
+    });
+  }
 
   function open() {
-    const game = ctx.store.getSettings().game;
+    const game = store.getSettings().game;
     E.gameSettingsModal.querySelectorAll("[data-games]").forEach((row) => row.classList.toggle("is-off", !row.dataset.games.split(" ").includes(game)));
     if (E.gameSettingsName) E.gameSettingsName.textContent = E.gameName?.textContent || "";
+    refresh();
     E.gameSettingsModal.classList.remove("hidden");
   }
 
   const close = () => E.gameSettingsModal?.classList.add("hidden");
 
-  return { isOpen, open, close };
+  function bind() {
+    inputs().forEach((el) => el.addEventListener("change", () => bus.emit(EventTypes.GAME_SETTING, { key: el.dataset.gameSetting, value: valueOf(el) })));
+  }
+
+  return { isOpen, open, close, refresh, bind };
 }

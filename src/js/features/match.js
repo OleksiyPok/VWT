@@ -41,8 +41,8 @@ export function createMatch({ bus, store }) {
       bus.emit(EventTypes.TILE_SELECT, { id, selected: false });
       return;
     }
-    // Every tap on a tile can be pronounced (it is cancelled by the next tap)
-    bus.emit(EventTypes.SPEAK, { text: tile.text, lang: tile.lang, side: tile.side });
+    // A tap on a word of the first language can be pronounced (it is cancelled by the next tap); the translations are silent
+    if (tile.side === "A") bus.emit(EventTypes.SPEAK, { text: tile.text, lang: tile.lang, side: tile.side });
     if (selected === null) {
       selected = id;
       bus.emit(EventTypes.TILE_SELECT, { id, selected: true });

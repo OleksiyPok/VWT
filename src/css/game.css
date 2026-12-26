@@ -1153,8 +1153,17 @@ body.is-row-playing .row-foot {
   height: 20px;
 }
 #gameSettingsModal .app-modal-content {
+  display: flex;
+  flex-direction: column;
   height: 50vh;
   height: 50dvh;
+  padding: 0;
+  overflow: hidden;
+}
+#gameSettingsModal .app-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 .game-info {
   display: flex;
@@ -1213,6 +1222,7 @@ body.is-row-playing .row-foot {
   display: flex;
   flex-direction: column;
   gap: var(--block-gap);
+  padding: 16px;
 }
 .game-settings-heading {
   min-width: 0;
@@ -1223,6 +1233,9 @@ body.is-row-playing .row-foot {
   font-weight: 700;
   color: var(--primary);
   overflow-wrap: anywhere;
+}
+.game-settings-body .switch-row {
+  justify-content: space-between;
 }
 .game-settings-body [data-games].is-off {
   display: none;

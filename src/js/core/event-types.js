@@ -72,6 +72,7 @@ export const EventTypes = Object.freeze({
   QUIZ_RESTART: "quiz:restart", // the first word of the file, the score from zero (order of the file only)
   QUIZ_TOGGLE_WORD: "quiz:toggleWord", // Space: the word is switched off / on
   QUIZ_NEXT: "quiz:next", // a tap on the field after the answer: the next word at once
+  GAME_SETTING: "game:setting", // { key, value }: a setting of the game that is chosen
   ORDER_SELECT: "game:orderSelect", // { order: "random" | "sequential" }
   // The place in the file of a game without a result is saved: { game, position }
   GAME_PROGRESS: "game:progress",

@@ -2,18 +2,43 @@
   "uiLang": "en",
   "thema": "theme-warmorange-normal",
   "game": "flip",
-  "rowPool": "gaps",
   "pairsCount": 8,
   "maxPairs": 50,
   "historySize": 100,
-  "order": "random",
-  "speech": false,
   "voiceA": "",
   "voiceB": "",
-  "soundOk": false,
-  "soundFail": false,
-  "colorByLang": false,
-  "flipBoth": false,
+  "games": {
+    "flip": {
+      "colorByLang": false,
+      "order": "random",
+      "speech": true,
+      "soundOk": false,
+      "soundFail": false,
+      "flipBoth": false
+    },
+    "quiz": {
+      "colorByLang": false,
+      "order": "random",
+      "speech": true,
+      "soundOk": false,
+      "soundFail": false
+    },
+    "cards": {
+      "colorByLang": false,
+      "order": "random",
+      "speech": false,
+      "soundOk": false,
+      "soundFail": false
+    },
+    "row": {
+      "colorByLang": false,
+      "order": "random",
+      "speech": false,
+      "soundOk": false,
+      "soundFail": false,
+      "rowPool": "gaps"
+    }
+  },
   "developerMode": false,
   "mobile": {}
 }

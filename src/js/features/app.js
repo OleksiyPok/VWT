@@ -139,20 +139,19 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
 
     // Another game (the tabs): the choice is saved with the settings, the games switch on the event SETTINGS_SAVE
     bus.on(EventTypes.GAME_SELECT, ({ id }) => {
-      const s = { ...store.getSettings(), game: id };
-      store.setSettings(s);
-      store.saveSettings(s, ui.elements);
-      ui.onSettingsApplied(s);
+      store.setSettings({ game: id });
+      store.saveSettings(store.getSettings(), ui.elements);
+      ui.onSettingsApplied(store.getSettings());
     });
 
-    // The order of the words (the button of Word Cards): the same setting as in the settings window
+    // A setting of the game that is chosen (its window of settings; the order of the words): kept for this game only
+    bus.on(EventTypes.GAME_SETTING, ({ key, value }) => {
+      store.setGameSetting(store.getSettings().game, key, value, ui.elements);
+      ui.onSettingsApplied(store.getSettings());
+    });
     bus.on(EventTypes.ORDER_SELECT, ({ order }) => {
       if (order !== "random" && order !== "sequential") return;
-      const s = { ...store.getSettings(), order };
-      store.setSettings(s);
-      store.saveSettings(s, ui.elements);
-      ui.applySettingsToUI(s, { raw: s });
-      ui.onSettingsApplied(s);
+      bus.emit(EventTypes.GAME_SETTING, { key: "order", value: order });
     });
 
     bus.on(EventTypes.UI_TRANSLATE, ({ lang }) => ui.updateUILabels(lang));
@@ -161,7 +160,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       const defaults = store.getDefaultActive();
       store.setSettings(defaults);
       store.saveSettings(defaults, ui.elements);
-      ui.applySettingsToUI(defaults, { raw: defaults });
+      ui.applySettingsToUI(store.getSettings(), { raw: defaults });
     });
 
     window.addEventListener("pagehide", () => bus.emit(EventTypes.APP_CLOSED));

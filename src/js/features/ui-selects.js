@@ -17,8 +17,6 @@ export function createUiSelects(ctx, { languageName }) {
 
   function render() {
     const settings = store.getSettings();
-    // Without speech in the browser there is nothing to choose
-    document.getElementById("speechCheck")?.closest(".option-row")?.classList.toggle("setting-off", !synthSupported);
     sides.forEach(({ key, select, group, label, lang }) => {
       const el = select();
       if (!el) return;

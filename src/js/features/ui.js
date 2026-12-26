@@ -104,8 +104,9 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   };
 
   // The settings were applied: what depends on them is drawn again (the record of the chosen number of pairs, the voices)
-  function onSettingsApplied(s) {
-    applyTileColors(s);
+  function onSettingsApplied() {
+    applyTileColors(store.getSettings());
+    gameSettings.refresh();
     screens.render();
     selects.render();
   }
@@ -119,15 +120,9 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   function applySettingsToUI(s, { raw = {} } = {}) {
     setSelect(elements.uiLangSelect, s.uiLang, "en");
     setSelect(elements.pairsSelect, s.pairsCount, "8");
-    setSelect(elements.orderSelect, s.order, "random");
-    setSelect(elements.rowPoolSelect, s.rowPool, "gaps");
     setSelect(elements.maxPairsSelect, s.maxPairs, "50");
-    if (elements.speechCheck) elements.speechCheck.checked = s.speech === true;
-    if (elements.soundOkCheck) elements.soundOkCheck.checked = s.soundOk === true;
-    if (elements.soundFailCheck) elements.soundFailCheck.checked = s.soundFail === true;
-    if (elements.colorByLangCheck) elements.colorByLangCheck.checked = s.colorByLang === true;
-    if (elements.flipBothCheck) elements.flipBothCheck.checked = s.flipBoth === true;
-    applyTileColors(s);
+    gameSettings.refresh();
+    applyTileColors(store.getSettings());
     selects.reset();
     theme.applyThemeFromSettings({ thema: raw.thema ?? s.thema });
     updateUILabels(elements.uiLangSelect?.value || s.uiLang || store.getDefaultActive().uiLang);
@@ -142,15 +137,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     return {
       uiLang: config.UI_LANGS.includes(elements.uiLangSelect?.value) ? pick(elements.uiLangSelect, "uiLang") : current.uiLang || defaults.uiLang,
       pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
-      order: pick(elements.orderSelect, "order"),
-      rowPool: pick(elements.rowPoolSelect, "rowPool"),
       game: current.game || defaults.game,
       maxPairs: parseInt(pick(elements.maxPairsSelect, "maxPairs"), 10),
-      speech: elements.speechCheck ? elements.speechCheck.checked : current.speech === true,
-      soundOk: elements.soundOkCheck ? elements.soundOkCheck.checked : current.soundOk === true,
-      soundFail: elements.soundFailCheck ? elements.soundFailCheck.checked : current.soundFail === true,
-      colorByLang: elements.colorByLangCheck ? elements.colorByLangCheck.checked : current.colorByLang === true,
-      flipBoth: elements.flipBothCheck ? elements.flipBothCheck.checked : current.flipBoth === true,
       ...selects.read(current),
       thema: theme.getThemaFromSelects() || current.thema || defaults.thema,
     };
@@ -167,6 +155,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     flip.bind();
     quiz.bind();
     fullscreen.bind();
+    gameSettings.bind();
     document.querySelectorAll("[data-speak]").forEach((btn) =>
       btn.addEventListener("click", (e) => {
         bus.emit(EventTypes.SPEAK_AGAIN);
@@ -283,7 +272,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.maxPairsSelect, E.orderSelect, E.rowPoolSelect, E.colorByLangCheck, E.flipBothCheck, E.speechCheck, E.soundOkCheck, E.soundFailCheck].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.maxPairsSelect].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {

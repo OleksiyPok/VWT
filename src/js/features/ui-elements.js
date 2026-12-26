@@ -19,11 +19,6 @@ export const SELECTORS = {
 
   // The game settings
   pairsSelect: "#pairsSelect",
-  orderSelect: "#orderSelect",
-  speechCheck: "#speechCheck",
-  soundOkCheck: "#soundOkCheck",
-  soundFailCheck: "#soundFailCheck",
-  colorByLangCheck: "#colorByLangCheck",
   gameArea: "#gameArea",
   voiceASelect: "#voiceASelect",
   voiceBSelect: "#voiceBSelect",
@@ -83,7 +78,6 @@ export const SELECTORS = {
   flipBack: "#flipBack",
   flipNextBtn: "#flipNextBtn",
   flipPrevBtn: "#flipPrevBtn",
-  flipBothCheck: "#flipBothCheck",
   flipIncludeCheck: "#flipIncludeCheck",
   flipSmallerBtn: "#flipSmallerBtn",
   flipSizeValue: "#flipSizeValue",
@@ -98,7 +92,6 @@ export const SELECTORS = {
   rowFinishBtn: "#rowFinishBtn",
   rowCheckBtn: "#rowCheckBtn",
   rowResetBtn: "#rowResetBtn",
-  rowPoolSelect: "#rowPoolSelect",
   wordsLangs: "#wordsLangs",
   wordsLangA: "#wordsLangA",
   wordsLangB: "#wordsLangB",
