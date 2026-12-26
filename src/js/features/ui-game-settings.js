@@ -9,14 +9,23 @@ export function createUiGameSettings(ctx) {
   const isOpen = () => Boolean(E.gameSettingsModal) && !E.gameSettingsModal.classList.contains("hidden");
   const inputs = () => (E.gameSettingsModal ? Array.from(E.gameSettingsModal.querySelectorAll("[data-game-setting]")) : []);
   // A switch that stands for two values ("gaps" / "collapse") has them in data-on / data-off
-  const valueOf = (el) => (el.dataset.on ? (el.checked ? el.dataset.on : el.dataset.off) : el.checked);
+  const valueOf = (el) => {
+    if (el.tagName === "SELECT") return Number(el.value);
+    return el.dataset.on ? (el.checked ? el.dataset.on : el.dataset.off) : el.checked;
+  };
 
   // The switches show the settings of the game that is chosen now
   function refresh() {
     const settings = store.getSettings();
     inputs().forEach((el) => {
       const value = settings[el.dataset.gameSetting];
-      el.checked = el.dataset.on ? value === el.dataset.on : value === true;
+      if (el.tagName === "SELECT") el.value = String(value);
+      else el.checked = el.dataset.on ? value === el.dataset.on : value === true;
+      // A setting that works only with "Random"
+      if ("needsRandom" in el.dataset) {
+        el.disabled = settings.order !== "random";
+        el.closest(".switch-row")?.classList.toggle("is-disabled", el.disabled);
+      }
     });
   }
 

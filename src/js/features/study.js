@@ -15,8 +15,13 @@ export function createStudy({ bus, store }) {
   // Where the card goes when the word changes: 1 - forward (to the left), -1 - back, 2 - "Restart" (dissolves), 0 - no movement (a set was opened)
   let moveDir = 0;
   let serial = 0; // grows with every new card (the screen redraws the card only when it changes)
+  let countable = false; // a new card whose translation was not opened: "Next" counts it as known
 
   const active = () => store.getSettings().game === ID;
+  const autoExclude = () => store.getSettings().autoExclude === true && store.getSettings().order === "random";
+  const count = (correct) => {
+    if (autoExclude() && store.getSettings().studyBoth !== true) bus.emit(EventTypes.WORD_STREAK, { game: ID, index, correct, after: store.getSettings().autoExcludeAfter });
+  };
 
   const say = (side, force = false) => {
     if (!set || index < 0) return;
@@ -79,12 +84,14 @@ export function createStudy({ bus, store }) {
       index = from[Math.floor(Math.random() * from.length)];
     }
     turned = false;
+    countable = true;
     serial += 1;
   }
 
   function next() {
     if (!set || !active() || index < 0 || !canNext()) return;
     moveDir = 1;
+    if (countable && !isOff(index)) count(true);
     pick(sequential() ? index + 1 : null); // in the order of the file it goes on from this word, not from the saved place
     report();
     say("A");
@@ -103,6 +110,7 @@ export function createStudy({ bus, store }) {
     }
     if (sequential()) bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
     turned = false;
+    countable = false; // the card was seen already
     serial += 1;
     report();
     say("A");
@@ -110,7 +118,18 @@ export function createStudy({ bus, store }) {
 
   // "Start from the beginning": the first word of the file, the next ones follow in the order of the file
   function restart() {
-    if (!set || !active() || store.getSettings().order !== "sequential") return;
+    if (!set || !active() || (!sequential() && !autoExclude())) return;
+    bus.emit(EventTypes.STREAK_RESET, { game: ID });
+    if (!sequential()) {
+      // At random: any word, as at the start
+      moveDir = 2;
+      index = -1;
+      history = [];
+      pick();
+      report();
+      say("A");
+      return;
+    }
     // Already on the first word: nothing happens (no move, no change of the history)
     if (index === activeIndices(set)[0]) return;
     moveDir = 2; // not a move to a side: the old word dissolves, the first one appears
@@ -124,6 +143,10 @@ export function createStudy({ bus, store }) {
     if (!set || index < 0 || !active()) return;
     if (store.getSettings().studyBoth === true) return say("A"); // both words are on the card: nothing to turn
     turned = !turned;
+    if (turned) {
+      countable = false;
+      count(false); // the translation was needed
+    }
     report();
     if (!turned) say("A");
   }

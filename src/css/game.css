@@ -1232,6 +1232,14 @@ body.is-rows-playing .rows-foot {
 .game-settings-body .switch-row {
   justify-content: space-between;
 }
+.game-settings-body .switch-row.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.game-settings-body .game-setting-select {
+  flex: none;
+  width: 64px;
+}
 .game-settings-body [data-games].is-off {
   display: none;
 }

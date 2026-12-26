@@ -84,6 +84,8 @@
     "gameSettingsTitle": "إعدادات اللعبة",
     "gameColorByLang": "لون حسب اللغة",
     "rowsKeepPlaces": "الاحتفاظ بأماكن الكلمات على اليمين",
+    "autoExcludeLabel": "استبعاد تلقائي",
+    "autoExcludeAfterLabel": "صحيحة متتالية",
     "gameSpeakLabel": "النطق عند النقر"
   },
   "languages": {

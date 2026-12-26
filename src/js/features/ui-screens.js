@@ -84,8 +84,10 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
     document.querySelectorAll("[data-order-switch]").forEach((el) => {
       el.checked = random;
     });
-    E.studyRestartBtn?.classList.toggle("is-hidden", random);
-    E.choiceRestartBtn?.classList.toggle("is-hidden", random);
+    // At random there is nothing to restart, except the counts of "Auto exclude"
+    const noRestart = random && store.getSettings().autoExclude !== true;
+    E.studyRestartBtn?.classList.toggle("is-hidden", noRestart);
+    E.choiceRestartBtn?.classList.toggle("is-hidden", noRestart);
   }
 
   // Which screen is on: everything is drawn from view.game and view.set

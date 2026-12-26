@@ -84,6 +84,8 @@
     "gameSettingsTitle": "Налаштування гри",
     "gameColorByLang": "Колір за мовою",
     "rowsKeepPlaces": "Зберігати місця справа",
+    "autoExcludeLabel": "Автовиключення",
+    "autoExcludeAfterLabel": "Правильних поспіль",
     "gameSpeakLabel": "Озвучувати по кліку"
   },
   "languages": {

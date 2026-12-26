@@ -84,6 +84,8 @@
     "gameSettingsTitle": "Настройки игры",
     "gameColorByLang": "Цвет по языку",
     "rowsKeepPlaces": "Сохранять места справа",
+    "autoExcludeLabel": "Автоисключение",
+    "autoExcludeAfterLabel": "Верных подряд",
     "gameSpeakLabel": "Озвучивать по клику"
   },
   "languages": {

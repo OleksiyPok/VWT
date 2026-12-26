@@ -194,8 +194,46 @@ export function createSetStore({ bus, store }) {
     const off = new Set(item.excluded || []);
     if (included) off.delete(index);
     else if (item.pairs.length - off.size > 1) off.add(index);
+    // The person decided about the word: its count starts anew and it is not brought back by "Restart"
+    const progress = Object.fromEntries(
+      Object.entries(item.progress).map(([game, p]) => {
+        const streaks = { ...p.streaks };
+        delete streaks[index];
+        return [game, { ...p, streaks, auto: (p.auto || []).filter((i) => i !== index) }];
+      }),
+    );
     // It is reported also when nothing changed: a switch that was refused goes back
-    update({ excluded: [...off].sort((a, b) => a - b) });
+    update({ excluded: [...off].sort((a, b) => a - b), progress });
+  });
+
+  // Auto exclude: a right answer adds to the count of the word, a wrong one clears it
+  bus.on(EventTypes.WORD_STREAK, ({ game, index, correct, after }) => {
+    const item = current();
+    const progress = item?.progress[game];
+    if (!progress || !Number.isInteger(index) || index < 0 || index >= item.pairs.length) return;
+    const streaks = { ...progress.streaks };
+    const count = correct ? (streaks[index] || 0) + 1 : 0;
+    const off = new Set(item.excluded || []);
+    const exclude = count >= after && !off.has(index) && item.pairs.length - off.size > 1;
+    if (count && !exclude) streaks[index] = count;
+    else delete streaks[index];
+    if (!exclude) {
+      // Nothing to show: it is only saved
+      item.progress = { ...item.progress, [game]: { ...progress, streaks } };
+      write();
+      return;
+    }
+    off.add(index);
+    const auto = [...new Set([...(progress.auto || []), index])];
+    update({ excluded: [...off].sort((a, b) => a - b), progress: { ...item.progress, [game]: { ...progress, streaks, auto } } });
+  });
+
+  bus.on(EventTypes.STREAK_RESET, ({ game }) => {
+    const item = current();
+    const progress = item?.progress[game];
+    if (!progress) return;
+    const back = new Set(progress.auto || []);
+    update({ excluded: (item.excluded || []).filter((i) => !back.has(i)), progress: { ...item.progress, [game]: { ...progress, streaks: {}, auto: [] } } });
   });
 
   // The history became shorter in the settings

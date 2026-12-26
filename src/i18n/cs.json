@@ -84,6 +84,8 @@
     "gameSettingsTitle": "Nastavení hry",
     "gameColorByLang": "Barva podle jazyka",
     "rowsKeepPlaces": "Zachovat místa vpravo",
+    "autoExcludeLabel": "Automaticky vyřadit",
+    "autoExcludeAfterLabel": "Správně v řadě",
     "gameSpeakLabel": "Vyslovit po klepnutí"
   },
   "languages": {

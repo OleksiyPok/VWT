@@ -4,9 +4,10 @@ import { THEME_VALUES, resolveThemaKey } from "./theme-registry.js";
 import { EventTypes } from "./event-types.js";
 
 // The settings that belong to one game (they are kept for every game apart, see `games` in config.json)
-export const GAME_SETTING_KEYS = ["colorByLang", "order", "speech", "soundOk", "soundFail", "rowsPool", "studyBoth"];
+export const GAME_SETTING_KEYS = ["colorByLang", "order", "speech", "soundOk", "soundFail", "rowsPool", "studyBoth", "autoExclude", "autoExcludeAfter"];
 const ORDERS = ["random", "sequential"];
 const ROWS_POOLS = ["gaps", "collapse"];
+const AUTO_EXCLUDE_COUNTS = [1, 2, 3, 4, 5]; // right answers in a row
 export function createState({ bus, config }) {
   const KEY = STORAGE_KEY;
   // Defaults come from config/config.json (store.setDefaultActive)
@@ -34,6 +35,8 @@ export function createState({ bus, config }) {
       ["colorByLang", "speech", "soundOk", "soundFail"].forEach((key) => (g[key] = flag(mine[key], def[key])));
       if ("rowsPool" in def) g.rowsPool = ROWS_POOLS.includes(mine.rowsPool) ? mine.rowsPool : def.rowsPool;
       if ("studyBoth" in def) g.studyBoth = flag(mine.studyBoth, def.studyBoth);
+      if ("autoExclude" in def) g.autoExclude = flag(mine.autoExclude, def.autoExclude);
+      if ("autoExcludeAfter" in def) g.autoExcludeAfter = AUTO_EXCLUDE_COUNTS.includes(mine.autoExcludeAfter) ? mine.autoExcludeAfter : def.autoExcludeAfter;
       games[id] = g;
     });
     return games;

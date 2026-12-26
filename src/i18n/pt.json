@@ -84,6 +84,8 @@
     "gameSettingsTitle": "Configurações do jogo",
     "gameColorByLang": "Cor por idioma",
     "rowsKeepPlaces": "Manter os lugares à direita",
+    "autoExcludeLabel": "Excluir automaticamente",
+    "autoExcludeAfterLabel": "Acertos seguidos",
     "gameSpeakLabel": "Pronunciar ao tocar"
   },
   "languages": {

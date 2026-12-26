@@ -82,7 +82,11 @@ export function sanitizeWordSet(raw) {
       if (/^\d+$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;
     }
     const position = Number.isInteger(src.position) && src.position >= 0 ? src.position % pairs.length : 0;
-    progress[game] = { position, records };
+    // Right answers in a row of the words (auto exclude) and the words that this game switched off by itself
+    const isPlace = (i) => Number.isInteger(i) && i >= 0 && i < pairs.length;
+    const streaks = Object.fromEntries(Object.entries(src.streaks || {}).filter(([i, n]) => isPlace(Number(i)) && Number.isInteger(n) && n > 0));
+    const auto = Array.isArray(src.auto) ? src.auto.filter(isPlace) : [];
+    progress[game] = { position, records, streaks, auto };
   }
   // Pairs that the user has switched off in the word list: places in the file, without repeats
   let excluded = Array.isArray(raw.excluded) ? [...new Set(raw.excluded.filter((i) => Number.isInteger(i) && i >= 0 && i < pairs.length))].sort((a, b) => a - b) : [];
@@ -109,7 +113,12 @@ export function mergeChangedSet(old, fresh) {
   if (excluded.length >= fresh.pairs.length) excluded = [];
   const same = old.pairs.length === fresh.pairs.length;
   const progress = {};
-  for (const game of GAME_IDS) progress[game] = { ...old.progress[game], position: same ? old.progress[game].position : 0 };
+  // The counts and the marks of the words are kept by their places: they start anew if the pairs changed
+  const unchanged = samePairs(old.pairs, fresh.pairs);
+  for (const game of GAME_IDS) {
+    progress[game] = { ...old.progress[game], position: same ? old.progress[game].position : 0 };
+    if (!unchanged) Object.assign(progress[game], { streaks: {}, auto: [] });
+  }
   return { ...old, name: fresh.name, langA: fresh.langA, langB: fresh.langB, pairs: fresh.pairs, excluded, progress };
 }
 

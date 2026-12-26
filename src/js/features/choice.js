@@ -29,6 +29,7 @@ export function createChoice({ bus, store }) {
   const active = () => store.getSettings().game === ID;
   const isOff = (i) => (set?.excluded || []).includes(i);
   const sequential = () => store.getSettings().order === "sequential";
+  const autoExclude = () => store.getSettings().autoExclude === true && !sequential();
   // As in Word Cards: in the order of the file the list is gone through once, it ends at the last word
   const canNext = () => !sequential() || activeIndices(set).some((i) => i > index);
 
@@ -125,6 +126,7 @@ export function createChoice({ bus, store }) {
     question.chosen = option;
     const ok = option === question.correct;
     bus.emit(ok ? EventTypes.MATCH_OK : EventTypes.MATCH_FAIL, { ids: [index] });
+    if (autoExclude()) bus.emit(EventTypes.WORD_STREAK, { game: ID, index, correct: ok, after: store.getSettings().autoExcludeAfter });
     report();
     clearTimeout(timer);
     if (canNext()) timer = setTimeout(next, ok ? RIGHT_MS : WRONG_MS);
@@ -132,9 +134,11 @@ export function createChoice({ bus, store }) {
 
   // "Restart": the first word of the file. Nothing happens when it is so already
   function restart() {
-    if (!set || !active() || !sequential()) return;
-    if (index === activeIndices(set)[0] && question?.chosen === null) return;
-    pick(0);
+    if (!set || !active() || (!sequential() && !autoExclude())) return;
+    bus.emit(EventTypes.STREAK_RESET, { game: ID });
+    if (sequential() && index === activeIndices(set)[0] && question?.chosen === null) return;
+    if (!sequential()) index = -1; // at random: any word, as at the start
+    pick(sequential() ? 0 : null);
     report();
     say();
   }

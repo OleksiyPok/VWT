@@ -14,14 +14,18 @@
       "speech": true,
       "soundOk": false,
       "soundFail": false,
-      "studyBoth": false
+      "studyBoth": false,
+      "autoExclude": false,
+      "autoExcludeAfter": 3
     },
     "choice": {
       "colorByLang": false,
       "order": "random",
       "speech": true,
       "soundOk": false,
-      "soundFail": false
+      "soundFail": false,
+      "autoExclude": false,
+      "autoExcludeAfter": 3
     },
     "pairs": {
       "colorByLang": false,

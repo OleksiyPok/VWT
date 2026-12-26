@@ -43,6 +43,8 @@ export const EventTypes = Object.freeze({
   // Records or the position in the file changed: { set }
   SET_UPDATED: "set:updated",
   // A pair is switched on or off in the word list: { index, included } (index = place in the file)
+  WORD_STREAK: "set:wordStreak", // { game, index, correct, after }: the right answers of a word in a row; after `after` of them it is switched off
+  STREAK_RESET: "set:streakReset", // { game }: the counts start anew, the words that this game switched off come back
   WORD_TOGGLE: "set:wordToggle",
   // The file cannot be used: { key, params? } (key = key of the text in src/i18n, params fill its {n} places)
   SET_ERROR: "set:error",

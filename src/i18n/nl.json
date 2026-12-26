@@ -84,6 +84,8 @@
     "gameSettingsTitle": "Spelinstellingen",
     "gameColorByLang": "Kleur per taal",
     "rowsKeepPlaces": "Plaatsen rechts behouden",
+    "autoExcludeLabel": "Automatisch uitsluiten",
+    "autoExcludeAfterLabel": "Goed op rij",
     "gameSpeakLabel": "Uitspreken bij tikken"
   },
   "languages": {

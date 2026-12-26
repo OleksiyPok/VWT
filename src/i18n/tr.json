@@ -84,6 +84,8 @@
     "gameSettingsTitle": "Oyun ayarları",
     "gameColorByLang": "Dile göre renk",
     "rowsKeepPlaces": "Sağdaki yerleri koru",
+    "autoExcludeLabel": "Otomatik çıkar",
+    "autoExcludeAfterLabel": "Art arda doğru",
     "gameSpeakLabel": "Dokununca seslendir"
   },
   "languages": {
