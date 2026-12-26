@@ -37,24 +37,24 @@ export function createUiLabels(ctx) {
     });
     // The buttons "Previous" and "Next" are arrows: the words are their names for the screen readers and the tooltips
     [
-      [elements.flipPrevBtn, texts.flipPrevBtn],
-      [elements.flipNextBtn, texts.flipNextBtn],
+      [elements.studyPrevBtn, texts.studyPrevBtn],
+      [elements.studyNextBtn, texts.studyNextBtn],
     ].forEach(([el, text]) => {
       if (!el || !text) return;
       el.title = text;
       el.setAttribute("aria-label", text);
     });
     [
-      [elements.flipSmallerBtn, texts.fontSmallerBtn],
-      [elements.flipLargerBtn, texts.fontLargerBtn],
-      [elements.quizSmallerBtn, texts.fontSmallerBtn],
-      [elements.quizLargerBtn, texts.fontLargerBtn],
+      [elements.studySmallerBtn, texts.fontSmallerBtn],
+      [elements.studyLargerBtn, texts.fontLargerBtn],
+      [elements.choiceSmallerBtn, texts.fontSmallerBtn],
+      [elements.choiceLargerBtn, texts.fontLargerBtn],
     ].forEach(([el, text]) => {
       if (!el || !text) return;
       el.title = text;
       el.setAttribute("aria-label", text);
     });
-    elements.flipCard?.setAttribute("aria-label", texts.flipCardLabel || "");
+    elements.studyCard?.setAttribute("aria-label", texts.studyCardLabel || "");
     // The aria-label of the tabs of the games
     elements.gameTabs?.setAttribute("aria-label", texts.gameLabel || "Game");
     document.documentElement.lang = lang;

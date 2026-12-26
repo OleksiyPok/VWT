@@ -11,6 +11,9 @@ import { EventTypes } from "../core/event-types.js";
 import { mergeChangedSet, nameFromFile, parseWordSet, samePairs, sanitizeWordSet, viewForGame } from "../core/wordset.js";
 import { GAME_IDS } from "../core/config.js";
 
+// The format of the saved data
+const SETS_VERSION = 2;
+
 export function createSetStore({ bus, store }) {
   let items = []; // the last used first
   let currentId = null;
@@ -26,9 +29,13 @@ export function createSetStore({ bus, store }) {
       const raw = localStorage.getItem(SETS_KEY);
       if (raw === null) return { fresh: true, items: [], current: null, seen: [] };
       const data = JSON.parse(raw);
+      // Data of another format is not carried over: the list of the sets and the sizes of the letters start anew
+      if (data?.v !== SETS_VERSION) {
+        Object.keys(localStorage).filter((key) => key.startsWith("VWT-") && key.endsWith("-scale")).forEach((key) => localStorage.removeItem(key));
+        return { fresh: true, items: [], current: null, seen: [] };
+      }
       const list = (Array.isArray(data?.items) ? data.items : []).map(sanitizeWordSet).filter(Boolean);
-      // A history from before "seen": what is in it was offered
-      const seenFiles = Array.isArray(data?.seen) ? data.seen.map(String) : list.filter((x) => x.source === "builtin" && x.id.startsWith("b:")).map((x) => x.id.slice(2));
+      const seenFiles = Array.isArray(data.seen) ? data.seen.map(String) : [];
       return { fresh: false, items: list, current: typeof data?.current === "string" ? data.current : null, seen: seenFiles };
     } catch (e) {
       return { fresh: false, items: [], current: null, seen: [] };
@@ -37,7 +44,7 @@ export function createSetStore({ bus, store }) {
 
   function write() {
     try {
-      localStorage.setItem(SETS_KEY, JSON.stringify({ v: 1, current: currentId, seen, items }));
+      localStorage.setItem(SETS_KEY, JSON.stringify({ v: SETS_VERSION, current: currentId, seen, items }));
     } catch (e) {
       console.warn("The word sets were not saved:", e);
       if (!saveFailed) bus.emit(EventTypes.SET_ERROR, { key: "setsSaveFailed" });

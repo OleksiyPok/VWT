@@ -55,23 +55,23 @@ export const EventTypes = Object.freeze({
   TILE_TAP: "game:tileTap", // { id }
   GAME_SELECT: "game:select", // the user chose a game: { id } (one of GAME_IDS)
   // Word Rows (the pool = the words on the right): a word of the pool or a place was tapped, "Check", "Reset all"
-  ROW_WORD: "row:word", // { word } word = place in the round of the pair the word belongs to
-  ROW_LEFT: "row:left", // { index } a word of the first language is tapped (it is pronounced)
-  ROW_SLOT: "row:slot", // { slot }
-  ROW_RETURN: "row:return", // { slot } the word of the place goes back to the pool
-  ROW_CHECK: "row:check",
-  ROW_RESET: "row:reset",
+  ROWS_WORD: "rows:word", // { word } word = place in the round of the pair the word belongs to
+  ROWS_LEFT: "rows:left", // { index } a word of the first language is tapped (it is pronounced)
+  ROWS_SLOT: "rows:slot", // { slot }
+  ROWS_RETURN: "rows:return", // { slot } the word of the place goes back to the pool
+  ROWS_CHECK: "rows:check",
+  ROWS_RESET: "rows:reset",
 
   // Word Cards: the card is turned, the next card; the order of the words is chosen on the button of the game
-  FLIP_TURN: "flip:turn",
-  FLIP_NEXT: "flip:next",
-  FLIP_PREV: "flip:prev",
-  FLIP_TOGGLE_WORD: "flip:toggleWord", // the key Space: switch the word on the card off / on
-  FLIP_RESTART: "flip:restart", // "Start from the beginning": the first word of the file
-  QUIZ_CHOOSE: "quiz:choose", // { option } one of the translations is tapped
-  QUIZ_RESTART: "quiz:restart", // the first word of the file, the score from zero (order of the file only)
-  QUIZ_TOGGLE_WORD: "quiz:toggleWord", // Space: the word is switched off / on
-  QUIZ_NEXT: "quiz:next", // a tap on the field after the answer: the next word at once
+  STUDY_TURN: "study:turn",
+  STUDY_NEXT: "study:next",
+  STUDY_PREV: "study:prev",
+  STUDY_TOGGLE_WORD: "study:toggleWord", // the key Space: switch the word on the card off / on
+  STUDY_RESTART: "study:restart", // "Start from the beginning": the first word of the file
+  CHOICE_CHOOSE: "choice:choose", // { option } one of the translations is tapped
+  CHOICE_RESTART: "choice:restart", // the first word of the file, the score from zero (order of the file only)
+  CHOICE_TOGGLE_WORD: "choice:toggleWord", // Space: the word is switched off / on
+  CHOICE_NEXT: "choice:next", // a tap on the field after the answer: the next word at once
   GAME_SETTING: "game:setting", // { key, value }: a setting of the game that is chosen
   ORDER_SELECT: "game:orderSelect", // { order: "random" | "sequential" }
   // The place in the file of a game without a result is saved: { game, position }

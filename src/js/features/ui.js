@@ -4,10 +4,10 @@ import { createHelp } from "./help.js";
 import { closeLiveLists } from "./live-select.js";
 import { createUiLabels } from "./ui-labels.js";
 import { createUiBoard } from "./ui-board.js";
-import { createUiRow } from "./ui-row.js";
+import { createUiRows } from "./ui-rows.js";
 import { createUiPreview } from "./ui-preview.js";
-import { createUiFlip } from "./ui-flip.js";
-import { createUiQuiz } from "./ui-quiz.js";
+import { createUiStudy } from "./ui-study.js";
+import { createUiChoice } from "./ui-choice.js";
 import { createUiGameSettings } from "./ui-game-settings.js";
 import { createUiScreens } from "./ui-screens.js";
 import { createUiSelects } from "./ui-selects.js";
@@ -42,13 +42,13 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const labels = createUiLabels(ctx);
   ctx.confirmAction = labels.confirmAction;
   const board = createUiBoard(ctx);
-  const row = createUiRow(ctx);
+  const rows = createUiRows(ctx);
   const preview = createUiPreview(ctx);
-  const flip = createUiFlip(ctx);
-  const quiz = createUiQuiz(ctx);
+  const study = createUiStudy(ctx);
+  const choice = createUiChoice(ctx);
   const gameSettings = createUiGameSettings(ctx);
   const gameSwitch = createGameSwitch(ctx, { onToggle: (on) => modalHistory.list(on) });
-  const screens = createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwitch, onGameActive: (active) => modalHistory.game(active), forceFull: (on) => fullscreen.force(on) });
+  const screens = createUiScreens(ctx, { board, rows, preview, study, choice, gameSwitch, onGameActive: (active) => modalHistory.game(active), forceFull: (on) => fullscreen.force(on) });
   const selects = createUiSelects(ctx, { languageName: screens.languageName });
   const words = createUiWords(ctx, { languageName: screens.languageName });
   const sets = createUiSets(ctx, { languageName: screens.languageName, onManage: () => modalHistory.deeper() });
@@ -56,7 +56,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   theme.renderThemeSelectOptions();
   const fullscreen = createFullscreen({ onChange: (on) => {
     modalHistory.full(on);
-    flip.refit();
+    study.refit();
   }, getTexts: () => ctx.view.texts });
   const updateSpeakLabels = (texts) => {
     if (texts.gameSettingsTitle) {
@@ -151,9 +151,9 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   function bindHandlers() {
     const E = elements;
     board.bind();
-    row.bind();
-    flip.bind();
-    quiz.bind();
+    rows.bind();
+    study.bind();
+    choice.bind();
     fullscreen.bind();
     gameSettings.bind();
     document.querySelectorAll("[data-speak]").forEach((btn) =>

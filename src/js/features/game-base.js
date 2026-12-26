@@ -1,6 +1,6 @@
 // What all games have in common: the states (empty, ready, playing, paused, finished), the timer, the record,
 // the result, the end of a game, a new word set, the pause when the tab is hidden.
-// A game (match.js, match-row.js) gives the hooks and calls finish() when the last pair is done.
+// A game (pairs.js, rows.js) gives the hooks and calls finish() when the last pair is done.
 //
 //   hooks.begin(round, set)  a new game starts: the game makes its own data
 //   hooks.fit(n)             (optional) the number of pairs that the game really takes instead of n
@@ -40,7 +40,7 @@ export function createGameBase({ bus, store, id, hooks }) {
       set,
       count: round ? round.pairs.length : 0,
       result,
-      ...(isPlayed() ? hooks.view() : state === "finished" ? (hooks.final || hooks.view)() : { tiles: [], selected: null, row: null }),
+      ...(isPlayed() ? hooks.view() : state === "finished" ? (hooks.final || hooks.view)() : { tiles: [], selected: null, rows: null }),
     });
   }
 

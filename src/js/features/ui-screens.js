@@ -1,13 +1,13 @@
 // The screens of the main page: empty, ready, playing, paused, finished (one is shown, the others are hidden),
 // the word set block, the timer and the record in the settings window.
-import { activeIndices, fitCardsCount, formatTime } from "../core/wordset.js";
+import { activeIndices, fitPairsCount, formatTime } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 
 // "{n} pairs" + { n: 8 }
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
-export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwitch, onGameActive, forceFull }) {
+export function createUiScreens(ctx, { board, rows, preview, study, choice, gameSwitch, onGameActive, forceFull }) {
   const { bus, elements: E, view, utils, store } = ctx;
 
   const names = {};
@@ -25,8 +25,8 @@ export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwit
   function pairsInGame() {
     const wanted = Math.min(MAX_PAIRS, Math.max(MIN_PAIRS, Number(store.getSettings().pairsCount) || MIN_PAIRS));
     const n = view.set ? Math.min(wanted, activeIndices(view.set).length) : wanted;
-    // Word Pairs fills a rectangle (see fitCardsCount)
-    return store.getSettings().game === "cards" ? fitCardsCount(n) : n;
+    // Word Pairs fills a rectangle (see fitPairsCount)
+    return store.getSettings().game === "pairs" ? fitPairsCount(n) : n;
   }
 
   const recordText = (count) => {
@@ -84,8 +84,8 @@ export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwit
     document.querySelectorAll("[data-order-switch]").forEach((el) => {
       el.checked = random;
     });
-    E.flipRestartBtn?.classList.toggle("is-hidden", random);
-    E.quizRestartBtn?.classList.toggle("is-hidden", random);
+    E.studyRestartBtn?.classList.toggle("is-hidden", random);
+    E.choiceRestartBtn?.classList.toggle("is-hidden", random);
   }
 
   // Which screen is on: everything is drawn from view.game and view.set
@@ -102,23 +102,23 @@ export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwit
     show(E.setBlock, !inGame);
     show(E.gameTabs, !inGame);
     const game = store.getSettings().game;
-    const gameId = ["flip", "quiz", "row"].includes(game) ? game : "cards";
+    const gameId = ["study", "choice", "rows"].includes(game) ? game : "pairs";
     // On a small phone the rounds of Word Pairs and Word Rows are played only in the full screen (there is no button for it)
-    forceFull?.(inGame && ["cards", "row"].includes(gameId) && window.matchMedia("(pointer: coarse) and ((max-width: 575px) or (max-height: 500px))").matches);
+    forceFull?.(inGame && ["pairs", "rows"].includes(gameId) && window.matchMedia("(pointer: coarse) and ((max-width: 575px) or (max-height: 500px))").matches);
     E.gameTabs?.querySelectorAll(".game-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.game === gameId)));
     gameSwitch.update();
     if (inGame) gameSwitch.close();
-    show(E.board, gameId === "cards");
-    show(E.rowGame, gameId === "row");
-    E.screenPlaying?.classList.toggle("is-row", gameId === "row");
-    document.body.classList.toggle("is-row-playing", gameId === "row" && playing);
+    show(E.board, gameId === "pairs");
+    show(E.rowsGame, gameId === "rows");
+    E.screenPlaying?.classList.toggle("is-rows", gameId === "rows");
+    document.body.classList.toggle("is-rows-playing", gameId === "rows" && playing);
     show(E.screenEmpty, state === "empty");
-    show(E.flipGame, state === "study");
-    show(E.quizGame, state === "quiz");
-    if (state === "study") flip.build(view.game.flip);
-    else flip.clear();
-    if (state === "quiz") quiz.build(view.game.quiz);
-    else quiz.clear();
+    show(E.studyGame, state === "study");
+    show(E.choiceGame, state === "choice");
+    if (state === "study") study.build(view.game.study);
+    else study.clear();
+    if (state === "choice") choice.build(view.game.choice);
+    else choice.clear();
     show(E.screenReady, state === "ready");
     show(E.previewBar, state === "ready");
     show(E.preview, state === "ready");
@@ -135,10 +135,10 @@ export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwit
     if (state === "finished") renderResult();
     // The tiles are not drawn during a pause: the words cannot be studied for free
     const shown = playing || finished;
-    if (shown && gameId === "cards") board.build(tiles, selected, finished);
+    if (shown && gameId === "pairs") board.build(tiles, selected, finished);
     else board.clear();
-    if (shown && gameId === "row") row.build(view.game.row, finished);
-    else row.clear();
+    if (shown && gameId === "rows") rows.build(view.game.rows, finished);
+    else rows.clear();
   }
 
   // The timer text follows the time of the timer. Every character has its own cell of a fixed width
@@ -179,7 +179,7 @@ export function createUiScreens(ctx, { board, row, preview, flip, quiz, gameSwit
     E.startBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.againBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.resumeBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_RESUME));
-    [E.finishBtn, E.barFinishBtn, E.rowFinishBtn, E.pausedFinishBtn, E.closeBtn].forEach((btn) => btn?.addEventListener("click", () => bus.emit(EventTypes.GAME_ABORT)));
+    [E.finishBtn, E.barFinishBtn, E.rowsFinishBtn, E.pausedFinishBtn, E.closeBtn].forEach((btn) => btn?.addEventListener("click", () => bus.emit(EventTypes.GAME_ABORT)));
     E.resetRecordBtn?.addEventListener("click", () => {
       if (ctx.confirmAction("resetRecordConfirm")) bus.emit(EventTypes.RECORD_RESET);
     });

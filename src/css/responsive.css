@@ -56,8 +56,8 @@
     max-width: 1200px;
   }
 
-  .flip-card {
-    --flip-font-max: 72;
+  .study-card {
+    --study-font-max: 72;
   }
 
   .board {
@@ -68,12 +68,12 @@
 
 /* A wide screen that is also high (a computer): the card and the tiles are higher too */
 @media (orientation: landscape) and (min-width: 576px) and (min-height: 600px) {
-  .flip-game {
+  .study-game {
     --h: 260px;
   }
 
-  .flip-card {
-    --flip-font-max: 120;
+  .study-card {
+    --study-font-max: 120;
   }
 
   .board {
@@ -114,7 +114,7 @@
     font-size: 15px;
   }
 
-  body.is-full .flip-size .game-btn {
+  body.is-full .study-size .game-btn {
     width: 48px;
     height: 36px;
   }
@@ -160,15 +160,15 @@
   }
 
   /* Word Rows: the height of a tile follows from the number of the pairs */
-  body.is-full .row-game {
+  body.is-full .rows-game {
     --tile-h: max(44px, calc((100dvh - 290px) / var(--rows, 8) - 10px));
   }
 
-  body.is-full #rowBoard {
+  body.is-full #rowsBoard {
     --tile-font-max: 96;
   }
 
-  body.is-full .row-pool {
+  body.is-full .rows-pool {
     max-height: none;
   }
 
@@ -177,28 +177,28 @@
   }
 
   /* Word Cards */
-  body.is-full .flip-game {
+  body.is-full .study-game {
     --h: max(200px, calc(100dvh - 280px));
   }
 
-  body.is-full .flip-card {
-    --flip-font-max: 320;
+  body.is-full .study-card {
+    --study-font-max: 320;
   }
 
-  body.is-full .flip-stage {
+  body.is-full .study-stage {
     grid-template-columns: 80px minmax(0, 1fr) 80px;
   }
 
-  body.is-full .flip-tri {
+  body.is-full .study-tri {
     scale: 2;
   }
 
-  body.is-full .flip-card:not(.is-both)::after {
+  body.is-full .study-card:not(.is-both)::after {
     width: 40px;
     height: 28px;
   }
 
-  body.is-full .flip-card:not(.is-both) .flip-face {
+  body.is-full .study-card:not(.is-both) .study-face {
     padding-block: 40px;
   }
 }
@@ -211,7 +211,7 @@
 
 /* Full screen of a phone held sideways: the card leaves room for the row under it */
 @media (orientation: landscape) and (max-height: 500px) {
-  body.is-full .flip-game {
+  body.is-full .study-game {
     --h: clamp(100px, calc(100dvh - 236px), 150px);
   }
 }

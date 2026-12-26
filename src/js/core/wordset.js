@@ -73,10 +73,10 @@ export function sanitizeWordSet(raw) {
   if (!raw || typeof raw !== "object" || !Array.isArray(raw.pairs)) return null;
   const pairs = raw.pairs.filter((p) => Array.isArray(p) && typeof p[0] === "string" && typeof p[1] === "string" && p[0] && p[1]).map((p) => [p[0], p[1]]);
   if (!pairs.length || typeof raw.langA !== "string" || typeof raw.langB !== "string") return null;
-  // The progress of every game: the position in the file and the records (before the second game they were in the set itself)
+  // The progress of every game: the position in the file and the records
   const progress = {};
   for (const game of GAME_IDS) {
-    const src = raw.progress?.[game] || (game === "cards" && !raw.progress ? raw : {});
+    const src = raw.progress?.[game] || {};
     const records = {};
     for (const [count, ms] of Object.entries(src.records || {})) {
       if (/^\d+$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;
@@ -160,7 +160,7 @@ export function pickRound(set, { count, order }, random = Math.random) {
 
 // The number of pairs of Word Pairs: the largest allowed number that is not more than wanted
 // (a set with 7 words gives 6 pairs, not a board with a corner)
-export function fitCardsCount(n) {
+export function fitPairsCount(n) {
   const fit = PAIR_OPTIONS.filter((x) => x <= n);
   return fit.length ? fit[fit.length - 1] : n;
 }

@@ -20,7 +20,7 @@ export function createSpeaker({ bus, store }) {
   // The last tapped word of the matching games (the button "Pronounce" says it again)
   let last = null;
   let game = store.getSettings().game;
-  const matching = () => ["cards", "row"].includes(store.getSettings().game);
+  const matching = () => ["pairs", "rows"].includes(store.getSettings().game);
 
   function keep(word) {
     last = word;

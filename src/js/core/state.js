@@ -4,12 +4,9 @@ import { THEME_VALUES, resolveThemaKey } from "./theme-registry.js";
 import { EventTypes } from "./event-types.js";
 
 // The settings that belong to one game (they are kept for every game apart, see `games` in config.json)
-export const GAME_SETTING_KEYS = ["colorByLang", "order", "speech", "soundOk", "soundFail", "rowPool", "flipBoth"];
+export const GAME_SETTING_KEYS = ["colorByLang", "order", "speech", "soundOk", "soundFail", "rowsPool", "studyBoth"];
 const ORDERS = ["random", "sequential"];
-const ROW_POOLS = ["gaps", "collapse"];
-// Before the games had their own settings the values were common; they go to the games that used them
-const LEGACY_GAMES = { order: null, colorByLang: null, rowPool: ["row"], speech: ["cards", "row"], soundOk: ["cards", "row"], soundFail: ["cards", "row"], flipBoth: ["flip"] };
-
+const ROWS_POOLS = ["gaps", "collapse"];
 export function createState({ bus, config }) {
   const KEY = STORAGE_KEY;
   // Defaults come from config/config.json (store.setDefaultActive)
@@ -25,25 +22,18 @@ export function createState({ bus, config }) {
     }
   }
 
-  // The settings of every game: its own saved value, else the old common one (only the games that used it), else the default
+  // The settings of every game: its own saved value, else the default
   function mergeGames(stored, defaults) {
     const flag = (v, d) => (typeof v === "boolean" ? v : d === true);
     const games = {};
     GAME_IDS.forEach((id) => {
       const mine = stored?.games?.[id] || {};
       const def = defaults?.games?.[id] || {};
-      // An old value counts only where the game used it (before version 1.2.x one set of switches served all)
-      const legacy = (key) => {
-        const who = LEGACY_GAMES[key];
-        const old = key === "soundOk" || key === "soundFail" ? (stored?.[key] ?? stored?.sounds) : stored?.[key];
-        return !stored?.games && (who === null || who?.includes(id)) ? old : undefined;
-      };
-      const pick = (key) => mine[key] ?? legacy(key);
       const g = {};
-      g.order = ORDERS.includes(pick("order")) ? pick("order") : ORDERS.includes(def.order) ? def.order : "random";
-      ["colorByLang", "speech", "soundOk", "soundFail"].forEach((key) => (g[key] = flag(pick(key), def[key])));
-      if ("rowPool" in def) g.rowPool = ROW_POOLS.includes(pick("rowPool")) ? pick("rowPool") : def.rowPool;
-      if ("flipBoth" in def) g.flipBoth = flag(pick("flipBoth"), def.flipBoth);
+      g.order = ORDERS.includes(mine.order) ? mine.order : ORDERS.includes(def.order) ? def.order : "random";
+      ["colorByLang", "speech", "soundOk", "soundFail"].forEach((key) => (g[key] = flag(mine[key], def[key])));
+      if ("rowsPool" in def) g.rowsPool = ROWS_POOLS.includes(mine.rowsPool) ? mine.rowsPool : def.rowsPool;
+      if ("studyBoth" in def) g.studyBoth = flag(mine.studyBoth, def.studyBoth);
       games[id] = g;
     });
     return games;

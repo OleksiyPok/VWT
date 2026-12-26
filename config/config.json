@@ -1,42 +1,42 @@
 {
   "uiLang": "en",
   "thema": "theme-warmorange-normal",
-  "game": "flip",
+  "game": "study",
   "pairsCount": 8,
   "maxPairs": 50,
   "historySize": 100,
   "voiceA": "",
   "voiceB": "",
   "games": {
-    "flip": {
+    "study": {
       "colorByLang": false,
       "order": "random",
       "speech": true,
       "soundOk": false,
       "soundFail": false,
-      "flipBoth": false
+      "studyBoth": false
     },
-    "quiz": {
+    "choice": {
       "colorByLang": false,
       "order": "random",
       "speech": true,
       "soundOk": false,
       "soundFail": false
     },
-    "cards": {
+    "pairs": {
       "colorByLang": false,
       "order": "random",
       "speech": false,
       "soundOk": false,
       "soundFail": false
     },
-    "row": {
+    "rows": {
       "colorByLang": false,
       "order": "random",
       "speech": false,
       "soundOk": false,
       "soundFail": false,
-      "rowPool": "gaps"
+      "rowsPool": "gaps"
     }
   },
   "developerMode": false,

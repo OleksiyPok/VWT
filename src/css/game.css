@@ -688,96 +688,96 @@ input[type="checkbox"].switch:disabled {
 /* Word Rows: the words of the first language with places, and the pool of the other words.
    Narrow screen: a place stands under its word, the pool is the right half.
    Wide screen (below): word | place | pool - three columns, one row of the pool is level with one row of the list. */
-.row-game {
+.rows-game {
   --tile-h: 48px;
   display: flex;
   flex-direction: column;
   gap: var(--inner-gap);
 }
-.row-checks {
+.rows-checks {
   text-align: center;
   font-size: 14px;
   color: var(--text-muted);
 }
-.row-main {
+.rows-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--inner-gap);
   align-items: start;
 }
-.row-list,
-.row-pool {
+.rows-list,
+.rows-pool {
   display: flex;
   flex-direction: column;
   gap: var(--inner-gap);
 }
-/* Each column scrolls by itself inside the height of the screen (--row-h is set by the script); the page stays.
+/* Each column scrolls by itself inside the height of the screen (--rows-h is set by the script); the page stays.
    The columns are not squeezed: the words keep their height. */
-#rowGame:not(.is-final) .row-main {
+#rowsGame:not(.is-final) .rows-main {
   /* As high as the words, but not higher than the screen: a short list has the buttons right under it */
-  max-height: var(--row-h, none);
+  max-height: var(--rows-h, none);
   grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
 }
-#rowGame:not(.is-final) .row-list,
-#rowGame:not(.is-final) .row-pool {
+#rowsGame:not(.is-final) .rows-list,
+#rowsGame:not(.is-final) .rows-pool {
   min-height: 0;
   overflow-y: auto;
-  /* The page follows a column only when both columns are at the same edge (ui-row.js sets .is-chain then);
+  /* The page follows a column only when both columns are at the same edge (ui-rows.js sets .is-chain then);
      in the other cases the scroll stops at the edge of the column and does not touch the page */
   overscroll-behavior-y: none;
   padding-bottom: 12px;
   scrollbar-width: thin;
 }
-#rowGame:not(.is-final) .row-list > *,
-#rowGame:not(.is-final) .row-pool > * {
+#rowsGame:not(.is-final) .rows-list > *,
+#rowsGame:not(.is-final) .rows-pool > * {
   flex: none;
 }
-#rowGame.is-chain .row-list,
-#rowGame.is-chain .row-pool {
+#rowsGame.is-chain .rows-list,
+#rowsGame.is-chain .rows-pool {
   overscroll-behavior-y: auto;
 }
 /* The page is not at the field (the foot is shown): the columns do not scroll, a finger on them moves the page */
-#rowGame.is-held .row-list,
-#rowGame.is-held .row-pool {
+#rowsGame.is-held .rows-list,
+#rowsGame.is-held .rows-pool {
   overscroll-behavior-y: auto;
   overflow-y: hidden;
 }
 /* The page stops at the field or at the foot of Match Row, never between */
-body.is-row-playing .scroll-container {
+body.is-rows-playing .scroll-container {
   scroll-snap-type: y mandatory;
   /* No pull-to-refresh and no bars of the browser sliding in during the game */
   overscroll-behavior-y: contain;
 }
-body.is-row-playing:not(.is-full) .layout {
+body.is-rows-playing:not(.is-full) .layout {
   scroll-snap-align: start;
 }
-body.is-row-playing #screenPlaying .game-bar {
+body.is-rows-playing #screenPlaying .game-bar {
   scroll-snap-align: start;
   /* The bar stops under the edge of the screen, not at it (the same 12px as in the other games) */
   scroll-margin-top: 12px;
 }
-body.is-row-playing .row-foot {
+body.is-rows-playing .rows-foot {
   scroll-snap-align: end;
 }
 /* Under both columns: "Check" and "Reset" by halves, "Finish" over the whole width */
-.row-foot {
+.rows-foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--inner-gap);
   margin-top: 4px;
 }
-.row-foot #rowFinishBtn {
+.rows-foot #rowsFinishBtn {
   grid-column: 1 / -1;
 }
 /* Word Rows has its own "Finish" under the columns */
-#screenPlaying.is-row > .btn-row {
+#screenPlaying.is-rows > .btn-row {
   display: none;
 }
-.row-list {
+.rows-list {
   gap: 10px;
 }
-.row-item {
+.rows-item {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -785,32 +785,32 @@ body.is-row-playing .row-foot {
   border: 2px solid var(--border-color);
   border-radius: 12px;
 }
-.row-place {
+.rows-place {
   position: relative;
 }
-.row-gap {
+.rows-gap {
   height: var(--tile-h);
 }
-.row-slot.is-empty {
+.rows-slot.is-empty {
   background: transparent;
   border-style: dashed;
   border-color: var(--border-strong);
   box-shadow: none;
 }
-.row-slot:not(.is-empty):not(.is-locked) {
+.rows-slot:not(.is-empty):not(.is-locked) {
   padding-inline-end: 34px;
 }
-.row-slot.is-locked,
-.row-slot.is-locked:hover {
+.rows-slot.is-locked,
+.rows-slot.is-locked:hover {
   background: var(--success-bg);
   border-color: var(--success);
 }
-.row-slot.is-wrong,
-.row-slot.is-wrong:hover {
+.rows-slot.is-wrong,
+.rows-slot.is-wrong:hover {
   background: var(--danger-bg);
   border-color: var(--danger);
 }
-.row-return {
+.rows-return {
   position: absolute;
   inset-inline-end: 5px;
   top: 50%;
@@ -824,20 +824,20 @@ body.is-row-playing .row-foot {
   border-radius: 50%;
 }
 @media (min-width: 576px) {
-  .row-main {
+  .rows-main {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
-  .row-list {
+  .rows-list {
     gap: var(--inner-gap);
   }
-  .row-item {
+  .rows-item {
     flex-direction: row;
     gap: var(--inner-gap);
     padding: 0;
     border: 0;
     border-radius: 0;
   }
-  .row-item > * {
+  .rows-item > * {
     flex: 1 1 0;
     min-width: 0;
   }
@@ -869,42 +869,42 @@ body.is-row-playing .row-foot {
   border-radius: 4px;
   background: color-mix(in oklab, var(--text-color) 22%, transparent);
 }
-.preview .row-slot.is-empty {
+.preview .rows-slot.is-empty {
   background: transparent;
 }
-.preview .tile.row-slot .stripe {
+.preview .tile.rows-slot .stripe {
   display: none;
 }
 
 /* The result screen: the field of the finished game stays where it was, only to look at (no pool, no Check/Finish buttons);
    the time stays in the timer, the record and the buttons are under the field in the place of "Finish" */
 #screenPlaying.is-final > .btn-row,
-#screenPlaying.is-final .row-foot {
+#screenPlaying.is-final .rows-foot {
   display: none;
 }
 /* The words of the finished field are not played any more, but a tap on a word pronounces it (ui.js) */
-#screenPlaying.is-final .row-return {
+#screenPlaying.is-final .rows-return {
   pointer-events: none;
 }
-.row-game.is-final .row-main {
+.rows-game.is-final .rows-main {
   grid-template-columns: minmax(0, 1fr);
 }
 
 /* Word Cards: the card is a window on a strip (the word, a thin line, the translation).
    The strip moves up and down; the language is shown by the colour of the letters. */
-.flip-game {
+.study-game {
   display: flex;
   flex-direction: column;
   gap: var(--block-gap);
 }
-.flip-game.is-hidden {
+.study-game.is-hidden {
   display: none;
 }
-.flip-game {
+.study-game {
   --h: 150px;
 }
 /* One block: the words in the middle, on both sides a narrow strip with a vertical line and a triangle (the buttons) */
-.flip-stage {
+.study-stage {
   --line: 2px;
   --inner: calc(var(--h) - 4px);
   display: grid;
@@ -917,7 +917,7 @@ body.is-row-playing .row-foot {
   border-radius: 15px;
   box-shadow: 0 4px 12px var(--shadow-light);
 }
-.flip-card {
+.study-card {
   display: block;
   position: relative;
   min-width: 0;
@@ -929,14 +929,14 @@ body.is-row-playing .row-foot {
   -webkit-tap-highlight-color: transparent;
 }
 /* Both words: there is nothing to turn */
-.flip-card.is-both {
+.study-card.is-both {
   cursor: default;
 }
 /* The word is learned (switched off in the list of words): the card is dimmed as the row in the list */
-.flip-card.is-excluded .flip-face {
+.study-card.is-excluded .study-face {
   opacity: 0.45;
 }
-.flip-zone {
+.study-zone {
   position: relative;
   display: flex;
   align-items: center;
@@ -957,7 +957,7 @@ body.is-row-playing .row-foot {
   -webkit-tap-highlight-color: transparent;
 }
 /* The vertical line on the side of the words, with a space above and below */
-.flip-zone::after {
+.study-zone::after {
   content: "";
   position: absolute;
   top: 12px;
@@ -968,76 +968,76 @@ body.is-row-playing .row-foot {
   background: var(--border-color);
   opacity: 0.42;
 }
-.flip-zone.is-next::after {
+.study-zone.is-next::after {
   inset-inline-end: auto;
   inset-inline-start: 0;
 }
 /* The triangle: "Previous" points to the left, "Next" to the right (the other way in right-to-left languages) */
-.flip-tri {
+.study-tri {
   width: 14px;
   height: 20px;
   background: currentColor;
   clip-path: polygon(100% 0, 0 50%, 100% 100%);
 }
-.flip-zone.is-next .flip-tri {
+.study-zone.is-next .study-tri {
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-[dir="rtl"] .flip-tri {
+[dir="rtl"] .study-tri {
   transform: scaleX(-1);
 }
 /* The general rule button:hover colours the background; on a phone the "hover" stays after a tap, so it is switched off here.
    Only while it is pressed the triangle changes: nothing stays highlighted after the use, both arrows look the same */
-.flip-zone:hover,
-.flip-zone:active {
+.study-zone:hover,
+.study-zone:active {
   background: transparent;
 }
-.flip-zone:active:not(:disabled) {
+.study-zone:active:not(:disabled) {
   color: var(--primary);
 }
-.flip-zone:disabled {
+.study-zone:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 /* The number of the word in the file (the order of the file only) beside the switch of the word */
-.flip-include {
+.study-include {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--inner-gap);
 }
-.flip-counter {
+.study-counter {
   margin-inline-start: auto;
   font-size: 15px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted, var(--text-color));
 }
-.flip-zone:focus-visible {
+.study-zone:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: -3px;
 }
-.flip-strip {
+.study-strip {
   display: flex;
   flex-direction: column;
   width: 100%;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.flip-card.is-instant .flip-strip,
-.flip-card.is-changing .flip-strip {
+.study-card.is-instant .study-strip,
+.study-card.is-changing .study-strip {
   transition: none;
 }
-.flip-card.is-turned .flip-strip {
+.study-card.is-turned .study-strip {
   transform: translateY(calc(-1 * (var(--inner) + var(--line))));
 }
-.flip-face {
+.study-face {
   display: flex;
   flex: none;
   align-items: center;
   justify-content: center;
   height: var(--inner);
   padding: 8px 12px;
-  /* One size for all the words of the set (ui-flip.js): the longest word still stands on one line */
-  font-size: var(--flip-font, 34px);
+  /* One size for all the words of the set (ui-study.js): the longest word still stands on one line */
+  font-size: var(--study-font, 34px);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -1045,11 +1045,11 @@ body.is-row-playing .row-foot {
   hyphens: none;
 }
 /* Only when even the smallest size is not enough, a word may be broken */
-.flip-card.is-tight .flip-face {
+.study-card.is-tight .study-face {
   overflow-wrap: anywhere;
 }
 /* The triangle inside the card: down to the translation, up back to the word (none with both words) */
-.flip-card:not(.is-both)::after {
+.study-card:not(.is-both)::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -1061,16 +1061,16 @@ body.is-row-playing .row-foot {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   pointer-events: none;
 }
-.flip-card.is-turned:not(.is-both)::after {
+.study-card.is-turned:not(.is-both)::after {
   top: 6px;
   bottom: auto;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 /* The same room above and below the word: it stays in the middle and does not touch the triangle */
-.flip-card:not(.is-both) .flip-face {
+.study-card:not(.is-both) .study-face {
   padding-block: 22px;
 }
-.flip-line {
+.study-line {
   flex: none;
   width: 60%;
   height: var(--line);
@@ -1079,43 +1079,43 @@ body.is-row-playing .row-foot {
   background: var(--border-color);
   opacity: 0.42;
 }
-.flip-face[data-side="A"] {
+.study-face[data-side="A"] {
   color: var(--word-a);
 }
 /* The translation is in the colour of the theme: it is the base language and does not stand out */
-.flip-face[data-side="B"] {
+.study-face[data-side="B"] {
   color: var(--text-color);
 }
 /* The word that goes away while the next / previous one appears */
-.flip-ghost {
+.study-ghost {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 /* No lines while the word is changed */
-.flip-card.is-changing .flip-line {
+.study-card.is-changing .study-line {
   visibility: hidden;
 }
 /* Both words at once: the strip stays, each word has half of the card */
-.flip-card.is-both .flip-strip {
+.study-card.is-both .study-strip {
   transform: none;
 }
-.flip-card.is-both .flip-face {
+.study-card.is-both .study-face {
   height: calc((var(--inner) - var(--line)) / 2);
   padding: 2px 12px;
 }
 /* The block does not change its colour under the mouse, only the frame (the colour of the background tires the eyes) */
-.flip-stage:has(.flip-card:not(.is-both):hover),
-.flip-stage:has(.flip-card:not(.is-both):active) {
+.study-stage:has(.study-card:not(.is-both):hover),
+.study-stage:has(.study-card:not(.is-both):active) {
   border-color: var(--primary);
 }
-.flip-card:focus-visible {
+.study-card:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: -3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .flip-strip {
+  .study-strip {
     transition: none;
   }
 }
@@ -1256,16 +1256,16 @@ body.is-row-playing .row-foot {
   cursor: not-allowed;
 }
 
-.quiz-game {
+.choice-game {
   display: flex;
   flex-direction: column;
   gap: var(--block-gap);
 }
-.quiz-game.is-hidden {
+.choice-game.is-hidden {
   display: none;
 }
 /* The word of the question: one block, the word in the colour of the first language */
-.quiz-card {
+.choice-card {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1277,8 +1277,8 @@ body.is-row-playing .row-foot {
   box-shadow: 0 4px 12px var(--shadow-light);
   user-select: text;
 }
-.quiz-word {
-  font-size: var(--quiz-font, clamp(22px, 7vw, 34px));
+.choice-word {
+  font-size: var(--choice-font, clamp(22px, 7vw, 34px));
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -1286,37 +1286,37 @@ body.is-row-playing .row-foot {
   color: var(--word-a);
 }
 /* Four translations one under the other: the number is the key of the keyboard */
-.quiz-choices {
+.choice-answers {
   display: flex;
   flex-direction: column;
   gap: var(--inner-gap);
 }
-.quiz-option {
+.choice-answer {
   position: relative;
   height: auto;
   min-height: 56px;
   padding: 8px 40px;
-  font-size: var(--quiz-option-font, 18px);
+  font-size: var(--choice-answer-font, 18px);
 }
-.quiz-key {
+.choice-key {
   position: absolute;
   inset-inline-start: 12px;
   font-size: 13px;
   opacity: 0.55;
 }
-.quiz-option:disabled {
+.choice-answer:disabled {
   opacity: 0.45;
 }
 /* After the answer the right word and the tapped wrong one stay bright */
-.quiz-option.is-ok:disabled,
-.quiz-option.is-error:disabled {
+.choice-answer.is-ok:disabled,
+.choice-answer.is-error:disabled {
   opacity: 1;
 }
 /* The word is switched off in the list: the card is dimmed as the row in the list */
-.quiz-card.is-excluded .quiz-word {
+.choice-card.is-excluded .choice-word {
   opacity: 0.45;
 }
-.quiz-game.is-answered .quiz-card {
+.choice-game.is-answered .choice-card {
   cursor: pointer;
 }
 
@@ -1335,7 +1335,7 @@ body.is-row-playing .row-foot {
   min-width: 0;
   text-align: center;
 }
-.game-bar-mid .flip-counter {
+.game-bar-mid .study-counter {
   margin: 0;
   font-size: 18px;
 }
@@ -1408,7 +1408,7 @@ body.is-row-playing .row-foot {
 body.is-full {
   padding-bottom: 0;
 }
-body.is-full .row-foot {
+body.is-full .rows-foot {
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -1423,11 +1423,11 @@ body.is-full #developer {
 }
 
 /* The buttons of the size of the letters: beside the switch of the word, in the full screen too */
-.flip-size {
+.study-size {
   display: flex;
   gap: var(--inner-gap);
 }
-.flip-size-value {
+.study-size-value {
   align-self: center;
   min-width: 3ch;
   font-size: 14px;
@@ -1435,7 +1435,7 @@ body.is-full #developer {
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
-.flip-size .game-btn {
+.study-size .game-btn {
   /* The size of the arrows of the game switch */
   width: 48px;
   height: 36px;

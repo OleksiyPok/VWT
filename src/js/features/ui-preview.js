@@ -18,7 +18,7 @@ export function createUiPreview(ctx) {
     return el;
   }
 
-  function cards(count) {
+  function pairsField(count) {
     const total = count * 2;
     const el = document.createElement("div");
     el.className = "board";
@@ -28,25 +28,25 @@ export function createUiPreview(ctx) {
     return el;
   }
 
-  function row(count) {
+  function rowsField(count) {
     const game = document.createElement("div");
-    game.className = "row-game";
+    game.className = "rows-game";
     game.style.setProperty("--rows", count);
     const main = document.createElement("div");
-    main.className = "row-main";
+    main.className = "rows-main";
     const list = document.createElement("div");
-    list.className = "row-list";
+    list.className = "rows-list";
     for (let i = 0; i < count; i++) {
       const item = document.createElement("div");
-      item.className = "row-item";
+      item.className = "rows-item";
       const place = document.createElement("div");
-      place.className = "row-place";
-      place.append(tile(i * 5 + 1, "row-slot is-empty"));
+      place.className = "rows-place";
+      place.append(tile(i * 5 + 1, "rows-slot is-empty"));
       item.append(tile(i * 3), place);
       list.append(item);
     }
     const pool = document.createElement("div");
-    pool.className = "row-pool";
+    pool.className = "rows-pool";
     pool.append(...Array.from({ length: count }, (_, i) => tile(i * 7 + 2)));
     main.append(list, pool);
     game.append(main);
@@ -55,7 +55,7 @@ export function createUiPreview(ctx) {
 
   function build(gameId, count) {
     if (!E.previewBoard) return;
-    E.previewBoard.replaceChildren(gameId === "row" ? row(count) : cards(count));
+    E.previewBoard.replaceChildren(gameId === "rows" ? rowsField(count) : pairsField(count));
   }
 
   function clear() {

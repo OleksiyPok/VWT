@@ -58,26 +58,26 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
       const typing = document.activeElement?.matches("select, textarea, input:not([type='checkbox'])");
       if (anyWindowOpen || ui.isMenuOpen() || typing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
-      if (event.key === "ArrowUp" || event.key === "ArrowDown") bus.emit(EventTypes.FLIP_TURN);
-      else bus.emit(event.key === forward ? EventTypes.FLIP_NEXT : EventTypes.FLIP_PREV);
+      if (event.key === "ArrowUp" || event.key === "ArrowDown") bus.emit(EventTypes.STUDY_TURN);
+      else bus.emit(event.key === forward ? EventTypes.STUDY_NEXT : EventTypes.STUDY_PREV);
       event.preventDefault();
       return;
     }
 
     // Word Choice: the keys 1-4 choose a translation, Enter / the arrow to the side goes on at once after the answer
-    if (ui.getScreen() === "quiz" && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey && !document.activeElement?.matches("select, textarea, input:not([type='checkbox'])")) {
+    if (ui.getScreen() === "choice" && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey && !document.activeElement?.matches("select, textarea, input:not([type='checkbox'])")) {
       if (/^[1-4]$/.test(event.key)) {
-        bus.emit(EventTypes.QUIZ_CHOOSE, { option: Number(event.key) - 1 });
+        bus.emit(EventTypes.CHOICE_CHOOSE, { option: Number(event.key) - 1 });
         event.preventDefault();
         return;
       }
       if (event.key === " ") {
-        if (!event.repeat) bus.emit(EventTypes.QUIZ_TOGGLE_WORD);
+        if (!event.repeat) bus.emit(EventTypes.CHOICE_TOGGLE_WORD);
         event.preventDefault();
         return;
       }
       if (event.key === "Enter" || event.key === "ArrowRight" || event.key === "ArrowLeft") {
-        bus.emit(EventTypes.QUIZ_NEXT);
+        bus.emit(EventTypes.CHOICE_NEXT);
         event.preventDefault();
         return;
       }
@@ -86,7 +86,7 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
     // Word Cards: Space switches the word off (learned) / on, wherever the focus is (not in a field of text)
     if (event.key === " " && ui.getScreen() === "study" && !anyWindowOpen && !ui.isMenuOpen() && !event.ctrlKey && !event.metaKey && !event.altKey && !document.activeElement?.matches("select, textarea, input:not([type='checkbox'])")) {
       event.preventDefault();
-      if (!event.repeat) bus.emit(EventTypes.FLIP_TOGGLE_WORD);
+      if (!event.repeat) bus.emit(EventTypes.STUDY_TOGGLE_WORD);
       return;
     }
 
@@ -121,10 +121,10 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
     bus.on(EventTypes.APP_INIT, () => {
       ui.init();
       modules.fileLoader.init();
-      modules.match.init();
-      modules.matchRow.init();
-      modules.flipCard.init();
-      modules.quiz.init();
+      modules.pairs.init();
+      modules.rows.init();
+      modules.study.init();
+      modules.choice.init();
       // The saved word set comes after the game is ready to hear about it
       modules.setStore.init();
       modules.voices.load();

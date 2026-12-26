@@ -134,10 +134,10 @@
             <button type="button" class="game-arrow is-next" id="gameNextBtn" aria-label="Next"><span class="game-arrow-tri" aria-hidden="true"></span></button>
             <div class="game-backdrop" id="gameBackdrop" hidden></div>
             <div class="game-list" id="gameList" role="listbox" aria-label="Game" hidden>
-              <button type="button" class="game-tab" role="option" id="gameTabFlip" data-game="flip" aria-selected="false">Word Cards</button>
-              <button type="button" class="game-tab" role="option" id="gameTabQuiz" data-game="quiz" aria-selected="false">Word Choice</button>
-              <button type="button" class="game-tab" role="option" id="gameTabRow" data-game="row" aria-selected="false">Word Rows</button>
-              <button type="button" class="game-tab" role="option" id="gameTabCards" data-game="cards" aria-selected="false">Word Pairs</button>
+              <button type="button" class="game-tab" role="option" id="gameTabStudy" data-game="study" aria-selected="false">Word Cards</button>
+              <button type="button" class="game-tab" role="option" id="gameTabChoice" data-game="choice" aria-selected="false">Word Choice</button>
+              <button type="button" class="game-tab" role="option" id="gameTabRows" data-game="rows" aria-selected="false">Word Rows</button>
+              <button type="button" class="game-tab" role="option" id="gameTabPairs" data-game="pairs" aria-selected="false">Word Pairs</button>
             </div>
           </div>
 
@@ -166,58 +166,58 @@ water;вода</pre>
           </div>
 
           <!-- Word Cards: the block with the options, the card (the word, a line, the translation), "Next" -->
-          <div class="flip-game is-hidden" id="flipGame">
-            <div class="section-block game-head" id="flipOptions">
+          <div class="study-game is-hidden" id="studyGame">
+            <div class="section-block game-head" id="studyOptions">
               <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
               <div class="game-info"></div>
-              <button type="button" class="wide-btn primary-btn game-action" id="flipRestartBtn" data-i18n="flipRestartBtn">Restart</button>
+              <button type="button" class="wide-btn primary-btn game-action" id="studyRestartBtn" data-i18n="studyRestartBtn">Restart</button>
             </div>
-            <div class="flip-include">
-              <div class="flip-size">
-                <button type="button" class="game-btn size-btn" id="flipSmallerBtn" aria-label="Smaller letters" title="Smaller letters"><span class="size-tri is-down" aria-hidden="true"></span></button>
-                <span class="flip-size-value" id="flipSizeValue"></span>
-                <button type="button" class="game-btn size-btn" id="flipLargerBtn" aria-label="Larger letters" title="Larger letters"><span class="size-tri" aria-hidden="true"></span></button>
+            <div class="study-include">
+              <div class="study-size">
+                <button type="button" class="game-btn size-btn" id="studySmallerBtn" aria-label="Smaller letters" title="Smaller letters"><span class="size-tri is-down" aria-hidden="true"></span></button>
+                <span class="study-size-value" id="studySizeValue"></span>
+                <button type="button" class="game-btn size-btn" id="studyLargerBtn" aria-label="Larger letters" title="Larger letters"><span class="size-tri" aria-hidden="true"></span></button>
               </div>
-              <label class="switch-row"><span data-i18n="flipIncludeLabel">Show the word</span><input type="checkbox" class="switch" id="flipIncludeCheck" /></label>
+              <label class="switch-row"><span data-i18n="studyIncludeLabel">Show the word</span><input type="checkbox" class="switch" id="studyIncludeCheck" /></label>
             </div>
-            <div class="flip-stage">
-              <button type="button" class="flip-zone" id="flipPrevBtn" aria-label="Previous"><span class="flip-tri" aria-hidden="true"></span></button>
-              <div class="flip-card" id="flipCard" role="button" tabindex="0">
-                <span class="flip-strip">
-                  <span class="flip-face flip-front" id="flipFront" data-side="A"></span>
-                  <span class="flip-line"></span>
-                  <span class="flip-face flip-back" id="flipBack" data-side="B"></span>
+            <div class="study-stage">
+              <button type="button" class="study-zone" id="studyPrevBtn" aria-label="Previous"><span class="study-tri" aria-hidden="true"></span></button>
+              <div class="study-card" id="studyCard" role="button" tabindex="0">
+                <span class="study-strip">
+                  <span class="study-face study-front" id="studyFront" data-side="A"></span>
+                  <span class="study-line"></span>
+                  <span class="study-face study-back" id="studyBack" data-side="B"></span>
                 </span>
               </div>
-              <button type="button" class="flip-zone is-next" id="flipNextBtn" aria-label="Next"><span class="flip-tri" aria-hidden="true"></span></button>
+              <button type="button" class="study-zone is-next" id="studyNextBtn" aria-label="Next"><span class="study-tri" aria-hidden="true"></span></button>
             </div>
             <div class="game-bar">
               <button type="button" class="game-btn" data-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
-              <div class="game-bar-mid"><span class="flip-counter" id="flipCounter"></span></div>
+              <div class="game-bar-mid"><span class="study-counter" id="studyCounter"></span></div>
               <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce"><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
             </div>
           </div>
 
           <!-- Word Choice: one of four translations is chosen -->
-          <div class="quiz-game is-hidden" id="quizGame">
-            <div class="section-block game-head" id="quizOptions">
+          <div class="choice-game is-hidden" id="choiceGame">
+            <div class="section-block game-head" id="choiceOptions">
               <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
               <div class="game-info"></div>
-              <button type="button" class="wide-btn primary-btn game-action" id="quizRestartBtn" data-i18n="flipRestartBtn">Restart</button>
+              <button type="button" class="wide-btn primary-btn game-action" id="choiceRestartBtn" data-i18n="studyRestartBtn">Restart</button>
             </div>
-            <div class="flip-include">
-              <div class="flip-size">
-                <button type="button" class="game-btn size-btn" id="quizSmallerBtn" aria-label="Smaller letters" title="Smaller letters"><span class="size-tri is-down" aria-hidden="true"></span></button>
-                <span class="flip-size-value" id="quizSizeValue"></span>
-                <button type="button" class="game-btn size-btn" id="quizLargerBtn" aria-label="Larger letters" title="Larger letters"><span class="size-tri" aria-hidden="true"></span></button>
+            <div class="study-include">
+              <div class="study-size">
+                <button type="button" class="game-btn size-btn" id="choiceSmallerBtn" aria-label="Smaller letters" title="Smaller letters"><span class="size-tri is-down" aria-hidden="true"></span></button>
+                <span class="study-size-value" id="choiceSizeValue"></span>
+                <button type="button" class="game-btn size-btn" id="choiceLargerBtn" aria-label="Larger letters" title="Larger letters"><span class="size-tri" aria-hidden="true"></span></button>
               </div>
-              <label class="switch-row"><span data-i18n="flipIncludeLabel">Show the word</span><input type="checkbox" class="switch" id="quizIncludeCheck" /></label>
+              <label class="switch-row"><span data-i18n="studyIncludeLabel">Show the word</span><input type="checkbox" class="switch" id="choiceIncludeCheck" /></label>
             </div>
-            <div class="quiz-card" id="quizCard"><span class="quiz-word" id="quizWord" data-side="A"></span></div>
-            <div class="quiz-choices" id="quizChoices"></div>
+            <div class="choice-card" id="choiceCard"><span class="choice-word" id="choiceWord" data-side="A"></span></div>
+            <div class="choice-answers" id="choiceAnswers"></div>
             <div class="game-bar">
               <button type="button" class="game-btn" data-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
-              <div class="game-bar-mid"><span class="flip-counter" id="quizCounter"></span></div>
+              <div class="game-bar-mid"><span class="study-counter" id="choiceCounter"></span></div>
               <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce"><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
             </div>
           </div>
@@ -244,14 +244,14 @@ water;вода</pre>
             </div>
             <div class="board" id="board"></div>
             <!-- Word Rows -->
-            <div class="row-game is-hidden" id="rowGame">
-              <div class="row-checks" id="rowChecks"></div>
-              <div class="row-board" id="rowBoard"></div>
+            <div class="rows-game is-hidden" id="rowsGame">
+              <div class="rows-checks" id="rowsChecks"></div>
+              <div class="rows-board" id="rowsBoard"></div>
               <!-- Under both columns: the page is scrolled to it when both columns are at their end -->
-              <div class="row-foot" id="rowEnd">
-                <button type="button" class="wide-btn primary-btn" id="rowCheckBtn" data-i18n="rowCheckBtn">Check</button>
-                <button type="button" class="wide-btn" id="rowResetBtn" data-i18n="rowResetBtn">Reset</button>
-                <button type="button" class="wide-btn" id="rowFinishBtn" data-i18n="finishBtn">Finish</button>
+              <div class="rows-foot" id="rowsEnd">
+                <button type="button" class="wide-btn primary-btn" id="rowsCheckBtn" data-i18n="rowsCheckBtn">Check</button>
+                <button type="button" class="wide-btn" id="rowsResetBtn" data-i18n="rowsResetBtn">Reset</button>
+                <button type="button" class="wide-btn" id="rowsFinishBtn" data-i18n="finishBtn">Finish</button>
               </div>
             </div>
             <div class="btn-row"><button type="button" class="wide-btn" id="finishBtn" data-i18n="finishBtn">Finish</button></div>
@@ -292,13 +292,13 @@ water;вода</pre>
           <button type="button" id="gameSettingsCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
         </div>
         <div class="app-modal-body game-settings-body">
-          <label class="switch-row" data-games="flip quiz cards row"><span data-i18n="gameColorByLang">Colour by language</span><input type="checkbox" class="switch" data-game-setting="colorByLang" /></label>
-          <label class="switch-row" data-games="flip quiz cards row"><span data-i18n="orderRandom">Random</span><input type="checkbox" class="switch" data-order-switch /></label>
-          <label class="switch-row" data-games="flip"><span data-i18n="flipBothLabel">Show both words</span><input type="checkbox" class="switch" data-game-setting="flipBoth" id="flipBothCheck" /></label>
-          <label class="switch-row" data-games="row"><span data-i18n="rowKeepPlaces">Keep places on the right</span><input type="checkbox" class="switch" data-game-setting="rowPool" data-on="gaps" data-off="collapse" /></label>
-          <label class="switch-row" data-games="cards row"><span data-i18n="gameSpeakLabel">Speak the word on tap</span><input type="checkbox" class="switch" data-game-setting="speech" /></label>
-          <label class="switch-row" data-games="cards row"><span data-i18n="soundOkLabel">Sound for a right pair</span><input type="checkbox" class="switch" data-game-setting="soundOk" /></label>
-          <label class="switch-row" data-games="cards row"><span data-i18n="soundFailLabel">Sound for a wrong pair</span><input type="checkbox" class="switch" data-game-setting="soundFail" /></label>
+          <label class="switch-row" data-games="study choice pairs rows"><span data-i18n="gameColorByLang">Colour by language</span><input type="checkbox" class="switch" data-game-setting="colorByLang" /></label>
+          <label class="switch-row" data-games="study choice pairs rows"><span data-i18n="orderRandom">Random</span><input type="checkbox" class="switch" data-order-switch /></label>
+          <label class="switch-row" data-games="study"><span data-i18n="studyBothLabel">Show both words</span><input type="checkbox" class="switch" data-game-setting="studyBoth" id="studyBothCheck" /></label>
+          <label class="switch-row" data-games="rows"><span data-i18n="rowsKeepPlaces">Keep places on the right</span><input type="checkbox" class="switch" data-game-setting="rowsPool" data-on="gaps" data-off="collapse" /></label>
+          <label class="switch-row" data-games="pairs rows"><span data-i18n="gameSpeakLabel">Speak the word on tap</span><input type="checkbox" class="switch" data-game-setting="speech" /></label>
+          <label class="switch-row" data-games="pairs rows"><span data-i18n="soundOkLabel">Sound for a right pair</span><input type="checkbox" class="switch" data-game-setting="soundOk" /></label>
+          <label class="switch-row" data-games="pairs rows"><span data-i18n="soundFailLabel">Sound for a wrong pair</span><input type="checkbox" class="switch" data-game-setting="soundFail" /></label>
         </div>
       </div>
     </div>
