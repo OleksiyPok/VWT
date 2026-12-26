@@ -80,9 +80,8 @@ export function createUiFlip(ctx) {
     }
     // In the full screen the chosen size is used; a bigger one only as far as the words of this card allow it
     const own = [words(flip.front.text), words(flip.back.text)];
-    const full = document.body.classList.contains("is-full");
     auto = fitted.size;
-    size = full ? Math.max(FONT_MIN, Math.round(auto * scale)) : auto;
+    size = Math.max(FONT_MIN, Math.round(auto * scale));
     while (size > auto && !fits(own, size, style, width, height)) size--;
     E.flipCard.style.setProperty("--flip-font", `${size}px`);
     E.flipCard.classList.toggle("is-tight", fitted.tight);

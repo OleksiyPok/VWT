@@ -140,7 +140,9 @@ export function createUiRow(ctx) {
     E.rowGame.classList.toggle("is-held", Math.abs(sc.scrollTop - fieldTop()) > 2);
     // The columns pass a finger to the page only where the page may follow (both columns at the start or at the end).
     // Otherwise the browser must not even begin to move the page: moving it and returning it afterwards twitches the screen.
-    E.rowGame.classList.toggle("is-chain", atTop() || atEnd());
+    // ...and only if there is a place for the page to go: at the field of a phone there is nothing above it
+    const max = sc.scrollHeight - sc.clientHeight;
+    E.rowGame.classList.toggle("is-chain", (atTop() && sc.scrollTop > 1) || (atEnd() && sc.scrollTop < max - 1));
   }
 
   // A finger or a wheel on the columns moves the page only to the side where both columns have come to the end:

@@ -723,7 +723,7 @@ input[type="checkbox"].switch:disabled {
   overflow-y: auto;
   /* The page follows a column only when both columns are at the same edge (ui-row.js sets .is-chain then);
      in the other cases the scroll stops at the edge of the column and does not touch the page */
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: none;
   padding-bottom: 12px;
   scrollbar-width: thin;
 }
@@ -738,6 +738,7 @@ input[type="checkbox"].switch:disabled {
 /* The page is not at the field (the foot is shown): the columns do not scroll, a finger on them moves the page */
 #rowGame.is-held .row-list,
 #rowGame.is-held .row-pool {
+  overscroll-behavior-y: auto;
   overflow-y: hidden;
 }
 /* The page stops at the field or at the foot of Match Row, never between */
@@ -1204,9 +1205,15 @@ body.is-row-playing .row-foot {
   flex-direction: column;
   gap: var(--block-gap);
 }
+.game-settings-heading {
+  min-width: 0;
+}
 .game-settings-name {
+  margin-top: 2px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--primary);
+  overflow-wrap: anywhere;
 }
 .game-settings-body [data-games].is-off {
   display: none;
@@ -1400,19 +1407,20 @@ body.is-full #developer {
 .flip-size-value {
   align-self: center;
   min-width: 3ch;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
 .flip-size .game-btn {
-  gap: 4px;
-  font-size: 18px;
-  font-weight: 800;
+  color: var(--text-color);
+  background: transparent;
+  border: 2px solid var(--border-color);
+  box-shadow: none;
 }
 .size-tri {
-  width: 10px;
-  height: 8px;
+  width: 14px;
+  height: 11px;
   background: currentColor;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }

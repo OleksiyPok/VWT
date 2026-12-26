@@ -23,8 +23,7 @@ export function createUiQuiz(ctx) {
     const card = E.quizCard;
     if (!card || !card.clientWidth) return;
     auto = Math.min(34, Math.max(22, Math.round(card.clientWidth / 11)));
-    const full = document.body.classList.contains("is-full");
-    size = full ? Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(auto * scale))) : auto;
+    size = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(auto * scale)));
     E.quizGame?.style.setProperty("--quiz-font", `${size}px`);
     E.quizGame?.style.setProperty("--quiz-option-font", `${Math.max(14, Math.round(size * 0.6))}px`);
     if (E.quizSizeValue) E.quizSizeValue.textContent = String(size);
