@@ -714,7 +714,9 @@ input[type="checkbox"].switch:disabled {
 /* Each column scrolls by itself inside the height of the screen (--row-h is set by the script); the page stays.
    The columns are not squeezed: the words keep their height. */
 #rowGame:not(.is-final) .row-main {
-  height: var(--row-h, auto);
+  /* As high as the words, but not higher than the screen: a short list has the buttons right under it */
+  max-height: var(--row-h, none);
+  grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
 }
 #rowGame:not(.is-final) .row-list,
@@ -880,8 +882,8 @@ body.is-row-playing .row-foot {
 #screenPlaying.is-final .row-foot {
   display: none;
 }
-#screenPlaying.is-final .board,
-#screenPlaying.is-final .row-game {
+/* The words of the finished field are not played any more, but a tap on a word pronounces it (ui.js) */
+#screenPlaying.is-final .row-return {
   pointer-events: none;
 }
 .row-game.is-final .row-main {
@@ -1352,6 +1354,10 @@ body.is-row-playing .row-foot {
 #screenPlaying .game-bar > [data-speak] {
   justify-self: end;
   grid-column: 3;
+}
+/* The result screen: the words are pronounced by a tap, the button is not needed (its place stays) */
+#screenPlaying.is-final .game-bar > [data-speak] {
+  visibility: hidden;
 }
 /* The timer and "Pronounce" keep their columns when the buttons at the left are gone (the end of the round) */
 #screenPlaying .game-bar > .game-bar-mid {

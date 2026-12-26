@@ -173,6 +173,14 @@ export function createUI({ bus, store, config, langLoader, utils }) {
         if (e.detail > 0) btn.blur();
       }),
     );
+    // The result screen: a tap on a word of the finished field says it at once (there is no button "Pronounce" then)
+    E.screenPlaying?.addEventListener("click", (e) => {
+      if (!E.screenPlaying.classList.contains("is-final")) return;
+      const tile = e.target.closest(".tile[data-side]");
+      const text = tile?.textContent.trim();
+      // forced: it is the only way to hear the word now, so it does not depend on the switch "Speech"
+      if (text) bus.emit(EventTypes.SPEAK, { text, lang: tile.lang, side: tile.dataset.side, force: true });
+    });
     bus.on(EventTypes.SPEAK_READY, ({ ready }) => {
       const btn = E.screenPlaying?.querySelector("[data-speak]");
       if (btn) btn.disabled = !ready;
