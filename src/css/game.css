@@ -1346,10 +1346,16 @@ body.is-row-playing .row-foot {
   grid-template-columns: 1fr auto 1fr;
 }
 #screenPlaying .game-bar > .game-btn:not([data-speak]) {
+  grid-column: 1;
   justify-self: start;
 }
 #screenPlaying .game-bar > [data-speak] {
   justify-self: end;
+  grid-column: 3;
+}
+/* The timer and "Pronounce" keep their columns when the buttons at the left are gone (the end of the round) */
+#screenPlaying .game-bar > .game-bar-mid {
+  grid-column: 2;
 }
 .game-btn-text {
   display: none;
@@ -1404,6 +1410,9 @@ body.is-full #developer {
   text-align: center;
 }
 .flip-size .game-btn {
+  /* The size of the arrows of the game switch */
+  width: 48px;
+  height: 36px;
   color: var(--text-color);
   background: transparent;
   border: 2px solid var(--border-color);

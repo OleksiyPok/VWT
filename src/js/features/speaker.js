@@ -60,6 +60,7 @@ export function createSpeaker({ bus, store }) {
     game = store.getSettings().game;
     keep(null);
   });
-  bus.on(EventTypes.GAME_END, stop);
+  // The last word is spoken to the end when the round is finished; a game that is left stops the voice
+  bus.on(EventTypes.GAME_END, ({ completed }) => !completed && stop());
   bus.on(EventTypes.GAME_PAUSE, stop);
 }
