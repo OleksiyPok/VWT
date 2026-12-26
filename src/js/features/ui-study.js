@@ -9,6 +9,7 @@ const FADE_MS = 160; // "Restart": the old word dissolves, the first one appears
 const OUT_MS = 90;
 const IN_MS = 170;
 const SHIFT = 28; // px
+const SHRINK_MS = 140; // the translation that goes away; the whole change takes the same time
 const FONT_MAX = 34; // px, as in game.css; "--study-font-max" of the card changes it
 const FONT_MIN = 11;
 // The size chosen by the buttons of the full screen: a part of the size that is counted for the set
@@ -140,7 +141,8 @@ export function createUiStudy(ctx) {
   }
 
   // The old word dissolves, the new one appears and moves to its place (dir 1: from the right). When the translation was
-  // on the card, both go by the diagonal: the new word comes from above, where the word stands above its translation
+  // on the card, it shrinks where it is (it does not belong to the next word), and the new word comes by the diagonal
+  // from above, where the word stands above its translation
   function change(dir, apply, wasTurned) {
     const card = E.studyCard;
     const strip = card.querySelector(".study-strip");
@@ -158,13 +160,16 @@ export function createUiStudy(ctx) {
     card.append(ghost);
     apply();
     const up = wasTurned ? SHIFT : 0;
+    const outMs = wasTurned ? SHRINK_MS : OUT_MS;
     const out = ghost.animate(
-      [{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: `${-dir * SHIFT}px ${up}px` }],
-      { duration: OUT_MS, easing: "ease-in", fill: "forwards" },
+      wasTurned
+        ? [{ opacity: 1, scale: 1 }, { opacity: 0.7, scale: 0.65, offset: 0.55 }, { opacity: 0, scale: 0.2 }]
+        : [{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: `${-dir * SHIFT}px 0px` }],
+      { duration: outMs, easing: "ease-in", fill: "forwards" },
     );
     const into = strip.animate(
       [{ opacity: 0, translate: `${dir * SHIFT}px ${-up}px` }, { opacity: 1, translate: "0 0" }],
-      { duration: IN_MS, delay: OUT_MS, easing: "ease-out", fill: "backwards" },
+      { duration: OUT_MS + IN_MS - outMs, delay: outMs, easing: "ease-out", fill: "backwards" },
     );
     changing = { ghost, animations: [out, into] };
     into.onfinish = () => settle();

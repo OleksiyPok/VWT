@@ -250,7 +250,7 @@
   background: var(--success-bg);
   border-color: var(--success);
 }
-/* The colour of the first language: the letters of Word Cards and, when the setting is on, the words of the tiles.
+/* The colour of the first language: its words in every game, when the setting is on.
    The translation is in the colour of the theme */
 :root {
   --word-a: #1e40af; /* dark blue */
@@ -260,7 +260,9 @@
   --word-a: #8ab4ff;
 }
 /* Words of the first language in their colour; the tiles keep one colour */
-.game-area[data-colors="language"] .tile[data-side="A"] {
+.game-area[data-colors="language"] .tile[data-side="A"],
+.game-area[data-colors="language"] .study-face[data-side="A"],
+.game-area[data-colors="language"] .choice-word {
   color: var(--word-a);
 }
 
@@ -1075,11 +1077,8 @@ body.is-rows-playing .rows-foot {
   background: var(--border-color);
   opacity: 0.42;
 }
-.study-face[data-side="A"] {
-  color: var(--word-a);
-}
-/* The translation is in the colour of the theme: it is the base language and does not stand out */
-.study-face[data-side="B"] {
+/* The words are in the colour of the theme (the first language has its own colour only with the setting, see above) */
+.study-face {
   color: var(--text-color);
 }
 /* The word that goes away while the next / previous one appears */
@@ -1279,7 +1278,7 @@ body.is-rows-playing .rows-foot {
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
-  color: var(--word-a);
+  color: var(--text-color);
   cursor: pointer;
 }
 /* Four translations one under the other: the number is the key of the keyboard */
