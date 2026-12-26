@@ -145,6 +145,7 @@ export function createChoice({ bus, store }) {
       if (set && index >= 0 && active()) bus.emit(EventTypes.WORD_TOGGLE, { index, included: isOff(index) });
     });
     bus.on(EventTypes.CHOICE_CHOOSE, choose);
+    bus.on(EventTypes.CHOICE_SAY, () => active() && say());
     bus.on(EventTypes.CHOICE_NEXT, () => {
       // A tap after the answer does not wait for the timer
       if (question?.chosen !== null) next();

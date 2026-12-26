@@ -119,11 +119,13 @@ export function createStudy({ bus, store }) {
     say("A");
   }
 
+  // A tap speaks only the word of the first language (the translation: the button "Pronounce")
   function turn() {
-    if (!set || index < 0 || !active() || store.getSettings().studyBoth === true) return;
+    if (!set || index < 0 || !active()) return;
+    if (store.getSettings().studyBoth === true) return say("A"); // both words are on the card: nothing to turn
     turned = !turned;
     report();
-    say(turned ? "B" : "A");
+    if (!turned) say("A");
   }
 
   // The key Space: the word is switched off (learned) or on, as the switch in the list of words

@@ -44,7 +44,7 @@
     "fileReadError": "Dosya okunamadı.",
     "aboutDescription": "Yabancı dil kelimelerini öğrenin: kelime çiftleri içeren bir dosya yükleyin ve çiftleri olabildiğince hızlı eşleştirin.",
     "soundOkLabel": "Doğru çift için ses",
-    "soundFailLabel": "Yanlış çift için ses",
+    "soundFailLabel": "Hata sesi",
     "wordsBtn": "Setin kelimeleri",
     "wordsTitle": "Setin kelimeleri",
     "wordsInGame": "Oyunda: {n} / {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Oyun ayarları",
     "gameColorByLang": "Dile göre renk",
     "rowsKeepPlaces": "Sağdaki yerleri koru",
-    "gameSpeakLabel": "Dokununca kelimeyi seslendir"
+    "gameSpeakLabel": "Dokununca seslendir"
   },
   "languages": {
     "en": "İngilizce",

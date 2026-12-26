@@ -44,7 +44,7 @@
     "fileReadError": "Het bestand kon niet worden gelezen.",
     "aboutDescription": "Leer woorden van een vreemde taal: laad een bestand met woordparen en koppel ze zo snel mogelijk.",
     "soundOkLabel": "Geluid bij een juist paar",
-    "soundFailLabel": "Geluid bij een fout paar",
+    "soundFailLabel": "Geluid bij een fout",
     "wordsBtn": "Woorden van de set",
     "wordsTitle": "Woorden van de set",
     "wordsInGame": "In het spel: {n} van {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Spelinstellingen",
     "gameColorByLang": "Kleur per taal",
     "rowsKeepPlaces": "Plaatsen rechts behouden",
-    "gameSpeakLabel": "Woord uitspreken bij tikken"
+    "gameSpeakLabel": "Uitspreken bij tikken"
   },
   "languages": {
     "en": "Engels",

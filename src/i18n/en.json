@@ -44,7 +44,7 @@
     "fileReadError": "The file could not be read.",
     "aboutDescription": "Learn words of a foreign language: load a file with pairs of words and match them as fast as you can.",
     "soundOkLabel": "Sound for a right pair",
-    "soundFailLabel": "Sound for a wrong pair",
+    "soundFailLabel": "Sound for a mistake",
     "wordsBtn": "Words of the set",
     "wordsTitle": "Words of the set",
     "wordsInGame": "In the game: {n} of {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Game settings",
     "gameColorByLang": "Colour by language",
     "rowsKeepPlaces": "Keep places on the right",
-    "gameSpeakLabel": "Speak the word on tap"
+    "gameSpeakLabel": "Speak on tap"
   },
   "languages": {
     "en": "English",

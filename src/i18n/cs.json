@@ -44,7 +44,7 @@
     "fileReadError": "Soubor se nepodařilo přečíst.",
     "aboutDescription": "Učte se slovíčka cizího jazyka: načtěte soubor s dvojicemi slov a co nejrychleji je spojte.",
     "soundOkLabel": "Zvuk pro správnou dvojici",
-    "soundFailLabel": "Zvuk pro špatnou dvojici",
+    "soundFailLabel": "Zvuk při chybě",
     "wordsBtn": "Slova sady",
     "wordsTitle": "Slova sady",
     "wordsInGame": "Ve hře: {n} z {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Nastavení hry",
     "gameColorByLang": "Barva podle jazyka",
     "rowsKeepPlaces": "Zachovat místa vpravo",
-    "gameSpeakLabel": "Vyslovit slovo po klepnutí"
+    "gameSpeakLabel": "Vyslovit po klepnutí"
   },
   "languages": {
     "en": "Angličtina",

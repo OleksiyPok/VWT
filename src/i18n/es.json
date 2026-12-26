@@ -44,7 +44,7 @@
     "fileReadError": "No se pudo leer el archivo.",
     "aboutDescription": "Aprende palabras de un idioma extranjero: carga un archivo con pares de palabras y empareja cada una con su pareja lo más rápido que puedas.",
     "soundOkLabel": "Sonido para un par correcto",
-    "soundFailLabel": "Sonido para un par incorrecto",
+    "soundFailLabel": "Sonido para un error",
     "wordsBtn": "Palabras del conjunto",
     "wordsTitle": "Palabras del conjunto",
     "wordsInGame": "En el juego: {n} de {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Ajustes del juego",
     "gameColorByLang": "Color por idioma",
     "rowsKeepPlaces": "Mantener los huecos a la derecha",
-    "gameSpeakLabel": "Pronunciar la palabra al tocar"
+    "gameSpeakLabel": "Pronunciar al tocar"
   },
   "languages": {
     "en": "Inglés",

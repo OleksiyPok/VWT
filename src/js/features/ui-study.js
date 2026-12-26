@@ -123,7 +123,6 @@ export function createUiStudy(ctx) {
     lastStudy = study;
     fit(study);
     E.studyCard.setAttribute("aria-pressed", String(turned));
-    E.studyCard.setAttribute("aria-disabled", String(study.both));
     if (E.studyPrevBtn) E.studyPrevBtn.disabled = !study.canPrev;
     if (E.studyNextBtn) E.studyNextBtn.disabled = !study.canNext;
     // The number of the word in the file, only in the order of the file

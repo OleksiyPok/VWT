@@ -110,6 +110,9 @@ export function createUiChoice(ctx) {
       const option = e.target.closest(".choice-answer");
       if (option) bus.emit(EventTypes.CHOICE_CHOOSE, { option: Number(option.dataset.option) });
     });
+    E.choiceWord?.addEventListener("click", () => {
+      if (!E.choiceGame.classList.contains("is-answered")) bus.emit(EventTypes.CHOICE_SAY);
+    });
     // After the answer a tap on the field does not wait for the timer
     E.choiceGame?.addEventListener("click", (e) => {
       if (E.choiceGame.classList.contains("is-answered") && !e.target.closest("button, label, input")) bus.emit(EventTypes.CHOICE_NEXT);

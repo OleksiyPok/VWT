@@ -928,10 +928,6 @@ body.is-rows-playing .rows-foot {
   user-select: text;
   -webkit-tap-highlight-color: transparent;
 }
-/* Both words: there is nothing to turn */
-.study-card.is-both {
-  cursor: default;
-}
 /* The word is learned (switched off in the list of words): the card is dimmed as the row in the list */
 .study-card.is-excluded .study-face {
   opacity: 0.45;
@@ -1284,6 +1280,7 @@ body.is-rows-playing .rows-foot {
   text-align: center;
   overflow-wrap: anywhere;
   color: var(--word-a);
+  cursor: pointer;
 }
 /* Four translations one under the other: the number is the key of the keyboard */
 .choice-answers {

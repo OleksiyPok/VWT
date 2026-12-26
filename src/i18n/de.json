@@ -44,7 +44,7 @@
     "fileReadError": "Die Datei konnte nicht gelesen werden.",
     "aboutDescription": "Lerne Wörter einer Fremdsprache: Lade eine Datei mit Wortpaaren und ordne sie so schnell wie möglich zu.",
     "soundOkLabel": "Ton bei richtigem Paar",
-    "soundFailLabel": "Ton bei falschem Paar",
+    "soundFailLabel": "Ton bei Fehler",
     "wordsBtn": "Wörter des Sets",
     "wordsTitle": "Wörter des Sets",
     "wordsInGame": "Im Spiel: {n} von {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Spieleinstellungen",
     "gameColorByLang": "Farbe je Sprache",
     "rowsKeepPlaces": "Plätze rechts behalten",
-    "gameSpeakLabel": "Wort beim Antippen sprechen"
+    "gameSpeakLabel": "Beim Antippen sprechen"
   },
   "languages": {
     "en": "Englisch",

@@ -71,6 +71,7 @@ export const EventTypes = Object.freeze({
   CHOICE_CHOOSE: "choice:choose", // { option } one of the translations is tapped
   CHOICE_RESTART: "choice:restart", // the first word of the file, the score from zero (order of the file only)
   CHOICE_TOGGLE_WORD: "choice:toggleWord", // Space: the word is switched off / on
+  CHOICE_SAY: "choice:say", // the word of the question is tapped
   CHOICE_NEXT: "choice:next", // a tap on the field after the answer: the next word at once
   GAME_SETTING: "game:setting", // { key, value }: a setting of the game that is chosen
   ORDER_SELECT: "game:orderSelect", // { order: "random" | "sequential" }

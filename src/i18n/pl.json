@@ -44,7 +44,7 @@
     "fileReadError": "Nie udało się odczytać pliku.",
     "aboutDescription": "Ucz się słów obcego języka: wczytaj plik z parami słów i połącz je jak najszybciej.",
     "soundOkLabel": "Dźwięk dla poprawnej pary",
-    "soundFailLabel": "Dźwięk dla błędnej pary",
+    "soundFailLabel": "Dźwięk błędu",
     "wordsBtn": "Słowa zestawu",
     "wordsTitle": "Słowa zestawu",
     "wordsInGame": "W grze: {n} z {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Ustawienia gry",
     "gameColorByLang": "Kolor wg języka",
     "rowsKeepPlaces": "Zachowaj miejsca po prawej",
-    "gameSpeakLabel": "Wymawiaj słowo po dotknięciu"
+    "gameSpeakLabel": "Wymawiaj po dotknięciu"
   },
   "languages": {
     "en": "Angielski",

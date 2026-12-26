@@ -43,8 +43,8 @@
     "fileNoPairs": "У файлі не знайдено жодної пари слів.",
     "fileReadError": "Не вдалося прочитати файл.",
     "aboutDescription": "Вивчайте слова іноземної мови: завантажте файл із парами слів і з’єднайте всі пари якомога швидше.",
-    "soundOkLabel": "Звук правильної пари",
-    "soundFailLabel": "Звук неправильної пари",
+    "soundOkLabel": "Звук для правильної пари",
+    "soundFailLabel": "Звук для помилки",
     "wordsBtn": "Слова набору",
     "wordsTitle": "Слова набору",
     "wordsInGame": "У грі: {n} з {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Налаштування гри",
     "gameColorByLang": "Колір за мовою",
     "rowsKeepPlaces": "Зберігати місця справа",
-    "gameSpeakLabel": "Озвучувати слово при кліку"
+    "gameSpeakLabel": "Озвучувати по кліку"
   },
   "languages": {
     "en": "Англійська",

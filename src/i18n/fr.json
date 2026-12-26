@@ -44,7 +44,7 @@
     "fileReadError": "Le fichier n'a pas pu être lu.",
     "aboutDescription": "Apprenez les mots d'une langue étrangère : chargez un fichier de paires de mots et associez-les le plus vite possible.",
     "soundOkLabel": "Son pour une paire correcte",
-    "soundFailLabel": "Son pour une paire incorrecte",
+    "soundFailLabel": "Son pour une erreur",
     "wordsBtn": "Mots de la série",
     "wordsTitle": "Mots de la série",
     "wordsInGame": "Dans le jeu : {n} sur {total}",
@@ -84,7 +84,7 @@
     "gameSettingsTitle": "Paramètres du jeu",
     "gameColorByLang": "Couleur par langue",
     "rowsKeepPlaces": "Garder les places à droite",
-    "gameSpeakLabel": "Prononcer le mot au toucher"
+    "gameSpeakLabel": "Prononcer au toucher"
   },
   "languages": {
     "en": "Anglais",
