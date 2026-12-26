@@ -11,20 +11,20 @@
     "study": {
       "colorByLang": false,
       "order": "random",
-      "speech": true,
+      "speech": false,
       "soundOk": false,
       "soundFail": false,
       "studyBoth": false,
-      "autoExclude": false,
+      "autoExclude": true,
       "autoExcludeAfter": 3
     },
     "choice": {
       "colorByLang": false,
       "order": "random",
-      "speech": true,
+      "speech": false,
       "soundOk": false,
       "soundFail": false,
-      "autoExclude": false,
+      "autoExclude": true,
       "autoExcludeAfter": 3
     },
     "pairs": {
