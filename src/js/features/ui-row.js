@@ -138,6 +138,9 @@ export function createUiRow(ctx) {
     const sc = scroller();
     if (!sc || !E.rowGame || E.rowGame.classList.contains("is-final")) return;
     E.rowGame.classList.toggle("is-held", Math.abs(sc.scrollTop - fieldTop()) > 2);
+    // The columns pass a finger to the page only where the page may follow (both columns at the start or at the end).
+    // Otherwise the browser must not even begin to move the page: moving it and returning it afterwards twitches the screen.
+    E.rowGame.classList.toggle("is-chain", atTop() || atEnd());
   }
 
   // A finger or a wheel on the columns moves the page only to the side where both columns have come to the end:
@@ -153,6 +156,7 @@ export function createUiRow(ctx) {
     last = sc.scrollTop;
     home = fieldTop();
     clearTimeout(idle);
+    markEdges();
   }
   function settle() {
     clearTimeout(idle);

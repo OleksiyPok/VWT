@@ -721,14 +721,19 @@ input[type="checkbox"].switch:disabled {
 #rowGame:not(.is-final) .row-pool {
   min-height: 0;
   overflow-y: auto;
-  /* The script decides when the page may follow a column (ui-row.js: both columns at the same edge) */
-  overscroll-behavior: auto;
+  /* The page follows a column only when both columns are at the same edge (ui-row.js sets .is-chain then);
+     in the other cases the scroll stops at the edge of the column and does not touch the page */
+  overscroll-behavior-y: contain;
   padding-bottom: 12px;
   scrollbar-width: thin;
 }
 #rowGame:not(.is-final) .row-list > *,
 #rowGame:not(.is-final) .row-pool > * {
   flex: none;
+}
+#rowGame.is-chain .row-list,
+#rowGame.is-chain .row-pool {
+  overscroll-behavior-y: auto;
 }
 /* The page is not at the field (the foot is shown): the columns do not scroll, a finger on them moves the page */
 #rowGame.is-held .row-list,
@@ -738,6 +743,8 @@ input[type="checkbox"].switch:disabled {
 /* The page stops at the field or at the foot of Match Row, never between */
 body.is-row-playing .scroll-container {
   scroll-snap-type: y mandatory;
+  /* No pull-to-refresh and no bars of the browser sliding in during the game */
+  overscroll-behavior-y: contain;
 }
 body.is-row-playing:not(.is-full) .layout {
   scroll-snap-align: start;
@@ -1127,7 +1134,6 @@ body.is-row-playing .row-foot {
   grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 12px;
-  height: 76px;
   overflow: hidden;
 }
 .game-head.is-hidden {
@@ -1136,18 +1142,23 @@ body.is-row-playing .row-foot {
 .game-gear {
   align-self: center;
 }
+#gameSettingsModal .app-modal-content {
+  height: 50vh;
+  height: 50dvh;
+}
 .game-info {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--inner-gap);
+  gap: 4px;
   min-width: 0;
 }
 .game-info .stat-row {
   justify-content: flex-start;
   gap: 8px;
-  height: 24px;
-  min-height: 24px;
+  height: 20px;
+  min-height: 20px;
+  line-height: 20px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1165,7 +1176,7 @@ body.is-row-playing .row-foot {
 .game-action {
   width: 116px;
   min-width: 0;
-  height: 56px;
+  height: 44px;
   padding: 0 8px;
   font-size: 16px;
 }
@@ -1381,9 +1392,9 @@ body.is-full #developer {
   display: none;
 }
 
-/* The buttons of the size of the letters: only in the full screen, at its bottom beside the switch */
+/* The buttons of the size of the letters: beside the switch of the word, in the full screen too */
 .flip-size {
-  display: none;
+  display: flex;
   gap: var(--inner-gap);
 }
 .flip-size-value {
@@ -1407,9 +1418,6 @@ body.is-full #developer {
 }
 .size-tri.is-down {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-body.is-full .flip-size {
-  display: flex;
 }
 body.is-full .game-area {
   min-height: calc(100dvh - 24px);
