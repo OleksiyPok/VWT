@@ -74,7 +74,11 @@ export function createUiQuiz(ctx) {
       el.classList.toggle("is-error", answered && i === quiz.chosen && i !== quiz.correct);
       el.disabled = answered;
     });
-    if (E.quizCounter) E.quizCounter.textContent = `\u2713 ${quiz.right}  \u2717 ${quiz.wrong}`;
+    // The number of the word in the file, only in the order of the file (as in Word Cards)
+    if (E.quizCounter) {
+      E.quizCounter.classList.toggle("is-hidden", !quiz.sequential);
+      E.quizCounter.textContent = quiz.sequential ? `${quiz.number} / ${quiz.total}` : "";
+    }
     // "Show the word": the same switch as in the list of words (on = the word is in the game; the last one that is on stays on)
     E.quizCard?.classList.toggle("is-excluded", quiz.excluded);
     if (E.quizIncludeCheck) {

@@ -1134,7 +1134,7 @@ body.is-row-playing .row-foot {
    (the record and the pairs; the other games have none) and the button "Start" / "Restart" - the same size in all games */
 .game-head {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 12px;
   overflow: hidden;
@@ -1142,8 +1142,15 @@ body.is-row-playing .row-foot {
 .game-head.is-hidden {
   display: none;
 }
-.game-gear {
+.game-head .game-gear {
   align-self: center;
+  /* The height of the arrows of the game switch */
+  width: 48px;
+  height: 36px;
+}
+.game-head .game-gear svg {
+  width: 20px;
+  height: 20px;
 }
 #gameSettingsModal .app-modal-content {
   height: 50vh;
@@ -1153,15 +1160,15 @@ body.is-row-playing .row-foot {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  gap: 0;
   min-width: 0;
 }
 .game-info .stat-row {
   justify-content: flex-start;
   gap: 8px;
-  height: 20px;
-  min-height: 20px;
-  line-height: 20px;
+  height: 18px;
+  min-height: 18px;
+  line-height: 18px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1169,19 +1176,19 @@ body.is-row-playing .row-foot {
 .game-info .stat-label {
   min-width: 0;
   overflow: hidden;
-  font-size: 15px;
+  font-size: 14px;
   text-overflow: ellipsis;
 }
 .game-info .stat-value {
   flex: none;
-  font-size: 18px;
+  font-size: 15px;
 }
 .game-action {
   width: 116px;
   min-width: 0;
-  height: 44px;
+  height: 36px;
   padding: 0 8px;
-  font-size: 16px;
+  font-size: 15px;
 }
 .game-action.is-hidden {
   display: none;

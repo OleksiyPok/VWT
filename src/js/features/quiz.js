@@ -23,14 +23,14 @@ export function createQuiz({ bus, store }) {
   let set = null;
   let index = -1; // the pair of the question (place in the file)
   let question = null; // { options: [pair index], correct: place of the right one in options, chosen: place or null }
-  let right = 0;
-  let wrong = 0;
   let serial = 0; // grows with every new question
   let timer = 0;
 
   const active = () => store.getSettings().game === ID;
   const isOff = (i) => (set?.excluded || []).includes(i);
   const sequential = () => store.getSettings().order === "sequential";
+  // As in Word Cards: in the order of the file the list is gone through once, it ends at the last word
+  const canNext = () => !sequential() || activeIndices(set).some((i) => i > index);
 
   // The translations to choose from: the right one and up to three others (different words), mixed
   function makeQuestion() {
@@ -74,8 +74,7 @@ export function createQuiz({ bus, store }) {
               options: question.options.map((i) => ({ text: set.pairs[i][1], lang: set.langB })),
               correct: question.correct,
               chosen: question.chosen,
-              right,
-              wrong,
+              canNext: canNext(),
               sequential: sequential(),
             }
           : null,
@@ -115,7 +114,7 @@ export function createQuiz({ bus, store }) {
   }
 
   function next() {
-    if (!set || !active() || index < 0) return;
+    if (!set || !active() || index < 0 || !canNext()) return;
     pick(sequential() ? index + 1 : null);
     report();
     say();
@@ -125,20 +124,16 @@ export function createQuiz({ bus, store }) {
     if (!set || !active() || !question || question.chosen !== null || !(option >= 0 && option < question.options.length)) return;
     question.chosen = option;
     const ok = option === question.correct;
-    if (ok) right += 1;
-    else wrong += 1;
     bus.emit(ok ? EventTypes.MATCH_OK : EventTypes.MATCH_FAIL, { ids: [index] });
     report();
     clearTimeout(timer);
-    timer = setTimeout(next, ok ? RIGHT_MS : WRONG_MS);
+    if (canNext()) timer = setTimeout(next, ok ? RIGHT_MS : WRONG_MS);
   }
 
-  // "Restart": the first word of the file and the score from zero. Nothing happens when it is so already
+  // "Restart": the first word of the file. Nothing happens when it is so already
   function restart() {
     if (!set || !active() || !sequential()) return;
-    if (index === activeIndices(set)[0] && right + wrong === 0 && question?.chosen === null) return;
-    right = 0;
-    wrong = 0;
+    if (index === activeIndices(set)[0] && question?.chosen === null) return;
     pick(0);
     report();
     say();
@@ -161,8 +156,6 @@ export function createQuiz({ bus, store }) {
       set = next;
       index = -1;
       question = null;
-      right = 0;
-      wrong = 0;
       if (active()) pick();
       report();
     });

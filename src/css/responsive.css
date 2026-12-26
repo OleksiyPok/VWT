@@ -105,8 +105,13 @@
 
   /* The block of the settings and the buttons of the size of the letters keep their own size */
   body.is-full .game-head .game-btn {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 36px;
+  }
+
+  body.is-full .game-head .game-action {
+    height: 36px;
+    font-size: 15px;
   }
 
   body.is-full .flip-size .game-btn {
@@ -115,8 +120,8 @@
   }
 
   body.is-full .game-head .game-btn svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
 
   body.is-full .timer {
