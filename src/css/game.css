@@ -1149,6 +1149,7 @@ body.is-rows-playing .rows-foot {
   grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 10px;
+  padding-block: 8px;
   overflow: hidden;
 }
 .game-head.is-hidden {
@@ -1157,18 +1158,18 @@ body.is-rows-playing .rows-foot {
 .game-head .game-gear {
   align-self: center;
   /* As the button of the settings of the program, but with a thin frame of its own colour and no background */
-  width: 30px;
-  height: 30px;
-  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  color: var(--info-icon-color);
   background: transparent;
   border: 1px solid currentColor;
-  border-radius: 6px;
+  border-radius: 4px;
   box-shadow: none;
 }
 .game-head .game-gear svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 1.8;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
 }
 @media (hover: hover) {
   .game-head .game-gear:hover {
@@ -1192,8 +1193,8 @@ body.is-rows-playing .rows-foot {
   opacity: 0.3;
 }
 .game-flag svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -1202,7 +1203,7 @@ body.is-rows-playing .rows-foot {
 }
 .game-flag-n {
   min-width: 0.6em;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -1228,6 +1229,8 @@ body.is-rows-playing .rows-foot {
   overflow-y: auto;
 }
 .game-info {
+  /* A fixed space from the indicators (it does not depend on the digits) */
+  margin-inline-start: 14px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1508,8 +1511,8 @@ body.is-full #developer {
   display: flex;
   align-items: center;
   gap: 4px;
-  /* One frame round the arrows and the number */
-  border: 2px solid var(--border-color);
+  /* One frame round the arrows and the number: thin and pale, the element is not important */
+  border: 1px solid color-mix(in srgb, var(--border-color) 40%, transparent);
   border-radius: 10px;
 }
 .study-size-value {
