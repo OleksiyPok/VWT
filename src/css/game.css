@@ -610,6 +610,8 @@ input[type="checkbox"].switch:disabled {
   display: flex;
   gap: var(--inner-gap);
   width: 100%;
+  /* Sets the selector of the game apart from the block of the game under it */
+  margin-bottom: var(--block-gap);
 }
 .game-arrow,
 .game-current,
@@ -1160,7 +1162,8 @@ body.is-rows-playing .rows-foot {
   /* As the button of the settings of the program, but with a thin frame of its own colour and no background */
   width: 28px;
   height: 28px;
-  color: var(--info-icon-color);
+  color: var(--text-muted);
+  opacity: 0.9;
   background: transparent;
   border: 1px solid currentColor;
   border-radius: 4px;
@@ -1179,18 +1182,37 @@ body.is-rows-playing .rows-foot {
 }
 /* The indicators of the game: Random, auto-exclude and the number of right answers for it. Quiet: on = the colour of the theme and a bold line, off = grey and thin */
 .game-flags {
-  margin-inline-start: 10px;
+  margin-inline-start: 6px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0;
 }
 /* One quiet colour for all indicators: the state is shown by the transparency only */
 .game-flag {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  /* A button without the look of a button; the padding makes it easier to hit with a finger */
+  width: auto;
+  max-width: none;
+  height: 36px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
   color: var(--text-muted);
   opacity: 0.3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.game-flag:hover {
+  background: transparent;
+}
+@media (hover: hover) {
+  .game-flag:hover {
+    background: var(--surface-hover);
+  }
 }
 .game-flag svg {
   width: 22px;
@@ -1230,7 +1252,7 @@ body.is-rows-playing .rows-foot {
 }
 .game-info {
   /* A fixed space from the indicators (it does not depend on the digits) */
-  margin-inline-start: 14px;
+  margin-inline-start: 10px;
   display: flex;
   flex-direction: column;
   justify-content: center;

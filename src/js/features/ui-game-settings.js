@@ -63,7 +63,21 @@ export function createUiGameSettings(ctx) {
 
   const close = () => E.gameSettingsModal?.classList.add("hidden");
 
+  // A tap on an indicator changes its setting: Random <-> "as in the file"; the number goes round 1..5
+  function onFlag(el) {
+    const settings = store.getSettings();
+    if (el.dataset.flag === "auto") {
+      bus.emit(EventTypes.GAME_SETTING, { key: "autoExcludeAfter", value: (Number(settings.autoExcludeAfter) % 5) + 1 });
+      return;
+    }
+    const focused = document.activeElement === el;
+    bus.emit(EventTypes.ORDER_SELECT, { order: settings.order === "random" ? "sequential" : "random" });
+    // The other sign stands in its place now: the focus of the keyboard goes with it
+    if (focused) el.parentElement.querySelector(".game-flag[data-flag]:not(.is-none)")?.focus();
+  }
+
   function bind() {
+    document.querySelectorAll(".game-flag").forEach((el) => el.addEventListener("click", () => onFlag(el)));
     inputs().forEach((el) => el.addEventListener("change", () => bus.emit(EventTypes.GAME_SETTING, { key: el.dataset.gameSetting, value: valueOf(el) })));
   }
 
