@@ -21,7 +21,6 @@ export function createUiLabels(ctx) {
     const setText = (el, text) => {
       if (el && text) el.textContent = text;
     };
-    setText(elements.settingsTitle, texts.settingsTitle);
     setText(elements.helpTitle, texts.helpBtnTitle);
     [
       [elements.helpAppBtn, texts.helpBtnTitle],

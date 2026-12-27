@@ -1207,6 +1207,15 @@ body.is-rows-playing .rows-foot {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
+.game-flag[data-flag="random"],
+.game-flag[data-flag="sequential"] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+.game-flag[data-flag="auto"] {
+  height: 32px;
+}
 .game-flag:hover {
   background: transparent;
 }
@@ -1572,4 +1581,10 @@ body.is-full #developer {
 }
 body.is-full .game-area {
   min-height: calc(100dvh - 24px);
+}
+
+/* One height of the pages of all games (--page-height, see page-height.js).
+   Not in the full screen and not while Word Rows is played: they lay the page out by themselves */
+body:not(.is-full):not(.is-rows-playing) .layout {
+  min-height: var(--page-height, auto);
 }

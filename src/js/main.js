@@ -16,6 +16,7 @@ import { createChoice } from "./features/choice.js";
 import { createSounds } from "./features/sounds.js";
 import { createSpeaker } from "./features/speaker.js";
 import { initSnap } from "./features/scroll-steps.js";
+import { initPageHeight } from "./features/page-height.js";
 import { createTimer } from "./features/timer.js";
 import { createUI } from "./features/ui.js";
 import { createVoices } from "./features/voices.js";
@@ -54,3 +55,4 @@ const App = createApp({
 
 App.init();
 initSnap();
+initPageHeight();
