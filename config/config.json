@@ -9,7 +9,7 @@
   "voiceB": "",
   "games": {
     "study": {
-      "colorByLang": false,
+      "colorByLang": true,
       "order": "random",
       "speech": false,
       "soundOk": false,
@@ -19,7 +19,7 @@
       "autoExcludeAfter": 3
     },
     "choice": {
-      "colorByLang": false,
+      "colorByLang": true,
       "order": "random",
       "speech": false,
       "soundOk": false,
@@ -28,14 +28,14 @@
       "autoExcludeAfter": 3
     },
     "pairs": {
-      "colorByLang": false,
+      "colorByLang": true,
       "order": "random",
       "speech": false,
       "soundOk": false,
       "soundFail": false
     },
     "rows": {
-      "colorByLang": false,
+      "colorByLang": true,
       "order": "random",
       "speech": false,
       "soundOk": false,

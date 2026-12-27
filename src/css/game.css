@@ -1163,8 +1163,8 @@ body.is-rows-playing .rows-foot {
   box-shadow: none;
 }
 .game-head .game-gear svg {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   stroke-width: 1.8;
 }
 @media (hover: hover) {
@@ -1178,41 +1178,34 @@ body.is-rows-playing .rows-foot {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-muted);
 }
+/* One quiet colour for all indicators: the state is shown by the transparency only */
 .game-flag {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   color: var(--text-muted);
-  opacity: 0.55;
+  opacity: 0.3;
 }
 .game-flag svg {
   width: 18px;
   height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .game-flag-n {
   min-width: 0.6em;
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   direction: ltr;
 }
 .game-flag.is-on {
-  color: var(--primary);
-  opacity: 1;
-}
-.game-flag.is-on svg {
-  stroke-width: 2.4;
-}
-.game-flag.is-on .game-flag-n {
-  font-weight: 800;
+  opacity: 0.9;
 }
 .game-flag.is-none {
   display: none;

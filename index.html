@@ -63,6 +63,9 @@
       <symbol id="i-shuffle" viewBox="0 0 24 24">
         <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
       </symbol>
+      <symbol id="i-sequence" viewBox="0 0 24 24">
+        <path d="M4 7h10M4 12h10M4 17h10M18 6v12M15.5 15.5 18 18l2.5-2.5" />
+      </symbol>
       <symbol id="i-autoexclude" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9" />
         <path d="M8 12.5l2.7 2.7L16 9.5" />
@@ -161,16 +164,14 @@ water;вода</pre>
           <div class="section-block screen game-head is-hidden" id="screenReady">
             <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
             <div class="game-flags">
-              <span class="game-flag" data-flag="random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></span>
+              <span class="game-flag" data-flag="random" data-i18n-title="orderRandom" title="Random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></span>
+              <span class="game-flag" data-flag="sequential" data-i18n-title="orderSequential" title="As in the file"><svg aria-hidden="true"><use href="#i-sequence" /></svg></span>
               <span class="game-flag" data-flag="auto"><svg aria-hidden="true"><use href="#i-autoexclude" /></svg><b class="game-flag-n"></b></span>
             </div>
             <div class="game-info">
               <div class="stat-row">
                 <span class="stat-label" id="readyRecordLabel"></span>
                 <span class="stat-value" id="readyRecordValue"></span>
-              </div>
-              <div class="stat-row">
-                <span class="stat-label" id="readyPairsLabel"></span>
               </div>
             </div>
             <button type="button" class="wide-btn primary-btn game-action" id="startBtn" data-i18n="startBtn">Start</button>
@@ -181,7 +182,8 @@ water;вода</pre>
             <div class="section-block game-head" id="studyOptions">
               <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
               <div class="game-flags">
-                <span class="game-flag" data-flag="random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></span>
+                <span class="game-flag" data-flag="random" data-i18n-title="orderRandom" title="Random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></span>
+                <span class="game-flag" data-flag="sequential" data-i18n-title="orderSequential" title="As in the file"><svg aria-hidden="true"><use href="#i-sequence" /></svg></span>
                 <span class="game-flag" data-flag="auto"><svg aria-hidden="true"><use href="#i-autoexclude" /></svg><b class="game-flag-n"></b></span>
               </div>
               <div class="game-info"></div>
@@ -218,7 +220,8 @@ water;вода</pre>
             <div class="section-block game-head" id="choiceOptions">
               <button type="button" class="game-btn game-gear" data-game-settings aria-label="Game settings" title="Game settings"><svg aria-hidden="true"><use href="#i-gear" /></svg></button>
               <div class="game-flags">
-                <span class="game-flag" data-flag="random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></span>
+                <span class="game-flag" data-flag="random" data-i18n-title="orderRandom" title="Random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></span>
+                <span class="game-flag" data-flag="sequential" data-i18n-title="orderSequential" title="As in the file"><svg aria-hidden="true"><use href="#i-sequence" /></svg></span>
                 <span class="game-flag" data-flag="auto"><svg aria-hidden="true"><use href="#i-autoexclude" /></svg><b class="game-flag-n"></b></span>
               </div>
               <div class="game-info"></div>

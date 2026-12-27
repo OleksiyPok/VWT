@@ -51,7 +51,6 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
     const count = pairsInGame();
     E.readyRecordLabel.textContent = view.texts.recordLabel;
     E.readyRecordValue.textContent = recordText(count);
-    E.readyPairsLabel.textContent = fill(view.texts.pairsCountText, { n: count });
   }
 
   function renderResult() {

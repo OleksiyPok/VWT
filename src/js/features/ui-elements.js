@@ -104,7 +104,6 @@ export const SELECTORS = {
   screenPaused: "#screenPaused",
   screenFinished: "#screenFinished",
   readyRecordLabel: "#readyRecordLabel",
-  readyPairsLabel: "#readyPairsLabel",
   gameSettingsModal: "#gameSettingsModal",
   gameSettingsCloseBtn: "#gameSettingsCloseBtn",
   gameSettingsName: "#gameSettingsName",
