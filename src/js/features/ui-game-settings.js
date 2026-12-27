@@ -44,6 +44,8 @@ export function createUiGameSettings(ctx) {
       // Random and "in the order of the file" are two signs of one setting: only the one that is on is shown
       el.classList.toggle("is-none", kind === "random" ? !random : kind === "sequential" ? random : !hasAuto);
       el.classList.toggle("is-on", kind === "auto" ? auto : true);
+      // The number can be changed only while auto-exclude works
+      if (kind === "auto") el.disabled = !auto;
       // The texts of Random / "as in the file" come from the page (data-i18n-title); the auto-exclude one has the number
       if (kind === "auto") {
         el.title = `${text("autoExcludeLabel")}: ${settings.autoExcludeAfter ?? ""}`;
