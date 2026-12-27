@@ -1207,15 +1207,6 @@ body.is-rows-playing .rows-foot {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-.game-flag[data-flag="random"],
-.game-flag[data-flag="sequential"] {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-}
-.game-flag[data-flag="auto"] {
-  height: 32px;
-}
 .game-flag:hover {
   background: transparent;
 }

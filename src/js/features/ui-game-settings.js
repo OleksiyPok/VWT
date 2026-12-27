@@ -79,11 +79,7 @@ export function createUiGameSettings(ctx) {
   }
 
   function bind() {
-    document.querySelectorAll(".game-flag").forEach((el) => el.addEventListener("click", (e) => {
-      // A tap or a click does not leave the sign highlighted; the keyboard keeps its focus
-      if (e.detail > 0) el.blur();
-      onFlag(el);
-    }));
+    document.querySelectorAll(".game-flag").forEach((el) => el.addEventListener("click", () => onFlag(el)));
     inputs().forEach((el) => el.addEventListener("change", () => bus.emit(EventTypes.GAME_SETTING, { key: el.dataset.gameSetting, value: valueOf(el) })));
   }
 
