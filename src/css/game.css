@@ -625,7 +625,10 @@ input[type="checkbox"].switch:disabled {
 }
 .game-arrow,
 .game-current {
-  height: 36px;
+  height: 44px;
+}
+.game-current {
+  font-size: 19px;
 }
 .game-arrow {
   flex: none;
@@ -1154,8 +1157,8 @@ body.is-rows-playing .rows-foot {
 .game-head .game-gear {
   align-self: center;
   /* As the button of the settings of the program, but with a thin frame of its own colour and no background */
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   color: var(--text-muted);
   background: transparent;
   border: 1px solid currentColor;
@@ -1163,8 +1166,8 @@ body.is-rows-playing .rows-foot {
   box-shadow: none;
 }
 .game-head .game-gear svg {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   stroke-width: 1.8;
 }
 @media (hover: hover) {
@@ -1175,6 +1178,7 @@ body.is-rows-playing .rows-foot {
 }
 /* The indicators of the game: Random, auto-exclude and the number of right answers for it. Quiet: on = the colour of the theme and a bold line, off = grey and thin */
 .game-flags {
+  margin-inline-start: 10px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1502,7 +1506,11 @@ body.is-full #developer {
 /* The buttons of the size of the letters: beside the switch of the word, in the full screen too */
 .study-size {
   display: flex;
-  gap: var(--inner-gap);
+  align-items: center;
+  gap: 4px;
+  /* One frame round the arrows and the number */
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
 }
 .study-size-value {
   align-self: center;
@@ -1513,12 +1521,11 @@ body.is-full #developer {
   text-align: center;
 }
 .study-size .game-btn {
-  /* The size of the arrows of the game switch */
-  width: 48px;
-  height: 36px;
+  width: 40px;
+  height: 32px;
   color: var(--text-color);
   background: transparent;
-  border: 2px solid var(--border-color);
+  border: 0;
   box-shadow: none;
 }
 .size-tri {
