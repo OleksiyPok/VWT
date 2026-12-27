@@ -4,7 +4,6 @@
   "game": "study",
   "pairsCount": 8,
   "maxPairs": 50,
-  "historySize": 100,
   "voiceA": "",
   "voiceB": "",
   "games": {

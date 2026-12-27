@@ -29,9 +29,8 @@ export function createSetStore({ bus, store }) {
       const raw = localStorage.getItem(SETS_KEY);
       if (raw === null) return { fresh: true, items: [], current: null, seen: [] };
       const data = JSON.parse(raw);
-      // Data of another format is not carried over: the list of the sets and the sizes of the letters start anew
+      // Data of another format is not carried over: the list of the sets starts anew
       if (data?.v !== SETS_VERSION) {
-        Object.keys(localStorage).filter((key) => key.startsWith("VWT-") && key.endsWith("-scale")).forEach((key) => localStorage.removeItem(key));
         return { fresh: true, items: [], current: null, seen: [] };
       }
       const list = (Array.isArray(data?.items) ? data.items : []).map(sanitizeWordSet).filter(Boolean);

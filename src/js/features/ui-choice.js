@@ -3,18 +3,13 @@
 import { EventTypes } from "../core/event-types.js";
 
 // The size chosen by the buttons of the full screen: a part of the size that is counted for the width of the card
-const SCALE_KEY = "VWT-choice-scale";
 const SCALE_STEP = 1.15;
 const FONT_MIN = 14;
 const FONT_MAX = 96;
 
 export function createUiChoice(ctx) {
-  const { bus, elements: E } = ctx;
+  const { bus, store, elements: E } = ctx;
   let key = null; // the question that is drawn
-  let scale = 1;
-  try {
-    scale = Number(localStorage.getItem(SCALE_KEY)) || 1;
-  } catch (e) {}
   let size = 30; // the size of the word of the question
   let auto = 30; // the size without the choice of the person
 
@@ -23,7 +18,7 @@ export function createUiChoice(ctx) {
     const card = E.choiceCard;
     if (!card || !card.clientWidth) return;
     auto = Math.min(34, Math.max(22, Math.round(card.clientWidth / 11)));
-    size = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(auto * scale)));
+    size = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(auto * store.getSettings().choiceScale)));
     E.choiceGame?.style.setProperty("--choice-font", `${size}px`);
     E.choiceGame?.style.setProperty("--choice-answer-font", `${Math.max(14, Math.round(size * 0.6))}px`);
     if (E.choiceSizeValue) E.choiceSizeValue.textContent = String(size);
@@ -33,10 +28,7 @@ export function createUiChoice(ctx) {
 
   function resize(factor) {
     const next = factor > 1 ? Math.max(size + 1, Math.round(size * factor)) : Math.min(size - 1, Math.round(size * factor));
-    scale = next / auto;
-    try {
-      localStorage.setItem(SCALE_KEY, String(scale));
-    } catch (e) {}
+    store.setPreference("choiceScale", next / auto);
     fit();
   }
 

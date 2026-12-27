@@ -1,5 +1,5 @@
 // Help window: the help page (docs/help/help.<lang>.html) and the language of the page.
-import { HELP_DIR, HELP_LANGS, HELP_LANGUAGE_KEY } from "../core/config.js";
+import { HELP_DIR, HELP_LANGS } from "../core/config.js";
 
 const APP_LANGUAGE = "app"; // "the language of the interface"
 const DEFAULT_LANGUAGE = "en";
@@ -13,7 +13,7 @@ function markMissingImages(page) {
   });
 }
 
-export function createHelp({ elements, langLoader }) {
+export function createHelp({ elements, langLoader, store }) {
   const pageCache = {};
 
   const interfaceLanguage = () => {
@@ -21,23 +21,8 @@ export function createHelp({ elements, langLoader }) {
     return HELP_LANGS.includes(lang) ? lang : DEFAULT_LANGUAGE;
   };
 
-  function getSavedLanguage() {
-    try {
-      const saved = localStorage.getItem(HELP_LANGUAGE_KEY);
-      if (saved === APP_LANGUAGE || HELP_LANGS.includes(saved)) return saved;
-    } catch {
-      // The storage is not available: use the default.
-    }
-    return APP_LANGUAGE;
-  }
-
-  function saveLanguage(lang) {
-    try {
-      localStorage.setItem(HELP_LANGUAGE_KEY, lang);
-    } catch (err) {
-      console.warn("Failed to save the help language:", err);
-    }
-  }
+  const getSavedLanguage = () => store.getSettings().helpLanguage || APP_LANGUAGE;
+  const saveLanguage = (lang) => store.setPreference("helpLanguage", lang);
 
   async function fetchPage(lang) {
     if (pageCache[lang]) return pageCache[lang];

@@ -13,19 +13,14 @@ const SHRINK_MS = 140; // the translation that goes away; the whole change takes
 const FONT_MAX = 34; // px, as in game.css; "--study-font-max" of the card changes it
 const FONT_MIN = 11;
 // The size chosen by the buttons of the full screen: a part of the size that is counted for the set
-const SCALE_KEY = "VWT-study-scale";
 const SCALE_STEP = 1.15;
 
 const MOUSE_TAP_MS = 250; // the mouse waits for a second click (a double click selects a word, it does not turn the card)
 
 export function createUiStudy(ctx) {
-  const { bus, elements: E } = ctx;
+  const { bus, store, elements: E } = ctx;
   let key = null; // the card that is drawn
   let lastStudy = null;
-  let scale = 1;
-  try {
-    scale = Number(localStorage.getItem(SCALE_KEY)) || 1;
-  } catch (e) {}
   let size = FONT_MAX; // the size on the card
   let auto = FONT_MAX; // the size counted for the set
   let fading = null; // "Restart": { anim, finish }
@@ -82,6 +77,7 @@ export function createUiStudy(ctx) {
     // In the full screen the chosen size is used; a bigger one only as far as the words of this card allow it
     const own = [words(study.front.text), words(study.back.text)];
     auto = fitted.size;
+    const scale = store.getSettings().studyScale;
     size = Math.max(FONT_MIN, Math.round(auto * scale));
     while (size > auto && !fits(own, size, style, width, height)) size--;
     E.studyCard.style.setProperty("--study-font", `${size}px`);
@@ -95,10 +91,7 @@ export function createUiStudy(ctx) {
 
   function resize(factor) {
     const next = factor > 1 ? Math.max(size + 1, Math.round(size * factor)) : Math.min(size - 1, Math.round(size * factor));
-    scale = next / auto;
-    try {
-      localStorage.setItem(SCALE_KEY, String(scale));
-    } catch (e) {}
+    store.setPreference("studyScale", next / auto);
     refit();
   }
 

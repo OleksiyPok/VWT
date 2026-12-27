@@ -1,5 +1,5 @@
 // Settings: current values, defaults and saving to localStorage
-import { GAME_IDS, PAIR_OPTIONS, STORAGE_KEY } from "./config.js";
+import { GAME_IDS, HELP_LANGS, PAIR_OPTIONS, STORAGE_KEY } from "./config.js";
 import { THEME_VALUES, resolveThemaKey } from "./theme-registry.js";
 import { EventTypes } from "./event-types.js";
 
@@ -10,10 +10,17 @@ const ROWS_POOLS = ["gaps", "collapse"];
 const AUTO_EXCLUDE_COUNTS = [1, 2, 3, 4, 5]; // right answers in a row
 // "Auto exclude" works in both orders, except when the translation is shown at once
 export const autoExcludeAvailable = (settings) => settings.studyBoth !== true;
+
+// Choices made outside the settings window (the size of the letters, the language of the help)
+const PREFERENCE_DEFAULTS = { studyScale: 1, choiceScale: 1, helpLanguage: "app" };
+const PREFERENCE_KEYS = Object.keys(PREFERENCE_DEFAULTS);
+// Keys of earlier versions: their values move into the settings
+const OLD_KEYS = { "VWT-study-scale": "studyScale", "VWT-choice-scale": "choiceScale", "VWT-help-language": "helpLanguage" };
+const UNUSED_KEYS = ["VWT-flip-scale", "VWT-quiz-scale"];
 export function createState({ bus, config }) {
   const KEY = STORAGE_KEY;
   // Defaults come from config/config.json (store.setDefaultActive)
-  let defaultsActive = {};
+  let defaultsActive = { ...PREFERENCE_DEFAULTS };
   let current = {};
 
   function readStorage() {
@@ -23,6 +30,29 @@ export function createState({ bus, config }) {
     } catch (e) {
       return null;
     }
+  }
+
+  function writeStorage(value) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function moveOldKeys(stored) {
+    try {
+      const found = Object.keys(OLD_KEYS).filter((key) => localStorage.getItem(key) !== null);
+      found.forEach((key) => {
+        const value = localStorage.getItem(key);
+        stored[OLD_KEYS[key]] ??= OLD_KEYS[key] === "helpLanguage" ? value : Number(value);
+      });
+      // The old keys are removed only when their values are saved
+      if (found.length && !writeStorage(stored)) return stored;
+      [...found, ...UNUSED_KEYS].forEach((key) => localStorage.removeItem(key));
+    } catch (e) {}
+    return stored;
   }
 
   // The settings of every game: its own saved value, else the default
@@ -70,6 +100,10 @@ export function createState({ bus, config }) {
     // The names of the voices are checked when they are used (the list depends on the browser and on the word set)
     out.voiceA = typeof stored?.voiceA === "string" ? stored.voiceA : defaults?.voiceA || "";
     out.voiceB = typeof stored?.voiceB === "string" ? stored.voiceB : defaults?.voiceB || "";
+    const scale = (v) => (Number.isFinite(v) && v > 0 ? v : 1);
+    out.studyScale = scale(stored?.studyScale);
+    out.choiceScale = scale(stored?.choiceScale);
+    out.helpLanguage = HELP_LANGS.includes(stored?.helpLanguage) ? stored.helpLanguage : "app";
     return out;
   }
 
@@ -94,18 +128,25 @@ export function createState({ bus, config }) {
   const getDefaultActive = () => ({ ...defaultsActive });
 
   function saveSettings(s, els) {
-    const toSave = mergeWithDefaults({ ...(s || {}), games: s?.games ?? current.games }, defaultsActive, els);
+    // The window of settings does not know the preferences: they stay as they are
+    const kept = Object.fromEntries(PREFERENCE_KEYS.map((key) => [key, current[key]]));
+    const toSave = mergeWithDefaults({ ...kept, ...(s || {}), games: s?.games ?? current.games }, defaultsActive, els);
     current = toSave;
-    try {
-      localStorage.setItem(KEY, JSON.stringify(toSave));
-    } catch (e) {}
+    writeStorage(toSave);
     bus.emit(EventTypes.SETTINGS_SAVE, getSettings());
   }
 
+  // One preference is saved alone: the games are not told that the settings changed
+  function setPreference(key, value) {
+    if (!PREFERENCE_KEYS.includes(key)) return;
+    current = { ...current, [key]: value };
+    writeStorage({ ...(readStorage() || {}), [key]: value });
+  }
+
   function loadSettingsFromLocal(els) {
-    const raw = readStorage() || {};
+    const raw = moveOldKeys(readStorage() || {});
     return { raw, merged: mergeWithDefaults(raw, defaultsActive, els) };
   }
 
-  return { setDefaultActive, setSettings, getSettings, getGameSettings, setGameSetting, saveSettings, loadSettingsFromLocal, getDefaultActive };
+  return { setDefaultActive, setSettings, getSettings, getGameSettings, setGameSetting, setPreference, saveSettings, loadSettingsFromLocal, getDefaultActive };
 }
