@@ -105,7 +105,7 @@
 
   /* The block of the settings and the buttons of the size of the letters keep their own size */
   body.is-full .game-head .game-btn {
-    width: 48px;
+    width: 36px;
     height: 36px;
   }
 
@@ -120,8 +120,8 @@
   }
 
   body.is-full .game-head .game-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
   }
 
   body.is-full .timer {

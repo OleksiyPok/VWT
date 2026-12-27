@@ -17,6 +17,7 @@ export function createUiGameSettings(ctx) {
 
   // The switches show the settings of the game that is chosen now
   function refresh() {
+    refreshFlags();
     const settings = store.getSettings();
     inputs().forEach((el) => {
       const value = settings[el.dataset.gameSetting];
@@ -28,6 +29,24 @@ export function createUiGameSettings(ctx) {
         el.disabled = !autoExcludeAvailable(settings) || (el.tagName === "SELECT" && settings.autoExclude !== true);
         el.closest(".switch-row")?.classList.toggle("is-disabled", el.disabled);
       }
+    });
+  }
+
+  // The indicators in the blocks of the games: Random, auto-exclude (only the games that have it) and its number
+  function refreshFlags() {
+    const settings = store.getSettings();
+    const text = (key) => E.gameSettingsModal?.querySelector(`[data-i18n="${key}"]`)?.textContent || "";
+    const random = settings.order === "random";
+    const hasAuto = "autoExclude" in settings;
+    const auto = hasAuto && settings.autoExclude === true && autoExcludeAvailable(settings);
+    document.querySelectorAll(".game-flag").forEach((el) => {
+      const isAuto = el.dataset.flag === "auto";
+      el.classList.toggle("is-none", isAuto && !hasAuto);
+      el.classList.toggle("is-on", isAuto ? auto : random);
+      const label = isAuto ? `${text("autoExcludeLabel")}: ${settings.autoExcludeAfter ?? ""}` : text("orderRandom");
+      el.title = label;
+      el.setAttribute("aria-label", label);
+      if (isAuto) el.querySelector(".game-flag-n").textContent = hasAuto ? String(settings.autoExcludeAfter ?? "") : "";
     });
   }
 
