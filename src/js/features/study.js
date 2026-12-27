@@ -5,6 +5,7 @@
 import { activeIndices } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { autoExcludeAvailable } from "../core/state.js";
+import { createCircle } from "../core/circle.js";
 
 const ID = "study";
 
@@ -12,7 +13,8 @@ export function createStudy({ bus, store }) {
   let set = null;
   let index = -1; // the pair on the card (place in the file)
   let turned = false; // the translation is on top
-  let history = []; // the cards that were before (for "Previous")
+  const circle = createCircle(); // the order of the words: a circle through the words that are in the game
+  let randomMode = false; // the mode the circle was made for
   // Where the card goes when the word changes: 1 - forward (to the left), -1 - back, 2 - "Restart" (dissolves), 0 - no movement (a set was opened)
   let moveDir = 0;
   let serial = 0; // grows with every new card (the screen redraws the card only when it changes)
@@ -30,24 +32,16 @@ export function createStudy({ bus, store }) {
     bus.emit(EventTypes.SPEAK, side === "A" ? { text: a, lang: set.langA, side, force } : { text: b, lang: set.langB, side, force });
   };
 
-  // The words that were switched off do not come back, also with "Previous" (only the list of words brings them back)
   const isOff = (i) => (set?.excluded || []).includes(i);
-  const cleanHistory = () => history.filter((i) => !isOff(i));
-
-  // In the order of the file the study ends at the last word: there is no going on from it to the first one
-  function canNext() {
-    if (store.getSettings().order !== "sequential") return true;
-    return activeIndices(set).some((i) => i > index);
-  }
-
-  // "Previous": in the order of the file it is the word before this one in the file (whatever was before the switch from "random"),
-  // at random it is the card that was shown before
   const sequential = () => store.getSettings().order === "sequential";
-  const before = () => (set ? activeIndices(set).filter((i) => i < index) : []);
-  const canPrev = () => (sequential() ? before().length > 0 : cleanHistory().length > 0);
 
-  // The number of the word of the card among the words that are in the game
-  const placeAmongLeft = () => Math.min(activeIndices(set).length, before().length + 1);
+  // In both orders the words go in circles: at the end of the circle a new one begins, so "Next" is always possible
+  const canNext = () => activeIndices(set).length > 0;
+  // "Previous" goes back in the circle (the card that was shown before; the words that were switched off do not come back)
+  const canPrev = () => circle.canPrevious(set);
+
+  // The number of the word in the circle among the words that are in the game
+  const placeAmongLeft = () => circle.place(set);
 
   function report() {
     if (!active()) return;
@@ -61,80 +55,59 @@ export function createStudy({ bus, store }) {
       tiles: [],
       selected: null,
       rows: null,
-      study: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, place: placeAmongLeft(), left: activeIndices(set).length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: canPrev(), both: store.getSettings().studyBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      study: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, place: placeAmongLeft(), left: activeIndices(set).length, sequential: sequential(), canNext: canNext(), excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: canPrev(), both: store.getSettings().studyBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
-  // The next card: "as in the file" goes on from the saved place, "random" takes any other pair
-  function pick(from = null) {
-    if (!set) return;
-    const list = activeIndices(set);
-    const total = set.pairs.length;
-    if (index >= 0) history = [...history.slice(-99), index];
-    if (store.getSettings().order === "sequential") {
-      const start = (from ?? set.position) % total;
-      const usable = new Set(list);
-      for (let k = 0; k < total; k++) {
-        const i = (start + k) % total;
-        if (usable.has(i)) {
-          index = i;
-          break;
-        }
-      }
-      bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % total });
-    } else {
-      const others = list.filter((i) => i !== index);
-      const from = others.length ? others : list;
-      index = from[Math.floor(Math.random() * from.length)];
-    }
+  // A card is shown: the word `i` (place in the file)
+  function show(i) {
+    if (i < 0) return;
+    index = i;
+    if (sequential()) bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
     turned = false;
     countable = true;
     serial += 1;
+  }
+
+  // The first card of a circle: "as in the file" goes on from the saved place (or from `from`), "random" begins with any word
+  function begin(from = null) {
+    if (!set) return;
+    randomMode = !sequential();
+    show(circle.start(set, randomMode, sequential() ? (from ?? set.position) : null));
   }
 
   function next() {
     if (!set || !active() || index < 0 || !canNext()) return;
     moveDir = 1;
     if (countable && !isOff(index)) count(true);
-    pick(sequential() ? index + 1 : null); // in the order of the file it goes on from this word, not from the saved place
+    show(circle.next(set, !sequential()));
     report();
     say("A");
   }
 
-  // The card that was before. In the order of the file the place goes back too, so "Next" shows the card that was left
+  // The card that was before in the circle
   function prev() {
     if (!set || !active()) return;
     if (!canPrev()) return;
     moveDir = -1;
-    if (sequential()) index = before().pop();
-    else {
-      history = cleanHistory();
-      index = history[history.length - 1];
-      history = history.slice(0, -1);
-    }
-    if (sequential()) bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
-    turned = false;
+    show(circle.previous(set));
     countable = false; // the card was seen already
-    serial += 1;
     report();
     say("A");
   }
 
-  // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then the first word
-  // of the file (in the order of the file) or any word (at random)
+  // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then a new circle:
+  // from the first word of the file (in the order of the file) or from any word (at random)
   function restart() {
     if (!set || !active()) return;
     const someOff = (set.excluded || []).length > 0;
     bus.emit(EventTypes.STREAK_RESET, { game: ID });
     if (someOff) bus.emit(EventTypes.WORDS_ENABLE_ALL);
-    // Already on the first word and nothing to switch on: the card stays (no move, no change of the history)
-    if (sequential() && !someOff && index === activeIndices(set)[0]) return;
+    // Already on the first word of the file and nothing to switch on: the card stays (no move)
+    if (sequential() && !someOff && index === activeIndices(set)[0] && circle.place(set) === 1) return;
     moveDir = 2; // not a move to a side: the old word dissolves, the new one appears
-    if (!sequential()) {
-      index = -1;
-      history = [];
-    }
-    pick(sequential() ? 0 : null);
+    randomMode = !sequential();
+    show(circle.start(set, randomMode, sequential() ? 0 : null));
     report();
     say("A");
   }
@@ -172,15 +145,15 @@ export function createStudy({ bus, store }) {
     bus.on(EventTypes.SET_LOADED, ({ set: next }) => {
       set = next;
       index = -1;
-      history = [];
+      circle.clear();
       moveDir = 0;
-      if (active()) pick();
+      if (active()) begin();
       report();
     });
     bus.on(EventTypes.SET_CLOSED, () => {
       set = null;
       index = -1;
-      history = [];
+      circle.clear();
       turned = false;
       report();
     });
@@ -189,14 +162,17 @@ export function createStudy({ bus, store }) {
       set = next;
       report(); // the switch "Exclude the word" follows the list of words
     });
-    // The game was chosen (the card is taken if there is none), the order was changed: the button shows it
+    // The game was chosen (the card is taken if there is none), the order was changed: the circle goes on in the new order
     bus.on(EventTypes.SETTINGS_SAVE, () => {
       if (!active()) return;
       if (set && index < 0) {
         moveDir = 0;
-        pick();
+        begin();
+      } else if (set && index >= 0 && randomMode !== !sequential()) {
+        randomMode = !sequential();
+        circle.switchMode(set, randomMode);
       }
-      // Switched from "random" to the order of the file: the saved place follows the card on the screen
+      // Switched to the order of the file: the saved place follows the card on the screen
       if (set && index >= 0 && sequential() && set.position !== (index + 1) % set.pairs.length) {
         bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
       }

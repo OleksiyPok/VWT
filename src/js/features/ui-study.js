@@ -126,10 +126,9 @@ export function createUiStudy(ctx) {
     E.studyCard.setAttribute("aria-pressed", String(turned));
     if (E.studyPrevBtn) E.studyPrevBtn.disabled = !study.canPrev;
     if (E.studyNextBtn) E.studyNextBtn.disabled = !study.canNext;
-    // The number of the word / the number of the words that are left
+    // The number of the word in the circle / the number of the words that are in the game (in both orders)
     if (E.studyCounter) {
-      // At random the place of the word means nothing: only the number of the words that are left
-      E.studyCounter.textContent = `${study.sequential ? study.place : "…"} / ${study.left}`;
+      E.studyCounter.textContent = `${study.place} / ${study.left}`;
     }
     // "Use the word": the same switch as in the list of words (on = the word is in the game; the last one that is on stays on)
     E.studyCard.classList.toggle("is-excluded", study.excluded);

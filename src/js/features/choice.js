@@ -4,6 +4,8 @@
 // The order of the words ("random" / as in the file) and the words that are switched off work as in Word Cards.
 import { activeIndices } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
+import { autoExcludeAvailable } from "../core/state.js";
+import { createCircle } from "../core/circle.js";
 
 const ID = "choice";
 const OPTIONS = 4;
@@ -23,15 +25,17 @@ export function createChoice({ bus, store }) {
   let set = null;
   let index = -1; // the pair of the question (place in the file)
   let question = null; // { options: [pair index], correct: place of the right one in options, chosen: place or null }
+  const circle = createCircle(); // the order of the words: a circle through the words that are in the game
+  let randomMode = false; // the mode the circle was made for
   let serial = 0; // grows with every new question
   let timer = 0;
 
   const active = () => store.getSettings().game === ID;
   const isOff = (i) => (set?.excluded || []).includes(i);
   const sequential = () => store.getSettings().order === "sequential";
-  const autoExclude = () => store.getSettings().autoExclude === true && !sequential();
-  // As in Word Cards: in the order of the file the list is gone through once, it ends at the last word
-  const canNext = () => !sequential() || activeIndices(set).some((i) => i > index);
+  const autoExclude = () => store.getSettings().autoExclude === true && autoExcludeAvailable(store.getSettings());
+  // As in Word Cards: the words go in circles, at the end of the circle a new one begins
+  const canNext = () => activeIndices(set).length > 0;
 
   // The translations to choose from: the right one and up to three others (different words), mixed
   function makeQuestion() {
@@ -68,7 +72,7 @@ export function createChoice({ bus, store }) {
               key: serial,
               index,
               // The number of the word among the words that are in the game
-              place: Math.min(activeIndices(set).length, activeIndices(set).filter((i) => i < index).length + 1),
+              place: circle.place(set),
               left: activeIndices(set).length,
               excluded: isOff(index),
               canExclude: set.pairs.length - (set.excluded || []).length > 1, // the last word that is on stays on
@@ -83,31 +87,21 @@ export function createChoice({ bus, store }) {
     });
   }
 
-  // The next word: the order of the file goes on from the saved place, "random" takes any other word
-  function pick(from = null) {
-    if (!set) return;
+  // The question is made for the word `i` (place in the file)
+  function show(i) {
+    if (i < 0) return;
     clearTimeout(timer);
-    const list = activeIndices(set);
-    const total = set.pairs.length;
-    if (!list.length) return; // everything is switched off: the question stays
-    if (sequential()) {
-      const start = (from ?? set.position) % total;
-      const usable = new Set(list);
-      for (let k = 0; k < total; k++) {
-        const i = (start + k) % total;
-        if (usable.has(i)) {
-          index = i;
-          break;
-        }
-      }
-      bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % total });
-    } else {
-      const others = list.filter((i) => i !== index);
-      const source = others.length ? others : list;
-      index = source[Math.floor(Math.random() * source.length)];
-    }
+    index = i;
+    if (sequential()) bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
     makeQuestion();
     serial += 1;
+  }
+
+  // The first word of a circle: "as in the file" goes on from the saved place (or from `from`), "random" begins with any word
+  function begin(from = null) {
+    if (!set || !activeIndices(set).length) return; // everything is switched off: the question stays
+    randomMode = !sequential();
+    show(circle.start(set, randomMode, sequential() ? (from ?? set.position) : null));
   }
 
   function say(force = false) {
@@ -117,7 +111,7 @@ export function createChoice({ bus, store }) {
 
   function next() {
     if (!set || !active() || index < 0 || !canNext()) return;
-    pick(sequential() ? index + 1 : null);
+    show(circle.next(set, !sequential()));
     report();
     say();
   }
@@ -133,17 +127,17 @@ export function createChoice({ bus, store }) {
     if (canNext()) timer = setTimeout(next, ok ? RIGHT_MS : WRONG_MS);
   }
 
-  // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then the first word
-  // of the file (in the order of the file) or any word (at random)
+  // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then a new circle:
+  // from the first word of the file (in the order of the file) or from any word (at random)
   function restart() {
     if (!set || !active()) return;
     const someOff = (set.excluded || []).length > 0;
     bus.emit(EventTypes.STREAK_RESET, { game: ID });
     if (someOff) bus.emit(EventTypes.WORDS_ENABLE_ALL);
     // Already on the first word, not answered, and nothing to switch on: the question stays
-    if (sequential() && !someOff && index === activeIndices(set)[0] && question?.chosen === null) return;
-    if (!sequential()) index = -1; // at random: any word, as at the start
-    pick(sequential() ? 0 : null);
+    if (sequential() && !someOff && index === activeIndices(set)[0] && circle.place(set) === 1 && question?.chosen === null) return;
+    randomMode = !sequential();
+    show(circle.start(set, randomMode, sequential() ? 0 : null));
     report();
     say();
   }
@@ -166,7 +160,8 @@ export function createChoice({ bus, store }) {
       set = next;
       index = -1;
       question = null;
-      if (active()) pick();
+      circle.clear();
+      if (active()) begin();
       report();
     });
     bus.on(EventTypes.SET_CLOSED, () => {
@@ -174,6 +169,7 @@ export function createChoice({ bus, store }) {
       set = null;
       index = -1;
       question = null;
+      circle.clear();
       report();
     });
     // The switches of the words changed: the question stays, the next one uses the new data
@@ -184,7 +180,11 @@ export function createChoice({ bus, store }) {
     // The game was chosen (the word is taken if there is none), the order was changed
     bus.on(EventTypes.SETTINGS_SAVE, () => {
       if (!active()) return clearTimeout(timer);
-      if (set && index < 0) pick();
+      if (set && index < 0) begin();
+      else if (set && index >= 0 && randomMode !== !sequential()) {
+        randomMode = !sequential();
+        circle.switchMode(set, randomMode);
+      }
       if (set && index >= 0 && sequential() && set.position !== (index + 1) % set.pairs.length) {
         bus.emit(EventTypes.GAME_PROGRESS, { game: ID, position: (index + 1) % set.pairs.length });
       }

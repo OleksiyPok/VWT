@@ -74,10 +74,9 @@ export function createUiChoice(ctx) {
       el.classList.toggle("is-error", answered && i === choice.chosen && i !== choice.correct);
       el.disabled = answered;
     });
-    // The number of the word / the number of the words that are left (as in Word Cards)
+    // The number of the word in the circle / the number of the words that are in the game (in both orders) (as in Word Cards)
     if (E.choiceCounter) {
-      // At random the place of the word means nothing: only the number of the words that are left
-      E.choiceCounter.textContent = `${choice.sequential ? choice.place : "…"} / ${choice.left}`;
+      E.choiceCounter.textContent = `${choice.place} / ${choice.left}`;
     }
     // "Show the word": the same switch as in the list of words (on = the word is in the game; the last one that is on stays on)
     E.choiceCard?.classList.toggle("is-excluded", choice.excluded);

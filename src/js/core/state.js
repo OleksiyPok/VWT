@@ -8,8 +8,8 @@ export const GAME_SETTING_KEYS = ["colorByLang", "order", "speech", "soundOk", "
 const ORDERS = ["random", "sequential"];
 const ROWS_POOLS = ["gaps", "collapse"];
 const AUTO_EXCLUDE_COUNTS = [1, 2, 3, 4, 5]; // right answers in a row
-// "Auto exclude" works only at random and when the translation is not shown at once
-export const autoExcludeAvailable = (settings) => settings.order === "random" && settings.studyBoth !== true;
+// "Auto exclude" works in both orders, except when the translation is shown at once
+export const autoExcludeAvailable = (settings) => settings.studyBoth !== true;
 export function createState({ bus, config }) {
   const KEY = STORAGE_KEY;
   // Defaults come from config/config.json (store.setDefaultActive)
