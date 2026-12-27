@@ -2,7 +2,6 @@
 // the word set block, the timer and the record in the settings window.
 import { activeIndices, fitPairsCount, formatTime } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
-import { autoExcludeAvailable } from "../core/state.js";
 import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 
 // "{n} pairs" + { n: 8 }
@@ -79,16 +78,12 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
   }
 
   // The switches "Random" (the ready screen of the games, Word Cards) show the order of the settings:
-  // on = random, off = as in the file. "Restart" has a sense only in the order of the file: it is hidden when "Random" is on.
+  // on = random, off = as in the file.
   function renderOrder() {
     const random = store.getSettings().order !== "sequential";
     document.querySelectorAll("[data-order-switch]").forEach((el) => {
       el.checked = random;
     });
-    // At random there is nothing to restart, except the counts of "Auto exclude"
-    const noRestart = random && !(store.getSettings().autoExclude === true && autoExcludeAvailable(store.getSettings()));
-    E.studyRestartBtn?.classList.toggle("is-hidden", noRestart);
-    E.choiceRestartBtn?.classList.toggle("is-hidden", noRestart);
   }
 
   // Which screen is on: everything is drawn from view.game and view.set

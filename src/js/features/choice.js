@@ -67,8 +67,9 @@ export function createChoice({ bus, store }) {
           ? {
               key: serial,
               index,
-              number: index + 1,
-              total: set.pairs.length,
+              // The number of the word among the words that are in the game
+              place: Math.min(activeIndices(set).length, activeIndices(set).filter((i) => i < index).length + 1),
+              left: activeIndices(set).length,
               excluded: isOff(index),
               canExclude: set.pairs.length - (set.excluded || []).length > 1, // the last word that is on stays on
               word: { text: pair[0], lang: set.langA },
@@ -132,11 +133,15 @@ export function createChoice({ bus, store }) {
     if (canNext()) timer = setTimeout(next, ok ? RIGHT_MS : WRONG_MS);
   }
 
-  // "Restart": the first word of the file. Nothing happens when it is so already
+  // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then the first word
+  // of the file (in the order of the file) or any word (at random)
   function restart() {
-    if (!set || !active() || (!sequential() && !autoExclude())) return;
+    if (!set || !active()) return;
+    const someOff = (set.excluded || []).length > 0;
     bus.emit(EventTypes.STREAK_RESET, { game: ID });
-    if (sequential() && index === activeIndices(set)[0] && question?.chosen === null) return;
+    if (someOff) bus.emit(EventTypes.WORDS_ENABLE_ALL);
+    // Already on the first word, not answered, and nothing to switch on: the question stays
+    if (sequential() && !someOff && index === activeIndices(set)[0] && question?.chosen === null) return;
     if (!sequential()) index = -1; // at random: any word, as at the start
     pick(sequential() ? 0 : null);
     report();

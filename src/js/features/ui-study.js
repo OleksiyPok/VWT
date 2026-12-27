@@ -126,10 +126,10 @@ export function createUiStudy(ctx) {
     E.studyCard.setAttribute("aria-pressed", String(turned));
     if (E.studyPrevBtn) E.studyPrevBtn.disabled = !study.canPrev;
     if (E.studyNextBtn) E.studyNextBtn.disabled = !study.canNext;
-    // The number of the word in the file, only in the order of the file
+    // The number of the word / the number of the words that are left
     if (E.studyCounter) {
-      E.studyCounter.classList.toggle("is-hidden", !study.sequential);
-      E.studyCounter.textContent = study.sequential ? `${study.number} / ${study.total}` : "";
+      // At random the place of the word means nothing: only the number of the words that are left
+      E.studyCounter.textContent = `${study.sequential ? study.place : "…"} / ${study.left}`;
     }
     // "Use the word": the same switch as in the list of words (on = the word is in the game; the last one that is on stays on)
     E.studyCard.classList.toggle("is-excluded", study.excluded);

@@ -46,6 +46,9 @@ export function createStudy({ bus, store }) {
   const before = () => (set ? activeIndices(set).filter((i) => i < index) : []);
   const canPrev = () => (sequential() ? before().length > 0 : cleanHistory().length > 0);
 
+  // The number of the word of the card among the words that are in the game
+  const placeAmongLeft = () => Math.min(activeIndices(set).length, before().length + 1);
+
   function report() {
     if (!active()) return;
     const pair = set && index >= 0 ? set.pairs[index] : null;
@@ -58,7 +61,7 @@ export function createStudy({ bus, store }) {
       tiles: [],
       selected: null,
       rows: null,
-      study: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, number: index + 1, total: set.pairs.length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: canPrev(), both: store.getSettings().studyBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      study: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, place: placeAmongLeft(), left: activeIndices(set).length, sequential: store.getSettings().order === "sequential", canNext: canNext(),  excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: canPrev(), both: store.getSettings().studyBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -117,24 +120,21 @@ export function createStudy({ bus, store }) {
     say("A");
   }
 
-  // "Start from the beginning": the first word of the file, the next ones follow in the order of the file
+  // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then the first word
+  // of the file (in the order of the file) or any word (at random)
   function restart() {
-    if (!set || !active() || (!sequential() && !autoExclude())) return;
+    if (!set || !active()) return;
+    const someOff = (set.excluded || []).length > 0;
     bus.emit(EventTypes.STREAK_RESET, { game: ID });
+    if (someOff) bus.emit(EventTypes.WORDS_ENABLE_ALL);
+    // Already on the first word and nothing to switch on: the card stays (no move, no change of the history)
+    if (sequential() && !someOff && index === activeIndices(set)[0]) return;
+    moveDir = 2; // not a move to a side: the old word dissolves, the new one appears
     if (!sequential()) {
-      // At random: any word, as at the start
-      moveDir = 2;
       index = -1;
       history = [];
-      pick();
-      report();
-      say("A");
-      return;
     }
-    // Already on the first word: nothing happens (no move, no change of the history)
-    if (index === activeIndices(set)[0]) return;
-    moveDir = 2; // not a move to a side: the old word dissolves, the first one appears
-    pick(0);
+    pick(sequential() ? 0 : null);
     report();
     say("A");
   }
