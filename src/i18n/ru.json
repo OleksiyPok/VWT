@@ -47,6 +47,7 @@
     "soundFailLabel": "Звук для ошибки",
     "wordsBtn": "Слова набора",
     "wordsTitle": "Слова набора",
+    "wordsAllBtn": "Включить все",
     "wordsInGame": "В игре: {n} из {total}",
     "wordSwitchTitle": "Использовать эту пару в игре",
     "setsBtn": "Наборы",

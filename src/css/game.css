@@ -336,8 +336,22 @@
 }
 
 /* The word list window */
+.words-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.words-all-btn {
+  flex: none;
+  width: auto;
+  max-width: none;
+  min-height: 36px;
+  padding: 4px 14px;
+}
 .words-count {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 14px;
   color: var(--text-muted);
 }

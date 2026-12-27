@@ -4,6 +4,7 @@
 // it has no "ready" and "finished" screens, only the card.
 import { activeIndices } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
+import { autoExcludeAvailable } from "../core/state.js";
 
 const ID = "study";
 
@@ -18,9 +19,9 @@ export function createStudy({ bus, store }) {
   let countable = false; // a new card whose translation was not opened: "Next" counts it as known
 
   const active = () => store.getSettings().game === ID;
-  const autoExclude = () => store.getSettings().autoExclude === true && store.getSettings().order === "random";
+  const autoExclude = () => store.getSettings().autoExclude === true && autoExcludeAvailable(store.getSettings());
   const count = (correct) => {
-    if (autoExclude() && store.getSettings().studyBoth !== true) bus.emit(EventTypes.WORD_STREAK, { game: ID, index, correct, after: store.getSettings().autoExcludeAfter });
+    if (autoExclude()) bus.emit(EventTypes.WORD_STREAK, { game: ID, index, correct, after: store.getSettings().autoExcludeAfter });
   };
 
   const say = (side, force = false) => {

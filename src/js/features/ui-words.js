@@ -67,10 +67,12 @@ export function createUiWords(ctx, { languageName }) {
     // The names of the two languages over the two columns
     if (E.wordsLangA) E.wordsLangA.textContent = languageName(set.langA);
     if (E.wordsLangB) E.wordsLangB.textContent = languageName(set.langB);
+    if (E.wordsAllBtn) E.wordsAllBtn.disabled = off.size === 0;
     if (E.wordsCount) E.wordsCount.textContent = fill(view.texts.wordsInGame, { n: active, total: set.pairs.length });
   }
 
   function bind() {
+    E.wordsAllBtn?.addEventListener("click", () => bus.emit(EventTypes.WORDS_ENABLE_ALL));
     bus.on(EventTypes.SET_LOADED, build);
     bus.on(EventTypes.SET_CLOSED, build);
     bus.on(EventTypes.SET_UPDATED, sync);

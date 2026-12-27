@@ -194,12 +194,12 @@ export function createSetStore({ bus, store }) {
     const off = new Set(item.excluded || []);
     if (included) off.delete(index);
     else if (item.pairs.length - off.size > 1) off.add(index);
-    // The person decided about the word: its count starts anew and it is not brought back by "Restart"
+    // The person decided about the word: its count starts anew
     const progress = Object.fromEntries(
       Object.entries(item.progress).map(([game, p]) => {
         const streaks = { ...p.streaks };
         delete streaks[index];
-        return [game, { ...p, streaks, auto: (p.auto || []).filter((i) => i !== index) }];
+        return [game, { ...p, streaks }];
       }),
     );
     // It is reported also when nothing changed: a switch that was refused goes back
@@ -224,17 +224,19 @@ export function createSetStore({ bus, store }) {
       return;
     }
     off.add(index);
-    const auto = [...new Set([...(progress.auto || []), index])];
-    update({ excluded: [...off].sort((a, b) => a - b), progress: { ...item.progress, [game]: { ...progress, streaks, auto } } });
+    update({ excluded: [...off].sort((a, b) => a - b), progress: { ...item.progress, [game]: { ...progress, streaks } } });
   });
 
-  bus.on(EventTypes.STREAK_RESET, ({ game }) => {
-    const item = current();
-    const progress = item?.progress[game];
-    if (!progress) return;
-    const back = new Set(progress.auto || []);
-    update({ excluded: (item.excluded || []).filter((i) => !back.has(i)), progress: { ...item.progress, [game]: { ...progress, streaks: {}, auto: [] } } });
+  bus.on(EventTypes.STREAK_RESET, ({ game, all }) => {
+    if (!GAME_IDS.includes(game)) return;
+    (all ? items : [current()]).forEach((item) => {
+      if (item?.progress[game]) item.progress = { ...item.progress, [game]: { ...item.progress[game], streaks: {} } };
+    });
+    write();
   });
+
+  // "Enable all" in the list of the words
+  bus.on(EventTypes.WORDS_ENABLE_ALL, () => update({ excluded: [] }));
 
   // The history became shorter in the settings
   let shownGame = null;

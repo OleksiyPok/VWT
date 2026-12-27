@@ -55,6 +55,7 @@ export const SELECTORS = {
   wordsAppModal: "#wordsAppModal",
   wordsAppCloseBtn: "#wordsAppCloseBtn",
   wordsCount: "#wordsCount",
+  wordsAllBtn: "#wordsAllBtn",
   gameTabs: "#gameTabs",
   gamePrevBtn: "#gamePrevBtn",
   gameMenuBtn: "#gameMenuBtn",

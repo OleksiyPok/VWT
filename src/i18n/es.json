@@ -47,6 +47,7 @@
     "soundFailLabel": "Sonido para un error",
     "wordsBtn": "Palabras del conjunto",
     "wordsTitle": "Palabras del conjunto",
+    "wordsAllBtn": "Activar todas",
     "wordsInGame": "En el juego: {n} de {total}",
     "wordSwitchTitle": "Usar este par en el juego",
     "setsBtn": "Conjuntos",

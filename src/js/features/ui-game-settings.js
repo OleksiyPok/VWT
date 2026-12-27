@@ -2,6 +2,7 @@
 // The button with the gear stands in the block of every game above the field.
 // Every switch with data-game-setting is one setting of the game that is chosen (it is kept apart for every game).
 import { EventTypes } from "../core/event-types.js";
+import { autoExcludeAvailable } from "../core/state.js";
 
 export function createUiGameSettings(ctx) {
   const { bus, store, elements: E } = ctx;
@@ -21,9 +22,9 @@ export function createUiGameSettings(ctx) {
       const value = settings[el.dataset.gameSetting];
       if (el.tagName === "SELECT") el.value = String(value);
       else el.checked = el.dataset.on ? value === el.dataset.on : value === true;
-      // A setting that works only with "Random"
-      if ("needsRandom" in el.dataset) {
-        el.disabled = settings.order !== "random";
+      // A setting of "Auto exclude"
+      if ("autoExclude" in el.dataset) {
+        el.disabled = !autoExcludeAvailable(settings);
         el.closest(".switch-row")?.classList.toggle("is-disabled", el.disabled);
       }
     });

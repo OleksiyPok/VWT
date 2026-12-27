@@ -1,6 +1,7 @@
 // The application: loads the data, applies the settings and connects the modules by events.
 import { APP_VERSION } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
+import { autoExcludeAvailable } from "../core/state.js";
 
 export function createApp({ bus, config, langLoader, store, ui, utils, developer, modules }) {
   // F1 opens the help window (and not the help of the browser); Esc closes the open window, else leaves the game;
@@ -146,7 +147,11 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
 
     // A setting of the game that is chosen (its window of settings; the order of the words): kept for this game only
     bus.on(EventTypes.GAME_SETTING, ({ key, value }) => {
-      store.setGameSetting(store.getSettings().game, key, value, ui.elements);
+      const game = store.getSettings().game;
+      const available = autoExcludeAvailable(store.getSettings());
+      store.setGameSetting(game, key, value, ui.elements);
+      // "Auto exclude" became available or not (Random, Show both words): the counts of right answers start anew
+      if (autoExcludeAvailable(store.getSettings()) !== available) bus.emit(EventTypes.STREAK_RESET, { game, all: true });
       ui.onSettingsApplied(store.getSettings());
     });
     bus.on(EventTypes.ORDER_SELECT, ({ order }) => {
