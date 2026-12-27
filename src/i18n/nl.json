@@ -86,7 +86,7 @@
     "gameColorByLang": "Kleur per taal",
     "rowsKeepPlaces": "Plaatsen rechts behouden",
     "autoExcludeLabel": "Automatisch uitsluiten",
-    "autoExcludeAfterLabel": "Goed op rij",
+    "autoExcludeAfterLabel": "Goed op rij om uit te sluiten",
     "gameSpeakLabel": "Uitspreken bij tikken"
   },
   "languages": {

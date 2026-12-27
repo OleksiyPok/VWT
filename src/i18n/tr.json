@@ -86,7 +86,7 @@
     "gameColorByLang": "Dile göre renk",
     "rowsKeepPlaces": "Sağdaki yerleri koru",
     "autoExcludeLabel": "Otomatik çıkar",
-    "autoExcludeAfterLabel": "Art arda doğru",
+    "autoExcludeAfterLabel": "Çıkarmak için art arda doğru",
     "gameSpeakLabel": "Dokununca seslendir"
   },
   "languages": {

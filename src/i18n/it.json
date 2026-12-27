@@ -86,7 +86,7 @@
     "gameColorByLang": "Colore per lingua",
     "rowsKeepPlaces": "Mantieni i posti a destra",
     "autoExcludeLabel": "Esclusione automatica",
-    "autoExcludeAfterLabel": "Corrette di fila",
+    "autoExcludeAfterLabel": "Corrette di fila per escludere",
     "gameSpeakLabel": "Pronuncia al tocco"
   },
   "languages": {

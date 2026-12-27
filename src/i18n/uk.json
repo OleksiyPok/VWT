@@ -86,7 +86,7 @@
     "gameColorByLang": "Колір за мовою",
     "rowsKeepPlaces": "Зберігати місця справа",
     "autoExcludeLabel": "Автовиключення",
-    "autoExcludeAfterLabel": "Правильних поспіль",
+    "autoExcludeAfterLabel": "Правильних поспіль для виключення",
     "gameSpeakLabel": "Озвучувати по кліку"
   },
   "languages": {

@@ -1250,6 +1250,16 @@ body.is-rows-playing .rows-foot {
   opacity: 0.45;
   cursor: default;
 }
+/* A setting that belongs to the switch above it: it is moved in and tied to it by a line */
+.game-settings-body .switch-row.is-sub {
+  margin-top: calc(-1 * var(--block-gap) + 4px);
+  margin-inline-start: 6px;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--border-color);
+}
+.game-settings-body .switch-row > span {
+  min-width: 0;
+}
 .game-settings-body .game-setting-select {
   flex: none;
   width: 64px;

@@ -24,7 +24,8 @@ export function createUiGameSettings(ctx) {
       else el.checked = el.dataset.on ? value === el.dataset.on : value === true;
       // A setting of "Auto exclude"
       if ("autoExclude" in el.dataset) {
-        el.disabled = !autoExcludeAvailable(settings);
+        // The number (the list) belongs to the switch: it works only when the switch is on
+        el.disabled = !autoExcludeAvailable(settings) || (el.tagName === "SELECT" && settings.autoExclude !== true);
         el.closest(".switch-row")?.classList.toggle("is-disabled", el.disabled);
       }
     });
