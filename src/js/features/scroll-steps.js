@@ -16,8 +16,7 @@ export function fitSnapSpacer(container, spacer, lastSnapEl) {
   // The real end of the content: scrollHeight is never less than the window height,
   // so on a tall window it can not be used (the last step would stay out of reach).
   const contentEnd = contentTop(container, spacer) + (parseFloat(getComputedStyle(container).paddingBottom) || 0);
-  // The spacer is not reset to 0 first and is written only when it changes: a temporary shrink of the
-  // scroll range makes Firefox re-snap the page (it jumped to the configuration buttons).
+  // Written only when it changes
   const height = Math.max(0, Math.ceil(stepPos + container.clientHeight - contentEnd)) + "px";
   if (spacer.style.height !== height) spacer.style.height = height;
 }

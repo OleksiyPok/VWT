@@ -123,7 +123,8 @@
     "exportAllBtn": "تصدير الكل",
     "importReplaces": "يستبدل المجموعة الموجودة",
     "recentTab": "الأخيرة",
-    "recentEmpty": "لم يتم فتح أي شيء بعد"
+    "recentEmpty": "لم يتم فتح أي شيء بعد",
+    "recentCountLabel": "عدد المجموعات في قائمة «الأخيرة»"
   },
   "languages": {
     "en": "الإنجليزية",

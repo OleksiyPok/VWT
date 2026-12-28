@@ -123,7 +123,8 @@
     "exportAllBtn": "Esporta tutto",
     "importReplaces": "sostituisce il set esistente",
     "recentTab": "Recenti",
-    "recentEmpty": "Non è ancora stato aperto nulla"
+    "recentEmpty": "Non è ancora stato aperto nulla",
+    "recentCountLabel": "Set nell’elenco «Recenti»"
   },
   "languages": {
     "en": "Inglese",

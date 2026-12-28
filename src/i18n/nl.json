@@ -123,7 +123,8 @@
     "exportAllBtn": "Alles exporteren",
     "importReplaces": "vervangt de bestaande set",
     "recentTab": "Recent",
-    "recentEmpty": "Nog niets geopend"
+    "recentEmpty": "Nog niets geopend",
+    "recentCountLabel": "Sets in de lijst Recent"
   },
   "languages": {
     "en": "Engels",

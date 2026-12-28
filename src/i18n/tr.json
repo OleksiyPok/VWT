@@ -123,7 +123,8 @@
     "exportAllBtn": "Tümünü dışa aktar",
     "importReplaces": "mevcut seti değiştirir",
     "recentTab": "Son kullanılanlar",
-    "recentEmpty": "Henüz hiçbir şey açılmadı"
+    "recentEmpty": "Henüz hiçbir şey açılmadı",
+    "recentCountLabel": "Son kullanılanlar listesindeki set sayısı"
   },
   "languages": {
     "en": "İngilizce",

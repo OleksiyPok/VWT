@@ -1,7 +1,5 @@
-// Reading of a ZIP file (the import of word sets). No libraries: the browser unpacks with DecompressionStream.
-// Only what is needed: files that are stored (0) or deflated (8); no passwords, no ZIP64.
-// readZip(buffer, { maxEntries, maxBytes }) -> [{ name, bytes }]  (name: path inside the archive, with "/")
-// Folders, hidden files and "__MACOSX" are skipped. An archive that cannot be read throws an Error.
+// ZIP reading and writing without libraries (stored and deflated files, no passwords, no ZIP64).
+// readZip(buffer, limits) -> [{ name, bytes }]; folders, hidden files and "__MACOSX" are skipped; a bad archive throws.
 
 const u16 = (v, o) => v.getUint16(o, true);
 const u32 = (v, o) => v.getUint32(o, true);
@@ -55,7 +53,7 @@ export async function readZip(buffer, { maxEntries = 1000, maxBytes = 8 * 1024 *
   return out;
 }
 
-// ---- Writing: files that are only stored (the word sets are small) ----
+// writeZip([{ name, text }]) -> Uint8Array (files are only stored)
 let crcTable = null;
 function crc32(bytes) {
   if (!crcTable) {
@@ -71,7 +69,6 @@ function crc32(bytes) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-// [{ name, text }] -> Uint8Array of a ZIP (names in UTF-8)
 export function writeZip(files, date = new Date()) {
   const enc = new TextEncoder();
   const dosTime = (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1);

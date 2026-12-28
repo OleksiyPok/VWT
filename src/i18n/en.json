@@ -123,7 +123,8 @@
     "exportAllBtn": "Export all",
     "importReplaces": "replaces the set that is here",
     "recentTab": "Recent",
-    "recentEmpty": "Nothing has been opened yet"
+    "recentEmpty": "Nothing has been opened yet",
+    "recentCountLabel": "Sets in the Recent list"
   },
   "languages": {
     "en": "English",

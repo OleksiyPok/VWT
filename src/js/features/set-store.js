@@ -1,10 +1,5 @@
-// The word sets and their saving to localStorage.
-//
-// The list of the sets: the last used one first; nothing is deleted by the program, the user deletes. Every set keeps everything that belongs to it:
-// the words, the position in the file ("as in the file" order), the records and the pairs that are switched off.
-// A built-in set (folder sets/) is one of them: at every start the folder is read and the sets that were not
-// offered yet are put into the list (the first start: all of them; later: the new files of the folder).
-// A set that the user deleted ("seen" but not in the list) does not come back until "Restore" is pressed.
+// The library of the word sets in localStorage: words, folder, position, records, switched-off pairs.
+// Built-in sets (folder sets/) are added once (the list "seen"); a deleted one comes back only with "Restore".
 
 import { BUILTIN_SETS_DIR, BUILTIN_SETS_INDEX, MAX_SET_BYTES, SETS_KEY } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
@@ -74,7 +69,7 @@ export function createSetStore({ bus, store }) {
     lastUsed: item.lastUsed || 0,
     hasProgress: hasProgress(item),
   });
-  // Every folder that exists: the ones of the sets (with the folders above them) and the ones that were made empty
+  // All folders: of the sets (with the ones above them) and the empty ones
   const allFolders = () => {
     const map = new Map();
     [...items.map((x) => x.folder), ...folders].forEach((f) => {
@@ -82,7 +77,7 @@ export function createSetStore({ bus, store }) {
     });
     return [...map.values()].sort((a, b) => folderKey(a).localeCompare(folderKey(b)));
   };
-  // restorable: the sets of the folder that were deleted (they can come back)
+  // Built-in sets that were deleted
   const restorable = () => indexFiles.filter((file) => !items.some((x) => x.id === `b:${file}`)).length;
   const reportList = () => bus.emit(EventTypes.SETS_CHANGED, { items: items.map(summary), folders: allFolders(), currentId, restorable: restorable() });
 
@@ -132,7 +127,6 @@ export function createSetStore({ bus, store }) {
     if (item.source !== "builtin" || !item.path) return;
     try {
       const fresh = await fetchBuiltin(item.path);
-      // The folder comes from the file again unless the user chose one
       const folder = item.folderUser ? item.folder : resolveFolder({ meta: fresh.folderMeta, dirs: dirsOf(item.id), langA: fresh.langA, name: item.renamed ? item.name : fresh.name });
       const sameFolder = folderKey(folder) === folderKey(item.folder);
       if (samePairs(item.pairs, fresh.pairs) && item.langA === fresh.langA && item.langB === fresh.langB && sameFolder && (item.renamed || item.name === fresh.name)) return;
@@ -145,10 +139,7 @@ export function createSetStore({ bus, store }) {
     }
   }
 
-  // A new file with the words of a set that is already in the library: it is not kept twice.
-  //   "same":   the same words (nothing to do);
-  //   "update": the same place (folder + name) or the same name of the file, but other words: the set is replaced, its progress that still fits is kept;
-  //   "new":    something else.
+  // A file against the library: "same" (nothing to do), "update" (same folder + name or file name, other words), "new"
   const fileTitle = (id) => (id.startsWith("u:") ? id.slice(2, id.lastIndexOf(":")) : null);
   const lower = (x) => String(x).toLowerCase();
   const sameWords = (a, b) => a.langA === b.langA && a.langB === b.langB && samePairs(a.pairs, b.pairs);
@@ -168,7 +159,7 @@ export function createSetStore({ bus, store }) {
     Object.assign(item, merged, { name: item.renamed ? item.name : entry.name, source: "user", path: "", folder: item.folderUser ? item.folder : entry.folder, folderUser: true });
   }
 
-  // A file of the user (already checked): a new set, or the same set again, or a changed version of a set that is here
+  // A checked file: new, same, or an update of a set that is here
   bus.on(EventTypes.SET_LOAD, ({ set: next }) => {
     const entry = sanitizeWordSet(next);
     if (!entry) return;
@@ -182,7 +173,7 @@ export function createSetStore({ bus, store }) {
     activate(item.id);
   });
 
-  // Export: the sets as files (the folder of every set is written into the file: "# path:"), the file lies in the same folders
+  // Export: files with "# path:" in the folders of the library
   bus.on(EventTypes.SETS_EXPORT, ({ ids }) => {
     const used = new Set();
     const files = items
@@ -198,7 +189,7 @@ export function createSetStore({ bus, store }) {
     if (files.length) bus.emit(EventTypes.SETS_EXPORT_READY, { files });
   });
 
-  // Many sets from files / a folder / a ZIP: first they are shown to the user (what is new, what is already here)
+  // Import of many sets: first a preview, then SET_IMPORT
   let pending = [];
   bus.on(EventTypes.SET_IMPORT_PREVIEW, ({ sets = [], bad = 0, badNames = [] }) => {
     let bads = bad;
@@ -210,7 +201,6 @@ export function createSetStore({ bus, store }) {
         bads++;
         continue;
       }
-      // Sets of this very import count too (the same set twice in one archive is added once)
       const { kind } = classify(entry, pending.filter((x) => x.kind === "new").map((x) => x.entry));
       if (kind !== "same") pending.push({ kind, entry });
       rows.push({ name: entry.name, folder: entry.folder, pairs: entry.pairs.length, kind });
@@ -218,7 +208,7 @@ export function createSetStore({ bus, store }) {
     bus.emit(EventTypes.IMPORT_PREVIEW, { items: rows, bad: bads, badNames });
   });
 
-  // "Import": the new sets are added, the changed ones replace the old ones; nothing opens
+  // The previewed sets are added or replace the old ones
   bus.on(EventTypes.SET_IMPORT, () => {
     const todo = pending;
     pending = [];
@@ -234,7 +224,6 @@ export function createSetStore({ bus, store }) {
     write();
     if (!current()) activate(items[0].id, true);
     else {
-      // The set that is open may have been replaced: the games get the new words
       bus.emit(EventTypes.SET_LOADED, { set: snapshot(current()), restored: true });
       reportList();
     }
@@ -272,7 +261,6 @@ export function createSetStore({ bus, store }) {
     else reportList();
   });
 
-  // ---- The library: folders ----
   const folderOk = (f) => Array.isArray(f) && f.length <= MAX_FOLDER_DEPTH && validFolder(f) !== null;
   const changedLibrary = () => {
     write();
@@ -293,8 +281,7 @@ export function createSetStore({ bus, store }) {
     if (any) changedLibrary();
   });
 
-  // Editing of the words: the text of the set is shown, the changed text is read again like a file.
-  // The progress that still fits is kept (mergeChangedSet). The set is no more the copy of the file of the folder: it is not read from it again.
+  // Editing: the text of the set, read again like a file; the set is not refreshed from the folder any more
   bus.on(EventTypes.SET_EDIT_REQUEST, ({ id }) => {
     const item = items.find((x) => x.id === id);
     if (item) bus.emit(EventTypes.SET_EDIT_TEXT, { id, text: serializeWordSet(item, { path: false }) });
@@ -332,7 +319,7 @@ export function createSetStore({ bus, store }) {
     changedLibrary();
   });
 
-  // The last name of a folder changes: the sets inside and the folders inside follow
+  // Rename a folder (the sets and folders inside follow)
   bus.on(EventTypes.FOLDER_RENAME, ({ folder, name }) => {
     const next = cleanFolderName(name);
     if (!folderOk(folder) || !folder.length || !next) return;
@@ -349,7 +336,7 @@ export function createSetStore({ bus, store }) {
     changedLibrary();
   });
 
-  // A folder is deleted: what is in it goes one level up (nothing is lost)
+  // Delete a folder: its content goes one level up
   bus.on(EventTypes.FOLDER_DELETE, ({ folder }) => {
     if (!folderOk(folder) || !folder.length) return;
     const up = (f) => [...folder.slice(0, -1), ...f.slice(folder.length)];
@@ -449,7 +436,7 @@ export function createSetStore({ bus, store }) {
     shownGame = game;
   });
 
-  // A file of the folder was moved into a subfolder (index: "nl/A2/x.txt" instead of "x.txt"): the set keeps its progress under the new id
+  // A built-in file moved into a subfolder: the set keeps its progress under the new id
   function migrateIds(files) {
     const base = (f) => f.split("/").pop();
     let changed = false;

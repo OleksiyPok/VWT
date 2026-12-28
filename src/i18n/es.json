@@ -123,7 +123,8 @@
     "exportAllBtn": "Exportar todo",
     "importReplaces": "reemplaza el conjunto existente",
     "recentTab": "Recientes",
-    "recentEmpty": "Aún no se ha abierto nada"
+    "recentEmpty": "Aún no se ha abierto nada",
+    "recentCountLabel": "Conjuntos en la lista «Recientes»"
   },
   "languages": {
     "en": "Inglés",

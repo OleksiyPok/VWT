@@ -66,6 +66,7 @@ export const SELECTORS = {
   setsSheetList: "#setsSheetList",
   setsSheetActions: "#setsSheetActions",
   maxPairsSelect: "#maxPairsSelect",
+  recentCountSelect: "#recentCountSelect",
   wordsBtn: "#wordsBtn",
   wordsAppModal: "#wordsAppModal",
   wordsAppCloseBtn: "#wordsAppCloseBtn",

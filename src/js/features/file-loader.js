@@ -1,4 +1,4 @@
-// Choosing and reading of the files with the words: one file (it opens), many files, a folder or a ZIP (they are added to the library).
+// Loading of the files with the words (one file opens, many files / a folder / a ZIP go to the preview) and the export download.
 import { MAX_SET_BYTES } from "../core/config.js";
 import { parseWordSet } from "../core/wordset.js";
 import { readZip, writeZip } from "../core/zip.js";
@@ -13,7 +13,6 @@ export function createFileLoader({ bus, store, ui }) {
 
   async function onFile(file) {
     if (!file) return;
-    // A file far over the limit is not even read
     if (file.size > MAX_SET_BYTES) {
       bus.emit(EventTypes.SET_ERROR, { key: "fileTooLarge", params: { kb: Math.round(MAX_SET_BYTES / 1024) } });
       return;
@@ -28,7 +27,7 @@ export function createFileLoader({ bus, store, ui }) {
     bus.emit(EventTypes.FILE_READ, { name: file.name, text });
   }
 
-  // A file that cannot be used is not kept; a good one becomes the current set and goes to the history
+  // A good file becomes the current set
   bus.on(EventTypes.FILE_READ, ({ name, text }) => {
     const parsed = parseWordSet(text, name, limits());
     if (!parsed.ok) {
@@ -39,7 +38,7 @@ export function createFileLoader({ bus, store, ui }) {
   });
 
   bus.on(EventTypes.SET_ERROR, ({ key, params }) => ui.showAlert(key, params));
-  // Export: one set is a text file, many sets are one ZIP (the folders of the library are the folders of the ZIP)
+  // Export: one set is a .txt, many sets are a ZIP
   function download(blob, name) {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -54,7 +53,7 @@ export function createFileLoader({ bus, store, ui }) {
     else download(new Blob([writeZip(files.map((f) => ({ name: f.path, text: f.text })))], { type: "application/zip" }), "VWT-sets.zip");
   });
 
-  // The files that were chosen -> [{ path, text|bytes }]: the path has the folders of the file (the folder that was chosen is not counted)
+  // The chosen files (and the files of ZIPs) -> [{ path, size, text }]
   async function collect(files, fromFolder) {
     const found = [];
     let bad = 0;
@@ -87,7 +86,7 @@ export function createFileLoader({ bus, store, ui }) {
   async function onMany(files, fromFolder = false) {
     const list = [...files];
     if (!list.length) return;
-    // One plain file: it opens at once, as before
+    // One plain file opens at once
     if (list.length === 1 && !fromFolder && !isZip(list[0].name)) return onFile(list[0]);
     const { found, bad: unreadable, badNames } = await collect(list, fromFolder);
     const sets = [];

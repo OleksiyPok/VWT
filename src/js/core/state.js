@@ -86,7 +86,7 @@ export function createState({ bus, config }) {
 
   // A saved value that is not in the list of the select is replaced by the default
   function mergeWithDefaults(stored, defaults, els) {
-    const { uiLangSelect, maxPairsSelect } = els || {};
+    const { uiLangSelect, maxPairsSelect, recentCountSelect } = els || {};
     const out = {};
     out.uiLang = stored?.uiLang && config.UI_LANGS.includes(stored.uiLang) && allowed(uiLangSelect, stored.uiLang) ? stored.uiLang : defaults?.uiLang;
     out.thema = THEME_VALUES.includes(resolveThemaKey(stored?.thema)) ? resolveThemaKey(stored.thema) : defaults?.thema;
@@ -95,6 +95,7 @@ export function createState({ bus, config }) {
     const fit = PAIR_OPTIONS.filter((x) => x <= pairs);
     out.pairsCount = PAIR_OPTIONS.includes(pairs) ? pairs : fit.length && pairs <= PAIR_OPTIONS[PAIR_OPTIONS.length - 1] ? fit[fit.length - 1] : defaults?.pairsCount;
     out.maxPairs = allowed(maxPairsSelect, stored?.maxPairs) ? Number(stored.maxPairs) : defaults?.maxPairs;
+    out.recentCount = allowed(recentCountSelect, stored?.recentCount) ? Number(stored.recentCount) : defaults?.recentCount;
     out.game = GAME_IDS.includes(stored?.game) ? stored.game : defaults?.game || GAME_IDS[0];
     out.games = mergeGames(stored, defaults);
     // The names of the voices are checked when they are used (the list depends on the browser and on the word set)

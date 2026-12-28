@@ -389,6 +389,16 @@ water;вода</pre>
                     <option value="500">500</option>
                   </select>
                 </div>
+                <div class="option-group">
+                  <label for="recentCountSelect" data-i18n="recentCountLabel">Sets in the Recent list</label>
+                  <select id="recentCountSelect" class="option-select">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                  </select>
+                </div>
               </div>
               <div class="sound-settings-wrapper">
                 <div class="voice-group setting-off" id="voiceAGroup">
@@ -464,8 +474,8 @@ water;вода</pre>
             <button type="button" class="lib-back" id="setsBackBtn" data-i18n="setsBackBtn">Back</button>
             <span class="lib-bar-sep" aria-hidden="true"></span>
             <div class="lib-tabs is-hidden" id="setsTabs" role="tablist">
-              <button type="button" class="lib-tab is-active" id="setsTabLibrary" role="tab" data-i18n="libraryRoot">Library</button>
-              <button type="button" class="lib-tab" id="setsTabRecent" role="tab" data-i18n="recentTab">Recent</button>
+              <button type="button" class="lib-tab is-active" id="setsTabRecent" role="tab" data-i18n="recentTab">Recent</button>
+              <button type="button" class="lib-tab" id="setsTabLibrary" role="tab" data-i18n="libraryRoot">Library</button>
             </div>
           </div>
           <div class="lib-actions" id="setsAddRow">

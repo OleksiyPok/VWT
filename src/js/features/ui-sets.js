@@ -1,16 +1,10 @@
-// The window "Sets": the library of the word sets.
-//
-// The sets are in folders (a folder is a list of names: language / level / topic). The window shows one folder at a time:
-// the folders of it, then its sets; a click on a folder goes into it, the path above ("breadcrumbs") goes back.
-// A search shows the sets of all folders in one list. Every row has a menu button (open, move, rename, delete).
-// Managing: checkboxes, "Move selected", "Delete selected", "Restore" (the deleted sets of the folder).
-// One bottom sheet (#setsSheet) does the menus, "Move to", the names of folders and sets.
-// "Back" (in the header) goes up one step: close the sheet, leave the search, go to the folder above, then close the window.
+// The window "Sets": the library (folders and sets, search) and the list "Recent".
+// One sheet (#setsSheet) does the menus, "Move to", names, paste, edit and the import check.
+// "Back" goes up one step: sheet, search, folder, then the window closes.
 import { EventTypes } from "../core/event-types.js";
 import { MAX_FOLDER_DEPTH, cleanFolderName, folderKey, isInside } from "../core/wordset.js";
 
-// The memory of the browser (localStorage) is common for all pages of one address and is about 5 million characters.
-// The browser does not tell the real limit, so it is an estimate; the size is counted in characters (about 1 byte each for Latin text).
+// localStorage is about 5 million characters (an estimate, the browser does not tell the limit)
 const STORAGE_LIMIT = 5 * 1024 * 1024;
 const sizeText = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(2)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -31,8 +25,6 @@ function storageUsage() {
 }
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
-// The list "Recent": the sets that were opened last (only the names, one tap opens)
-const RECENT_LIMIT = 10;
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
 export function createUiSets(ctx, { languageName, onManage }) {
@@ -41,11 +33,14 @@ export function createUiSets(ctx, { languageName, onManage }) {
   let selected = new Set();
   let path = []; // the folder that is shown
   let query = "";
-  let tab = "library"; // "library" | "recent"
+  let tab = "recent"; // "recent" | "library"
   let sheet = null; // { type: "set" | "folder" | "move" | "name", ... }
 
   const isOpen = () => !E.setsAppModal?.classList.contains("hidden");
-  const open = () => E.setsAppModal?.classList.remove("hidden");
+  const open = () => {
+    tab = list.items.some((x) => x.lastUsed > 0) ? "recent" : "library";
+    E.setsAppModal?.classList.remove("hidden");
+  };
   const close = () => {
     E.setsAppModal?.classList.add("hidden");
     selected = new Set();
@@ -57,7 +52,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
   };
 
   const t = () => view.texts;
-  // The first name of a folder is the learned language: it is shown by the name of the language
+  // The first name of a folder is a language code: shown as the name of the language
   const folderLabel = (name, depth) => (depth === 0 && /^[a-z]{2,3}$/.test(name) ? languageName(name) : name);
   const pathLabel = (folder) => folder.map((n, i) => folderLabel(n, i)).join(" \u203A ");
   const sameFolder = (a, b) => folderKey(a) === folderKey(b);
@@ -114,7 +109,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     return btn;
   };
 
-  // A row: [check] name ........ count [menu]; the details are in the tooltip (and the path when a search shows many folders)
+  // A row: [check] name ... count [menu]; the details are in the tooltip
   function row({ name, prefix, count, title, sub, current, selectedRow, folder, onOpen, menu, pick }) {
     const el = document.createElement("div");
     el.className = "set-row" + (folder ? " folder-row" : "") + (current ? " is-current" : "") + (selectedRow ? " is-selected" : "");
@@ -126,7 +121,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     main.className = "set-row-main";
     const nameEl = document.createElement("span");
     nameEl.className = "set-row-name";
-    // The part of the name that is the same in the whole folder (the topic) is pale: the end of the name stands out
+    // The topic (the same in the folder) is pale
     if (prefix) {
       nameEl.append(Object.assign(document.createElement("span"), { className: "set-row-prefix", textContent: prefix }), name.slice(prefix.length));
     } else nameEl.textContent = name;
@@ -225,7 +220,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
   function render() {
     if (!E.setsList) return;
     const { items, restorable } = list;
-    // A folder that is gone (deleted, renamed): the window goes up to the nearest one that exists
+    // A folder that is gone: go up to the nearest one
     while (path.length && !list.folders.some((f) => sameFolder(f, path))) path = path.slice(0, -1);
     selected = new Set([...selected].filter((id) => items.some((x) => x.id === id)));
     const recent = tab === "recent" && items.length > 0;
@@ -282,7 +277,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     renderSheet();
   }
 
-  // "Recent": the newest first; only what was opened (a set that was only imported is not here)
+  // "Recent": the sets that were opened, the newest first
   function renderRecent() {
     E.setsSearch?.classList.add("is-hidden");
     E.setsCrumbs?.classList.add("is-hidden");
@@ -291,7 +286,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     const recent = list.items
       .filter((x) => x.lastUsed > 0)
       .sort((a, b) => b.lastUsed - a.lastUsed)
-      .slice(0, RECENT_LIMIT);
+      .slice(0, Number(ctx.store.getSettings().recentCount) || 10);
     const nodes = recent.map((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -318,8 +313,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     render();
   }
 
-  // ---- The sheet ----
-  // The sheet is one step "deeper" for the Back button; it is closed with dismiss() (that is the same as Back)
+  // The sheet is one step deeper for "Back"; dismiss() closes it
   function openSheet(next) {
     onManage?.();
     show(next);
@@ -405,7 +399,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       E.setsSheetTitle.textContent = sheet.edit ? sheet.edit.name : t().pasteBtn;
       input.onkeydown = null;
       const edit = sheet.edit;
-      // The file reader checks the text and opens the set; if the text is wrong the message comes and the sheet stays
+      // The file reader checks the text; on an error the sheet stays
       actions.push(
         sheetBtn(
           edit ? t().editSave : t().pasteCreate,
@@ -480,7 +474,6 @@ export function createUiSets(ctx, { languageName, onManage }) {
         else if (mode === "folderName") bus.emit(EventTypes.FOLDER_RENAME, { folder: sheet.folder, name: value });
         else if (mode === "newFolder") bus.emit(EventTypes.FOLDER_CREATE, { folder: [...path, cleanFolderName(value)] });
         else if (mode === "moveFolder") {
-          // The new folder is made inside the folder that is shown in the sheet and the sheet goes into it
           const folder = [...sheet.move.at, cleanFolderName(value)];
           bus.emit(EventTypes.FOLDER_CREATE, { folder });
           show({ ...sheet.move, at: folder });
@@ -502,7 +495,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
 
   const canBack = () => !!sheet || path.length > 0 || !!query.trim();
 
-  // One step up. false - there is nowhere to go back (the window is closed instead)
+  // One step up; false - nowhere to go (the window closes)
   function back() {
     if (!canBack()) return false;
     if (sheet) {
@@ -512,7 +505,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       if (E.setsSearch) E.setsSearch.value = "";
     } else path = path.slice(0, -1);
     render();
-    // Still deeper: the next step of "Back" must come to this view again
+    // Still deeper: keep a step of the history for the next "Back"
     if (canBack()) onManage?.();
     return true;
   }
@@ -523,15 +516,15 @@ export function createUiSets(ctx, { languageName, onManage }) {
       list = { restorable: 0, folders: [], ...next };
       render();
     });
-    // A set was opened (or a file loaded): the window is not needed any more
-    // The new text was accepted: the sheet is not needed any more
+    // A set was opened: close the window
+    // The edited text was accepted
     bus.on(EventTypes.SET_EDITED, () => sheet?.edit && dismiss());
-    // The text of a set for editing
+    // The text of a set to edit
     bus.on(EventTypes.SET_EDIT_TEXT, ({ id, text }) => {
       const item = list.items.find((x) => x.id === id);
       if (item && isOpen()) show({ type: "paste", edit: { id, text, name: item.name } });
     });
-    // Files were read: the window "Sets" shows what will be added and asks
+    // Files were read: ask before adding
     bus.on(EventTypes.IMPORT_PREVIEW, (info) => {
       if (!isOpen()) bus.emit(EventTypes.UI_SETS_MODAL_OPEN);
       openSheet({ type: "import", info });

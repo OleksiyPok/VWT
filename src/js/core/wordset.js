@@ -4,11 +4,10 @@
 // Format of the file (UTF-8):
 //   line 1:   two language codes, e.g.  nl;ru   (the separator is a tab or ";")
 //   line 2..: a pair of words,          huis;дом
-// Empty lines are skipped. Lines that start with "#" are information about the set (not words):
-//   # path: nl/A2/Zelfstandige naamwoorden   the folder of the set in the library (parts divided by "/")
-//   # name: My name                          the name that is shown (instead of the name of the file)
-// Other "# key: value" lines are kept for the future and ignored. Old files without them work as before.
-// The content of the file is not checked any further.
+// Empty lines are skipped. Lines that start with "#" are information about the set:
+//   # path: nl/A2/Topic    the folder in the library (parts divided by "/")
+//   # name: My name        the shown name (default: the name of the file)
+// Other "# key: value" lines are ignored.
 
 import { GAME_IDS, PAIR_OPTIONS } from "./config.js";
 
@@ -35,8 +34,7 @@ export function nameFromFile(fileName) {
 }
 
 // ---- The folders of the library ----
-// A folder is a list of names: ["nl", "A2", "Zelfstandige naamwoorden"]; the first one is the learned language
-// (a language code is shown by the name of the language). Names do not contain "/".
+// A folder is a list of names: ["nl", "A2", "Topic"]; the first one is the language code. Names have no "/".
 export const MAX_FOLDER_DEPTH = 4;
 export const MAX_FOLDER_NAME = 40;
 export const cleanFolderName = (name) => String(name ?? "").replace(/[\\/]+/g, "-").replace(/\s+/g, " ").trim().slice(0, MAX_FOLDER_NAME);

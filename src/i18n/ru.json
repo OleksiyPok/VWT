@@ -123,7 +123,8 @@
     "exportAllBtn": "Экспорт всего",
     "importReplaces": "заменит имеющийся набор",
     "recentTab": "Недавние",
-    "recentEmpty": "Пока ничего не открывалось"
+    "recentEmpty": "Пока ничего не открывалось",
+    "recentCountLabel": "Наборов в списке «Недавние»"
   },
   "languages": {
     "en": "Английский",

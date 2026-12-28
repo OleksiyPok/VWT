@@ -109,6 +109,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     gameSettings.refresh();
     screens.render();
     selects.render();
+    sets.render();
   }
 
   // One colour of all tiles, or a slightly different colour for each of the two languages (see game.css)
@@ -121,6 +122,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.uiLangSelect, s.uiLang, "en");
     setSelect(elements.pairsSelect, s.pairsCount, "8");
     setSelect(elements.maxPairsSelect, s.maxPairs, "50");
+    setSelect(elements.recentCountSelect, s.recentCount, "10");
     gameSettings.refresh();
     applyTileColors(store.getSettings());
     selects.reset();
@@ -139,6 +141,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       pairsCount: parseInt(pick(elements.pairsSelect, "pairsCount"), 10),
       game: current.game || defaults.game,
       maxPairs: parseInt(pick(elements.maxPairsSelect, "maxPairs"), 10),
+      recentCount: parseInt(pick(elements.recentCountSelect, "recentCount"), 10),
       ...selects.read(current),
       thema: theme.getThemaFromSelects() || current.thema || defaults.thema,
     };
@@ -186,8 +189,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       if (e.target === E.setsAppModal) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
     });
     bus.on(EventTypes.UI_SETS_MODAL_OPEN, () => {
-      sets.render();
       sets.open();
+      sets.render();
       modalHistory.opened();
     });
     bus.on(EventTypes.UI_SETS_MODAL_CLOSE, () => {
@@ -272,7 +275,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       theme.nextThemaMode();
       onThemaChange();
     });
-    [E.pairsSelect, E.maxPairsSelect].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
+    [E.pairsSelect, E.maxPairsSelect, E.recentCountSelect].forEach((el) => el?.addEventListener("change", () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true })));
   }
 
   function init() {

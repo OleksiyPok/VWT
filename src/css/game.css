@@ -851,7 +851,6 @@ body.is-rows-playing .rows-foot {
   top: 12px;
   bottom: 12px;
   inset-inline-end: 0;
-  /* A whole number of pixels: with 1.5px the two lines were drawn 1px and 2px wide */
   width: 2px;
   background: var(--border-color);
   opacity: 0.42;
