@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "Eliminar {n} conjunto(s)? Os seus recordes e as palavras desativadas serão perdidos.",
     "setBuiltinBadge": "da pasta",
     "setsSaveFailed": "Não foi possível guardar os conjuntos: o armazenamento do navegador está cheio. Elimine os conjuntos de que não precisa.",
-    "setsManageBtn": "Gerir",
     "setsBackBtn": "Voltar",
     "storageUsage": "O VWT ocupa {own}. Memória do navegador para este site: {all} de cerca de {limit} ({percent}%).",
     "fontSmallerBtn": "Letra menor",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "Mover selecionados ({n})",
     "folderDeleteConfirm": "Excluir a pasta “{name}”? Seus conjuntos e pastas sobem um nível.",
     "loadFolderBtn": "Carregar pasta",
-    "importResult": "Adicionados: {added}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}."
+    "importResult": "Adicionados: {added}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}.",
+    "menuExport": "Exportar",
+    "setsExportSelected": "Exportar selecionados ({n})"
   },
   "languages": {
     "en": "Inglês",

@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "{n} set silinsin mi? Rekorları ve kapatılan kelimeler kaybolacak.",
     "setBuiltinBadge": "klasörden",
     "setsSaveFailed": "Setler kaydedilemedi: tarayıcı depolama alanı dolu. İhtiyacınız olmayan setleri silin.",
-    "setsManageBtn": "Yönet",
     "setsBackBtn": "Geri",
     "storageUsage": "VWT {own} yer kaplıyor. Bu site için tarayıcı belleği: yaklaşık {limit} içinden {all} (%{percent}).",
     "fontSmallerBtn": "Küçük yazı",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "Seçilenleri taşı ({n})",
     "folderDeleteConfirm": "“{name}” klasörü silinsin mi? İçindeki setler ve klasörler bir üst seviyeye taşınır.",
     "loadFolderBtn": "Klasör yükle",
-    "importResult": "Eklenen: {added}. Zaten kitaplıkta: {same}. Atlanan (kelime seti değil): {bad}."
+    "importResult": "Eklenen: {added}. Zaten kitaplıkta: {same}. Atlanan (kelime seti değil): {bad}.",
+    "menuExport": "Dışa aktar",
+    "setsExportSelected": "Seçilenleri dışa aktar ({n})"
   },
   "languages": {
     "en": "İngilizce",

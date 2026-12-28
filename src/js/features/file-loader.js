@@ -1,7 +1,7 @@
 // Choosing and reading of the files with the words: one file (it opens), many files, a folder or a ZIP (they are added to the library).
 import { MAX_SET_BYTES } from "../core/config.js";
 import { parseWordSet } from "../core/wordset.js";
-import { readZip } from "../core/zip.js";
+import { readZip, writeZip } from "../core/zip.js";
 import { EventTypes } from "../core/event-types.js";
 
 const MAX_ZIP_BYTES = 8 * 1024 * 1024;
@@ -39,6 +39,20 @@ export function createFileLoader({ bus, store, ui }) {
   });
 
   bus.on(EventTypes.SET_ERROR, ({ key, params }) => ui.showAlert(key, params));
+  // Export: one set is a text file, many sets are one ZIP (the folders of the library are the folders of the ZIP)
+  function download(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  bus.on(EventTypes.SETS_EXPORT_READY, ({ files }) => {
+    if (files.length === 1) download(new Blob([files[0].text], { type: "text/plain;charset=utf-8" }), files[0].path.split("/").pop());
+    else download(new Blob([writeZip(files.map((f) => ({ name: f.path, text: f.text })))], { type: "application/zip" }), "VWT-sets.zip");
+  });
   bus.on(EventTypes.SET_IMPORTED, (r) => ui.showAlert("importResult", r));
 
   // The files that were chosen -> [{ path, text|bytes }]: the path has the folders of the file (the folder that was chosen is not counted)

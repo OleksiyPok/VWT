@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "Eliminare {n} set? I loro record e le parole disattivate andranno persi.",
     "setBuiltinBadge": "dalla cartella",
     "setsSaveFailed": "Impossibile salvare i set: la memoria del browser è piena. Elimina i set che non ti servono.",
-    "setsManageBtn": "Gestisci",
     "setsBackBtn": "Indietro",
     "storageUsage": "VWT occupa {own}. Memoria del browser per questo sito: {all} su circa {limit} ({percent}%).",
     "fontSmallerBtn": "Caratteri più piccoli",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "Sposta selezionati ({n})",
     "folderDeleteConfirm": "Eliminare la cartella «{name}»? I suoi set e le sue cartelle salgono di un livello.",
     "loadFolderBtn": "Carica cartella",
-    "importResult": "Aggiunti: {added}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}."
+    "importResult": "Aggiunti: {added}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}.",
+    "menuExport": "Esporta",
+    "setsExportSelected": "Esporta selezionati ({n})"
   },
   "languages": {
     "en": "Inglese",

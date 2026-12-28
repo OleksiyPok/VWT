@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "Видалити набори ({n})? Їхні рекорди та вимкнені слова буде втрачено.",
     "setBuiltinBadge": "з папки",
     "setsSaveFailed": "Набори не вдалося зберегти: сховище браузера заповнене. Видаліть непотрібні набори.",
-    "setsManageBtn": "Керувати",
     "setsBackBtn": "Назад",
     "storageUsage": "VWT займає {own}. Пам’ять браузера для цього сайту: {all} із приблизно {limit} ({percent}%).",
     "fontSmallerBtn": "Зменшити шрифт",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "Перемістити вибрані ({n})",
     "folderDeleteConfirm": "Видалити теку «{name}»? Її набори й теки перемістяться на рівень вище.",
     "loadFolderBtn": "Завантажити теку",
-    "importResult": "Додано: {added}. Уже були в бібліотеці: {same}. Пропущено (не набір слів): {bad}."
+    "importResult": "Додано: {added}. Уже були в бібліотеці: {same}. Пропущено (не набір слів): {bad}.",
+    "menuExport": "Експортувати",
+    "setsExportSelected": "Експорт вибраних ({n})"
   },
   "languages": {
     "en": "Англійська",

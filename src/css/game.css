@@ -519,7 +519,7 @@ input[type="checkbox"].switch:disabled {
   justify-content: flex-start;
   font-weight: 700;
 }
-.sets-bar .wide-btn {
+.sets-body .sets-bar .wide-btn {
   min-width: 0;
 }
 .set-row.is-current {
@@ -710,8 +710,20 @@ input[type="checkbox"].switch:disabled {
 .sets-sheet-actions .wide-btn {
   justify-content: center;
 }
-.sets-bar .wide-btn {
-  padding-inline: 12px;
+.sets-body .sets-bar .wide-btn {
+  min-width: 0;
+  height: 36px;
+  padding-inline: 10px;
+  font-size: 14px;
+}
+.sets-body .sets-bar .wide-btn[disabled] {
+  display: none;
+}
+.sets-body .sets-add .wide-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 6px;
+  font-size: 14px;
 }
 .sets-bar {
   flex-wrap: wrap;

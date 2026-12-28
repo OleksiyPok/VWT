@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "حذف {n} من المجموعات؟ ستُفقد أرقامها القياسية والكلمات المعطّلة.",
     "setBuiltinBadge": "من المجلد",
     "setsSaveFailed": "تعذّر حفظ المجموعات: مساحة تخزين المتصفح ممتلئة. احذف المجموعات غير الضرورية.",
-    "setsManageBtn": "إدارة",
     "setsBackBtn": "رجوع",
     "storageUsage": "يشغل VWT ‏{own}. ذاكرة المتصفح لهذا الموقع: {all} من نحو {limit} ({percent}%).",
     "fontSmallerBtn": "خط أصغر",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "نقل المحدد ({n})",
     "folderDeleteConfirm": "هل تحذف المجلد «{name}»؟ ستنتقل مجموعاته ومجلداته مستوى واحدًا للأعلى.",
     "loadFolderBtn": "تحميل مجلد",
-    "importResult": "تمت الإضافة: {added}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}."
+    "importResult": "تمت الإضافة: {added}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}.",
+    "menuExport": "تصدير",
+    "setsExportSelected": "تصدير المحدد ({n})"
   },
   "languages": {
     "en": "الإنجليزية",

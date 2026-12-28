@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "{n} set(s) verwijderen? Hun records en uitgeschakelde woorden gaan verloren.",
     "setBuiltinBadge": "uit de map",
     "setsSaveFailed": "De sets konden niet worden opgeslagen: de opslag van de browser is vol. Verwijder sets die je niet nodig hebt.",
-    "setsManageBtn": "Beheren",
     "setsBackBtn": "Terug",
     "storageUsage": "VWT gebruikt {own}. Browsergeheugen van deze site: {all} van ongeveer {limit} ({percent}%).",
     "fontSmallerBtn": "Kleinere letters",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "Geselecteerde verplaatsen ({n})",
     "folderDeleteConfirm": "De map “{name}” verwijderen? De sets en mappen erin gaan een niveau omhoog.",
     "loadFolderBtn": "Map laden",
-    "importResult": "Toegevoegd: {added}. Al in de bibliotheek: {same}. Overgeslagen (geen woordenset): {bad}."
+    "importResult": "Toegevoegd: {added}. Al in de bibliotheek: {same}. Overgeslagen (geen woordenset): {bad}.",
+    "menuExport": "Exporteren",
+    "setsExportSelected": "Geselecteerde exporteren ({n})"
   },
   "languages": {
     "en": "Engels",

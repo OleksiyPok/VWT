@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "Delete {n} set(s)? Their records and switched-off words will be lost.",
     "setBuiltinBadge": "from the folder",
     "setsSaveFailed": "The sets could not be saved: the storage of the browser is full. Delete sets that you do not need.",
-    "setsManageBtn": "Manage",
     "setsBackBtn": "Back",
     "storageUsage": "VWT uses {own}. Browser memory for this site: {all} of about {limit} ({percent}%).",
     "fontSmallerBtn": "Smaller letters",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "Move selected ({n})",
     "folderDeleteConfirm": "Delete the folder “{name}”? Its sets and folders move one level up.",
     "loadFolderBtn": "Load folder",
-    "importResult": "Added: {added}. Already in the library: {same}. Skipped (not a word set): {bad}."
+    "importResult": "Added: {added}. Already in the library: {same}. Skipped (not a word set): {bad}.",
+    "menuExport": "Export",
+    "setsExportSelected": "Export selected ({n})"
   },
   "languages": {
     "en": "English",

@@ -77,7 +77,6 @@
     "setsDeleteConfirm": "Usunąć zestawy ({n})? Ich rekordy i wyłączone słowa zostaną utracone.",
     "setBuiltinBadge": "z folderu",
     "setsSaveFailed": "Nie udało się zapisać zestawów: pamięć przeglądarki jest pełna. Usuń zbędne zestawy.",
-    "setsManageBtn": "Zarządzaj",
     "setsBackBtn": "Wstecz",
     "storageUsage": "VWT zajmuje {own}. Pamięć przeglądarki dla tej witryny: {all} z około {limit} ({percent}%).",
     "fontSmallerBtn": "Mniejsza czcionka",
@@ -108,7 +107,9 @@
     "setsMoveSelected": "Przenieś zaznaczone ({n})",
     "folderDeleteConfirm": "Usunąć folder „{name}”? Jego zestawy i foldery przejdą o poziom wyżej.",
     "loadFolderBtn": "Wczytaj folder",
-    "importResult": "Dodano: {added}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}."
+    "importResult": "Dodano: {added}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}.",
+    "menuExport": "Eksportuj",
+    "setsExportSelected": "Eksportuj zaznaczone ({n})"
   },
   "languages": {
     "en": "Angielski",

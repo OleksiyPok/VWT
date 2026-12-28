@@ -462,10 +462,7 @@ water;вода</pre>
         <div class="app-modal-body sets-body" id="setsBody">
           <div class="sets-tools">
             <button type="button" class="wide-btn modal-back-btn" id="setsBackBtn" data-i18n="setsBackBtn">Back</button>
-            <div class="btn-row" id="setsViewTools">
-              <button type="button" class="wide-btn" id="setsManageBtn" data-i18n="setsManageBtn">Manage</button>
-            </div>
-            <div class="btn-row is-hidden" id="setsManageTools">
+            <div class="btn-row">
               <button type="button" class="wide-btn is-hidden" id="setsRestoreBtn"></button>
             </div>
           </div>
@@ -482,11 +479,12 @@ water;вода</pre>
               <span data-i18n="setsSelectAll">Select all</span>
             </label>
             <button type="button" class="wide-btn" id="setsMoveBtn" disabled></button>
+            <button type="button" class="wide-btn" id="setsExportBtn" disabled></button>
             <button type="button" class="wide-btn primary-btn" id="setsDeleteBtn" disabled></button>
           </div>
-          <p class="hint-text is-hidden" id="setsStorage"></p>
           <p class="hint-text is-hidden" id="setsEmpty" data-i18n="setsEmpty">No sets yet. Load a file.</p>
           <div class="sets-list" id="setsList"></div>
+          <p class="hint-text is-hidden" id="setsStorage"></p>
         </div>
         <div class="sets-sheet is-hidden" id="setsSheet">
           <div class="sets-sheet-box" role="dialog" aria-modal="true" aria-labelledby="setsSheetTitle">

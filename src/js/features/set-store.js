@@ -8,7 +8,7 @@
 
 import { BUILTIN_SETS_DIR, BUILTIN_SETS_INDEX, MAX_SET_BYTES, SETS_KEY } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
-import { MAX_FOLDER_DEPTH, cleanFolderName, folderKey, isInside, mergeChangedSet, parseWordSet, resolveFolder, samePairs, sanitizeWordSet, validFolder, viewForGame } from "../core/wordset.js";
+import { MAX_FOLDER_DEPTH, serializeWordSet, cleanFolderName, folderKey, isInside, mergeChangedSet, parseWordSet, resolveFolder, samePairs, sanitizeWordSet, validFolder, viewForGame } from "../core/wordset.js";
 import { GAME_IDS } from "../core/config.js";
 
 // The format of the saved data
@@ -152,6 +152,22 @@ export function createSetStore({ bus, store }) {
     // The same file again: the set that is already in the history keeps its progress and goes to the top
     if (!items.some((x) => x.id === entry.id)) items = [entry, ...items];
     activate(entry.id);
+  });
+
+  // Export: the sets as files (the folder of every set is written into the file: "# path:"), the file lies in the same folders
+  bus.on(EventTypes.SETS_EXPORT, ({ ids }) => {
+    const used = new Set();
+    const files = items
+      .filter((x) => Array.isArray(ids) && ids.includes(x.id))
+      .map((item) => {
+        const base = item.name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "set";
+        const dir = item.folder.map((n) => n.replace(/[\\/:*?"<>|]+/g, "-")).join("/");
+        let path = `${dir ? dir + "/" : ""}${base}.txt`;
+        for (let n = 2; used.has(path.toLowerCase()); n++) path = `${dir ? dir + "/" : ""}${base} (${n}).txt`;
+        used.add(path.toLowerCase());
+        return { path, text: serializeWordSet(item) };
+      });
+    if (files.length) bus.emit(EventTypes.SETS_EXPORT_READY, { files });
   });
 
   // Many sets from files / a folder / a ZIP: the new ones are added (the same ones are skipped), nothing opens
