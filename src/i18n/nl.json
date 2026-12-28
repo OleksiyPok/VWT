@@ -117,7 +117,9 @@
     "pasteHint": "nl;en\nhuis;house\nkat;cat",
     "pasteNamePlaceholder": "Naam (optioneel)",
     "pasteCreate": "Maken",
-    "pasteDefaultName": "Geplakte set"
+    "pasteDefaultName": "Geplakte set",
+    "menuEdit": "Woorden bewerken",
+    "editSave": "Opslaan"
   },
   "languages": {
     "en": "Engels",

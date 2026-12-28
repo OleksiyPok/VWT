@@ -117,7 +117,9 @@
     "pasteHint": "nl;cs\nhuis;dům\nkat;kočka",
     "pasteNamePlaceholder": "Název (volitelné)",
     "pasteCreate": "Vytvořit",
-    "pasteDefaultName": "Vložená sada"
+    "pasteDefaultName": "Vložená sada",
+    "menuEdit": "Upravit slova",
+    "editSave": "Uložit"
   },
   "languages": {
     "en": "Angličtina",

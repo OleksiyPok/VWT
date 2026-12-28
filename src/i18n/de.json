@@ -117,7 +117,9 @@
     "pasteHint": "nl;de\nhuis;Haus\nkat;Katze",
     "pasteNamePlaceholder": "Name (optional)",
     "pasteCreate": "Erstellen",
-    "pasteDefaultName": "Eingefügtes Set"
+    "pasteDefaultName": "Eingefügtes Set",
+    "menuEdit": "Wörter bearbeiten",
+    "editSave": "Speichern"
   },
   "languages": {
     "en": "Englisch",

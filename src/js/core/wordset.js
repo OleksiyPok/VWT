@@ -268,9 +268,9 @@ export function formatTime(ms) {
 
 // The set as the text of a file (the way it can be loaded again): the information lines, the header, the pairs.
 // This is the only place where the folder is written into a file (the export).
-export function serializeWordSet(set) {
+export function serializeWordSet(set, { path = true } = {}) {
   const lines = [];
-  if (set.folder?.length) lines.push(`# path: ${folderKey(set.folder)}`);
+  if (path && set.folder?.length) lines.push(`# path: ${folderKey(set.folder)}`);
   if (set.name) lines.push(`# name: ${set.name}`);
   lines.push(`${set.langA};${set.langB}`);
   for (const [a, b] of set.pairs) lines.push(`${a.replace(/;/g, ",")};${b.replace(/;/g, ",")}`);

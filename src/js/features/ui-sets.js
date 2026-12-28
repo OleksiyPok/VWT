@@ -262,7 +262,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     sheet = next;
     if (next.type === "paste") {
       E.setsSheetInput.value = "";
-      E.setsSheetText.value = "";
+      E.setsSheetText.value = next.edit ? next.edit.text : "";
     }
     if (next.type === "name") {
       const { mode } = next;
@@ -297,7 +297,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     const actions = [];
     const rows = [];
     const input = E.setsSheetInput;
-    input.classList.toggle("is-hidden", sheet.type !== "name" && sheet.type !== "paste");
+    input.classList.toggle("is-hidden", sheet.type !== "name" && !(sheet.type === "paste" && !sheet.edit));
     E.setsSheetText?.classList.toggle("is-hidden", sheet.type !== "paste");
     E.setsSheetPath.textContent = "";
     if (sheet.type === "set") {
@@ -305,6 +305,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       E.setsSheetTitle.textContent = item.name;
       rows.push(
         sheetBtn(t().menuOpen, () => bus.emit(EventTypes.SET_OPEN, { id: item.id })),
+        sheetBtn(t().menuEdit, () => bus.emit(EventTypes.SET_EDIT_REQUEST, { id: item.id })),
         sheetBtn(t().menuMove, () => show({ type: "move", ids: [item.id], at: [...item.folder] })),
         sheetBtn(t().menuRename, () => show({ type: "name", mode: "setName", item })),
         sheetBtn(t().menuExport, () => {
@@ -335,15 +336,20 @@ export function createUiSets(ctx, { languageName, onManage }) {
         }),
       );
     } else if (sheet.type === "paste") {
-      E.setsSheetTitle.textContent = t().pasteBtn;
+      E.setsSheetTitle.textContent = sheet.edit ? sheet.edit.name : t().pasteBtn;
       input.onkeydown = null;
+      const edit = sheet.edit;
       // The file reader checks the text and opens the set; if the text is wrong the message comes and the sheet stays
       actions.push(
         sheetBtn(
-          t().pasteCreate,
+          edit ? t().editSave : t().pasteCreate,
           () => {
             const text = E.setsSheetText.value;
             if (!text.trim()) return;
+            if (edit) {
+              bus.emit(EventTypes.SET_EDIT, { id: edit.id, text });
+              return;
+            }
             const name = E.setsSheetInput.value.trim() || t().pasteDefaultName;
             bus.emit(EventTypes.FILE_READ, { name: `${name}.txt`, text });
           },
@@ -451,6 +457,13 @@ export function createUiSets(ctx, { languageName, onManage }) {
       render();
     });
     // A set was opened (or a file loaded): the window is not needed any more
+    // The new text was accepted: the sheet is not needed any more
+    bus.on(EventTypes.SET_EDITED, () => sheet?.edit && dismiss());
+    // The text of a set for editing
+    bus.on(EventTypes.SET_EDIT_TEXT, ({ id, text }) => {
+      const item = list.items.find((x) => x.id === id);
+      if (item && isOpen()) show({ type: "paste", edit: { id, text, name: item.name } });
+    });
     // Files were read: the window "Sets" shows what will be added and asks
     bus.on(EventTypes.IMPORT_PREVIEW, (info) => {
       if (!isOpen()) bus.emit(EventTypes.UI_SETS_MODAL_OPEN);

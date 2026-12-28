@@ -117,7 +117,9 @@
     "pasteHint": "nl;pl\nhuis;dom\nkat;kot",
     "pasteNamePlaceholder": "Nazwa (opcjonalnie)",
     "pasteCreate": "Utwórz",
-    "pasteDefaultName": "Wklejony zestaw"
+    "pasteDefaultName": "Wklejony zestaw",
+    "menuEdit": "Edytuj słowa",
+    "editSave": "Zapisz"
   },
   "languages": {
     "en": "Angielski",

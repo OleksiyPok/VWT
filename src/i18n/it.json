@@ -117,7 +117,9 @@
     "pasteHint": "nl;it\nhuis;casa\nkat;gatto",
     "pasteNamePlaceholder": "Nome (facoltativo)",
     "pasteCreate": "Crea",
-    "pasteDefaultName": "Set incollato"
+    "pasteDefaultName": "Set incollato",
+    "menuEdit": "Modifica parole",
+    "editSave": "Salva"
   },
   "languages": {
     "en": "Inglese",

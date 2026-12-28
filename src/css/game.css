@@ -803,6 +803,7 @@ input[type="checkbox"].switch:disabled {
 /* The windows with lists: like the settings window (full screen on wide viewports), the text is a column of the same width */
 .words-body > *,
 .sets-body > * {
+  flex-shrink: 0;
   width: 100%;
   max-width: 576px;
   margin-inline: auto;

@@ -255,6 +255,28 @@ export function createSetStore({ bus, store }) {
     if (any) changedLibrary();
   });
 
+  // Editing of the words: the text of the set is shown, the changed text is read again like a file.
+  // The progress that still fits is kept (mergeChangedSet). The set is no more the copy of the file of the folder: it is not read from it again.
+  bus.on(EventTypes.SET_EDIT_REQUEST, ({ id }) => {
+    const item = items.find((x) => x.id === id);
+    if (item) bus.emit(EventTypes.SET_EDIT_TEXT, { id, text: serializeWordSet(item, { path: false }) });
+  });
+  bus.on(EventTypes.SET_EDIT, ({ id, text }) => {
+    const item = items.find((x) => x.id === id);
+    if (!item) return;
+    const parsed = parseWordSet(text, `${item.name}.txt`, limits());
+    if (!parsed.ok) {
+      bus.emit(EventTypes.SET_ERROR, { key: parsed.key, params: parsed.params });
+      return;
+    }
+    const merged = mergeChangedSet(item, parsed.set);
+    Object.assign(item, merged, { name: parsed.set.name, renamed: parsed.set.name !== item.name || item.renamed, source: "user", path: "", folderUser: true });
+    write();
+    if (item.id === currentId) bus.emit(EventTypes.SET_LOADED, { set: snapshot(item), restored: true });
+    reportList();
+    bus.emit(EventTypes.SET_EDITED, { id });
+  });
+
   bus.on(EventTypes.SET_RENAME, ({ id, name }) => {
     const item = items.find((x) => x.id === id);
     const next = String(name ?? "").replace(/\s+/g, " ").trim().slice(0, 80);

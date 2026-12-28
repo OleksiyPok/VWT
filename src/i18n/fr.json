@@ -117,7 +117,9 @@
     "pasteHint": "nl;fr\nhuis;maison\nkat;chat",
     "pasteNamePlaceholder": "Nom (facultatif)",
     "pasteCreate": "Créer",
-    "pasteDefaultName": "Jeu collé"
+    "pasteDefaultName": "Jeu collé",
+    "menuEdit": "Modifier les mots",
+    "editSave": "Enregistrer"
   },
   "languages": {
     "en": "Anglais",

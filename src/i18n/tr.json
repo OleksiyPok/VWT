@@ -117,7 +117,9 @@
     "pasteHint": "nl;tr\nhuis;ev\nkat;kedi",
     "pasteNamePlaceholder": "Ad (isteğe bağlı)",
     "pasteCreate": "Oluştur",
-    "pasteDefaultName": "Yapıştırılan set"
+    "pasteDefaultName": "Yapıştırılan set",
+    "menuEdit": "Kelimeleri düzenle",
+    "editSave": "Kaydet"
   },
   "languages": {
     "en": "İngilizce",

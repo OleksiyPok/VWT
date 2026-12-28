@@ -117,7 +117,9 @@
     "pasteHint": "nl;ru\nhuis;дом\nkat;кот",
     "pasteNamePlaceholder": "Название (необязательно)",
     "pasteCreate": "Создать",
-    "pasteDefaultName": "Вставленный набор"
+    "pasteDefaultName": "Вставленный набор",
+    "menuEdit": "Править слова",
+    "editSave": "Сохранить"
   },
   "languages": {
     "en": "Английский",

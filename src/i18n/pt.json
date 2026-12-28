@@ -117,7 +117,9 @@
     "pasteHint": "nl;pt\nhuis;casa\nkat;gato",
     "pasteNamePlaceholder": "Nome (opcional)",
     "pasteCreate": "Criar",
-    "pasteDefaultName": "Conjunto colado"
+    "pasteDefaultName": "Conjunto colado",
+    "menuEdit": "Editar palavras",
+    "editSave": "Salvar"
   },
   "languages": {
     "en": "Inglês",

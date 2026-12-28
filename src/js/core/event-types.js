@@ -38,6 +38,10 @@ export const EventTypes = Object.freeze({
   // Delete one set from the history: { id }; delete the whole history
   SET_REMOVE_MANY: "set:removeMany", // { ids }
   SET_MOVE: "set:move", // { ids, folder }: the sets go to a folder (a list of names; [] = the top)
+  SET_EDIT_REQUEST: "set:editRequest", // { id }: the store answers with SET_EDIT_TEXT
+  SET_EDIT_TEXT: "set:editText", // { id, text }: the set as the text of a file
+  SET_EDITED: "set:edited", // { id }: the changed text was accepted
+  SET_EDIT: "set:edit", // { id, text }: the user changed the text of the set
   SET_RENAME: "set:rename", // { id, name }
   FOLDER_CREATE: "folder:create", // { folder }
   FOLDER_RENAME: "folder:rename", // { folder, name }: the last name of the folder changes

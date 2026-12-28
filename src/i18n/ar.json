@@ -117,7 +117,9 @@
     "pasteHint": "nl;ar\nhuis;بيت\nkat;قط",
     "pasteNamePlaceholder": "الاسم (اختياري)",
     "pasteCreate": "إنشاء",
-    "pasteDefaultName": "مجموعة ملصقة"
+    "pasteDefaultName": "مجموعة ملصقة",
+    "menuEdit": "تعديل الكلمات",
+    "editSave": "حفظ"
   },
   "languages": {
     "en": "الإنجليزية",

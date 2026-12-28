@@ -117,7 +117,9 @@
     "pasteHint": "nl;uk\nhuis;дім\nkat;кіт",
     "pasteNamePlaceholder": "Назва (необов’язково)",
     "pasteCreate": "Створити",
-    "pasteDefaultName": "Вставлений набір"
+    "pasteDefaultName": "Вставлений набір",
+    "menuEdit": "Редагувати слова",
+    "editSave": "Зберегти"
   },
   "languages": {
     "en": "Англійська",
