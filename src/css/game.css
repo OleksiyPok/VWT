@@ -557,6 +557,165 @@ input[type="checkbox"].switch:disabled {
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
+/* The library: folders, search, menus, the sheet */
+.sets-add {
+  flex-direction: row;
+}
+.sets-search {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--text-color);
+  text-align: start;
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+}
+.sets-crumbs {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+}
+.crumb {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 0 6px;
+  font: inherit;
+  color: var(--primary);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.crumb.is-last {
+  font-weight: 700;
+  color: var(--text-color);
+  cursor: default;
+}
+.crumb-sep {
+  color: var(--text-muted);
+}
+.folder-row .set-row-name::before {
+  content: "\25B8\00A0";
+  color: var(--text-muted);
+}
+[dir="rtl"] .folder-row .set-row-name::before {
+  content: "\25C2\00A0";
+}
+.row-menu-btn {
+  flex: none;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.row-menu-btn:hover {
+  background: var(--primary-bg-hover);
+}
+.set-progress {
+  display: block;
+  align-self: stretch;
+  height: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+  background: var(--border-color);
+  border-radius: 2px;
+}
+.set-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+.sets-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+}
+.sets-sheet.is-hidden {
+  display: none;
+}
+.sets-sheet-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 576px;
+  max-height: 85%;
+  padding: 14px;
+  overflow-y: auto;
+  background: var(--background-color);
+  border: 2px solid var(--border-color);
+  border-radius: 14px 14px 0 0;
+}
+.sets-sheet-title {
+  margin: 0;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.sets-sheet-path {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.sets-sheet-path:empty {
+  display: none;
+}
+.sets-sheet-input {
+  height: 42px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--text-color);
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+}
+.sets-sheet-input.is-hidden {
+  display: none;
+}
+.sets-sheet-list,
+.sets-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sets-sheet .wide-btn {
+  width: 100%;
+  max-width: none;
+  height: 44px;
+  justify-content: flex-start;
+}
+.sets-sheet .sheet-folder,
+.sets-sheet .sheet-up {
+  justify-content: flex-start;
+  text-align: start;
+}
+.sets-sheet-actions .wide-btn {
+  justify-content: center;
+}
+.sets-bar .wide-btn {
+  padding-inline: 12px;
+}
+.sets-bar {
+  flex-wrap: wrap;
+}
 /* The window "Sets": its buttons are compact and centred */
 .sets-body .btn-row {
   flex-direction: row;

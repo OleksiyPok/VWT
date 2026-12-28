@@ -4,7 +4,11 @@
 // Format of the file (UTF-8):
 //   line 1:   two language codes, e.g.  nl;ru   (the separator is a tab or ";")
 //   line 2..: a pair of words,          huis;дом
-// Empty lines are skipped. The content of the file is not checked any further.
+// Empty lines are skipped. Lines that start with "#" are information about the set (not words):
+//   # path: nl/A2/Zelfstandige naamwoorden   the folder of the set in the library (parts divided by "/")
+//   # name: My name                          the name that is shown (instead of the name of the file)
+// Other "# key: value" lines are kept for the future and ignored. Old files without them work as before.
+// The content of the file is not checked any further.
 
 import { GAME_IDS, PAIR_OPTIONS } from "./config.js";
 
@@ -30,6 +34,40 @@ export function nameFromFile(fileName) {
   return name || "Word set";
 }
 
+// ---- The folders of the library ----
+// A folder is a list of names: ["nl", "A2", "Zelfstandige naamwoorden"]; the first one is the learned language
+// (a language code is shown by the name of the language). Names do not contain "/".
+export const MAX_FOLDER_DEPTH = 4;
+export const MAX_FOLDER_NAME = 40;
+export const cleanFolderName = (name) => String(name ?? "").replace(/[\\/]+/g, "-").replace(/\s+/g, " ").trim().slice(0, MAX_FOLDER_NAME);
+export const folderKey = (folder) => folder.join("/");
+// "nl/A2/Topic" -> ["nl","A2","Topic"]; nothing usable -> null
+export function folderFromText(text) {
+  const parts = String(text ?? "").split("/").map(cleanFolderName).filter(Boolean).slice(0, MAX_FOLDER_DEPTH);
+  return parts.length ? parts : null;
+}
+// A list that is saved: names are checked again; not a list -> null
+export function validFolder(raw) {
+  if (!Array.isArray(raw)) return null;
+  const parts = raw.map((x) => (typeof x === "string" ? cleanFolderName(x) : "")).filter(Boolean).slice(0, MAX_FOLDER_DEPTH);
+  return parts.length === raw.length ? parts : null;
+}
+export const isInside = (folder, parent) => parent.length <= folder.length && parent.every((x, i) => x === folder[i]);
+
+const LEVEL_RE = /(?:^|\s)(A1|A2|B1|B2|C1|C2)(?=\s|$)/i;
+// The folder from the language and the name "<topic> <LEVEL> <nn>": [lang, LEVEL, topic]; without a level: [lang]
+export function autoFolder(langA, name) {
+  const lang = cleanFolderName(langA) || "Imported";
+  const m = LEVEL_RE.exec(String(name || ""));
+  if (!m) return [lang];
+  const topic = cleanFolderName(String(name).slice(0, m.index));
+  return topic ? [lang, m[1].toUpperCase(), topic] : [lang, m[1].toUpperCase()];
+}
+// Where a set goes: the folder written in its file, then the folders where the file lay (dirs), then by its language and name
+export function resolveFolder({ meta, dirs, langA, name }) {
+  return validFolder(meta) || (dirs?.length ? validFolder(dirs) : null) || autoFolder(langA, name);
+}
+
 // A short number from a text (djb2): it tells two versions of a file with one name apart
 function hashText(text) {
   let h = 5381;
@@ -44,10 +82,17 @@ export function parseWordSet(text, fileName, limits = {}) {
   const { maxPairs = Infinity, maxBytes = Infinity } = limits;
   const bytes = new TextEncoder().encode(String(text ?? "")).length;
   if (bytes > maxBytes) return { ok: false, key: "fileTooLarge", params: { kb: Math.round(maxBytes / 1024) } };
-  const lines = String(text ?? "")
+  const all = String(text ?? "")
     .replace(BOM, "")
     .split(/\r\n|\n|\r/)
     .filter((line) => line.trim() !== "");
+  // "# key: value" lines are information about the set
+  const info = {};
+  for (const line of all) {
+    const m = /^\s*#\s*([\w-]+)\s*:\s*(.*)$/.exec(line);
+    if (m && !(m[1].toLowerCase() in info)) info[m[1].toLowerCase()] = m[2].trim();
+  }
+  const lines = all.filter((line) => !line.trimStart().startsWith("#"));
   if (!lines.length) return { ok: false, key: "fileEmpty" };
 
   const separator = detectSeparator(lines[0]);
@@ -63,9 +108,10 @@ export function parseWordSet(text, fileName, limits = {}) {
   if (!pairs.length) return { ok: false, key: "fileNoPairs" };
   if (pairs.length > maxPairs) return { ok: false, key: "fileTooManyPairs", params: { n: pairs.length, max: maxPairs } };
 
-  const name = nameFromFile(fileName);
-  const id = `u:${name}:${hashText(JSON.stringify([langA, langB, pairs]))}`;
-  return { ok: true, set: { id, source: "user", path: "", name, langA, langB, pairs, progress: {}, excluded: [] } };
+  const fileTitle = nameFromFile(fileName);
+  const id = `u:${fileTitle}:${hashText(JSON.stringify([langA, langB, pairs]))}`;
+  const name = info.name ? info.name.slice(0, 80) : fileTitle;
+  return { ok: true, set: { id, source: "user", path: "", name, langA, langB, pairs, folderMeta: folderFromText(info.path), progress: {}, excluded: [] } };
 }
 
 // A word set read back from localStorage: null if it is damaged
@@ -94,7 +140,13 @@ export function sanitizeWordSet(raw) {
   const path = source === "builtin" && typeof raw.path === "string" ? raw.path : "";
   const id = typeof raw.id === "string" && raw.id ? raw.id : `${source === "builtin" ? "b" : "u"}:${raw.name}`;
   const lastUsed = Number.isFinite(raw.lastUsed) ? raw.lastUsed : 0;
-  return { id, source, path, lastUsed, name: String(raw.name || "Word set"), langA: raw.langA, langB: raw.langB, pairs, progress, excluded };
+  const name = String(raw.name || "Word set");
+  // The folder: the user's choice is kept; otherwise it comes from the file / the place of the file / the language and the name
+  const own = validFolder(raw.folder);
+  const dirs = id.startsWith("b:") ? id.slice(2).split("/").slice(0, -1) : null;
+  const folderUser = raw.folderUser === true && own !== null;
+  const folder = folderUser ? own : resolveFolder({ meta: raw.folderMeta, dirs, langA: raw.langA, name });
+  return { id, source, path, lastUsed, name, renamed: raw.renamed === true, folder, folderUser, langA: raw.langA, langB: raw.langB, pairs, progress, excluded };
 }
 
 // The set as the game sees it: position and records are those of the chosen game
@@ -118,7 +170,7 @@ export function mergeChangedSet(old, fresh) {
     progress[game] = { ...old.progress[game], position: same ? old.progress[game].position : 0 };
     if (!unchanged) progress[game].streaks = {};
   }
-  return { ...old, name: fresh.name, langA: fresh.langA, langB: fresh.langB, pairs: fresh.pairs, excluded, progress };
+  return { ...old, name: old.renamed ? old.name : fresh.name, langA: fresh.langA, langB: fresh.langB, pairs: fresh.pairs, excluded, progress };
 }
 
 export const samePairs = (a, b) => a.length === b.length && a.every((p, i) => p[0] === b[i][0] && p[1] === b[i][1]);
@@ -212,4 +264,15 @@ export function formatTime(ms) {
   const seconds = Math.floor((tenths % 600) / 10);
   const tenth = tenths % 10;
   return minutes ? `${minutes}:${String(seconds).padStart(2, "0")}.${tenth}` : `${seconds}.${tenth}`;
+}
+
+// The set as the text of a file (the way it can be loaded again): the information lines, the header, the pairs.
+// This is the only place where the folder is written into a file (the export).
+export function serializeWordSet(set) {
+  const lines = [];
+  if (set.folder?.length) lines.push(`# path: ${folderKey(set.folder)}`);
+  if (set.name) lines.push(`# name: ${set.name}`);
+  lines.push(`${set.langA};${set.langB}`);
+  for (const [a, b] of set.pairs) lines.push(`${a.replace(/;/g, ",")};${b.replace(/;/g, ",")}`);
+  return lines.join("\n") + "\n";
 }

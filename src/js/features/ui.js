@@ -178,7 +178,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     gameSwitch.bind();
     selects.bind();
     words.bind();
-    sets.bind();
+    sets.bind({ dismiss: () => setsBack() });
     E.setsBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETS_MODAL_OPEN));
     E.setsBackBtn?.addEventListener("click", () => setsBack() || bus.emit(EventTypes.UI_SETS_MODAL_CLOSE));
     E.setsAppCloseBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETS_MODAL_CLOSE));

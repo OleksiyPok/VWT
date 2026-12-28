@@ -18,6 +18,10 @@ export function createUiLabels(ctx) {
       const key = el.getAttribute("data-i18n-title");
       if (key && texts[key]) el.title = texts[key];
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (key && texts[key]) el.placeholder = texts[key];
+    });
     const setText = (el, text) => {
       if (el && text) el.textContent = text;
     };

@@ -1,9 +1,13 @@
-// The window "Sets" has two views of one list of the word sets (the last used one first).
-// Choosing: a click on a set opens it. The button "Manage" switches to managing.
-// Managing: checkboxes, "Delete selected", "Load file", "Restore" (the deleted sets of the folder).
-// "Back" (in the header) goes from managing to choosing, from choosing to the main page.
-// Without sets only managing is possible (there is nothing to choose).
+// The window "Sets": the library of the word sets.
+//
+// The sets are in folders (a folder is a list of names: language / level / topic). The window shows one folder at a time:
+// the folders of it, then its sets; a click on a folder goes into it, the path above ("breadcrumbs") goes back.
+// A search shows the sets of all folders in one list. Every row has a menu button (open, move, rename, delete).
+// Managing: checkboxes, "Move selected", "Delete selected", "Restore" (the deleted sets of the folder).
+// One bottom sheet (#setsSheet) does the menus, "Move to", the names of folders and sets.
+// "Back" (in the header) goes up one step: close the sheet, leave managing, go to the folder above, then close the window.
 import { EventTypes } from "../core/event-types.js";
+import { MAX_FOLDER_DEPTH, cleanFolderName, folderKey, isInside } from "../core/wordset.js";
 
 // The memory of the browser (localStorage) is common for all pages of one address and is about 5 million characters.
 // The browser does not tell the real limit, so it is an estimate; the size is counted in characters (about 1 byte each for Latin text).
@@ -27,12 +31,16 @@ function storageUsage() {
 }
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
 export function createUiSets(ctx, { languageName, onManage }) {
   const { bus, elements: E, view } = ctx;
-  let list = { items: [], currentId: null, restorable: 0 };
+  let list = { items: [], folders: [], currentId: null, restorable: 0 };
   let selected = new Set();
   let managing = false;
+  let path = []; // the folder that is shown
+  let query = "";
+  let sheet = null; // { type: "set" | "folder" | "move" | "name", ... }
 
   const isOpen = () => !E.setsAppModal?.classList.contains("hidden");
   const open = () => E.setsAppModal?.classList.remove("hidden");
@@ -40,8 +48,18 @@ export function createUiSets(ctx, { languageName, onManage }) {
     E.setsAppModal?.classList.add("hidden");
     managing = false;
     selected = new Set();
+    path = [];
+    query = "";
+    sheet = null;
+    if (E.setsSearch) E.setsSearch.value = "";
     render();
   };
+
+  const t = () => view.texts;
+  // The first name of a folder is the learned language: it is shown by the name of the language
+  const folderLabel = (name, depth) => (depth === 0 && /^[a-z]{2,3}$/.test(name) ? languageName(name) : name);
+  const pathLabel = (folder) => folder.map((n, i) => folderLabel(n, i)).join(" \u203A ");
+  const sameFolder = (a, b) => folderKey(a) === folderKey(b);
 
   const dateText = (ms) => {
     try {
@@ -59,92 +77,328 @@ export function createUiSets(ctx, { languageName, onManage }) {
     bus.emit(EventTypes.SET_REMOVE_MANY, { ids });
   }
 
+  const setsIn = (folder) => list.items.filter((x) => isInside(x.folder, folder));
+  const learnedText = (sets) => {
+    const total = sets.reduce((n, x) => n + x.pairs, 0);
+    const learned = sets.reduce((n, x) => n + x.learned, 0);
+    return fill(t().setLearnedText, { a: learned, b: total });
+  };
+
+  // What the list shows: [{ kind: "folder", folder } | { kind: "set", item }]
+  function entries() {
+    const q = query.trim().toLowerCase();
+    if (q) {
+      return list.items
+        .filter((x) => x.name.toLowerCase().includes(q) || pathLabel(x.folder).toLowerCase().includes(q))
+        .sort((a, b) => collator.compare(a.name, b.name))
+        .map((item) => ({ kind: "set", item }));
+    }
+    const sub = new Map();
+    list.folders.forEach((f) => {
+      if (f.length === path.length + 1 && isInside(f, path)) sub.set(folderKey(f), f);
+    });
+    const folders = [...sub.values()].sort((a, b) => collator.compare(folderLabel(a[a.length - 1], a.length - 1), folderLabel(b[b.length - 1], b.length - 1)));
+    const here = list.items.filter((x) => sameFolder(x.folder, path)).sort((a, b) => collator.compare(a.name, b.name));
+    return [...folders.map((folder) => ({ kind: "folder", folder })), ...here.map((item) => ({ kind: "set", item }))];
+  }
+
+  const menuButton = (label, handler) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "row-menu-btn";
+    btn.textContent = "\u22EF";
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+    btn.addEventListener("click", handler);
+    return btn;
+  };
+
+  function folderRow(folder) {
+    const row = document.createElement("div");
+    row.className = "set-row folder-row";
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "set-open";
+    const name = document.createElement("span");
+    name.className = "set-row-name";
+    name.textContent = folderLabel(folder[folder.length - 1], folder.length - 1);
+    const inside = setsIn(folder);
+    const meta = document.createElement("span");
+    meta.className = "set-row-meta";
+    meta.textContent = inside.length ? `${fill(t().folderSetsText, { n: inside.length })} \u00B7 ${learnedText(inside)}` : t().folderEmptyText;
+    openBtn.append(name, meta);
+    openBtn.addEventListener("click", () => goTo(folder));
+    row.append(openBtn, menuButton(t().rowMenuTitle, () => openSheet({ type: "folder", folder })));
+    return row;
+  }
+
+  function setRow(item, manage) {
+    const row = document.createElement("div");
+    row.className = "set-row" + (item.id === list.currentId ? " is-current" : "") + (selected.has(item.id) ? " is-selected" : "");
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "set-open";
+    openBtn.dataset.id = item.id;
+    const name = document.createElement("span");
+    name.className = "set-row-name";
+    name.textContent = item.name;
+    const meta = document.createElement("span");
+    meta.className = "set-row-meta";
+    const parts = [`${languageName(item.langA)} \u21C4 ${languageName(item.langB)}`, fill(t().pairsCountText, { n: item.pairs })];
+    if (item.learned) parts.push(fill(t().setLearnedText, { a: item.learned, b: item.pairs }));
+    if (query.trim()) parts.unshift(pathLabel(item.folder) || t().libraryRoot);
+    else if (item.lastUsed) parts.push(dateText(item.lastUsed));
+    meta.textContent = parts.filter(Boolean).join(" \u00B7 ");
+    openBtn.append(name, meta);
+    if (item.learned) {
+      const bar = document.createElement("span");
+      bar.className = "set-progress";
+      const fillBar = document.createElement("span");
+      fillBar.style.width = `${Math.min(100, Math.round((item.learned / item.pairs) * 100))}%`;
+      bar.append(fillBar);
+      openBtn.append(bar);
+    }
+    const menu = menuButton(t().rowMenuTitle, () => openSheet({ type: "set", item }));
+    if (manage) {
+      const pick = document.createElement("label");
+      pick.className = "set-pick";
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.className = "set-check";
+      check.checked = selected.has(item.id);
+      check.setAttribute("aria-label", item.name);
+      const toggle = (on) => {
+        if (on) selected.add(item.id);
+        else selected.delete(item.id);
+        render();
+      };
+      check.addEventListener("change", () => toggle(check.checked));
+      // while managing, a click on the name also only marks the set (nothing opens)
+      openBtn.addEventListener("click", () => toggle(!selected.has(item.id)));
+      pick.append(check);
+      row.append(pick, openBtn, menu);
+    } else {
+      openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
+      row.append(openBtn, menu);
+    }
+    return row;
+  }
+
+  function renderCrumbs() {
+    const nav = E.setsCrumbs;
+    if (!nav) return;
+    const show = !query.trim() && path.length > 0;
+    nav.classList.toggle("is-hidden", !show);
+    if (!show) return;
+    const crumb = (label, folder, last) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "crumb" + (last ? " is-last" : "");
+      btn.textContent = label;
+      if (!last) btn.addEventListener("click", () => goTo(folder));
+      return btn;
+    };
+    const parts = [crumb(t().libraryRoot, [], false)];
+    path.forEach((name, i) => parts.push(crumb(folderLabel(name, i), path.slice(0, i + 1), i === path.length - 1)));
+    nav.replaceChildren(...parts.flatMap((p, i) => (i ? [Object.assign(document.createElement("span"), { className: "crumb-sep", textContent: "\u203A" }), p] : [p])));
+  }
+
   function render() {
     if (!E.setsList) return;
-    const t = view.texts;
-    const { items, currentId, restorable } = list;
+    const { items, restorable } = list;
+    // A folder that is gone (deleted, renamed): the window goes up to the nearest one that exists
+    while (path.length && !list.folders.some((f) => sameFolder(f, path))) path = path.slice(0, -1);
     selected = new Set([...selected].filter((id) => items.some((x) => x.id === id)));
     // Without sets there is nothing to choose: only managing (load a file, restore) makes sense
     const manage = managing || !items.length;
     if (!manage) selected = new Set();
+    const rows = entries();
+    const shownSets = rows.filter((r) => r.kind === "set").map((r) => r.item);
     E.setsEmpty?.classList.toggle("is-hidden", items.length > 0);
     E.setsViewTools?.classList.toggle("is-hidden", manage);
     E.setsManageTools?.classList.toggle("is-hidden", !manage);
     E.setsRestoreBtn?.classList.toggle("is-hidden", !restorable);
-    E.setsBar?.classList.toggle("is-hidden", !manage || !items.length);
+    E.setsBar?.classList.toggle("is-hidden", !manage || !shownSets.length);
+    E.setsSearch?.classList.toggle("is-hidden", !items.length);
+    E.setsNewFolderBtn?.classList.toggle("is-hidden", !!query.trim());
+    renderCrumbs();
     const usage = manage ? storageUsage() : null;
     E.setsStorage?.classList.toggle("is-hidden", !usage);
     if (usage && E.setsStorage) {
       const percent = ((usage.all / STORAGE_LIMIT) * 100).toFixed(1);
-      E.setsStorage.textContent = fill(t.storageUsage, { own: sizeText(usage.own), all: sizeText(usage.all), limit: sizeText(STORAGE_LIMIT), percent });
+      E.setsStorage.textContent = fill(t().storageUsage, { own: sizeText(usage.own), all: sizeText(usage.all), limit: sizeText(STORAGE_LIMIT), percent });
     }
-    if (E.setsRestoreBtn) E.setsRestoreBtn.textContent = fill(t.setsRestoreBtn, { n: restorable });
+    if (E.setsRestoreBtn) E.setsRestoreBtn.textContent = fill(t().setsRestoreBtn, { n: restorable });
     if (E.setsDeleteBtn) {
-      E.setsDeleteBtn.textContent = fill(t.setsDeleteSelected, { n: selected.size });
+      E.setsDeleteBtn.textContent = fill(t().setsDeleteSelected, { n: selected.size });
       E.setsDeleteBtn.disabled = selected.size === 0;
     }
-    if (E.setsSelectAllCheck) {
-      E.setsSelectAllCheck.checked = items.length > 0 && selected.size === items.length;
-      E.setsSelectAllCheck.indeterminate = selected.size > 0 && selected.size < items.length;
+    if (E.setsMoveBtn) {
+      E.setsMoveBtn.textContent = fill(t().setsMoveSelected, { n: selected.size });
+      E.setsMoveBtn.disabled = selected.size === 0;
     }
-    E.setsList.replaceChildren(
-      ...items.map((item) => {
-        const row = document.createElement("div");
-        row.className = "set-row" + (item.id === currentId ? " is-current" : "") + (selected.has(item.id) ? " is-selected" : "");
-        const openBtn = document.createElement("button");
-        openBtn.type = "button";
-        openBtn.className = "set-open";
-        openBtn.dataset.id = item.id;
-        const name = document.createElement("span");
-        name.className = "set-row-name";
-        name.textContent = item.name;
-        const meta = document.createElement("span");
-        meta.className = "set-row-meta";
-        const parts = [`${languageName(item.langA)} \u21C4 ${languageName(item.langB)}`, fill(t.pairsCountText, { n: item.pairs })];
-        if (item.source === "builtin") parts.push(t.setBuiltinBadge || "");
-        if (item.lastUsed) parts.push(dateText(item.lastUsed));
-        meta.textContent = parts.filter(Boolean).join(" \u00B7 ");
-        openBtn.append(name, meta);
-        if (manage) {
-          const pick = document.createElement("label");
-          pick.className = "set-pick";
-          const check = document.createElement("input");
-          check.type = "checkbox";
-          check.className = "set-check";
-          check.checked = selected.has(item.id);
-          check.setAttribute("aria-label", item.name);
-          const toggle = (on) => {
-            if (on) selected.add(item.id);
-            else selected.delete(item.id);
-            render();
-          };
-          check.addEventListener("change", () => toggle(check.checked));
-          // while managing, a click on the name also only marks the set (nothing opens)
-          openBtn.addEventListener("click", () => toggle(!selected.has(item.id)));
-          pick.append(check);
-          row.append(pick, openBtn);
-        } else {
-          openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
-          row.append(openBtn);
-        }
-        return row;
-      }),
-    );
+    if (E.setsSelectAllCheck) {
+      const inView = shownSets.filter((x) => selected.has(x.id)).length;
+      E.setsSelectAllCheck.checked = shownSets.length > 0 && inView === shownSets.length;
+      E.setsSelectAllCheck.indeterminate = inView > 0 && inView < shownSets.length;
+    }
+    const nodes = rows.map((r) => (r.kind === "folder" ? folderRow(r.folder) : setRow(r.item, manage)));
+    if (!nodes.length && items.length) {
+      const empty = document.createElement("p");
+      empty.className = "hint-text";
+      empty.textContent = query.trim() ? t().libraryNoResults : t().folderEmptyText;
+      nodes.push(empty);
+    }
+    E.setsList.replaceChildren(...nodes);
+    renderSheet();
   }
 
-  const canBack = () => managing && list.items.length > 0;
+  function goTo(folder) {
+    path = [...folder];
+    query = "";
+    if (E.setsSearch) E.setsSearch.value = "";
+    if (path.length) onManage?.();
+    render();
+  }
 
-  // From "Manage" back to the choice of a set. false - there is nowhere to go back (the window is closed instead)
+  // ---- The sheet ----
+  // The sheet is one step "deeper" for the Back button; it is closed with dismiss() (that is the same as Back)
+  function openSheet(next) {
+    onManage?.();
+    show(next);
+  }
+  function show(next) {
+    sheet = next;
+    if (next.type === "name") {
+      const { mode } = next;
+      const last = next.folder?.length ? next.folder[next.folder.length - 1] : "";
+      E.setsSheetInput.value = mode === "setName" ? next.item.name : mode === "folderName" ? folderLabel(last, next.folder.length - 1) : "";
+    }
+    renderSheet();
+    if (next.type === "name") E.setsSheetInput.focus();
+  }
+
+  const sheetBtn = (label, handler, cls = "") => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `wide-btn ${cls}`.trim();
+    btn.textContent = label;
+    btn.addEventListener("click", handler);
+    return btn;
+  };
+
+  let onDismiss = null;
+  const dismiss = () => onDismiss?.();
+  const folderName = (f) => folderLabel(f[f.length - 1], f.length - 1);
+  const subfolders = (at) =>
+    list.folders.filter((f) => f.length === at.length + 1 && isInside(f, at)).sort((a, b) => collator.compare(folderName(a), folderName(b)));
+
+  function renderSheet() {
+    const box = E.setsSheet;
+    if (!box) return;
+    box.classList.toggle("is-hidden", !sheet);
+    if (!sheet) return;
+    const actions = [];
+    const rows = [];
+    const input = E.setsSheetInput;
+    input.classList.toggle("is-hidden", sheet.type !== "name");
+    E.setsSheetPath.textContent = "";
+    if (sheet.type === "set") {
+      const item = sheet.item;
+      E.setsSheetTitle.textContent = item.name;
+      rows.push(
+        sheetBtn(t().menuOpen, () => bus.emit(EventTypes.SET_OPEN, { id: item.id })),
+        sheetBtn(t().menuMove, () => show({ type: "move", ids: [item.id], at: [...item.folder] })),
+        sheetBtn(t().menuRename, () => show({ type: "name", mode: "setName", item })),
+        sheetBtn(t().menuDelete, () => {
+          dismiss();
+          remove([item.id]);
+        }),
+      );
+    } else if (sheet.type === "folder") {
+      const folder = sheet.folder;
+      E.setsSheetTitle.textContent = folderName(folder);
+      rows.push(
+        sheetBtn(t().menuOpen, () => {
+          dismiss();
+          goTo(folder);
+        }),
+        sheetBtn(t().menuRename, () => show({ type: "name", mode: "folderName", folder })),
+        sheetBtn(t().menuDelete, () => {
+          dismiss();
+          if (ctx.confirmAction("folderDeleteConfirm", { name: folderName(folder) })) bus.emit(EventTypes.FOLDER_DELETE, { folder });
+        }),
+      );
+    } else if (sheet.type === "move") {
+      const move = sheet;
+      E.setsSheetTitle.textContent = t().moveTitle;
+      E.setsSheetPath.textContent = move.at.length ? pathLabel(move.at) : t().libraryRoot;
+      if (move.at.length) rows.push(sheetBtn("\u2039 " + t().setsBackBtn, () => show({ ...move, at: move.at.slice(0, -1) }), "sheet-up"));
+      subfolders(move.at).forEach((f) => rows.push(sheetBtn(folderName(f) + " \u203A", () => show({ ...move, at: f }), "sheet-folder")));
+      actions.push(
+        sheetBtn(
+          t().sheetMoveHere,
+          () => {
+            bus.emit(EventTypes.SET_MOVE, { ids: move.ids, folder: move.at });
+            selected = new Set();
+            dismiss();
+          },
+          "primary-btn",
+        ),
+      );
+      if (move.at.length < MAX_FOLDER_DEPTH) actions.push(sheetBtn(t().setsNewFolderBtn, () => show({ type: "name", mode: "moveFolder", move })));
+    } else if (sheet.type === "name") {
+      const { mode } = sheet;
+      E.setsSheetTitle.textContent = mode === "setName" || mode === "folderName" ? t().menuRename : t().setsNewFolderBtn;
+      const submit = () => {
+        const value = input.value.trim();
+        if (!value) return;
+        if (mode === "setName") bus.emit(EventTypes.SET_RENAME, { id: sheet.item.id, name: value });
+        else if (mode === "folderName") bus.emit(EventTypes.FOLDER_RENAME, { folder: sheet.folder, name: value });
+        else if (mode === "newFolder") bus.emit(EventTypes.FOLDER_CREATE, { folder: [...path, cleanFolderName(value)] });
+        else if (mode === "moveFolder") {
+          // The new folder is made inside the folder that is shown in the sheet and the sheet goes into it
+          const folder = [...sheet.move.at, cleanFolderName(value)];
+          bus.emit(EventTypes.FOLDER_CREATE, { folder });
+          show({ ...sheet.move, at: folder });
+          return;
+        }
+        dismiss();
+      };
+      input.onkeydown = (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submit();
+        }
+      };
+      actions.push(sheetBtn(t().sheetOk, submit, "primary-btn"));
+    }
+    E.setsSheetList.replaceChildren(...rows);
+    E.setsSheetActions.replaceChildren(...actions, sheetBtn(t().sheetCancel, () => dismiss()));
+  }
+
+  const canBack = () => !!sheet || managing || path.length > 0 || !!query.trim();
+
+  // One step up. false - there is nowhere to go back (the window is closed instead)
   function back() {
     if (!canBack()) return false;
-    managing = false;
+    if (sheet) {
+      sheet = sheet.type === "name" && sheet.mode === "moveFolder" ? sheet.move : null;
+    } else if (query.trim()) {
+      query = "";
+      if (E.setsSearch) E.setsSearch.value = "";
+    } else if (managing) managing = false;
+    else path = path.slice(0, -1);
     render();
+    // Still deeper: the next step of "Back" must come to this view again
+    if (canBack()) onManage?.();
     return true;
   }
 
-  function bind() {
+  function bind(handlers = {}) {
+    onDismiss = handlers.dismiss || (() => back());
     bus.on(EventTypes.SETS_CHANGED, (next) => {
-      list = { restorable: 0, ...next };
+      list = { restorable: 0, folders: [], ...next };
       render();
     });
     // A set was opened (or a file loaded): the window is not needed any more
@@ -157,14 +411,26 @@ export function createUiSets(ctx, { languageName, onManage }) {
       onManage?.();
     });
     E.setsSelectAllCheck?.addEventListener("change", () => {
-      selected = E.setsSelectAllCheck.checked ? new Set(list.items.map((x) => x.id)) : new Set();
+      const ids = entries().filter((r) => r.kind === "set").map((r) => r.item.id);
+      selected = E.setsSelectAllCheck.checked ? new Set([...selected, ...ids]) : new Set([...selected].filter((id) => !ids.includes(id)));
       render();
     });
-    E.setsDeleteBtn?.addEventListener("click", () => {
-      const ids = [...selected];
-      remove(ids);
-    });
+    E.setsDeleteBtn?.addEventListener("click", () => remove([...selected]));
+    E.setsMoveBtn?.addEventListener("click", () => selected.size && openSheet({ type: "move", ids: [...selected], at: [...path] }));
     E.setsRestoreBtn?.addEventListener("click", () => bus.emit(EventTypes.SETS_RESTORE));
+    E.setsNewFolderBtn?.addEventListener("click", () => {
+      if (path.length >= MAX_FOLDER_DEPTH) return;
+      openSheet({ type: "name", mode: "newFolder" });
+    });
+    E.setsSearch?.addEventListener("input", () => {
+      const was = !!query.trim();
+      query = E.setsSearch.value;
+      if (!was && query.trim()) onManage?.();
+      render();
+    });
+    E.setsSheet?.addEventListener("click", (e) => {
+      if (e.target === E.setsSheet) dismiss();
+    });
   }
 
   return { isOpen, open, close, canBack, back, render, bind };

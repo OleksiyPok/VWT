@@ -466,19 +466,34 @@ water;вода</pre>
             </div>
             <div class="btn-row is-hidden" id="setsManageTools">
               <button type="button" class="wide-btn is-hidden" id="setsRestoreBtn"></button>
-              <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
             </div>
           </div>
+          <div class="btn-row sets-add">
+            <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+            <button type="button" class="wide-btn" id="setsNewFolderBtn" data-i18n="setsNewFolderBtn">New folder</button>
+          </div>
+          <input type="search" class="sets-search is-hidden" id="setsSearch" data-i18n-placeholder="setsSearchPlaceholder" placeholder="Search" autocomplete="off" />
+          <nav class="sets-crumbs is-hidden" id="setsCrumbs" aria-label="Folders"></nav>
           <div class="sets-bar is-hidden" id="setsBar">
             <label class="set-pick sets-all">
               <input type="checkbox" id="setsSelectAllCheck" />
               <span data-i18n="setsSelectAll">Select all</span>
             </label>
+            <button type="button" class="wide-btn" id="setsMoveBtn" disabled></button>
             <button type="button" class="wide-btn primary-btn" id="setsDeleteBtn" disabled></button>
           </div>
           <p class="hint-text is-hidden" id="setsStorage"></p>
           <p class="hint-text is-hidden" id="setsEmpty" data-i18n="setsEmpty">No sets yet. Load a file.</p>
           <div class="sets-list" id="setsList"></div>
+        </div>
+        <div class="sets-sheet is-hidden" id="setsSheet">
+          <div class="sets-sheet-box" role="dialog" aria-modal="true" aria-labelledby="setsSheetTitle">
+            <h3 class="sets-sheet-title" id="setsSheetTitle"></h3>
+            <p class="sets-sheet-path" id="setsSheetPath"></p>
+            <input type="text" class="sets-sheet-input is-hidden" id="setsSheetInput" maxlength="80" autocomplete="off" />
+            <div class="sets-sheet-list" id="setsSheetList"></div>
+            <div class="sets-sheet-actions" id="setsSheetActions"></div>
+          </div>
         </div>
       </div>
     </div>
