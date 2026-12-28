@@ -1,0 +1,504 @@
+/* ==========================================================================
+   library.css — the window "Sets" (the library of the word sets).
+   A strict, flat look like a list of files: neutral greys (light / dark by the mode of the theme),
+   only the accent comes from the theme (--primary). Small buttons grouped by function, rows of one height.
+   ========================================================================== */
+#setsAppModal {
+  --lib-bg: #ffffff;
+  --lib-surface: #f4f5f7;
+  --lib-hover: #eceef1;
+  --lib-line: #dfe2e6;
+  --lib-text: #1f2328;
+  --lib-muted: #667085;
+  --lib-danger: #c0271b;
+  --lib-accent: var(--primary);
+  --lib-sel: color-mix(in srgb, var(--primary) 12%, #ffffff);
+}
+:root[class*="-evening"] #setsAppModal,
+:root[class*="-night"] #setsAppModal {
+  --lib-bg: #1d1e21;
+  --lib-surface: #26282c;
+  --lib-hover: #2f3237;
+  --lib-line: #363940;
+  --lib-text: #e6e8eb;
+  --lib-muted: #9aa0a9;
+  --lib-danger: #f2766b;
+  --lib-sel: color-mix(in srgb, var(--primary) 25%, #1d1e21);
+}
+#setsAppModal .app-modal-content,
+#setsAppModal .app-modal-header {
+  color: var(--lib-text);
+  background: var(--lib-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+#setsAppModal .app-modal-content {
+  font-size: 15px;
+  line-height: 1.35;
+}
+#setsAppModal .app-modal-header {
+  border-bottom: 1px solid var(--lib-line);
+}
+#setsAppModal .app-modal-title {
+  font-size: 14px;
+  color: var(--lib-text);
+}
+#setsAppModal .app-modal-close-btn {
+  width: 30px;
+  height: 30px;
+  min-width: 0;
+  padding: 0;
+  color: var(--lib-bg);
+  background: var(--lib-text);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+#setsAppModal .sets-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px 16px;
+}
+#setsAppModal .sets-body > * {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 576px;
+  margin-inline: auto;
+}
+
+/* Buttons: small, flat, in a line */
+#setsAppModal button {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--lib-text);
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+/* Every button has the same size: one cell of a grid of three columns, two lines of text fit */
+#setsAppModal .lib-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 4px;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-line);
+  border-radius: 4px;
+}
+#setsAppModal .lib-btn:hover {
+  background: var(--lib-hover);
+  border-color: var(--lib-line);
+}
+#setsAppModal .lib-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#setsAppModal .lib-btn.is-primary {
+  color: #ffffff;
+  background: var(--lib-accent);
+  border-color: var(--lib-accent);
+}
+#setsAppModal .lib-btn.is-danger {
+  color: var(--lib-danger);
+}
+#setsAppModal .lib-back::before {
+  content: "\2039\00A0";
+  font-size: 17px;
+  line-height: 1;
+}
+[dir="rtl"] #setsAppModal .lib-back::before {
+  content: "\203A\00A0";
+}
+
+/* The top line: back and the two lists, three equal cells */
+#setsAppModal .lib-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+#setsAppModal .lib-tabs {
+  display: contents;
+}
+#setsAppModal .lib-tab {
+  width: 100%;
+  height: 36px;
+  padding: 0 4px;
+  font-weight: 600;
+  color: var(--lib-muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+#setsAppModal .lib-tab:hover {
+  color: var(--lib-text);
+  background: transparent;
+}
+#setsAppModal .lib-tab.is-active {
+  color: var(--lib-text);
+  border-bottom-color: var(--lib-accent);
+}
+
+/* Actions: three equal cells in a row; the groups follow each other (by function: first the input, then the library) */
+#setsAppModal .lib-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--lib-line);
+}
+#setsAppModal .lib-group {
+  display: contents;
+}
+#setsAppModal .lib-actions.is-hidden {
+  display: none;
+}
+#setsAppModal .lib-actions .lib-btn.is-hidden {
+  display: none;
+}
+
+/* Search, the path, the bar of the chosen */
+#setsAppModal .lib-search,
+#setsAppModal .lib-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--lib-text);
+  text-align: start;
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-line);
+  border-radius: 4px;
+}
+#setsAppModal .lib-search::placeholder,
+#setsAppModal .lib-input::placeholder {
+  color: var(--lib-muted);
+}
+#setsAppModal .lib-search:focus,
+#setsAppModal .lib-input:focus {
+  outline: 2px solid var(--lib-accent);
+  outline-offset: -1px;
+}
+#setsAppModal .sets-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  font-size: 13px;
+}
+#setsAppModal .crumb {
+  height: 28px;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--lib-accent);
+  border: 0;
+  cursor: pointer;
+}
+#setsAppModal .crumb:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+#setsAppModal .crumb.is-last {
+  font-weight: 600;
+  color: var(--lib-text);
+  cursor: default;
+  text-decoration: none;
+}
+#setsAppModal .crumb-sep {
+  color: var(--lib-muted);
+}
+#setsAppModal .lib-selbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  background: var(--lib-sel);
+  border-radius: 4px;
+}
+#setsAppModal .lib-selbar .sets-all {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  font-size: 14px;
+}
+#setsAppModal .lib-selbar .lib-btn:disabled {
+  display: none;
+}
+#setsAppModal .hint-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lib-muted);
+}
+
+/* The list: flat rows of one height, a thin line between them */
+#setsAppModal .sets-list {
+  display: block;
+  border-top: 1px solid var(--lib-line);
+}
+#setsAppModal .set-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--lib-line);
+  border-inline-start: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+#setsAppModal .set-row:hover {
+  background: var(--lib-hover);
+}
+#setsAppModal .set-row.is-selected {
+  background: var(--lib-sel);
+}
+#setsAppModal .set-row.is-current {
+  border-inline-start-color: var(--lib-accent);
+  box-shadow: none;
+}
+#setsAppModal .set-pick {
+  display: flex;
+  font-weight: 500;
+  color: var(--lib-text);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  cursor: pointer;
+}
+#setsAppModal .set-pick input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--lib-accent);
+  cursor: pointer;
+}
+#setsAppModal .set-open {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 2px 6px;
+  font-weight: 400;
+  text-align: start;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+#setsAppModal .set-open:hover {
+  background: transparent;
+}
+#setsAppModal .set-row-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#setsAppModal .set-row-name {
+  font-size: 15px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#setsAppModal .set-row-sub {
+  font-size: 12px;
+  color: var(--lib-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#setsAppModal .set-count {
+  flex: none;
+  font-size: 13px;
+  color: var(--lib-muted);
+  font-variant-numeric: tabular-nums;
+}
+#setsAppModal .folder-row .set-row-name::before {
+  content: "\25B8\00A0";
+  color: var(--lib-muted);
+}
+[dir="rtl"] #setsAppModal .folder-row .set-row-name::before {
+  content: "\25C2\00A0";
+}
+#setsAppModal .row-menu-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--lib-muted);
+  border: 0;
+  border-radius: 4px;
+}
+#setsAppModal .row-menu-btn:hover {
+  color: var(--lib-text);
+  background: var(--lib-hover);
+}
+#setsAppModal .set-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: block;
+  height: 2px;
+  background: transparent;
+}
+#setsAppModal .set-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--lib-accent);
+}
+
+/* "Recent": a list of links, thinner than the files */
+#setsAppModal .recent-list {
+  display: block;
+}
+#setsAppModal .recent-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 6px;
+  font-weight: 400;
+  text-align: start;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#setsAppModal .recent-row:hover {
+  background: var(--lib-hover);
+}
+#setsAppModal .recent-row.is-current .recent-name {
+  font-weight: 600;
+}
+#setsAppModal .recent-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--lib-accent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#setsAppModal .recent-row:hover .recent-name {
+  text-decoration: underline;
+}
+#setsAppModal .recent-date {
+  flex: none;
+  font-size: 12px;
+  color: var(--lib-muted);
+}
+
+/* The sheet (menus, move, names, import) */
+#setsAppModal .sets-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 0;
+}
+#setsAppModal .sets-sheet.is-hidden {
+  display: none;
+}
+#setsAppModal .sets-sheet-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 576px;
+  max-height: 85%;
+  padding: 12px;
+  overflow-y: auto;
+  background: var(--lib-bg);
+  border: 0;
+  border-top: 1px solid var(--lib-line);
+  border-radius: 8px 8px 0 0;
+}
+#setsAppModal .sets-sheet-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#setsAppModal .sets-sheet-path {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lib-muted);
+}
+#setsAppModal .sets-sheet-path:empty,
+#setsAppModal .lib-input.is-hidden {
+  display: none;
+}
+#setsAppModal .sets-sheet-text {
+  height: auto;
+  min-height: 140px;
+  padding: 8px 10px;
+  font-size: 14px;
+  resize: vertical;
+}
+#setsAppModal .sets-sheet-list {
+  display: block;
+  max-height: 45vh;
+  overflow-y: auto;
+  border-top: 1px solid var(--lib-line);
+}
+#setsAppModal .sets-sheet-list .lib-btn {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 6px;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--lib-line);
+  border-radius: 0;
+}
+#setsAppModal .sets-sheet-list .lib-btn:hover {
+  background: var(--lib-hover);
+}
+#setsAppModal .sets-sheet-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 250px);
+  margin-inline-start: auto;
+}
+#setsAppModal .import-row {
+  padding: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--lib-line);
+}
+#setsAppModal .import-row.is-muted {
+  color: var(--lib-muted);
+  border-bottom: 0;
+}

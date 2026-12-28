@@ -114,52 +114,53 @@ export function createUiSets(ctx, { languageName, onManage }) {
     return btn;
   };
 
-  function folderRow(folder) {
-    const row = document.createElement("div");
-    row.className = "set-row folder-row";
+  // A row: [check] name ........ count [menu]; the details are in the tooltip (and the path when a search shows many folders)
+  function row({ name, count, title, sub, current, selectedRow, folder, onOpen, menu, pick }) {
+    const el = document.createElement("div");
+    el.className = "set-row" + (folder ? " folder-row" : "") + (current ? " is-current" : "") + (selectedRow ? " is-selected" : "");
     const openBtn = document.createElement("button");
     openBtn.type = "button";
     openBtn.className = "set-open";
-    const name = document.createElement("span");
-    name.className = "set-row-name";
-    name.textContent = folderLabel(folder[folder.length - 1], folder.length - 1);
+    openBtn.title = title || name;
+    const main = document.createElement("span");
+    main.className = "set-row-main";
+    const nameEl = document.createElement("span");
+    nameEl.className = "set-row-name";
+    nameEl.textContent = name;
+    main.append(nameEl);
+    if (sub) {
+      const subEl = document.createElement("span");
+      subEl.className = "set-row-sub";
+      subEl.textContent = sub;
+      main.append(subEl);
+    }
+    const countEl = document.createElement("span");
+    countEl.className = "set-count";
+    countEl.textContent = count;
+    openBtn.append(main, countEl);
+    openBtn.addEventListener("click", onOpen);
+    el.append(...[pick, openBtn, menu].filter(Boolean));
+    return el;
+  }
+
+  function folderRow(folder) {
     const inside = setsIn(folder);
-    const meta = document.createElement("span");
-    meta.className = "set-row-meta";
-    meta.textContent = inside.length ? `${fill(t().folderSetsText, { n: inside.length })} \u00B7 ${learnedText(inside)}` : t().folderEmptyText;
-    openBtn.append(name, meta);
-    openBtn.addEventListener("click", () => goTo(folder));
-    row.append(openBtn, menuButton(t().rowMenuTitle, () => openSheet({ type: "folder", folder })));
-    return row;
+    const label = folderLabel(folder[folder.length - 1], folder.length - 1);
+    const el = row({
+      name: label,
+      count: inside.length ? String(inside.length) : "",
+      title: inside.length ? `${label} \u00B7 ${fill(t().folderSetsText, { n: inside.length })} \u00B7 ${learnedText(inside)}` : `${label} \u00B7 ${t().folderEmptyText}`,
+      folder: true,
+      onOpen: () => goTo(folder),
+      menu: menuButton(t().rowMenuTitle, () => openSheet({ type: "folder", folder })),
+    });
+    return el;
   }
 
   function setRow(item) {
-    const row = document.createElement("div");
-    row.className = "set-row" + (item.id === list.currentId ? " is-current" : "") + (selected.has(item.id) ? " is-selected" : "");
-    const openBtn = document.createElement("button");
-    openBtn.type = "button";
-    openBtn.className = "set-open";
-    openBtn.dataset.id = item.id;
-    const name = document.createElement("span");
-    name.className = "set-row-name";
-    name.textContent = item.name;
-    const meta = document.createElement("span");
-    meta.className = "set-row-meta";
-    const parts = [`${languageName(item.langA)} \u21C4 ${languageName(item.langB)}`, fill(t().pairsCountText, { n: item.pairs })];
-    if (item.learned) parts.push(fill(t().setLearnedText, { a: item.learned, b: item.pairs }));
-    if (query.trim()) parts.unshift(pathLabel(item.folder) || t().libraryRoot);
-    else if (item.lastUsed) parts.push(dateText(item.lastUsed));
-    meta.textContent = parts.filter(Boolean).join(" \u00B7 ");
-    openBtn.append(name, meta);
-    if (item.learned) {
-      const bar = document.createElement("span");
-      bar.className = "set-progress";
-      const fillBar = document.createElement("span");
-      fillBar.style.width = `${Math.min(100, Math.round((item.learned / item.pairs) * 100))}%`;
-      bar.append(fillBar);
-      openBtn.append(bar);
-    }
-    const menu = menuButton(t().rowMenuTitle, () => openSheet({ type: "set", item }));
+    const tip = [`${languageName(item.langA)} \u21C4 ${languageName(item.langB)}`, fill(t().pairsCountText, { n: item.pairs })];
+    if (item.learned) tip.push(fill(t().setLearnedText, { a: item.learned, b: item.pairs }));
+    if (item.lastUsed) tip.push(dateText(item.lastUsed));
     const pick = document.createElement("label");
     pick.className = "set-pick";
     const check = document.createElement("input");
@@ -167,16 +168,33 @@ export function createUiSets(ctx, { languageName, onManage }) {
     check.className = "set-check";
     check.checked = selected.has(item.id);
     check.setAttribute("aria-label", item.name);
-    const toggle = (on) => {
-      if (on) selected.add(item.id);
+    check.addEventListener("change", () => {
+      if (check.checked) selected.add(item.id);
       else selected.delete(item.id);
       render();
-    };
-    check.addEventListener("change", () => toggle(check.checked));
+    });
     pick.append(check);
-    row.append(pick, openBtn, menu);
-    openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
-    return row;
+    const el = row({
+      name: item.name,
+      count: String(item.pairs),
+      title: `${item.name} \u00B7 ${tip.join(" \u00B7 ")}`,
+      sub: query.trim() ? pathLabel(item.folder) || t().libraryRoot : "",
+      current: item.id === list.currentId,
+      selectedRow: selected.has(item.id),
+      onOpen: () => bus.emit(EventTypes.SET_OPEN, { id: item.id }),
+      menu: menuButton(t().rowMenuTitle, () => openSheet({ type: "set", item })),
+      pick,
+    });
+    el.querySelector(".set-open").dataset.id = item.id;
+    if (item.learned) {
+      const bar = document.createElement("span");
+      bar.className = "set-progress";
+      const fillBar = document.createElement("span");
+      fillBar.style.width = `${Math.min(100, Math.round((item.learned / item.pairs) * 100))}%`;
+      bar.append(fillBar);
+      el.append(bar);
+    }
+    return el;
   }
 
   function renderCrumbs() {
@@ -206,8 +224,8 @@ export function createUiSets(ctx, { languageName, onManage }) {
     selected = new Set([...selected].filter((id) => items.some((x) => x.id === id)));
     const recent = tab === "recent" && items.length > 0;
     E.setsTabs?.classList.toggle("is-hidden", !items.length);
-    E.setsTabLibrary?.classList.toggle("primary-btn", !recent);
-    E.setsTabRecent?.classList.toggle("primary-btn", recent);
+    E.setsTabLibrary?.classList.toggle("is-active", !recent);
+    E.setsTabRecent?.classList.toggle("is-active", recent);
     E.setsAddRow?.classList.toggle("is-hidden", recent);
     if (recent) {
       renderRecent();
@@ -246,6 +264,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       E.setsSelectAllCheck.checked = shownSets.length > 0 && inView === shownSets.length;
       E.setsSelectAllCheck.indeterminate = inView > 0 && inView < shownSets.length;
     }
+    E.setsList.classList.remove("recent-list");
     const nodes = rows.map((r) => (r.kind === "folder" ? folderRow(r.folder) : setRow(r.item)));
     if (!nodes.length && items.length) {
       const empty = document.createElement("p");
@@ -268,25 +287,20 @@ export function createUiSets(ctx, { languageName, onManage }) {
       .sort((a, b) => b.lastUsed - a.lastUsed)
       .slice(0, RECENT_LIMIT);
     const nodes = recent.map((item) => {
-      const row = document.createElement("div");
-      row.className = "set-row" + (item.id === list.currentId ? " is-current" : "");
-      const openBtn = document.createElement("button");
-      openBtn.type = "button";
-      openBtn.className = "set-open";
-      openBtn.dataset.id = item.id;
-      const name = document.createElement("span");
-      name.className = "set-row-name";
-      name.textContent = item.name;
-      const meta = document.createElement("span");
-      meta.className = "set-row-meta";
-      meta.textContent = [item.folder.length ? pathLabel(item.folder) : t().libraryRoot, dateText(item.lastUsed)].join(" \u00B7 ");
-      openBtn.append(name, meta);
-      openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
-      row.append(openBtn);
-      return row;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "recent-row" + (item.id === list.currentId ? " is-current" : "");
+      btn.dataset.id = item.id;
+      btn.title = item.folder.length ? pathLabel(item.folder) : t().libraryRoot;
+      const name = Object.assign(document.createElement("span"), { className: "recent-name", textContent: item.name });
+      const date = Object.assign(document.createElement("span"), { className: "recent-date", textContent: dateText(item.lastUsed) });
+      btn.append(name, date);
+      btn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
+      return btn;
     });
     if (!nodes.length) nodes.push(Object.assign(document.createElement("p"), { className: "hint-text", textContent: t().recentEmpty }));
     E.setsList.replaceChildren(...nodes);
+    E.setsList.classList.add("recent-list");
     renderSheet();
   }
 
@@ -323,7 +337,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
   const sheetBtn = (label, handler, cls = "") => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `wide-btn ${cls}`.trim();
+    btn.className = `lib-btn ${cls}`.trim();
     btn.textContent = label;
     btn.addEventListener("click", handler);
     return btn;
@@ -399,7 +413,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
             const name = E.setsSheetInput.value.trim() || t().pasteDefaultName;
             bus.emit(EventTypes.FILE_READ, { name: `${name}.txt`, text });
           },
-          "primary-btn",
+          "is-primary",
         ),
       );
     } else if (sheet.type === "import") {
@@ -428,7 +442,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
               bus.emit(EventTypes.SET_IMPORT);
               dismiss();
             },
-            "primary-btn",
+            "is-primary",
           ),
         );
       }
@@ -446,7 +460,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
             selected = new Set();
             dismiss();
           },
-          "primary-btn",
+          "is-primary",
         ),
       );
       if (move.at.length < MAX_FOLDER_DEPTH) actions.push(sheetBtn(t().setsNewFolderBtn, () => show({ type: "name", mode: "moveFolder", move })));
@@ -474,7 +488,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
           submit();
         }
       };
-      actions.push(sheetBtn(t().sheetOk, submit, "primary-btn"));
+      actions.push(sheetBtn(t().sheetOk, submit, "is-primary"));
     }
     E.setsSheetList.replaceChildren(...rows);
     E.setsSheetActions.replaceChildren(...actions, sheetBtn(t().sheetCancel, () => dismiss()));

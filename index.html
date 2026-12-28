@@ -460,33 +460,35 @@ water;вода</pre>
           <button type="button" id="setsAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
         </div>
         <div class="app-modal-body sets-body" id="setsBody">
-          <div class="sets-tools">
-            <button type="button" class="wide-btn modal-back-btn" id="setsBackBtn" data-i18n="setsBackBtn">Back</button>
-            <div class="btn-row">
-              <button type="button" class="wide-btn is-hidden" id="setsRestoreBtn"></button>
-              <button type="button" class="wide-btn" id="setsExportAllBtn" data-i18n="exportAllBtn">Export all</button>
+          <div class="lib-bar">
+            <button type="button" class="lib-btn lib-back" id="setsBackBtn" data-i18n="setsBackBtn">Back</button>
+            <div class="lib-tabs is-hidden" id="setsTabs" role="tablist">
+              <button type="button" class="lib-tab is-active" id="setsTabLibrary" role="tab" data-i18n="libraryRoot">Library</button>
+              <button type="button" class="lib-tab" id="setsTabRecent" role="tab" data-i18n="recentTab">Recent</button>
             </div>
           </div>
-          <div class="btn-row sets-tabs is-hidden" id="setsTabs">
-            <button type="button" class="wide-btn primary-btn" id="setsTabLibrary" data-i18n="libraryRoot">Library</button>
-            <button type="button" class="wide-btn" id="setsTabRecent" data-i18n="recentTab">Recent</button>
+          <div class="lib-actions" id="setsAddRow">
+            <div class="lib-group">
+              <button type="button" class="lib-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+              <button type="button" class="lib-btn" id="loadFolderBtn" data-i18n="loadFolderBtn">Load folder</button>
+              <button type="button" class="lib-btn" id="setsPasteBtn" data-i18n="pasteBtn">Paste text</button>
+            </div>
+            <div class="lib-group">
+              <button type="button" class="lib-btn" id="setsNewFolderBtn" data-i18n="setsNewFolderBtn">New folder</button>
+              <button type="button" class="lib-btn" id="setsExportAllBtn" data-i18n="exportAllBtn">Export all</button>
+              <button type="button" class="lib-btn is-hidden" id="setsRestoreBtn"></button>
+            </div>
           </div>
-          <div class="btn-row sets-add" id="setsAddRow">
-            <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
-            <button type="button" class="wide-btn" id="loadFolderBtn" data-i18n="loadFolderBtn">Load folder</button>
-            <button type="button" class="wide-btn" id="setsPasteBtn" data-i18n="pasteBtn">Paste text</button>
-            <button type="button" class="wide-btn" id="setsNewFolderBtn" data-i18n="setsNewFolderBtn">New folder</button>
-          </div>
-          <input type="search" class="sets-search is-hidden" id="setsSearch" data-i18n-placeholder="setsSearchPlaceholder" placeholder="Search" autocomplete="off" />
+          <input type="search" class="lib-search is-hidden" id="setsSearch" data-i18n-placeholder="setsSearchPlaceholder" placeholder="Search" autocomplete="off" />
           <nav class="sets-crumbs is-hidden" id="setsCrumbs" aria-label="Folders"></nav>
-          <div class="sets-bar is-hidden" id="setsBar">
+          <div class="lib-selbar is-hidden" id="setsBar">
             <label class="set-pick sets-all">
               <input type="checkbox" id="setsSelectAllCheck" />
               <span data-i18n="setsSelectAll">Select all</span>
             </label>
-            <button type="button" class="wide-btn" id="setsMoveBtn" disabled></button>
-            <button type="button" class="wide-btn" id="setsExportBtn" disabled></button>
-            <button type="button" class="wide-btn primary-btn" id="setsDeleteBtn" disabled></button>
+            <button type="button" class="lib-btn" id="setsMoveBtn" disabled></button>
+            <button type="button" class="lib-btn" id="setsExportBtn" disabled></button>
+            <button type="button" class="lib-btn is-danger" id="setsDeleteBtn" disabled></button>
           </div>
           <p class="hint-text is-hidden" id="setsEmpty" data-i18n="setsEmpty">No sets yet. Load a file.</p>
           <div class="sets-list" id="setsList"></div>
@@ -496,8 +498,8 @@ water;вода</pre>
           <div class="sets-sheet-box" role="dialog" aria-modal="true" aria-labelledby="setsSheetTitle">
             <h3 class="sets-sheet-title" id="setsSheetTitle"></h3>
             <p class="sets-sheet-path" id="setsSheetPath"></p>
-            <input type="text" class="sets-sheet-input is-hidden" id="setsSheetInput" maxlength="80" autocomplete="off" data-i18n-placeholder="pasteNamePlaceholder" />
-            <textarea class="sets-sheet-text is-hidden" id="setsSheetText" rows="8" spellcheck="false" data-i18n-placeholder="pasteHint" placeholder="nl;en&#10;huis;house"></textarea>
+            <input type="text" class="lib-input sets-sheet-input is-hidden" id="setsSheetInput" maxlength="80" autocomplete="off" data-i18n-placeholder="pasteNamePlaceholder" />
+            <textarea class="lib-input sets-sheet-text is-hidden" id="setsSheetText" rows="8" spellcheck="false" data-i18n-placeholder="pasteHint" placeholder="nl;en&#10;huis;house"></textarea>
             <div class="sets-sheet-list" id="setsSheetList"></div>
             <div class="sets-sheet-actions" id="setsSheetActions"></div>
           </div>
