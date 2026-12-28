@@ -3,27 +3,31 @@
    A strict, flat look like a list of files: neutral greys (light / dark by the mode of the theme),
    only the accent comes from the theme (--primary). Small buttons grouped by function, rows of one height.
    ========================================================================== */
+/* Light or dark as the system says; a light hint of the colour of the theme (--primary) is mixed into the greys */
 #setsAppModal {
-  --lib-bg: #ffffff;
-  --lib-surface: #f4f5f7;
-  --lib-hover: #eceef1;
-  --lib-line: #dfe2e6;
+  --lib-accent: var(--primary);
+  --lib-bg: color-mix(in srgb, var(--primary) 3%, #ffffff);
+  --lib-surface: color-mix(in srgb, var(--primary) 7%, #f4f5f7);
+  --lib-hover: color-mix(in srgb, var(--primary) 11%, #eceef1);
+  --lib-line: color-mix(in srgb, var(--primary) 14%, #dfe2e6);
   --lib-text: #1f2328;
   --lib-muted: #667085;
   --lib-danger: #c0271b;
-  --lib-accent: var(--primary);
-  --lib-sel: color-mix(in srgb, var(--primary) 12%, #ffffff);
+  --lib-sel: color-mix(in srgb, var(--primary) 15%, #ffffff);
+  color-scheme: light;
 }
-:root[class*="-evening"] #setsAppModal,
-:root[class*="-night"] #setsAppModal {
-  --lib-bg: #1d1e21;
-  --lib-surface: #26282c;
-  --lib-hover: #2f3237;
-  --lib-line: #363940;
-  --lib-text: #e6e8eb;
-  --lib-muted: #9aa0a9;
-  --lib-danger: #f2766b;
-  --lib-sel: color-mix(in srgb, var(--primary) 25%, #1d1e21);
+@media (prefers-color-scheme: dark) {
+  #setsAppModal {
+    --lib-bg: color-mix(in srgb, var(--primary) 5%, #1c1d20);
+    --lib-surface: color-mix(in srgb, var(--primary) 9%, #26282c);
+    --lib-hover: color-mix(in srgb, var(--primary) 14%, #2f3237);
+    --lib-line: color-mix(in srgb, var(--primary) 16%, #363940);
+    --lib-text: #e6e8eb;
+    --lib-muted: #9aa0a9;
+    --lib-danger: #f2766b;
+    --lib-sel: color-mix(in srgb, var(--primary) 20%, #1c1d20);
+    color-scheme: dark;
+  }
 }
 #setsAppModal .app-modal-content,
 #setsAppModal .app-modal-header {
@@ -124,15 +128,38 @@
   content: "\203A\00A0";
 }
 
-/* The top line: back and the two lists, three equal cells */
+/* The top line: "Back" is a quiet link, then a line, then the two lists in two equal cells */
 #setsAppModal .lib-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: auto 1px minmax(0, 1fr);
+  gap: 8px;
   align-items: center;
+  min-height: 36px;
+}
+#setsAppModal .lib-back {
+  height: 36px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--lib-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+#setsAppModal .lib-back:hover {
+  color: var(--lib-text);
+  background: var(--lib-hover);
+}
+#setsAppModal .lib-bar-sep {
+  align-self: stretch;
+  margin-block: 6px;
+  background: var(--lib-line);
 }
 #setsAppModal .lib-tabs {
-  display: contents;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 #setsAppModal .lib-tab {
   width: 100%;
@@ -301,7 +328,7 @@
   gap: 10px;
   min-width: 0;
   min-height: 40px;
-  padding: 2px 6px;
+  padding: 4px 6px;
   font-weight: 400;
   text-align: start;
   border: 0;
@@ -317,19 +344,20 @@
   flex-direction: column;
   min-width: 0;
 }
+/* A long name is not cut: it goes to the next line (the end of a name is what tells the sets apart) */
 #setsAppModal .set-row-name {
   font-size: 15px;
   font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+#setsAppModal .set-row-prefix {
+  font-weight: 400;
+  color: var(--lib-muted);
 }
 #setsAppModal .set-row-sub {
   font-size: 12px;
   color: var(--lib-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 #setsAppModal .set-count {
   flex: none;
@@ -399,10 +427,8 @@
 }
 #setsAppModal .recent-name {
   min-width: 0;
-  overflow: hidden;
   color: var(--lib-accent);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 #setsAppModal .recent-row:hover .recent-name {
   text-decoration: underline;

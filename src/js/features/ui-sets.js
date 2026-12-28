@@ -115,7 +115,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
   };
 
   // A row: [check] name ........ count [menu]; the details are in the tooltip (and the path when a search shows many folders)
-  function row({ name, count, title, sub, current, selectedRow, folder, onOpen, menu, pick }) {
+  function row({ name, prefix, count, title, sub, current, selectedRow, folder, onOpen, menu, pick }) {
     const el = document.createElement("div");
     el.className = "set-row" + (folder ? " folder-row" : "") + (current ? " is-current" : "") + (selectedRow ? " is-selected" : "");
     const openBtn = document.createElement("button");
@@ -126,7 +126,10 @@ export function createUiSets(ctx, { languageName, onManage }) {
     main.className = "set-row-main";
     const nameEl = document.createElement("span");
     nameEl.className = "set-row-name";
-    nameEl.textContent = name;
+    // The part of the name that is the same in the whole folder (the topic) is pale: the end of the name stands out
+    if (prefix) {
+      nameEl.append(Object.assign(document.createElement("span"), { className: "set-row-prefix", textContent: prefix }), name.slice(prefix.length));
+    } else nameEl.textContent = name;
     main.append(nameEl);
     if (sub) {
       const subEl = document.createElement("span");
@@ -174,8 +177,11 @@ export function createUiSets(ctx, { languageName, onManage }) {
       render();
     });
     pick.append(check);
+    const topic = item.folder.length ? item.folder[item.folder.length - 1] : "";
+    const prefix = !query.trim() && topic && item.name.length > topic.length + 1 && item.name.toLowerCase().startsWith(`${topic.toLowerCase()} `) ? item.name.slice(0, topic.length + 1) : "";
     const el = row({
       name: item.name,
+      prefix,
       count: String(item.pairs),
       title: `${item.name} \u00B7 ${tip.join(" \u00B7 ")}`,
       sub: query.trim() ? pathLabel(item.folder) || t().libraryRoot : "",
