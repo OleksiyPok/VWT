@@ -119,7 +119,8 @@
     "pasteCreate": "Utwórz",
     "pasteDefaultName": "Wklejony zestaw",
     "menuEdit": "Edytuj słowa",
-    "editSave": "Zapisz"
+    "editSave": "Zapisz",
+    "exportAllBtn": "Eksportuj wszystko"
   },
   "languages": {
     "en": "Angielski",

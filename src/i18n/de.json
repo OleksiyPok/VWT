@@ -119,7 +119,8 @@
     "pasteCreate": "Erstellen",
     "pasteDefaultName": "Eingefügtes Set",
     "menuEdit": "Wörter bearbeiten",
-    "editSave": "Speichern"
+    "editSave": "Speichern",
+    "exportAllBtn": "Alles exportieren"
   },
   "languages": {
     "en": "Englisch",

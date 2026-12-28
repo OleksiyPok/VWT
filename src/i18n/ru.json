@@ -119,7 +119,8 @@
     "pasteCreate": "Создать",
     "pasteDefaultName": "Вставленный набор",
     "menuEdit": "Править слова",
-    "editSave": "Сохранить"
+    "editSave": "Сохранить",
+    "exportAllBtn": "Экспортировать всё"
   },
   "languages": {
     "en": "Английский",

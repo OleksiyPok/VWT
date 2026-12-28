@@ -119,7 +119,8 @@
     "pasteCreate": "Crear",
     "pasteDefaultName": "Conjunto pegado",
     "menuEdit": "Editar palabras",
-    "editSave": "Guardar"
+    "editSave": "Guardar",
+    "exportAllBtn": "Exportar todo"
   },
   "languages": {
     "en": "Inglés",

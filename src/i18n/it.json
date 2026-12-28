@@ -119,7 +119,8 @@
     "pasteCreate": "Crea",
     "pasteDefaultName": "Set incollato",
     "menuEdit": "Modifica parole",
-    "editSave": "Salva"
+    "editSave": "Salva",
+    "exportAllBtn": "Esporta tutto"
   },
   "languages": {
     "en": "Inglese",

@@ -119,7 +119,8 @@
     "pasteCreate": "Maken",
     "pasteDefaultName": "Geplakte set",
     "menuEdit": "Woorden bewerken",
-    "editSave": "Opslaan"
+    "editSave": "Opslaan",
+    "exportAllBtn": "Alles exporteren"
   },
   "languages": {
     "en": "Engels",

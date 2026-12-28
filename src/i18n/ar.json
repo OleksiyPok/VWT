@@ -119,7 +119,8 @@
     "pasteCreate": "إنشاء",
     "pasteDefaultName": "مجموعة ملصقة",
     "menuEdit": "تعديل الكلمات",
-    "editSave": "حفظ"
+    "editSave": "حفظ",
+    "exportAllBtn": "تصدير الكل"
   },
   "languages": {
     "en": "الإنجليزية",

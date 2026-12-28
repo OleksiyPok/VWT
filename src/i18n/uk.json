@@ -119,7 +119,8 @@
     "pasteCreate": "Створити",
     "pasteDefaultName": "Вставлений набір",
     "menuEdit": "Редагувати слова",
-    "editSave": "Зберегти"
+    "editSave": "Зберегти",
+    "exportAllBtn": "Експортувати все"
   },
   "languages": {
     "en": "Англійська",

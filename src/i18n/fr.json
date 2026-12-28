@@ -119,7 +119,8 @@
     "pasteCreate": "Créer",
     "pasteDefaultName": "Jeu collé",
     "menuEdit": "Modifier les mots",
-    "editSave": "Enregistrer"
+    "editSave": "Enregistrer",
+    "exportAllBtn": "Tout exporter"
   },
   "languages": {
     "en": "Anglais",

@@ -119,7 +119,8 @@
     "pasteCreate": "Vytvořit",
     "pasteDefaultName": "Vložená sada",
     "menuEdit": "Upravit slova",
-    "editSave": "Uložit"
+    "editSave": "Uložit",
+    "exportAllBtn": "Exportovat vše"
   },
   "languages": {
     "en": "Angličtina",

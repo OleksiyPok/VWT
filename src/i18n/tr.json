@@ -119,7 +119,8 @@
     "pasteCreate": "Oluştur",
     "pasteDefaultName": "Yapıştırılan set",
     "menuEdit": "Kelimeleri düzenle",
-    "editSave": "Kaydet"
+    "editSave": "Kaydet",
+    "exportAllBtn": "Tümünü dışa aktar"
   },
   "languages": {
     "en": "İngilizce",

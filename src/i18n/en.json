@@ -119,7 +119,8 @@
     "pasteCreate": "Create",
     "pasteDefaultName": "Pasted set",
     "menuEdit": "Edit words",
-    "editSave": "Save"
+    "editSave": "Save",
+    "exportAllBtn": "Export all"
   },
   "languages": {
     "en": "English",

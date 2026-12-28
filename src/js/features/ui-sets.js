@@ -205,6 +205,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     const shownSets = rows.filter((r) => r.kind === "set").map((r) => r.item);
     E.setsEmpty?.classList.toggle("is-hidden", items.length > 0);
     E.setsRestoreBtn?.classList.toggle("is-hidden", !restorable);
+    E.setsExportAllBtn?.classList.toggle("is-hidden", !items.length);
     E.setsBar?.classList.toggle("is-hidden", !shownSets.length);
     E.setsSearch?.classList.toggle("is-hidden", !items.length);
     E.setsNewFolderBtn?.classList.toggle("is-hidden", !!query.trim());
@@ -478,6 +479,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       render();
     });
     E.setsDeleteBtn?.addEventListener("click", () => remove([...selected]));
+    E.setsExportAllBtn?.addEventListener("click", () => list.items.length && bus.emit(EventTypes.SETS_EXPORT, { ids: list.items.map((x) => x.id) }));
     E.setsExportBtn?.addEventListener("click", () => selected.size && bus.emit(EventTypes.SETS_EXPORT, { ids: [...selected] }));
     E.setsMoveBtn?.addEventListener("click", () => selected.size && openSheet({ type: "move", ids: [...selected], at: [...path] }));
     E.setsRestoreBtn?.addEventListener("click", () => bus.emit(EventTypes.SETS_RESTORE));

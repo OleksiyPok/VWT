@@ -49,6 +49,7 @@ export const SELECTORS = {
   setsDeleteBtn: "#setsDeleteBtn",
   setsMoveBtn: "#setsMoveBtn",
   setsExportBtn: "#setsExportBtn",
+  setsExportAllBtn: "#setsExportAllBtn",
   setsNewFolderBtn: "#setsNewFolderBtn",
   setsSearch: "#setsSearch",
   setsCrumbs: "#setsCrumbs",
