@@ -63,10 +63,11 @@
   gap: 8px;
   padding: 8px 12px 16px;
 }
+/* The width of the column is the width of the app (--max-content-width: 425 / 576 / 992 px) */
 #setsAppModal .sets-body > * {
   flex-shrink: 0;
   width: 100%;
-  max-width: 576px;
+  max-width: var(--max-content-width);
   margin-inline: auto;
 }
 
@@ -268,7 +269,7 @@
   display: none;
 }
 #setsAppModal .hint-text {
-  margin: 0;
+  margin-block: 0;
   font-size: 13px;
   color: var(--lib-muted);
 }
@@ -458,7 +459,7 @@
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  max-width: 576px;
+  max-width: var(--max-content-width);
   max-height: 85%;
   padding: 12px;
   overflow-y: auto;
@@ -527,4 +528,51 @@
 #setsAppModal .import-row.is-muted {
   color: var(--lib-muted);
   border-bottom: 0;
+}
+
+/* Wider screens: the buttons keep their size (they are not stretched), they stand in one row; the sheet is a window in the middle */
+@media (min-width: 640px) {
+  #setsAppModal .lib-actions {
+    grid-template-columns: repeat(3, 132px);
+    justify-content: start;
+  }
+  #setsAppModal .lib-selbar {
+    grid-template-columns: auto repeat(3, 132px);
+    justify-content: start;
+    column-gap: 12px;
+  }
+  #setsAppModal .lib-selbar .sets-all {
+    grid-column: auto;
+    padding-inline-end: 8px;
+  }
+  #setsAppModal .lib-tabs {
+    grid-template-columns: repeat(2, 132px);
+    justify-content: start;
+  }
+  #setsAppModal .lib-btn:hover,
+  #setsAppModal .lib-tab:hover {
+    cursor: pointer;
+  }
+  #setsAppModal .sets-sheet {
+    align-items: center;
+  }
+  #setsAppModal .sets-sheet-box {
+    max-width: 560px;
+    border: 1px solid var(--lib-line);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  #setsAppModal .sets-sheet-actions {
+    width: 270px;
+  }
+  #setsAppModal .set-row-name {
+    font-size: 15px;
+  }
+}
+
+/* The column of 992 px: all the buttons of the actions in one row */
+@media (min-width: 992px) {
+  #setsAppModal .lib-actions {
+    grid-template-columns: repeat(6, 132px);
+  }
 }
