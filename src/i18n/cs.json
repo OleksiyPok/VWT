@@ -107,9 +107,12 @@
     "setsMoveSelected": "Přesunout vybrané ({n})",
     "folderDeleteConfirm": "Smazat složku „{name}“? Její sady a složky se přesunou o úroveň výš.",
     "loadFolderBtn": "Načíst složku",
-    "importResult": "Přidáno: {added}. Již v knihovně: {same}. Přeskočeno (není sada slov): {bad}.",
     "menuExport": "Exportovat",
-    "setsExportSelected": "Exportovat vybrané ({n})"
+    "setsExportSelected": "Exportovat vybrané ({n})",
+    "importTitle": "Import",
+    "importSummary": "Nové: {added}. Již v knihovně: {same}. Přeskočeno (není sada slov): {bad}.",
+    "importBtn": "Importovat ({n})",
+    "importSkipped": "Přeskočeno: {names}"
   },
   "languages": {
     "en": "Angličtina",

@@ -53,12 +53,12 @@ export function createFileLoader({ bus, store, ui }) {
     if (files.length === 1) download(new Blob([files[0].text], { type: "text/plain;charset=utf-8" }), files[0].path.split("/").pop());
     else download(new Blob([writeZip(files.map((f) => ({ name: f.path, text: f.text })))], { type: "application/zip" }), "VWT-sets.zip");
   });
-  bus.on(EventTypes.SET_IMPORTED, (r) => ui.showAlert("importResult", r));
 
   // The files that were chosen -> [{ path, text|bytes }]: the path has the folders of the file (the folder that was chosen is not counted)
   async function collect(files, fromFolder) {
     const found = [];
     let bad = 0;
+    const badNames = [];
     for (const file of files) {
       try {
         if (isZip(file.name)) {
@@ -71,15 +71,17 @@ export function createFileLoader({ bus, store, ui }) {
           if (!isWords(rel)) continue;
           if (file.size > MAX_SET_BYTES) {
             bad++;
+            badNames.push(rel);
             continue;
           }
           found.push({ path: rel, size: file.size, text: await file.text() });
         }
       } catch (e) {
         bad++;
+        badNames.push(file.name);
       }
     }
-    return { found, bad };
+    return { found, bad, badNames };
   }
 
   async function onMany(files, fromFolder = false) {
@@ -87,7 +89,7 @@ export function createFileLoader({ bus, store, ui }) {
     if (!list.length) return;
     // One plain file: it opens at once, as before
     if (list.length === 1 && !fromFolder && !isZip(list[0].name)) return onFile(list[0]);
-    const { found, bad: unreadable } = await collect(list, fromFolder);
+    const { found, bad: unreadable, badNames } = await collect(list, fromFolder);
     const sets = [];
     let bad = unreadable;
     for (const f of found) {
@@ -95,11 +97,12 @@ export function createFileLoader({ bus, store, ui }) {
       const parsed = parseWordSet(f.text, parts[parts.length - 1], limits());
       if (!parsed.ok) {
         bad++;
+        badNames.push(f.path);
         continue;
       }
       sets.push({ ...parsed.set, dirs: parts.slice(0, -1) });
     }
-    bus.emit(EventTypes.SET_IMPORT, { sets, bad });
+    bus.emit(EventTypes.SET_IMPORT_PREVIEW, { sets, bad, badNames });
   }
 
   function init() {

@@ -170,28 +170,36 @@ export function createSetStore({ bus, store }) {
     if (files.length) bus.emit(EventTypes.SETS_EXPORT_READY, { files });
   });
 
-  // Many sets from files / a folder / a ZIP: the new ones are added (the same ones are skipped), nothing opens
-  bus.on(EventTypes.SET_IMPORT, ({ sets = [], bad = 0 }) => {
-    let added = 0;
-    let same = 0;
+  // Many sets from files / a folder / a ZIP: first they are shown to the user (what is new, what is already here)
+  let pending = [];
+  bus.on(EventTypes.SET_IMPORT_PREVIEW, ({ sets = [], bad = 0, badNames = [] }) => {
+    const seenIds = new Set();
+    let bads = bad;
+    pending = [];
+    const rows = [];
     for (const raw of sets) {
       const entry = sanitizeWordSet(raw);
       if (!entry) {
-        bad++;
+        bads++;
         continue;
       }
-      if (items.some((x) => x.id === entry.id)) same++;
-      else {
-        items.push(entry);
-        added++;
-      }
+      const same = items.some((x) => x.id === entry.id) || seenIds.has(entry.id);
+      seenIds.add(entry.id);
+      if (!same) pending.push(entry);
+      rows.push({ name: entry.name, folder: entry.folder, pairs: entry.pairs.length, same });
     }
-    if (added) {
-      write();
-      if (!current()) activate(items[0].id, true);
-      else reportList();
-    }
-    bus.emit(EventTypes.SET_IMPORTED, { added, same, bad });
+    bus.emit(EventTypes.IMPORT_PREVIEW, { items: rows, bad: bads, badNames });
+  });
+
+  // "Import": the new sets are added, nothing opens
+  bus.on(EventTypes.SET_IMPORT, () => {
+    const added = pending.filter((entry) => !items.some((x) => x.id === entry.id));
+    pending = [];
+    if (!added.length) return;
+    items.push(...added);
+    write();
+    if (!current()) activate(items[0].id, true);
+    else reportList();
   });
 
   bus.on(EventTypes.SET_OPEN, ({ id }) => {

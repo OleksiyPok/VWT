@@ -107,9 +107,12 @@
     "setsMoveSelected": "Mover selecionados ({n})",
     "folderDeleteConfirm": "Excluir a pasta “{name}”? Seus conjuntos e pastas sobem um nível.",
     "loadFolderBtn": "Carregar pasta",
-    "importResult": "Adicionados: {added}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}.",
     "menuExport": "Exportar",
-    "setsExportSelected": "Exportar selecionados ({n})"
+    "setsExportSelected": "Exportar selecionados ({n})",
+    "importTitle": "Importar",
+    "importSummary": "Novos: {added}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}.",
+    "importBtn": "Importar ({n})",
+    "importSkipped": "Ignorados: {names}"
   },
   "languages": {
     "en": "Inglês",

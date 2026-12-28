@@ -107,9 +107,12 @@
     "setsMoveSelected": "Mover seleccionados ({n})",
     "folderDeleteConfirm": "¿Eliminar la carpeta «{name}»? Sus conjuntos y carpetas suben un nivel.",
     "loadFolderBtn": "Cargar carpeta",
-    "importResult": "Añadidos: {added}. Ya estaban en la biblioteca: {same}. Omitidos (no son conjuntos de palabras): {bad}.",
     "menuExport": "Exportar",
-    "setsExportSelected": "Exportar seleccionados ({n})"
+    "setsExportSelected": "Exportar seleccionados ({n})",
+    "importTitle": "Importar",
+    "importSummary": "Nuevos: {added}. Ya en la biblioteca: {same}. Omitidos (no son conjuntos de palabras): {bad}.",
+    "importBtn": "Importar ({n})",
+    "importSkipped": "Omitidos: {names}"
   },
   "languages": {
     "en": "Inglés",

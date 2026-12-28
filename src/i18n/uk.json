@@ -107,9 +107,12 @@
     "setsMoveSelected": "Перемістити вибрані ({n})",
     "folderDeleteConfirm": "Видалити теку «{name}»? Її набори й теки перемістяться на рівень вище.",
     "loadFolderBtn": "Завантажити теку",
-    "importResult": "Додано: {added}. Уже були в бібліотеці: {same}. Пропущено (не набір слів): {bad}.",
     "menuExport": "Експортувати",
-    "setsExportSelected": "Експорт вибраних ({n})"
+    "setsExportSelected": "Експорт вибраних ({n})",
+    "importTitle": "Імпорт",
+    "importSummary": "Нових: {added}. Уже в бібліотеці: {same}. Пропущено (не набір слів): {bad}.",
+    "importBtn": "Імпортувати ({n})",
+    "importSkipped": "Пропущені: {names}"
   },
   "languages": {
     "en": "Англійська",

@@ -25,11 +25,12 @@ export const EventTypes = Object.freeze({
 
   // A file was chosen and read: { name, text } (file-loader.js)
   FILE_READ: "set:fileRead",
-  // Many sets at once (files, a folder, a ZIP): { sets: [parsed sets], bad } - nothing opens; SET_IMPORTED answers { added, same, bad }
   SETS_EXPORT: "set:export", // { ids }: the store answers with SETS_EXPORT_READY
   SETS_EXPORT_READY: "set:exportReady", // { files: [{ path, text }] }
-  SET_IMPORT: "set:import",
-  SET_IMPORTED: "set:imported",
+  // Many sets at once (files, a folder, a ZIP): first a preview, then the user agrees (nothing opens)
+  SET_IMPORT_PREVIEW: "set:importPreview", // { sets, bad, badNames }: what was read; nothing is added yet
+  IMPORT_PREVIEW: "set:importPreviewReady", // { items: [{ name, folder, pairs, same }], bad, badNames }: for the window of the check
+  SET_IMPORT: "set:import", // the user agreed: the sets of the last preview are added
   // The word set to keep (already checked): { set }. The store saves it and answers with SET_LOADED
   SET_LOAD: "set:load",
   // The user chose a set of the history: { id }

@@ -690,6 +690,20 @@ input[type="checkbox"].switch:disabled {
 .sets-sheet-input.is-hidden {
   display: none;
 }
+.sets-sheet-list {
+  max-height: 45vh;
+  overflow-y: auto;
+}
+.import-row {
+  padding: 4px 2px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border-color);
+}
+.import-row.is-muted {
+  color: var(--text-muted);
+  border-bottom: 0;
+}
 .sets-sheet-list,
 .sets-sheet-actions {
   display: flex;

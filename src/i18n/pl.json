@@ -107,9 +107,12 @@
     "setsMoveSelected": "Przenieś zaznaczone ({n})",
     "folderDeleteConfirm": "Usunąć folder „{name}”? Jego zestawy i foldery przejdą o poziom wyżej.",
     "loadFolderBtn": "Wczytaj folder",
-    "importResult": "Dodano: {added}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}.",
     "menuExport": "Eksportuj",
-    "setsExportSelected": "Eksportuj zaznaczone ({n})"
+    "setsExportSelected": "Eksportuj zaznaczone ({n})",
+    "importTitle": "Import",
+    "importSummary": "Nowe: {added}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}.",
+    "importBtn": "Importuj ({n})",
+    "importSkipped": "Pominięte: {names}"
   },
   "languages": {
     "en": "Angielski",

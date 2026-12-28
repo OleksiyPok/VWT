@@ -328,6 +328,35 @@ export function createUiSets(ctx, { languageName, onManage }) {
           if (ctx.confirmAction("folderDeleteConfirm", { name: folderName(folder) })) bus.emit(EventTypes.FOLDER_DELETE, { folder });
         }),
       );
+    } else if (sheet.type === "import") {
+      const info = sheet.info;
+      const fresh = info.items.filter((x) => !x.same);
+      const same = info.items.length - fresh.length;
+      E.setsSheetTitle.textContent = t().importTitle;
+      E.setsSheetPath.textContent = fill(t().importSummary, { added: fresh.length, same, bad: info.bad });
+      fresh.slice(0, 200).forEach((x) => {
+        const row = document.createElement("div");
+        row.className = "import-row";
+        row.textContent = `${x.folder.length ? pathLabel(x.folder) + " \u203A " : ""}${x.name}`;
+        rows.push(row);
+      });
+      if (fresh.length > 200) rows.push(Object.assign(document.createElement("div"), { className: "import-row", textContent: `\u2026 +${fresh.length - 200}` }));
+      if (info.badNames.length) {
+        const shown = info.badNames.slice(0, 5).join(", ") + (info.badNames.length > 5 ? ", \u2026" : "");
+        rows.push(Object.assign(document.createElement("div"), { className: "import-row is-muted", textContent: fill(t().importSkipped, { names: shown }) }));
+      }
+      if (fresh.length) {
+        actions.push(
+          sheetBtn(
+            fill(t().importBtn, { n: fresh.length }),
+            () => {
+              bus.emit(EventTypes.SET_IMPORT);
+              dismiss();
+            },
+            "primary-btn",
+          ),
+        );
+      }
     } else if (sheet.type === "move") {
       const move = sheet;
       E.setsSheetTitle.textContent = t().moveTitle;
@@ -400,6 +429,11 @@ export function createUiSets(ctx, { languageName, onManage }) {
       render();
     });
     // A set was opened (or a file loaded): the window is not needed any more
+    // Files were read: the window "Sets" shows what will be added and asks
+    bus.on(EventTypes.IMPORT_PREVIEW, (info) => {
+      if (!isOpen()) bus.emit(EventTypes.UI_SETS_MODAL_OPEN);
+      openSheet({ type: "import", info });
+    });
     bus.on(EventTypes.SET_LOADED, ({ restored }) => {
       if (!restored && isOpen()) bus.emit(EventTypes.UI_SETS_MODAL_CLOSE);
     });

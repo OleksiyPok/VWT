@@ -107,9 +107,12 @@
     "setsMoveSelected": "نقل المحدد ({n})",
     "folderDeleteConfirm": "هل تحذف المجلد «{name}»؟ ستنتقل مجموعاته ومجلداته مستوى واحدًا للأعلى.",
     "loadFolderBtn": "تحميل مجلد",
-    "importResult": "تمت الإضافة: {added}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}.",
     "menuExport": "تصدير",
-    "setsExportSelected": "تصدير المحدد ({n})"
+    "setsExportSelected": "تصدير المحدد ({n})",
+    "importTitle": "استيراد",
+    "importSummary": "جديد: {added}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}.",
+    "importBtn": "استيراد ({n})",
+    "importSkipped": "تم تخطي: {names}"
   },
   "languages": {
     "en": "الإنجليزية",

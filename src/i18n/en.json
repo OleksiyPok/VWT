@@ -107,9 +107,12 @@
     "setsMoveSelected": "Move selected ({n})",
     "folderDeleteConfirm": "Delete the folder “{name}”? Its sets and folders move one level up.",
     "loadFolderBtn": "Load folder",
-    "importResult": "Added: {added}. Already in the library: {same}. Skipped (not a word set): {bad}.",
     "menuExport": "Export",
-    "setsExportSelected": "Export selected ({n})"
+    "setsExportSelected": "Export selected ({n})",
+    "importTitle": "Import",
+    "importSummary": "New: {added}. Already in the library: {same}. Skipped (not a word set): {bad}.",
+    "importBtn": "Import ({n})",
+    "importSkipped": "Skipped: {names}"
   },
   "languages": {
     "en": "English",

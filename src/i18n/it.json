@@ -107,9 +107,12 @@
     "setsMoveSelected": "Sposta selezionati ({n})",
     "folderDeleteConfirm": "Eliminare la cartella «{name}»? I suoi set e le sue cartelle salgono di un livello.",
     "loadFolderBtn": "Carica cartella",
-    "importResult": "Aggiunti: {added}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}.",
     "menuExport": "Esporta",
-    "setsExportSelected": "Esporta selezionati ({n})"
+    "setsExportSelected": "Esporta selezionati ({n})",
+    "importTitle": "Importa",
+    "importSummary": "Nuovi: {added}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}.",
+    "importBtn": "Importa ({n})",
+    "importSkipped": "Saltati: {names}"
   },
   "languages": {
     "en": "Inglese",

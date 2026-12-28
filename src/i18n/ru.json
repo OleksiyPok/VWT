@@ -107,9 +107,12 @@
     "setsMoveSelected": "Переместить выбранные ({n})",
     "folderDeleteConfirm": "Удалить папку «{name}»? Её наборы и папки переместятся на уровень выше.",
     "loadFolderBtn": "Загрузить папку",
-    "importResult": "Добавлено: {added}. Уже были в библиотеке: {same}. Пропущено (не набор слов): {bad}.",
     "menuExport": "Экспортировать",
-    "setsExportSelected": "Экспорт выбранных ({n})"
+    "setsExportSelected": "Экспорт выбранных ({n})",
+    "importTitle": "Импорт",
+    "importSummary": "Новых: {added}. Уже в библиотеке: {same}. Пропущено (не набор слов): {bad}.",
+    "importBtn": "Импортировать ({n})",
+    "importSkipped": "Пропущены: {names}"
   },
   "languages": {
     "en": "Английский",
