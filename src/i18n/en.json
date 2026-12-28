@@ -110,7 +110,7 @@
     "menuExport": "Export",
     "setsExportSelected": "Export selected ({n})",
     "importTitle": "Import",
-    "importSummary": "New: {added}. Already in the library: {same}. Skipped (not a word set): {bad}.",
+    "importSummary": "New: {added}. Will be replaced: {upd}. Already in the library: {same}. Skipped (not a word set): {bad}.",
     "importBtn": "Import ({n})",
     "importSkipped": "Skipped: {names}",
     "pasteBtn": "Paste text",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Pasted set",
     "menuEdit": "Edit words",
     "editSave": "Save",
-    "exportAllBtn": "Export all"
+    "exportAllBtn": "Export all",
+    "importReplaces": "replaces the set that is here"
   },
   "languages": {
     "en": "English",

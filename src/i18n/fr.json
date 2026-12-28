@@ -110,7 +110,7 @@
     "menuExport": "Exporter",
     "setsExportSelected": "Exporter la sélection ({n})",
     "importTitle": "Importer",
-    "importSummary": "Nouveaux : {added}. Déjà dans la bibliothèque : {same}. Ignorés (pas un jeu de mots) : {bad}.",
+    "importSummary": "Nouveaux : {added}. Remplacés : {upd}. Déjà dans la bibliothèque : {same}. Ignorés (pas un jeu de mots) : {bad}.",
     "importBtn": "Importer ({n})",
     "importSkipped": "Ignorés : {names}",
     "pasteBtn": "Coller du texte",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Jeu collé",
     "menuEdit": "Modifier les mots",
     "editSave": "Enregistrer",
-    "exportAllBtn": "Tout exporter"
+    "exportAllBtn": "Tout exporter",
+    "importReplaces": "remplace le jeu existant"
   },
   "languages": {
     "en": "Anglais",

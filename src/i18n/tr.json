@@ -110,7 +110,7 @@
     "menuExport": "Dışa aktar",
     "setsExportSelected": "Seçilenleri dışa aktar ({n})",
     "importTitle": "İçe aktar",
-    "importSummary": "Yeni: {added}. Zaten kitaplıkta: {same}. Atlanan (kelime seti değil): {bad}.",
+    "importSummary": "Yeni: {added}. Değiştirilecek: {upd}. Zaten kitaplıkta: {same}. Atlanan (kelime seti değil): {bad}.",
     "importBtn": "İçe aktar ({n})",
     "importSkipped": "Atlananlar: {names}",
     "pasteBtn": "Metin yapıştır",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Yapıştırılan set",
     "menuEdit": "Kelimeleri düzenle",
     "editSave": "Kaydet",
-    "exportAllBtn": "Tümünü dışa aktar"
+    "exportAllBtn": "Tümünü dışa aktar",
+    "importReplaces": "mevcut seti değiştirir"
   },
   "languages": {
     "en": "İngilizce",

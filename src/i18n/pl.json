@@ -110,7 +110,7 @@
     "menuExport": "Eksportuj",
     "setsExportSelected": "Eksportuj zaznaczone ({n})",
     "importTitle": "Import",
-    "importSummary": "Nowe: {added}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}.",
+    "importSummary": "Nowe: {added}. Zostaną zastąpione: {upd}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}.",
     "importBtn": "Importuj ({n})",
     "importSkipped": "Pominięte: {names}",
     "pasteBtn": "Wklej tekst",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Wklejony zestaw",
     "menuEdit": "Edytuj słowa",
     "editSave": "Zapisz",
-    "exportAllBtn": "Eksportuj wszystko"
+    "exportAllBtn": "Eksportuj wszystko",
+    "importReplaces": "zastąpi istniejący zestaw"
   },
   "languages": {
     "en": "Angielski",

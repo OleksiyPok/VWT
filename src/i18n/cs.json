@@ -110,7 +110,7 @@
     "menuExport": "Exportovat",
     "setsExportSelected": "Exportovat vybrané ({n})",
     "importTitle": "Import",
-    "importSummary": "Nové: {added}. Již v knihovně: {same}. Přeskočeno (není sada slov): {bad}.",
+    "importSummary": "Nové: {added}. Budou nahrazeny: {upd}. Již v knihovně: {same}. Přeskočeno (není sada slov): {bad}.",
     "importBtn": "Importovat ({n})",
     "importSkipped": "Přeskočeno: {names}",
     "pasteBtn": "Vložit text",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Vložená sada",
     "menuEdit": "Upravit slova",
     "editSave": "Uložit",
-    "exportAllBtn": "Exportovat vše"
+    "exportAllBtn": "Exportovat vše",
+    "importReplaces": "nahradí existující sadu"
   },
   "languages": {
     "en": "Angličtina",

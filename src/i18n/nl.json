@@ -110,7 +110,7 @@
     "menuExport": "Exporteren",
     "setsExportSelected": "Geselecteerde exporteren ({n})",
     "importTitle": "Importeren",
-    "importSummary": "Nieuw: {added}. Al in de bibliotheek: {same}. Overgeslagen (geen woordenset): {bad}.",
+    "importSummary": "Nieuw: {added}. Wordt vervangen: {upd}. Al in de bibliotheek: {same}. Overgeslagen (geen woordenset): {bad}.",
     "importBtn": "Importeren ({n})",
     "importSkipped": "Overgeslagen: {names}",
     "pasteBtn": "Tekst plakken",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Geplakte set",
     "menuEdit": "Woorden bewerken",
     "editSave": "Opslaan",
-    "exportAllBtn": "Alles exporteren"
+    "exportAllBtn": "Alles exporteren",
+    "importReplaces": "vervangt de bestaande set"
   },
   "languages": {
     "en": "Engels",

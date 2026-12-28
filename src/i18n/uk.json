@@ -110,7 +110,7 @@
     "menuExport": "Експортувати",
     "setsExportSelected": "Експорт вибраних ({n})",
     "importTitle": "Імпорт",
-    "importSummary": "Нових: {added}. Уже в бібліотеці: {same}. Пропущено (не набір слів): {bad}.",
+    "importSummary": "Нових: {added}. Буде замінено: {upd}. Уже в бібліотеці: {same}. Пропущено (не набір слів): {bad}.",
     "importBtn": "Імпортувати ({n})",
     "importSkipped": "Пропущені: {names}",
     "pasteBtn": "Вставити текст",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Вставлений набір",
     "menuEdit": "Редагувати слова",
     "editSave": "Зберегти",
-    "exportAllBtn": "Експортувати все"
+    "exportAllBtn": "Експортувати все",
+    "importReplaces": "замінить наявний набір"
   },
   "languages": {
     "en": "Англійська",

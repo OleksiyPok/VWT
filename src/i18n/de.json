@@ -110,7 +110,7 @@
     "menuExport": "Exportieren",
     "setsExportSelected": "Ausgewählte exportieren ({n})",
     "importTitle": "Import",
-    "importSummary": "Neu: {added}. Bereits in der Bibliothek: {same}. Übersprungen (kein Wortset): {bad}.",
+    "importSummary": "Neu: {added}. Wird ersetzt: {upd}. Bereits in der Bibliothek: {same}. Übersprungen (kein Wortset): {bad}.",
     "importBtn": "Importieren ({n})",
     "importSkipped": "Übersprungen: {names}",
     "pasteBtn": "Text einfügen",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Eingefügtes Set",
     "menuEdit": "Wörter bearbeiten",
     "editSave": "Speichern",
-    "exportAllBtn": "Alles exportieren"
+    "exportAllBtn": "Alles exportieren",
+    "importReplaces": "ersetzt das vorhandene Set"
   },
   "languages": {
     "en": "Englisch",

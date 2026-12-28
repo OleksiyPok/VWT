@@ -110,7 +110,7 @@
     "menuExport": "تصدير",
     "setsExportSelected": "تصدير المحدد ({n})",
     "importTitle": "استيراد",
-    "importSummary": "جديد: {added}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}.",
+    "importSummary": "جديد: {added}. سيتم استبدالها: {upd}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}.",
     "importBtn": "استيراد ({n})",
     "importSkipped": "تم تخطي: {names}",
     "pasteBtn": "لصق نص",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "مجموعة ملصقة",
     "menuEdit": "تعديل الكلمات",
     "editSave": "حفظ",
-    "exportAllBtn": "تصدير الكل"
+    "exportAllBtn": "تصدير الكل",
+    "importReplaces": "يستبدل المجموعة الموجودة"
   },
   "languages": {
     "en": "الإنجليزية",

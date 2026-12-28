@@ -110,7 +110,7 @@
     "menuExport": "Экспортировать",
     "setsExportSelected": "Экспорт выбранных ({n})",
     "importTitle": "Импорт",
-    "importSummary": "Новых: {added}. Уже в библиотеке: {same}. Пропущено (не набор слов): {bad}.",
+    "importSummary": "Новых: {added}. Будут заменены: {upd}. Уже в библиотеке: {same}. Пропущено (не набор слов): {bad}.",
     "importBtn": "Импортировать ({n})",
     "importSkipped": "Пропущены: {names}",
     "pasteBtn": "Вставить текст",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Вставленный набор",
     "menuEdit": "Править слова",
     "editSave": "Сохранить",
-    "exportAllBtn": "Экспортировать всё"
+    "exportAllBtn": "Экспортировать всё",
+    "importReplaces": "заменит имеющийся набор"
   },
   "languages": {
     "en": "Английский",

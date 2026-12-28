@@ -110,7 +110,7 @@
     "menuExport": "Exportar",
     "setsExportSelected": "Exportar selecionados ({n})",
     "importTitle": "Importar",
-    "importSummary": "Novos: {added}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}.",
+    "importSummary": "Novos: {added}. Serão substituídos: {upd}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}.",
     "importBtn": "Importar ({n})",
     "importSkipped": "Ignorados: {names}",
     "pasteBtn": "Colar texto",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Conjunto colado",
     "menuEdit": "Editar palavras",
     "editSave": "Salvar",
-    "exportAllBtn": "Exportar tudo"
+    "exportAllBtn": "Exportar tudo",
+    "importReplaces": "substitui o conjunto existente"
   },
   "languages": {
     "en": "Inglês",

@@ -110,7 +110,7 @@
     "menuExport": "Exportar",
     "setsExportSelected": "Exportar seleccionados ({n})",
     "importTitle": "Importar",
-    "importSummary": "Nuevos: {added}. Ya en la biblioteca: {same}. Omitidos (no son conjuntos de palabras): {bad}.",
+    "importSummary": "Nuevos: {added}. Se reemplazarán: {upd}. Ya en la biblioteca: {same}. Omitidos (no son conjuntos de palabras): {bad}.",
     "importBtn": "Importar ({n})",
     "importSkipped": "Omitidos: {names}",
     "pasteBtn": "Pegar texto",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Conjunto pegado",
     "menuEdit": "Editar palabras",
     "editSave": "Guardar",
-    "exportAllBtn": "Exportar todo"
+    "exportAllBtn": "Exportar todo",
+    "importReplaces": "reemplaza el conjunto existente"
   },
   "languages": {
     "en": "Inglés",

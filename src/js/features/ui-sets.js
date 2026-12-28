@@ -359,14 +359,15 @@ export function createUiSets(ctx, { languageName, onManage }) {
       );
     } else if (sheet.type === "import") {
       const info = sheet.info;
-      const fresh = info.items.filter((x) => !x.same);
+      const fresh = info.items.filter((x) => x.kind !== "same");
+      const replaced = fresh.filter((x) => x.kind === "update").length;
       const same = info.items.length - fresh.length;
       E.setsSheetTitle.textContent = t().importTitle;
-      E.setsSheetPath.textContent = fill(t().importSummary, { added: fresh.length, same, bad: info.bad });
+      E.setsSheetPath.textContent = fill(t().importSummary, { added: fresh.length - replaced, upd: replaced, same, bad: info.bad });
       fresh.slice(0, 200).forEach((x) => {
         const row = document.createElement("div");
         row.className = "import-row";
-        row.textContent = `${x.folder.length ? pathLabel(x.folder) + " \u203A " : ""}${x.name}`;
+        row.textContent = `${x.folder.length ? pathLabel(x.folder) + " \u203A " : ""}${x.name}${x.kind === "update" ? ` \u21BB ${t().importReplaces}` : ""}`;
         rows.push(row);
       });
       if (fresh.length > 200) rows.push(Object.assign(document.createElement("div"), { className: "import-row", textContent: `\u2026 +${fresh.length - 200}` }));

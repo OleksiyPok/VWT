@@ -110,7 +110,7 @@
     "menuExport": "Esporta",
     "setsExportSelected": "Esporta selezionati ({n})",
     "importTitle": "Importa",
-    "importSummary": "Nuovi: {added}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}.",
+    "importSummary": "Nuovi: {added}. Verranno sostituiti: {upd}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}.",
     "importBtn": "Importa ({n})",
     "importSkipped": "Saltati: {names}",
     "pasteBtn": "Incolla testo",
@@ -120,7 +120,8 @@
     "pasteDefaultName": "Set incollato",
     "menuEdit": "Modifica parole",
     "editSave": "Salva",
-    "exportAllBtn": "Esporta tutto"
+    "exportAllBtn": "Esporta tutto",
+    "importReplaces": "sostituisce il set esistente"
   },
   "languages": {
     "en": "Inglese",

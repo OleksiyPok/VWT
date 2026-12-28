@@ -145,13 +145,41 @@ export function createSetStore({ bus, store }) {
     }
   }
 
-  // A file of the user (already checked)
+  // A new file with the words of a set that is already in the library: it is not kept twice.
+  //   "same":   the same words (nothing to do);
+  //   "update": the same place (folder + name) or the same name of the file, but other words: the set is replaced, its progress that still fits is kept;
+  //   "new":    something else.
+  const fileTitle = (id) => (id.startsWith("u:") ? id.slice(2, id.lastIndexOf(":")) : null);
+  const lower = (x) => String(x).toLowerCase();
+  const sameWords = (a, b) => a.langA === b.langA && a.langB === b.langB && samePairs(a.pairs, b.pairs);
+  function classify(entry, batch = []) {
+    const pool = [...items, ...batch];
+    const exact = pool.find((x) => x.id === entry.id);
+    if (exact) return { kind: "same", item: exact };
+    const place = pool.find((x) => lower(x.name) === lower(entry.name) && folderKey(x.folder) === folderKey(entry.folder));
+    const title = fileTitle(entry.id);
+    const byFile = title === null ? [] : pool.filter((x) => fileTitle(x.id) === title);
+    const match = place || (byFile.length === 1 ? byFile[0] : null);
+    if (!match) return { kind: "new", item: null };
+    return { kind: sameWords(match, entry) ? "same" : "update", item: match };
+  }
+  function applyUpdate(item, entry) {
+    const merged = mergeChangedSet(item, entry);
+    Object.assign(item, merged, { name: item.renamed ? item.name : entry.name, source: "user", path: "", folder: item.folderUser ? item.folder : entry.folder, folderUser: true });
+  }
+
+  // A file of the user (already checked): a new set, or the same set again, or a changed version of a set that is here
   bus.on(EventTypes.SET_LOAD, ({ set: next }) => {
     const entry = sanitizeWordSet(next);
     if (!entry) return;
-    // The same file again: the set that is already in the history keeps its progress and goes to the top
-    if (!items.some((x) => x.id === entry.id)) items = [entry, ...items];
-    activate(entry.id);
+    const { kind, item } = classify(entry);
+    if (kind === "new") {
+      items = [entry, ...items];
+      activate(entry.id);
+      return;
+    }
+    if (kind === "update") applyUpdate(item, entry);
+    activate(item.id);
   });
 
   // Export: the sets as files (the folder of every set is written into the file: "# path:"), the file lies in the same folders
@@ -173,7 +201,6 @@ export function createSetStore({ bus, store }) {
   // Many sets from files / a folder / a ZIP: first they are shown to the user (what is new, what is already here)
   let pending = [];
   bus.on(EventTypes.SET_IMPORT_PREVIEW, ({ sets = [], bad = 0, badNames = [] }) => {
-    const seenIds = new Set();
     let bads = bad;
     pending = [];
     const rows = [];
@@ -183,23 +210,34 @@ export function createSetStore({ bus, store }) {
         bads++;
         continue;
       }
-      const same = items.some((x) => x.id === entry.id) || seenIds.has(entry.id);
-      seenIds.add(entry.id);
-      if (!same) pending.push(entry);
-      rows.push({ name: entry.name, folder: entry.folder, pairs: entry.pairs.length, same });
+      // Sets of this very import count too (the same set twice in one archive is added once)
+      const { kind } = classify(entry, pending.filter((x) => x.kind === "new").map((x) => x.entry));
+      if (kind !== "same") pending.push({ kind, entry });
+      rows.push({ name: entry.name, folder: entry.folder, pairs: entry.pairs.length, kind });
     }
     bus.emit(EventTypes.IMPORT_PREVIEW, { items: rows, bad: bads, badNames });
   });
 
-  // "Import": the new sets are added, nothing opens
+  // "Import": the new sets are added, the changed ones replace the old ones; nothing opens
   bus.on(EventTypes.SET_IMPORT, () => {
-    const added = pending.filter((entry) => !items.some((x) => x.id === entry.id));
+    const todo = pending;
     pending = [];
-    if (!added.length) return;
-    items.push(...added);
+    let any = false;
+    for (const { entry } of todo) {
+      const { kind, item } = classify(entry);
+      if (kind === "new") items.push(entry);
+      else if (kind === "update") applyUpdate(item, entry);
+      else continue;
+      any = true;
+    }
+    if (!any) return;
     write();
     if (!current()) activate(items[0].id, true);
-    else reportList();
+    else {
+      // The set that is open may have been replaced: the games get the new words
+      bus.emit(EventTypes.SET_LOADED, { set: snapshot(current()), restored: true });
+      reportList();
+    }
   });
 
   bus.on(EventTypes.SET_OPEN, ({ id }) => {
