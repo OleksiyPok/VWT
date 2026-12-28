@@ -121,7 +121,9 @@
     "menuEdit": "تعديل الكلمات",
     "editSave": "حفظ",
     "exportAllBtn": "تصدير الكل",
-    "importReplaces": "يستبدل المجموعة الموجودة"
+    "importReplaces": "يستبدل المجموعة الموجودة",
+    "recentTab": "الأخيرة",
+    "recentEmpty": "لم يتم فتح أي شيء بعد"
   },
   "languages": {
     "en": "الإنجليزية",

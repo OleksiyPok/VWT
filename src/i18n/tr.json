@@ -121,7 +121,9 @@
     "menuEdit": "Kelimeleri düzenle",
     "editSave": "Kaydet",
     "exportAllBtn": "Tümünü dışa aktar",
-    "importReplaces": "mevcut seti değiştirir"
+    "importReplaces": "mevcut seti değiştirir",
+    "recentTab": "Son kullanılanlar",
+    "recentEmpty": "Henüz hiçbir şey açılmadı"
   },
   "languages": {
     "en": "İngilizce",

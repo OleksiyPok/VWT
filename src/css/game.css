@@ -752,6 +752,9 @@ input[type="checkbox"].switch:disabled {
 .sets-add {
   flex-wrap: wrap;
 }
+.sets-tabs .wide-btn {
+  flex: 1 1 0;
+}
 .sets-body .sets-add .wide-btn {
   flex: 1 1 auto;
   min-width: 0;

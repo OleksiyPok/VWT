@@ -121,7 +121,9 @@
     "menuEdit": "Upravit slova",
     "editSave": "Uložit",
     "exportAllBtn": "Exportovat vše",
-    "importReplaces": "nahradí existující sadu"
+    "importReplaces": "nahradí existující sadu",
+    "recentTab": "Nedávné",
+    "recentEmpty": "Zatím nic nebylo otevřeno"
   },
   "languages": {
     "en": "Angličtina",

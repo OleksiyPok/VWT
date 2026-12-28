@@ -31,6 +31,8 @@ function storageUsage() {
 }
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
+// The list "Recent": the sets that were opened last (only the names, one tap opens)
+const RECENT_LIMIT = 10;
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
 export function createUiSets(ctx, { languageName, onManage }) {
@@ -39,6 +41,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
   let selected = new Set();
   let path = []; // the folder that is shown
   let query = "";
+  let tab = "library"; // "library" | "recent"
   let sheet = null; // { type: "set" | "folder" | "move" | "name", ... }
 
   const isOpen = () => !E.setsAppModal?.classList.contains("hidden");
@@ -201,6 +204,15 @@ export function createUiSets(ctx, { languageName, onManage }) {
     // A folder that is gone (deleted, renamed): the window goes up to the nearest one that exists
     while (path.length && !list.folders.some((f) => sameFolder(f, path))) path = path.slice(0, -1);
     selected = new Set([...selected].filter((id) => items.some((x) => x.id === id)));
+    const recent = tab === "recent" && items.length > 0;
+    E.setsTabs?.classList.toggle("is-hidden", !items.length);
+    E.setsTabLibrary?.classList.toggle("primary-btn", !recent);
+    E.setsTabRecent?.classList.toggle("primary-btn", recent);
+    E.setsAddRow?.classList.toggle("is-hidden", recent);
+    if (recent) {
+      renderRecent();
+      return;
+    }
     const rows = entries();
     const shownSets = rows.filter((r) => r.kind === "set").map((r) => r.item);
     E.setsEmpty?.classList.toggle("is-hidden", items.length > 0);
@@ -241,6 +253,39 @@ export function createUiSets(ctx, { languageName, onManage }) {
       empty.textContent = query.trim() ? t().libraryNoResults : t().folderEmptyText;
       nodes.push(empty);
     }
+    E.setsList.replaceChildren(...nodes);
+    renderSheet();
+  }
+
+  // "Recent": the newest first; only what was opened (a set that was only imported is not here)
+  function renderRecent() {
+    E.setsSearch?.classList.add("is-hidden");
+    E.setsCrumbs?.classList.add("is-hidden");
+    E.setsBar?.classList.add("is-hidden");
+    E.setsStorage?.classList.add("is-hidden");
+    const recent = list.items
+      .filter((x) => x.lastUsed > 0)
+      .sort((a, b) => b.lastUsed - a.lastUsed)
+      .slice(0, RECENT_LIMIT);
+    const nodes = recent.map((item) => {
+      const row = document.createElement("div");
+      row.className = "set-row" + (item.id === list.currentId ? " is-current" : "");
+      const openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.className = "set-open";
+      openBtn.dataset.id = item.id;
+      const name = document.createElement("span");
+      name.className = "set-row-name";
+      name.textContent = item.name;
+      const meta = document.createElement("span");
+      meta.className = "set-row-meta";
+      meta.textContent = [item.folder.length ? pathLabel(item.folder) : t().libraryRoot, dateText(item.lastUsed)].join(" \u00B7 ");
+      openBtn.append(name, meta);
+      openBtn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
+      row.append(openBtn);
+      return row;
+    });
+    if (!nodes.length) nodes.push(Object.assign(document.createElement("p"), { className: "hint-text", textContent: t().recentEmpty }));
     E.setsList.replaceChildren(...nodes);
     renderSheet();
   }
@@ -488,6 +533,12 @@ export function createUiSets(ctx, { languageName, onManage }) {
       if (path.length >= MAX_FOLDER_DEPTH) return;
       openSheet({ type: "name", mode: "newFolder" });
     });
+    const setTab = (next) => {
+      tab = next;
+      render();
+    };
+    E.setsTabLibrary?.addEventListener("click", () => setTab("library"));
+    E.setsTabRecent?.addEventListener("click", () => setTab("recent"));
     E.setsPasteBtn?.addEventListener("click", () => openSheet({ type: "paste" }));
     E.setsSearch?.addEventListener("input", () => {
       const was = !!query.trim();

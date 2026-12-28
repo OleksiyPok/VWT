@@ -121,7 +121,9 @@
     "menuEdit": "Править слова",
     "editSave": "Сохранить",
     "exportAllBtn": "Экспортировать всё",
-    "importReplaces": "заменит имеющийся набор"
+    "importReplaces": "заменит имеющийся набор",
+    "recentTab": "Недавние",
+    "recentEmpty": "Пока ничего не открывалось"
   },
   "languages": {
     "en": "Английский",

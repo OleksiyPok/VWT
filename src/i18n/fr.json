@@ -121,7 +121,9 @@
     "menuEdit": "Modifier les mots",
     "editSave": "Enregistrer",
     "exportAllBtn": "Tout exporter",
-    "importReplaces": "remplace le jeu existant"
+    "importReplaces": "remplace le jeu existant",
+    "recentTab": "Récents",
+    "recentEmpty": "Rien n’a encore été ouvert"
   },
   "languages": {
     "en": "Anglais",

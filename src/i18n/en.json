@@ -121,7 +121,9 @@
     "menuEdit": "Edit words",
     "editSave": "Save",
     "exportAllBtn": "Export all",
-    "importReplaces": "replaces the set that is here"
+    "importReplaces": "replaces the set that is here",
+    "recentTab": "Recent",
+    "recentEmpty": "Nothing has been opened yet"
   },
   "languages": {
     "en": "English",
