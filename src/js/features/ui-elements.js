@@ -56,6 +56,8 @@ export const SELECTORS = {
   setsSheetTitle: "#setsSheetTitle",
   setsSheetPath: "#setsSheetPath",
   setsSheetInput: "#setsSheetInput",
+  setsSheetText: "#setsSheetText",
+  setsPasteBtn: "#setsPasteBtn",
   setsSheetList: "#setsSheetList",
   setsSheetActions: "#setsSheetActions",
   maxPairsSelect: "#maxPairsSelect",

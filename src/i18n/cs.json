@@ -112,7 +112,12 @@
     "importTitle": "Import",
     "importSummary": "Nové: {added}. Již v knihovně: {same}. Přeskočeno (není sada slov): {bad}.",
     "importBtn": "Importovat ({n})",
-    "importSkipped": "Přeskočeno: {names}"
+    "importSkipped": "Přeskočeno: {names}",
+    "pasteBtn": "Vložit text",
+    "pasteHint": "nl;cs\nhuis;dům\nkat;kočka",
+    "pasteNamePlaceholder": "Název (volitelné)",
+    "pasteCreate": "Vytvořit",
+    "pasteDefaultName": "Vložená sada"
   },
   "languages": {
     "en": "Angličtina",

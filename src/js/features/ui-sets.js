@@ -260,6 +260,10 @@ export function createUiSets(ctx, { languageName, onManage }) {
   }
   function show(next) {
     sheet = next;
+    if (next.type === "paste") {
+      E.setsSheetInput.value = "";
+      E.setsSheetText.value = "";
+    }
     if (next.type === "name") {
       const { mode } = next;
       const last = next.folder?.length ? next.folder[next.folder.length - 1] : "";
@@ -267,6 +271,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     }
     renderSheet();
     if (next.type === "name") E.setsSheetInput.focus();
+    if (next.type === "paste") E.setsSheetText.focus();
   }
 
   const sheetBtn = (label, handler, cls = "") => {
@@ -292,7 +297,8 @@ export function createUiSets(ctx, { languageName, onManage }) {
     const actions = [];
     const rows = [];
     const input = E.setsSheetInput;
-    input.classList.toggle("is-hidden", sheet.type !== "name");
+    input.classList.toggle("is-hidden", sheet.type !== "name" && sheet.type !== "paste");
+    E.setsSheetText?.classList.toggle("is-hidden", sheet.type !== "paste");
     E.setsSheetPath.textContent = "";
     if (sheet.type === "set") {
       const item = sheet.item;
@@ -327,6 +333,22 @@ export function createUiSets(ctx, { languageName, onManage }) {
           dismiss();
           if (ctx.confirmAction("folderDeleteConfirm", { name: folderName(folder) })) bus.emit(EventTypes.FOLDER_DELETE, { folder });
         }),
+      );
+    } else if (sheet.type === "paste") {
+      E.setsSheetTitle.textContent = t().pasteBtn;
+      input.onkeydown = null;
+      // The file reader checks the text and opens the set; if the text is wrong the message comes and the sheet stays
+      actions.push(
+        sheetBtn(
+          t().pasteCreate,
+          () => {
+            const text = E.setsSheetText.value;
+            if (!text.trim()) return;
+            const name = E.setsSheetInput.value.trim() || t().pasteDefaultName;
+            bus.emit(EventTypes.FILE_READ, { name: `${name}.txt`, text });
+          },
+          "primary-btn",
+        ),
       );
     } else if (sheet.type === "import") {
       const info = sheet.info;
@@ -450,6 +472,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       if (path.length >= MAX_FOLDER_DEPTH) return;
       openSheet({ type: "name", mode: "newFolder" });
     });
+    E.setsPasteBtn?.addEventListener("click", () => openSheet({ type: "paste" }));
     E.setsSearch?.addEventListener("input", () => {
       const was = !!query.trim();
       query = E.setsSearch.value;

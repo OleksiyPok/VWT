@@ -112,7 +112,12 @@
     "importTitle": "استيراد",
     "importSummary": "جديد: {added}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}.",
     "importBtn": "استيراد ({n})",
-    "importSkipped": "تم تخطي: {names}"
+    "importSkipped": "تم تخطي: {names}",
+    "pasteBtn": "لصق نص",
+    "pasteHint": "nl;ar\nhuis;بيت\nkat;قط",
+    "pasteNamePlaceholder": "الاسم (اختياري)",
+    "pasteCreate": "إنشاء",
+    "pasteDefaultName": "مجموعة ملصقة"
   },
   "languages": {
     "en": "الإنجليزية",

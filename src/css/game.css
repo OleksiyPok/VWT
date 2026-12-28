@@ -679,6 +679,8 @@ input[type="checkbox"].switch:disabled {
   display: none;
 }
 .sets-sheet-input {
+  width: 100%;
+  box-sizing: border-box;
   height: 42px;
   padding: 0 12px;
   font: inherit;
@@ -687,6 +689,20 @@ input[type="checkbox"].switch:disabled {
   border: 2px solid var(--border-color);
   border-radius: 10px;
 }
+.sets-sheet-text {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 140px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-color);
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  resize: vertical;
+}
+.sets-sheet-text.is-hidden,
 .sets-sheet-input.is-hidden {
   display: none;
 }
@@ -733,8 +749,11 @@ input[type="checkbox"].switch:disabled {
 .sets-body .sets-bar .wide-btn[disabled] {
   display: none;
 }
+.sets-add {
+  flex-wrap: wrap;
+}
 .sets-body .sets-add .wide-btn {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-width: 0;
   padding-inline: 6px;
   font-size: 14px;

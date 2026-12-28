@@ -112,7 +112,12 @@
     "importTitle": "Import",
     "importSummary": "Neu: {added}. Bereits in der Bibliothek: {same}. Übersprungen (kein Wortset): {bad}.",
     "importBtn": "Importieren ({n})",
-    "importSkipped": "Übersprungen: {names}"
+    "importSkipped": "Übersprungen: {names}",
+    "pasteBtn": "Text einfügen",
+    "pasteHint": "nl;de\nhuis;Haus\nkat;Katze",
+    "pasteNamePlaceholder": "Name (optional)",
+    "pasteCreate": "Erstellen",
+    "pasteDefaultName": "Eingefügtes Set"
   },
   "languages": {
     "en": "Englisch",

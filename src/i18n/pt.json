@@ -112,7 +112,12 @@
     "importTitle": "Importar",
     "importSummary": "Novos: {added}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}.",
     "importBtn": "Importar ({n})",
-    "importSkipped": "Ignorados: {names}"
+    "importSkipped": "Ignorados: {names}",
+    "pasteBtn": "Colar texto",
+    "pasteHint": "nl;pt\nhuis;casa\nkat;gato",
+    "pasteNamePlaceholder": "Nome (opcional)",
+    "pasteCreate": "Criar",
+    "pasteDefaultName": "Conjunto colado"
   },
   "languages": {
     "en": "Inglês",

@@ -112,7 +112,12 @@
     "importTitle": "Importa",
     "importSummary": "Nuovi: {added}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}.",
     "importBtn": "Importa ({n})",
-    "importSkipped": "Saltati: {names}"
+    "importSkipped": "Saltati: {names}",
+    "pasteBtn": "Incolla testo",
+    "pasteHint": "nl;it\nhuis;casa\nkat;gatto",
+    "pasteNamePlaceholder": "Nome (facoltativo)",
+    "pasteCreate": "Crea",
+    "pasteDefaultName": "Set incollato"
   },
   "languages": {
     "en": "Inglese",

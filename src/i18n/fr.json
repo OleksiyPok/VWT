@@ -112,7 +112,12 @@
     "importTitle": "Importer",
     "importSummary": "Nouveaux : {added}. Déjà dans la bibliothèque : {same}. Ignorés (pas un jeu de mots) : {bad}.",
     "importBtn": "Importer ({n})",
-    "importSkipped": "Ignorés : {names}"
+    "importSkipped": "Ignorés : {names}",
+    "pasteBtn": "Coller du texte",
+    "pasteHint": "nl;fr\nhuis;maison\nkat;chat",
+    "pasteNamePlaceholder": "Nom (facultatif)",
+    "pasteCreate": "Créer",
+    "pasteDefaultName": "Jeu collé"
   },
   "languages": {
     "en": "Anglais",

@@ -469,6 +469,7 @@ water;вода</pre>
           <div class="btn-row sets-add">
             <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
             <button type="button" class="wide-btn" id="loadFolderBtn" data-i18n="loadFolderBtn">Load folder</button>
+            <button type="button" class="wide-btn" id="setsPasteBtn" data-i18n="pasteBtn">Paste text</button>
             <button type="button" class="wide-btn" id="setsNewFolderBtn" data-i18n="setsNewFolderBtn">New folder</button>
           </div>
           <input type="search" class="sets-search is-hidden" id="setsSearch" data-i18n-placeholder="setsSearchPlaceholder" placeholder="Search" autocomplete="off" />
@@ -490,7 +491,8 @@ water;вода</pre>
           <div class="sets-sheet-box" role="dialog" aria-modal="true" aria-labelledby="setsSheetTitle">
             <h3 class="sets-sheet-title" id="setsSheetTitle"></h3>
             <p class="sets-sheet-path" id="setsSheetPath"></p>
-            <input type="text" class="sets-sheet-input is-hidden" id="setsSheetInput" maxlength="80" autocomplete="off" />
+            <input type="text" class="sets-sheet-input is-hidden" id="setsSheetInput" maxlength="80" autocomplete="off" data-i18n-placeholder="pasteNamePlaceholder" />
+            <textarea class="sets-sheet-text is-hidden" id="setsSheetText" rows="8" spellcheck="false" data-i18n-placeholder="pasteHint" placeholder="nl;en&#10;huis;house"></textarea>
             <div class="sets-sheet-list" id="setsSheetList"></div>
             <div class="sets-sheet-actions" id="setsSheetActions"></div>
           </div>

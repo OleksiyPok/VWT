@@ -112,7 +112,12 @@
     "importTitle": "Імпорт",
     "importSummary": "Нових: {added}. Уже в бібліотеці: {same}. Пропущено (не набір слів): {bad}.",
     "importBtn": "Імпортувати ({n})",
-    "importSkipped": "Пропущені: {names}"
+    "importSkipped": "Пропущені: {names}",
+    "pasteBtn": "Вставити текст",
+    "pasteHint": "nl;uk\nhuis;дім\nkat;кіт",
+    "pasteNamePlaceholder": "Назва (необов’язково)",
+    "pasteCreate": "Створити",
+    "pasteDefaultName": "Вставлений набір"
   },
   "languages": {
     "en": "Англійська",

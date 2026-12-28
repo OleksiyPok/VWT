@@ -112,7 +112,12 @@
     "importTitle": "Importar",
     "importSummary": "Nuevos: {added}. Ya en la biblioteca: {same}. Omitidos (no son conjuntos de palabras): {bad}.",
     "importBtn": "Importar ({n})",
-    "importSkipped": "Omitidos: {names}"
+    "importSkipped": "Omitidos: {names}",
+    "pasteBtn": "Pegar texto",
+    "pasteHint": "nl;es\nhuis;casa\nkat;gato",
+    "pasteNamePlaceholder": "Nombre (opcional)",
+    "pasteCreate": "Crear",
+    "pasteDefaultName": "Conjunto pegado"
   },
   "languages": {
     "en": "Inglés",

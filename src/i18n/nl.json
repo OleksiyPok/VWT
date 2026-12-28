@@ -112,7 +112,12 @@
     "importTitle": "Importeren",
     "importSummary": "Nieuw: {added}. Al in de bibliotheek: {same}. Overgeslagen (geen woordenset): {bad}.",
     "importBtn": "Importeren ({n})",
-    "importSkipped": "Overgeslagen: {names}"
+    "importSkipped": "Overgeslagen: {names}",
+    "pasteBtn": "Tekst plakken",
+    "pasteHint": "nl;en\nhuis;house\nkat;cat",
+    "pasteNamePlaceholder": "Naam (optioneel)",
+    "pasteCreate": "Maken",
+    "pasteDefaultName": "Geplakte set"
   },
   "languages": {
     "en": "Engels",

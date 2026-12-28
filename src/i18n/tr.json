@@ -112,7 +112,12 @@
     "importTitle": "İçe aktar",
     "importSummary": "Yeni: {added}. Zaten kitaplıkta: {same}. Atlanan (kelime seti değil): {bad}.",
     "importBtn": "İçe aktar ({n})",
-    "importSkipped": "Atlananlar: {names}"
+    "importSkipped": "Atlananlar: {names}",
+    "pasteBtn": "Metin yapıştır",
+    "pasteHint": "nl;tr\nhuis;ev\nkat;kedi",
+    "pasteNamePlaceholder": "Ad (isteğe bağlı)",
+    "pasteCreate": "Oluştur",
+    "pasteDefaultName": "Yapıştırılan set"
   },
   "languages": {
     "en": "İngilizce",

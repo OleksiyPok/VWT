@@ -112,7 +112,12 @@
     "importTitle": "Import",
     "importSummary": "Nowe: {added}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}.",
     "importBtn": "Importuj ({n})",
-    "importSkipped": "Pominięte: {names}"
+    "importSkipped": "Pominięte: {names}",
+    "pasteBtn": "Wklej tekst",
+    "pasteHint": "nl;pl\nhuis;dom\nkat;kot",
+    "pasteNamePlaceholder": "Nazwa (opcjonalnie)",
+    "pasteCreate": "Utwórz",
+    "pasteDefaultName": "Wklejony zestaw"
   },
   "languages": {
     "en": "Angielski",

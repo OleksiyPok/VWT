@@ -112,7 +112,12 @@
     "importTitle": "Импорт",
     "importSummary": "Новых: {added}. Уже в библиотеке: {same}. Пропущено (не набор слов): {bad}.",
     "importBtn": "Импортировать ({n})",
-    "importSkipped": "Пропущены: {names}"
+    "importSkipped": "Пропущены: {names}",
+    "pasteBtn": "Вставить текст",
+    "pasteHint": "nl;ru\nhuis;дом\nkat;кот",
+    "pasteNamePlaceholder": "Название (необязательно)",
+    "pasteCreate": "Создать",
+    "pasteDefaultName": "Вставленный набор"
   },
   "languages": {
     "en": "Английский",
