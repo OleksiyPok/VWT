@@ -134,7 +134,8 @@
               <button type="button" class="wide-btn" id="setsBtn" data-i18n="setsBtn">Sets</button>
               <button type="button" class="wide-btn" id="wordsBtn" data-i18n="wordsBtn">Words of the set</button>
             </div>
-            <input type="file" id="fileInput" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values" hidden />
+            <input type="file" id="fileInput" accept=".txt,.csv,.tsv,.zip,text/plain,text/csv,text/tab-separated-values,application/zip" multiple hidden />
+            <input type="file" id="folderInput" webkitdirectory hidden />
           </div>
 
           <!-- The games (the word set is the same) -->
@@ -470,6 +471,7 @@ water;вода</pre>
           </div>
           <div class="btn-row sets-add">
             <button type="button" class="wide-btn primary-btn" id="loadFileBtn" data-i18n="loadFileBtn">Load file</button>
+            <button type="button" class="wide-btn" id="loadFolderBtn" data-i18n="loadFolderBtn">Load folder</button>
             <button type="button" class="wide-btn" id="setsNewFolderBtn" data-i18n="setsNewFolderBtn">New folder</button>
           </div>
           <input type="search" class="sets-search is-hidden" id="setsSearch" data-i18n-placeholder="setsSearchPlaceholder" placeholder="Search" autocomplete="off" />

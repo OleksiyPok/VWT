@@ -106,7 +106,9 @@
     "sheetCancel": "Отмена",
     "setsNewFolderBtn": "Новая папка",
     "setsMoveSelected": "Переместить выбранные ({n})",
-    "folderDeleteConfirm": "Удалить папку «{name}»? Её наборы и папки переместятся на уровень выше."
+    "folderDeleteConfirm": "Удалить папку «{name}»? Её наборы и папки переместятся на уровень выше.",
+    "loadFolderBtn": "Загрузить папку",
+    "importResult": "Добавлено: {added}. Уже были в библиотеке: {same}. Пропущено (не набор слов): {bad}."
   },
   "languages": {
     "en": "Английский",

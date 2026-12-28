@@ -106,7 +106,9 @@
     "sheetCancel": "Annuleren",
     "setsNewFolderBtn": "Nieuwe map",
     "setsMoveSelected": "Geselecteerde verplaatsen ({n})",
-    "folderDeleteConfirm": "De map “{name}” verwijderen? De sets en mappen erin gaan een niveau omhoog."
+    "folderDeleteConfirm": "De map “{name}” verwijderen? De sets en mappen erin gaan een niveau omhoog.",
+    "loadFolderBtn": "Map laden",
+    "importResult": "Toegevoegd: {added}. Al in de bibliotheek: {same}. Overgeslagen (geen woordenset): {bad}."
   },
   "languages": {
     "en": "Engels",

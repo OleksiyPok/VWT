@@ -106,7 +106,9 @@
     "sheetCancel": "İptal",
     "setsNewFolderBtn": "Yeni klasör",
     "setsMoveSelected": "Seçilenleri taşı ({n})",
-    "folderDeleteConfirm": "“{name}” klasörü silinsin mi? İçindeki setler ve klasörler bir üst seviyeye taşınır."
+    "folderDeleteConfirm": "“{name}” klasörü silinsin mi? İçindeki setler ve klasörler bir üst seviyeye taşınır.",
+    "loadFolderBtn": "Klasör yükle",
+    "importResult": "Eklenen: {added}. Zaten kitaplıkta: {same}. Atlanan (kelime seti değil): {bad}."
   },
   "languages": {
     "en": "İngilizce",

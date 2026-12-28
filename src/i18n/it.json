@@ -106,7 +106,9 @@
     "sheetCancel": "Annulla",
     "setsNewFolderBtn": "Nuova cartella",
     "setsMoveSelected": "Sposta selezionati ({n})",
-    "folderDeleteConfirm": "Eliminare la cartella «{name}»? I suoi set e le sue cartelle salgono di un livello."
+    "folderDeleteConfirm": "Eliminare la cartella «{name}»? I suoi set e le sue cartelle salgono di un livello.",
+    "loadFolderBtn": "Carica cartella",
+    "importResult": "Aggiunti: {added}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}."
   },
   "languages": {
     "en": "Inglese",

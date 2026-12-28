@@ -154,6 +154,30 @@ export function createSetStore({ bus, store }) {
     activate(entry.id);
   });
 
+  // Many sets from files / a folder / a ZIP: the new ones are added (the same ones are skipped), nothing opens
+  bus.on(EventTypes.SET_IMPORT, ({ sets = [], bad = 0 }) => {
+    let added = 0;
+    let same = 0;
+    for (const raw of sets) {
+      const entry = sanitizeWordSet(raw);
+      if (!entry) {
+        bad++;
+        continue;
+      }
+      if (items.some((x) => x.id === entry.id)) same++;
+      else {
+        items.push(entry);
+        added++;
+      }
+    }
+    if (added) {
+      write();
+      if (!current()) activate(items[0].id, true);
+      else reportList();
+    }
+    bus.emit(EventTypes.SET_IMPORTED, { added, same, bad });
+  });
+
   bus.on(EventTypes.SET_OPEN, ({ id }) => {
     activate(id);
     const item = current();

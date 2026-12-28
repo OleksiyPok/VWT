@@ -106,7 +106,9 @@
     "sheetCancel": "Abbrechen",
     "setsNewFolderBtn": "Neuer Ordner",
     "setsMoveSelected": "Ausgewählte verschieben ({n})",
-    "folderDeleteConfirm": "Ordner „{name}“ löschen? Seine Sets und Ordner rücken eine Ebene nach oben."
+    "folderDeleteConfirm": "Ordner „{name}“ löschen? Seine Sets und Ordner rücken eine Ebene nach oben.",
+    "loadFolderBtn": "Ordner laden",
+    "importResult": "Hinzugefügt: {added}. Bereits in der Bibliothek: {same}. Übersprungen (kein Wortset): {bad}."
   },
   "languages": {
     "en": "Englisch",

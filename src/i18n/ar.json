@@ -106,7 +106,9 @@
     "sheetCancel": "إلغاء",
     "setsNewFolderBtn": "مجلد جديد",
     "setsMoveSelected": "نقل المحدد ({n})",
-    "folderDeleteConfirm": "هل تحذف المجلد «{name}»؟ ستنتقل مجموعاته ومجلداته مستوى واحدًا للأعلى."
+    "folderDeleteConfirm": "هل تحذف المجلد «{name}»؟ ستنتقل مجموعاته ومجلداته مستوى واحدًا للأعلى.",
+    "loadFolderBtn": "تحميل مجلد",
+    "importResult": "تمت الإضافة: {added}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}."
   },
   "languages": {
     "en": "الإنجليزية",

@@ -106,7 +106,9 @@
     "sheetCancel": "Скасувати",
     "setsNewFolderBtn": "Нова тека",
     "setsMoveSelected": "Перемістити вибрані ({n})",
-    "folderDeleteConfirm": "Видалити теку «{name}»? Її набори й теки перемістяться на рівень вище."
+    "folderDeleteConfirm": "Видалити теку «{name}»? Її набори й теки перемістяться на рівень вище.",
+    "loadFolderBtn": "Завантажити теку",
+    "importResult": "Додано: {added}. Уже були в бібліотеці: {same}. Пропущено (не набір слів): {bad}."
   },
   "languages": {
     "en": "Англійська",

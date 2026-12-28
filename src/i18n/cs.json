@@ -106,7 +106,9 @@
     "sheetCancel": "Zrušit",
     "setsNewFolderBtn": "Nová složka",
     "setsMoveSelected": "Přesunout vybrané ({n})",
-    "folderDeleteConfirm": "Smazat složku „{name}“? Její sady a složky se přesunou o úroveň výš."
+    "folderDeleteConfirm": "Smazat složku „{name}“? Její sady a složky se přesunou o úroveň výš.",
+    "loadFolderBtn": "Načíst složku",
+    "importResult": "Přidáno: {added}. Již v knihovně: {same}. Přeskočeno (není sada slov): {bad}."
   },
   "languages": {
     "en": "Angličtina",

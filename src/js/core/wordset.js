@@ -143,7 +143,7 @@ export function sanitizeWordSet(raw) {
   const name = String(raw.name || "Word set");
   // The folder: the user's choice is kept; otherwise it comes from the file / the place of the file / the language and the name
   const own = validFolder(raw.folder);
-  const dirs = id.startsWith("b:") ? id.slice(2).split("/").slice(0, -1) : null;
+  const dirs = Array.isArray(raw.dirs) ? raw.dirs : id.startsWith("b:") ? id.slice(2).split("/").slice(0, -1) : null;
   const folderUser = raw.folderUser === true && own !== null;
   const folder = folderUser ? own : resolveFolder({ meta: raw.folderMeta, dirs, langA: raw.langA, name });
   return { id, source, path, lastUsed, name, renamed: raw.renamed === true, folder, folderUser, langA: raw.langA, langB: raw.langB, pairs, progress, excluded };

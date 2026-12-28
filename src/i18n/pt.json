@@ -106,7 +106,9 @@
     "sheetCancel": "Cancelar",
     "setsNewFolderBtn": "Nova pasta",
     "setsMoveSelected": "Mover selecionados ({n})",
-    "folderDeleteConfirm": "Excluir a pasta “{name}”? Seus conjuntos e pastas sobem um nível."
+    "folderDeleteConfirm": "Excluir a pasta “{name}”? Seus conjuntos e pastas sobem um nível.",
+    "loadFolderBtn": "Carregar pasta",
+    "importResult": "Adicionados: {added}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}."
   },
   "languages": {
     "en": "Inglês",

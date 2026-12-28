@@ -108,6 +108,8 @@ export const SELECTORS = {
   wordsLangB: "#wordsLangB",
   wordsList: "#wordsList",
   fileInput: "#fileInput",
+  folderInput: "#folderInput",
+  loadFolderBtn: "#loadFolderBtn",
   screenEmpty: "#screenEmpty",
   screenReady: "#screenReady",
   screenPlaying: "#screenPlaying",

@@ -106,7 +106,9 @@
     "sheetCancel": "Cancel",
     "setsNewFolderBtn": "New folder",
     "setsMoveSelected": "Move selected ({n})",
-    "folderDeleteConfirm": "Delete the folder “{name}”? Its sets and folders move one level up."
+    "folderDeleteConfirm": "Delete the folder “{name}”? Its sets and folders move one level up.",
+    "loadFolderBtn": "Load folder",
+    "importResult": "Added: {added}. Already in the library: {same}. Skipped (not a word set): {bad}."
   },
   "languages": {
     "en": "English",

@@ -25,6 +25,9 @@ export const EventTypes = Object.freeze({
 
   // A file was chosen and read: { name, text } (file-loader.js)
   FILE_READ: "set:fileRead",
+  // Many sets at once (files, a folder, a ZIP): { sets: [parsed sets], bad } - nothing opens; SET_IMPORTED answers { added, same, bad }
+  SET_IMPORT: "set:import",
+  SET_IMPORTED: "set:imported",
   // The word set to keep (already checked): { set }. The store saves it and answers with SET_LOADED
   SET_LOAD: "set:load",
   // The user chose a set of the history: { id }
