@@ -1,3 +1,4 @@
+# path: nl-en/B2/Bijvoeglijke naamwoorden
 nl;en
 agrarisch;agricultural
 productief;productive

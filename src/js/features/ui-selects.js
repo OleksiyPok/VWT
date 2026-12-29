@@ -1,18 +1,18 @@
 // The lists of the voices (one for each language of the word set) in the settings window.
 import { EventTypes } from "../core/event-types.js";
-import { voicesForLang } from "../core/voice-list.js";
+import { baseLang, voicesForLang } from "../core/voice-list.js";
 
 const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
 
 export function createUiSelects(ctx, { languageName }) {
   const { bus, elements: E, view, store } = ctx;
   const synthSupported = "speechSynthesis" in window;
-  // The voice that the user has chosen in this session (it is not lost while the list is empty or for another language)
+  // The voices that the user has chosen in this session, by language (they are not lost while the list is empty)
   const chosen = {};
 
   const sides = [
-    { side: "A", key: "voiceA", select: () => E.voiceASelect, group: () => E.voiceAGroup, label: () => E.labelVoiceA, lang: () => view.set?.langA },
-    { side: "B", key: "voiceB", select: () => E.voiceBSelect, group: () => E.voiceBGroup, label: () => E.labelVoiceB, lang: () => view.set?.langB },
+    { key: "voiceA", select: () => E.voiceASelect, group: () => E.voiceAGroup, label: () => E.labelVoiceA, lang: () => view.set?.langA },
+    { key: "voiceB", select: () => E.voiceBSelect, group: () => E.voiceBGroup, label: () => E.labelVoiceB, lang: () => view.set?.langB },
   ];
 
   function render() {
@@ -26,29 +26,25 @@ export function createUiSelects(ctx, { languageName }) {
       label().textContent = fill(view.texts.voiceLabel, { lang: languageName(code) });
       const voices = voicesForLang(view.voices, code);
       el.replaceChildren(new Option(view.texts.voiceAuto || "Auto", ""), ...voices.map((v) => new Option(`${v.name} (${v.lang})`, v.name)));
-      const wanted = chosen[key] ?? settings[key] ?? "";
+      const base = baseLang(code);
+      const wanted = chosen[base] ?? settings.voices?.[base] ?? settings[key] ?? "";
       el.value = voices.some((v) => v.name === wanted) ? wanted : "";
     });
   }
 
-  // The voices of the settings: a voice is taken from the list only if the user changed it (see `chosen`)
+  // The voices of the settings, one for each language: a voice is taken from the list only if the user changed it (see `chosen`)
   function read(current) {
-    const out = {};
-    sides.forEach(({ key }) => {
-      out[key] = chosen[key] ?? current[key] ?? "";
-    });
-    return out;
+    return { voices: { ...(current.voices || {}), ...chosen } };
   }
 
   function reset() {
-    delete chosen.voiceA;
-    delete chosen.voiceB;
+    Object.keys(chosen).forEach((k) => delete chosen[k]);
   }
 
   function bind() {
-    sides.forEach(({ key, select }) => {
+    sides.forEach(({ select, lang }) => {
       select()?.addEventListener("change", (e) => {
-        chosen[key] = e.target.value;
+        if (lang()) chosen[baseLang(lang())] = e.target.value;
         bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true });
       });
     });

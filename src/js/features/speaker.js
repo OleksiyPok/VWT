@@ -1,7 +1,7 @@
 // Pronounces the word of a tapped tile, if "Speech" is on. A new word cancels the previous one,
 // so the next tap is never blocked.
 import { EventTypes } from "../core/event-types.js";
-import { voicesForLang } from "../core/voice-list.js";
+import { baseLang, voicesForLang } from "../core/voice-list.js";
 
 export function createSpeaker({ bus, store }) {
   const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
@@ -10,7 +10,9 @@ export function createSpeaker({ bus, store }) {
   function pickVoice(lang, side) {
     const all = synth.getVoices();
     const candidates = voicesForLang(all, lang);
-    const wanted = store.getSettings()[side === "A" ? "voiceA" : "voiceB"];
+    const settings = store.getSettings();
+    const own = settings.voices?.[baseLang(lang)];
+    const wanted = own !== undefined ? own : settings[side === "A" ? "voiceA" : "voiceB"];
     const chosen = wanted && candidates.find((v) => v.name === wanted);
     if (chosen) return chosen;
     const exact = candidates.filter((v) => v.lang.toLowerCase().replace("_", "-") === String(lang).toLowerCase());

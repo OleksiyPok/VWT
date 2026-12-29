@@ -99,6 +99,9 @@ export function createState({ bus, config }) {
     out.game = GAME_IDS.includes(stored?.game) ? stored.game : defaults?.game || GAME_IDS[0];
     out.games = mergeGames(stored, defaults);
     // The names of the voices are checked when they are used (the list depends on the browser and on the word set)
+    // The voice of each language ("nl": name); voiceA / voiceB are older settings (one voice for a side) that are used until a voice is chosen
+    const voices = stored?.voices && typeof stored.voices === "object" ? stored.voices : {};
+    out.voices = Object.fromEntries(Object.entries(voices).filter(([k, v]) => /^[a-z]{2,3}$/.test(k) && typeof v === "string"));
     out.voiceA = typeof stored?.voiceA === "string" ? stored.voiceA : defaults?.voiceA || "";
     out.voiceB = typeof stored?.voiceB === "string" ? stored.voiceB : defaults?.voiceB || "";
     const scale = (v) => (Number.isFinite(v) && v > 0 ? v : 1);

@@ -1,3 +1,4 @@
+# path: nl-en/A1/Werkwoorden
 nl;en
 schrijven;to write
 lezen;to read

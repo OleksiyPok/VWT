@@ -2,7 +2,7 @@
 // One sheet (#setsSheet) does the menus, "Move to", names, paste, edit and the import check.
 // "Back" goes up one step: sheet, search, folder, then the window closes.
 import { EventTypes } from "../core/event-types.js";
-import { MAX_FOLDER_DEPTH, cleanFolderName, folderKey, isInside } from "../core/wordset.js";
+import { MAX_FOLDER_DEPTH, PAIR_RE, cleanFolderName, folderKey, isInside } from "../core/wordset.js";
 
 // localStorage is about 5 million characters (an estimate, the browser does not tell the limit)
 const STORAGE_LIMIT = 5 * 1024 * 1024;
@@ -53,7 +53,11 @@ export function createUiSets(ctx, { languageName, onManage }) {
 
   const t = () => view.texts;
   // The first name of a folder is a language code: shown as the name of the language
-  const folderLabel = (name, depth) => (depth === 0 && /^[a-z]{2,3}$/.test(name) ? languageName(name) : name);
+  const folderLabel = (name, depth) => {
+    const pair = depth === 0 ? PAIR_RE.exec(name) : null;
+    if (pair) return `${languageName(pair[1])} \u2192 ${languageName(pair[2])}`;
+    return depth === 0 && /^[a-z]{2,3}$/.test(name) ? languageName(name) : name;
+  };
   const pathLabel = (folder) => folder.map((n, i) => folderLabel(n, i)).join(" \u203A ");
   const sameFolder = (a, b) => folderKey(a) === folderKey(b);
 

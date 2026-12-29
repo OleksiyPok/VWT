@@ -1,3 +1,4 @@
+# path: nl-en/A1/Zelfstandige naamwoorden
 nl;en
 de straat;street
 de stad;city

@@ -5,7 +5,7 @@
 //   line 1:   two language codes, e.g.  nl;ru   (the separator is a tab or ";")
 //   line 2..: a pair of words,          huis;дом
 // Empty lines are skipped. Lines that start with "#" are information about the set:
-//   # path: nl/A2/Topic    the folder in the library (parts divided by "/")
+//   # path: nl-en/A2/Topic   the folder in the library (parts divided by "/"); without it: the folder of the language pair, "nl-en"
 //   # name: My name        the shown name (default: the name of the file)
 // Other "# key: value" lines are ignored.
 
@@ -52,18 +52,18 @@ export function validFolder(raw) {
 }
 export const isInside = (folder, parent) => parent.length <= folder.length && parent.every((x, i) => x === folder[i]);
 
-const LEVEL_RE = /(?:^|\s)(A1|A2|B1|B2|C1|C2)(?=\s|$)/i;
-// The folder from the language and the name "<topic> <LEVEL> <nn>": [lang, LEVEL, topic]; without a level: [lang]
-export function autoFolder(langA, name) {
-  const lang = cleanFolderName(langA) || "Imported";
-  const m = LEVEL_RE.exec(String(name || ""));
-  if (!m) return [lang];
-  const topic = cleanFolderName(String(name).slice(0, m.index));
-  return topic ? [lang, m[1].toUpperCase(), topic] : [lang, m[1].toUpperCase()];
+const LANG_RE = /^[a-z]{2,3}$/;
+export const PAIR_RE = /^([a-z]{2,3})-([a-z]{2,3})$/;
+// The top folder of a set without any other place: its languages, "nl-en"
+export const pairFolder = (langA, langB) => (LANG_RE.test(langA) && LANG_RE.test(langB) ? `${langA}-${langB}` : cleanFolderName(langA) || "Imported");
+// A path that starts with the first language only ("nl/A2") gets the pair on top ("nl-en/A2")
+export function withPair(folder, langA, langB) {
+  return folder?.length && folder[0] === langA && LANG_RE.test(langA) && LANG_RE.test(langB) ? [pairFolder(langA, langB), ...folder.slice(1)] : folder;
 }
-// Where a set goes: the folder written in its file, then the folders where the file lay (dirs), then by its language and name
-export function resolveFolder({ meta, dirs, langA, name }) {
-  return validFolder(meta) || (dirs?.length ? validFolder(dirs) : null) || autoFolder(langA, name);
+// Where a set goes: the folder written in its file, then the folders where the file lay (dirs), then the pair of its languages
+export function resolveFolder({ meta, dirs, langA, langB }) {
+  const found = validFolder(meta) || (dirs?.length ? validFolder(dirs) : null);
+  return found ? withPair(found, langA, langB) : [pairFolder(langA, langB)];
 }
 
 // A short number from a text (djb2): it tells two versions of a file with one name apart
@@ -139,12 +139,14 @@ export function sanitizeWordSet(raw) {
   const id = typeof raw.id === "string" && raw.id ? raw.id : `${source === "builtin" ? "b" : "u"}:${raw.name}`;
   const lastUsed = Number.isFinite(raw.lastUsed) ? raw.lastUsed : 0;
   const name = String(raw.name || "Word set");
-  // The folder: the user's choice is kept; otherwise it comes from the file / the place of the file / the language and the name
+  // The folder: the choice of the user and the place of a loaded set are kept; a built-in set takes it from its file
   const own = validFolder(raw.folder);
   const dirs = Array.isArray(raw.dirs) ? raw.dirs : id.startsWith("b:") ? id.slice(2).split("/").slice(0, -1) : null;
   const folderUser = raw.folderUser === true && own !== null;
-  const folder = folderUser ? own : resolveFolder({ meta: raw.folderMeta, dirs, langA: raw.langA, name });
-  return { id, source, path, lastUsed, name, renamed: raw.renamed === true, folder, folderUser, langA: raw.langA, langB: raw.langB, pairs, progress, excluded };
+  const folder = folderUser || (source === "user" && own !== null) ? own : resolveFolder({ meta: raw.folderMeta, dirs, langA: raw.langA, langB: raw.langB });
+  // folderMeta: the folder written in the built-in file (null: none; missing: the file is not read yet)
+  const folderMeta = source === "builtin" && raw.folderMeta !== undefined ? validFolder(raw.folderMeta) : undefined;
+  return { id, source, path, lastUsed, name, renamed: raw.renamed === true, folder, folderUser, folderMeta, langA: raw.langA, langB: raw.langB, pairs, progress, excluded };
 }
 
 // The set as the game sees it: position and records are those of the chosen game

@@ -1,3 +1,4 @@
+# path: nl-en/C2/Bijwoorden
 nl;en
 onderhand;by now
 gemeenlijk;commonly

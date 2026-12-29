@@ -3,11 +3,11 @@
 
 import { BUILTIN_SETS_DIR, BUILTIN_SETS_INDEX, MAX_SET_BYTES, SETS_KEY } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
-import { MAX_FOLDER_DEPTH, serializeWordSet, cleanFolderName, folderKey, isInside, mergeChangedSet, parseWordSet, resolveFolder, samePairs, sanitizeWordSet, validFolder, viewForGame } from "../core/wordset.js";
+import { MAX_FOLDER_DEPTH, serializeWordSet, cleanFolderName, folderKey, isInside, mergeChangedSet, parseWordSet, resolveFolder, samePairs, sanitizeWordSet, validFolder, viewForGame, withPair } from "../core/wordset.js";
 import { GAME_IDS } from "../core/config.js";
 
 // The format of the saved data
-const SETS_VERSION = 2;
+const SETS_VERSION = 3;
 
 export function createSetStore({ bus, store }) {
   let items = []; // the last used first
@@ -26,12 +26,18 @@ export function createSetStore({ bus, store }) {
       if (raw === null) return { fresh: true, items: [], current: null, seen: [], folders: [] };
       const data = JSON.parse(raw);
       // Data of another format is not carried over: the list of the sets starts anew
-      if (data?.v !== SETS_VERSION) {
+      if (data?.v !== SETS_VERSION && data?.v !== 2) {
         return { fresh: true, items: [], current: null, seen: [], folders: [] };
       }
-      const list = (Array.isArray(data?.items) ? data.items : []).map(sanitizeWordSet).filter(Boolean);
+      // Version 2: the top folder was the first language ("nl"); now it is the pair ("nl-en")
+      const rawItems = (Array.isArray(data?.items) ? data.items : []).map((x) => (data.v === 2 && x && validFolder(x.folder) ? { ...x, folder: withPair(validFolder(x.folder), x.langA, x.langB), ...(x.source === "builtin" ? {} : { folderUser: true }) } : x));
+      const list = rawItems.map(sanitizeWordSet).filter(Boolean);
       const seenFiles = Array.isArray(data.seen) ? data.seen.map(String) : [];
-      const own = (Array.isArray(data.folders) ? data.folders : []).map(validFolder).filter((f) => f && f.length);
+      const pairOf = (lang) => {
+        const pairs = new Set(list.filter((x) => x.langA === lang).map((x) => x.langB));
+        return pairs.size === 1 ? [...pairs][0] : null;
+      };
+      const own = (Array.isArray(data.folders) ? data.folders : []).map(validFolder).filter((f) => f && f.length).map((f) => (data.v === 2 && pairOf(f[0]) ? withPair(f, f[0], pairOf(f[0])) : f));
       return { fresh: false, items: list, current: typeof data?.current === "string" ? data.current : null, seen: seenFiles, folders: own };
     } catch (e) {
       return { fresh: false, items: [], current: null, seen: [], folders: [] };
@@ -117,20 +123,21 @@ export function createSetStore({ bus, store }) {
     const name = decodeURIComponent(path.split("/").pop());
     const parsed = parseWordSet(await res.text(), name, { maxBytes: MAX_SET_BYTES, maxPairs: 500 });
     if (!parsed.ok) throw new Error(`${path}: ${parsed.key}`);
-    return parsed.set;
+    return { ...parsed.set, folderMeta: parsed.set.folderMeta ?? null };
   }
 
   const dirsOf = (id) => id.slice(2).split("/").slice(0, -1);
   const urlOf = (file) => BUILTIN_SETS_DIR + file.split("/").map(encodeURIComponent).join("/");
 
-  async function refreshBuiltin(item) {
+  async function refreshBuiltin(item, quiet = false) {
     if (item.source !== "builtin" || !item.path) return;
     try {
       const fresh = await fetchBuiltin(item.path);
-      const folder = item.folderUser ? item.folder : resolveFolder({ meta: fresh.folderMeta, dirs: dirsOf(item.id), langA: fresh.langA, name: item.renamed ? item.name : fresh.name });
+      const folder = item.folderUser ? item.folder : resolveFolder({ meta: fresh.folderMeta, dirs: dirsOf(item.id), langA: fresh.langA, langB: fresh.langB });
       const sameFolder = folderKey(folder) === folderKey(item.folder);
-      if (samePairs(item.pairs, fresh.pairs) && item.langA === fresh.langA && item.langB === fresh.langB && sameFolder && (item.renamed || item.name === fresh.name)) return;
-      Object.assign(item, mergeChangedSet(item, fresh), { folder });
+      if (samePairs(item.pairs, fresh.pairs) && item.langA === fresh.langA && item.langB === fresh.langB && sameFolder && item.folderMeta !== undefined && (item.renamed || item.name === fresh.name)) return;
+      Object.assign(item, mergeChangedSet(item, fresh), { folder, folderMeta: fresh.folderMeta });
+      if (quiet) return;
       write();
       if (item.id === currentId) bus.emit(EventTypes.SET_LOADED, { set: snapshot(item), restored: false });
       reportList();
@@ -445,7 +452,7 @@ export function createSetStore({ bus, store }) {
       if (item) {
         item.id = `b:${file}`;
         item.path = urlOf(file);
-        if (!item.folderUser) item.folder = resolveFolder({ dirs: dirsOf(item.id), langA: item.langA, name: item.name });
+        if (!item.folderUser) item.folder = resolveFolder({ dirs: dirsOf(item.id), langA: item.langA, langB: item.langB });
         if (currentId === `b:${oldFile}`) currentId = item.id;
       }
       seen = seen.map((f) => (f === oldFile ? file : f));
@@ -490,12 +497,15 @@ export function createSetStore({ bus, store }) {
           }
         }),
       );
+      // Sets of the history whose file was never read for its folder (an older version): read once
+      const unread = items.filter((x) => x.source === "builtin" && x.path && !x.folderUser && x.folderMeta === undefined);
+      await Promise.all(unread.map((x) => refreshBuiltin(x, true)));
       const added = loaded.filter((x) => x && x.entry);
       added.forEach(({ file, entry }) => {
         seen.push(file);
         items.push(entry);
       });
-      return added.length > 0 || seen.length !== before || moved;
+      return added.length > 0 || seen.length !== before || moved || unread.length > 0;
     } catch (e) {
       // No index (offline): the sets of the history are used
       return false;

@@ -1,3 +1,4 @@
+# path: nl-en/A1/Bijvoeglijke naamwoorden
 nl;en
 groot;big
 klein;small

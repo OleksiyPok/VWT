@@ -1,3 +1,4 @@
+# path: nl-en/C1/Zelfstandige naamwoorden
 nl;en
 de nuance;nuance
 de strekking;gist

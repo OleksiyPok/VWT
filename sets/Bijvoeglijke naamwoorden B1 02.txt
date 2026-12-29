@@ -1,3 +1,4 @@
+# path: nl-en/B1/Bijvoeglijke naamwoorden
 nl;en
 politiek;political
 economisch;economic

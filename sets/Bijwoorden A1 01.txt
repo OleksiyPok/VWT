@@ -1,3 +1,4 @@
+# path: nl-en/A1/Bijwoorden
 nl;en
 nu;now
 vandaag;today

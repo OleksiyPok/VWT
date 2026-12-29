@@ -1,3 +1,4 @@
+# path: nl-en/C2/Bijvoeglijke naamwoorden
 nl;en
 bedaagd;elderly and sedate
 bedremmeld;abashed

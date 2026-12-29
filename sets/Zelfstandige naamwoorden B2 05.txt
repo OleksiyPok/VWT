@@ -1,3 +1,4 @@
+# path: nl-en/B2/Zelfstandige naamwoorden
 nl;en
 de meningsuiting;expression of opinion
 de verrijking;enrichment
