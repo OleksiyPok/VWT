@@ -2,113 +2,531 @@
   <section class="help-section" id="help-about">
     <h2>Program Purpose</h2>
     <p>
-      Vocabulary Words Trainer helps you learn words of a foreign language. You
-      load a file with pairs of words, and the program shows them as tiles.
-      Find the two tiles that belong together, as fast as you can.
+      Vocabulary Words Trainer helps you learn the words of a foreign language.
+      You load a text file with pairs of words (a word and its translation), and
+      the program gives you four ways to practise them: Word Cards, Word Choice,
+      Word Rows and Word Pairs. The files are kept in a library with folders
+      inside the program; everything is saved in your browser.
     </p>
   </section>
 
   <section class="help-section" id="help-main">
     <h2>Main screen</h2>
+    <figure class="help-shot" data-shot="main">
+      <img
+        src="docs/help/img/main.png"
+        alt="Main screen"
+        loading="lazy"
+      />
+      <figcaption>Main screen</figcaption>
+    </figure>
     <ol class="help-legend">
-      <li>
+      <li value="1">
         <b>Menu</b> (⋮): a short list with Information (this window), Settings
         and About (version and author).
       </li>
-      <li>
+      <li value="2">
         <b>Information</b>
         <span class="help-framed"
           ><svg class="help-ico" aria-hidden="true">
             <use href="#i-info" /></svg></span
         >: opens this window; the language of the text can be chosen at the top.
       </li>
-      <li>
+      <li value="3">
         <b>Settings</b>
         <span class="help-framed"
           ><svg class="help-ico" aria-hidden="true">
             <use href="#i-gear" /></svg></span
-        >: opens the settings.
+        >: opens the settings of the program (see «Program settings»).
       </li>
-      <li>
+      <li value="4">
         <b>Mode</b>
         <svg class="help-ico" aria-hidden="true">
           <use href="#i-mode-normal" /></svg
         >: switches the colour mode. Each press gives the next one: Contrast,
         Normal, Evening and Night.
       </li>
-      <li>
-        <b>Dictionary</b>: the name of the file, the two languages and the
-        number of pairs. <b>Load file</b> chooses another file (a file can also
-        be dropped on this block). Loading a new file replaces the dictionary
-        and its records; the program asks before it does.
+      <li value="5">
+        <b>Word set</b>: the name of the set you work with, its two languages
+        and the number of pairs.
       </li>
-      <li>
+      <li value="6">
+        <b>Sets</b>: opens the library, where you choose, load and arrange
+        word sets (see «Sets»).
+      </li>
+      <li value="7">
+        <b>Words of the set</b>: the list of all pairs; here you can switch
+        single pairs off (see «Words of the set»).
+      </li>
+      <li value="8">
+        <b>Game</b>: the name of the game that is open. Press it to see the
+        list of the games.
+      </li>
+      <li value="9">
+        <b>Arrows</b>: go to the previous or the next game.
+      </li>
+    </ol>
+    <p class="help-note">
+      The first time, the program has no set: open «Sets» and load a file. The
+      sets that come with the program are in the folder «Dutch».
+    </p>
+  </section>
+
+  <section class="help-section" id="help-games">
+    <h2>The four games</h2>
+    <figure class="help-shot" data-shot="games">
+      <img src="docs/help/img/games.png" alt="The list of games" loading="lazy" />
+      <figcaption>The list of games</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Word Cards</b>: you look at a word, try to recall the translation and
+        turn the card.
+      </li>
+      <li value="2">
+        <b>Word Choice</b>: a word and four translations; choose the right one.
+      </li>
+      <li value="3">
+        <b>Word Rows</b>: move the words of the right column to the words of
+        the left one.
+      </li>
+      <li value="4">
+        <b>Word Pairs</b>: find the two tiles that belong together, as fast as
+        you can.
+      </li>
+    </ol>
+    <p>
+      Every game keeps its own place in every set and its own settings (the
+      gear <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span>
+      in the block of the game, see «Game settings»). Word Pairs and Word Rows
+      are played against the timer and keep records; Word Cards and Word
+      Choice are for learning without time.
+    </p>
+  </section>
+
+  <section class="help-section" id="help-cards">
+    <h2>Word Cards</h2>
+    <figure class="help-shot" data-shot="cards">
+      <img src="docs/help/img/cards.png" alt="Word Cards" loading="lazy" />
+      <figcaption>Word Cards</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Game settings</b>
+        <span class="help-framed"
+          ><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span
+        >: opens the settings of this game.
+      </li>
+      <li value="2">
+        <b>Order</b>
+        <svg class="help-ico" aria-hidden="true"><use href="#i-shuffle" /></svg>:
+        the words come at random. Press the sign to change it to
+        <svg class="help-ico" aria-hidden="true"><use href="#i-sequence" /></svg>
+        «as in the file», and back.
+      </li>
+      <li value="3">
+        <b>Auto-exclude</b>
+        <svg class="help-ico" aria-hidden="true"><use href="#i-autoexclude" /></svg>:
+        the number tells after how many times in a row a known word is
+        switched off. Press it to change the number from 1 to 5. The sign is
+        grey when auto-exclude is off.
+      </li>
+      <li value="4">
+        <b>Restart</b>: starts the set again from the beginning.
+      </li>
+      <li value="5">
+        <b>Size of the letters</b>: smaller and larger letters on the card.
+        The size is chosen automatically so that the longest word fits; the
+        buttons change it by one step.
+      </li>
+      <li value="6">
+        <b>Show the word</b>: switches the current word off (you have learned
+        it) or on again. A switched-off word does not come any more.
+      </li>
+      <li value="7">
+        <b>Card</b>: the word; a tap turns the card and shows the translation.
+        A tap again goes back. Words can be selected and copied.
+      </li>
+      <li value="8">
+        <b>Side zones</b>: the previous and the next word. A word that you
+        leave without opening the translation counts as known.
+      </li>
+      <li value="9">
+        <b>Full screen</b>: the card on the whole screen (Esc leaves it).
+      </li>
+      <li value="10">
+        <b>Counter</b>: the number of the word and the number of words in the
+        game.
+      </li>
+      <li value="11">
+        <b>Pronounce</b>: reads the word aloud with the voice of its language.
+      </li>
+    </ol>
+    <p class="help-note">
+      The place where you stop is saved for each set. After a Restart the game
+      starts from the first word.
+    </p>
+  </section>
+
+  <section class="help-section" id="help-choice">
+    <h2>Word Choice</h2>
+    <figure class="help-shot" data-shot="choice">
+      <img src="docs/help/img/choice.png" alt="Word Choice" loading="lazy" />
+      <figcaption>Word Choice</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Word</b>: the word for which the translation is to be found.
+      </li>
+      <li value="2">
+        <b>Answers</b>: four translations, numbered 1 to 4. Press one or use
+        the keys <bdi dir="ltr">1</bdi>–<bdi dir="ltr">4</bdi>. A right answer
+        and a wrong one are marked; then press Next (Enter or an arrow key).
+      </li>
+      <li value="3">
+        <b>Counter</b>: the number of the question.
+      </li>
+      <li value="4">
+        <b>Size of the letters</b>, as in Word Cards.
+      </li>
+    </ol>
+    <p>
+      The block at the top (gear, order, auto-exclude, Restart) and the
+      buttons at the bottom (full screen, pronounce) work as in Word Cards. A
+      word that was answered right several times in a row is switched off when
+      auto-exclude is on.
+    </p>
+  </section>
+
+  <section class="help-section" id="help-pairs">
+    <h2>Word Pairs</h2>
+    <figure class="help-shot" data-shot="pairs-ready">
+      <img src="docs/help/img/pairs-ready.png" alt="Word Pairs before the game" loading="lazy" />
+      <figcaption>Before the game</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Game settings</b>: the settings of this game.
+      </li>
+      <li value="2">
+        <b>Order</b> of the words: at random or as in the file.
+      </li>
+      <li value="3">
         <b>Record</b>: your best time for the number of pairs that is set in
-        the settings. A dash means that there is no record yet.
+        the program settings. A dash means that there is no record yet.
       </li>
-      <li><b>Start</b>: starts a game with the next set of words.</li>
+      <li value="4">
+        <b>Start</b>: starts the game with the next words (Space does the
+        same).
+      </li>
+      <li value="5">
+        <b>Field</b>: before the start, grey stripes instead of the words show
+        how the field will look.
+      </li>
+      <li value="6">
+        <b>Press Start</b>: the place of the timer.
+      </li>
+    </ol>
+    <figure class="help-shot" data-shot="pairs-play">
+      <img src="docs/help/img/pairs-play.png" alt="Word Pairs: the game" loading="lazy" />
+      <figcaption>The game</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Timer</b>: seconds and tenths; it runs from the start of the game.
+      </li>
+      <li value="2">
+        <b>Tiles</b>: words of both languages are mixed (with «Colour by language»
+        the language is shown by the colour of the letters). Press a tile and then its pair. A right
+        pair disappears; for a wrong one the choice is cleared. When all tiles
+        are gone, the time is shown, and a better time is a new record.
+      </li>
+    </ol>
+    <p>
+      «Finish» ends the game without a result.
+      When you leave the page, the game is paused.
+    </p>
+  </section>
+
+  <section class="help-section" id="help-rows">
+    <h2>Word Rows</h2>
+    <figure class="help-shot" data-shot="rows">
+      <img src="docs/help/img/rows.png" alt="Word Rows" loading="lazy" />
+      <figcaption>Word Rows</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Timer</b>.
+      </li>
+      <li value="2">
+        <b>Checks</b>: how many times you have pressed «Check».
+      </li>
+      <li value="3">
+        <b>Word of the left column</b>.
+      </li>
+      <li value="4">
+        <b>Empty place</b>: press a word of the right column and then the
+        place, or the other way round. Press a placed word to return it.
+      </li>
+      <li value="5">
+        <b>Words of the right column</b>: the translations in a mixed order.
+      </li>
+    </ol>
+    <p>
+      The buttons under the columns: <b>Check</b> locks the words that stand
+      in the right places and marks the wrong ones; <b>Reset</b> returns all
+      words that are not locked; <b>Finish</b> ends the game. The game is
+      finished when all words are in the right places; the fewer checks, the
+      better. The setting «Keep places on the right» decides whether a place
+      stays empty or the column closes up when a word is taken.
+    </p>
+  </section>
+
+  <section class="help-section" id="help-gamesettings">
+    <h2>Game settings</h2>
+    <p>
+      The gear in the block of a game opens the settings of that game. Only the
+      lines that the game has are shown.
+    </p>
+    <figure class="help-shot" data-shot="game-settings">
+      <img src="docs/help/img/game-settings.png" alt="Game settings" loading="lazy" />
+      <figcaption>Game settings (Word Cards)</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Colour by language</b>: the words of the two languages have two
+        colours.
+      </li>
+      <li value="2">
+        <b>Random</b>: random order, or as in the file when it is off.
+      </li>
+      <li value="3">
+        <b>Show both words</b> (Word Cards): the word and the translation are
+        shown together, one above the other.
+      </li>
+      <li value="4">
+        <b>Auto-exclude</b> (Word Cards, Word Choice): a word that you know is
+        switched off by itself.
+      </li>
+      <li value="5">
+        <b>Correct in a row to exclude</b>: how many times in a row (1 to 5).
+      </li>
+      <li value="6">
+        <b>Speak on tap</b>: a word is read aloud when you touch it.
+      </li>
+    </ol>
+    <p>
+      Word Choice, Word Rows and Word Pairs also have «Sound for a right pair»
+      and «Sound for a mistake»; Word Rows has «Keep places on the right».
+    </p>
+  </section>
+
+  <section class="help-section" id="help-words">
+    <h2>Words of the set</h2>
+    <figure class="help-shot" data-shot="words">
+      <img src="docs/help/img/words.png" alt="Words of the set" loading="lazy" />
+      <figcaption>Words of the set</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>In the game</b>: how many pairs take part in the games.
+      </li>
+      <li value="2">
+        <b>Enable all</b>: turns every pair on again.
+      </li>
+      <li value="3">
+        <b>Languages</b>: the two columns of the list.
+      </li>
+      <li value="4">
+        <b>Switch of a pair</b>: a pair that is off does not take part in any
+        game. The same happens when a word is switched off in Word Cards or
+        by auto-exclude.
+      </li>
     </ol>
   </section>
 
-  <section class="help-section" id="help-game">
-    <h2>The game</h2>
-    <ul class="help-legend">
-      <li>
-        The screen shows tiles with the words of both languages, mixed. The
-        timer above them shows seconds and milliseconds and starts with
-        <b>Start</b>.
+  <section class="help-section" id="help-sets">
+    <h2>Sets</h2>
+    <p>
+      The button «Sets» opens the window where all word sets are kept. It has
+      two tabs: <b>Recent</b> and <b>Library</b>.
+    </p>
+    <figure class="help-shot" data-shot="sets-recent">
+      <img src="docs/help/img/sets-recent.png" alt="Sets: Recent" loading="lazy" />
+      <figcaption>Recent</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Back</b>: one level up in the library; in the first level it closes
+        the window. (The «Back» button of a phone does the same.)
       </li>
-      <li>
-        Tap a tile, then tap its pair. A right pair disappears; the other tiles
-        stay where they are. A wrong pair is marked red for a moment and the
-        choice is cleared. Two words of the same language are a mistake too.
+      <li value="2">
+        <b>Recent</b>: the sets that were opened lately, the newest first.
+        The window opens on this tab as soon as you have opened a set.
       </li>
-      <li>Tap a chosen tile once more to remove the choice.</li>
-      <li>
-        The game ends when all tiles are gone; the timer stops at that moment.
-        There are no penalties and no count of mistakes.
+      <li value="3">
+        <b>Library</b>: all sets in folders.
       </li>
-      <li>
-        <b>Finish</b> ends the game at once and does not save the result.
+      <li value="4">
+        <b>A set of the list</b>: press the name to open the set. The date is
+        the day of the last opening.
       </li>
-      <li>
-        If the page is hidden (another tab, the screen is locked), the game is
-        paused and the tiles are not shown. <b>Continue</b> goes on.
+      <li value="5">
+        <b>Date</b>.
       </li>
-      <li>
-        <b>Play again</b> starts the next set. The record is kept for each
-        number of pairs; only a better time replaces it.
+    </ol>
+    <p class="help-note">
+      The number of sets in the Recent list (5 to 50) is chosen in the program
+      settings: «Sets in the Recent list». This list holds only names: a set
+      that was deleted from the library disappears from it.
+    </p>
+
+    <h3>Library</h3>
+    <figure class="help-shot" data-shot="sets-library">
+      <img src="docs/help/img/sets-library.png" alt="Sets: Library" loading="lazy" />
+      <figcaption>Library</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1"><b>Back</b>: to the folder above.</li>
+      <li value="2"><b>Recent</b>: to the list of recent sets.</li>
+      <li value="3"><b>Library</b>: the tab where you are.</li>
+      <li value="4">
+        <b>Load file</b>: chooses one or more files with word sets. One file
+        opens at once; several files first show a preview (see «Loading files
+        and the preview»).
       </li>
-    </ul>
+      <li value="5">
+        <b>Load folder</b>: loads all files of a folder of your device, or a
+        ZIP archive, with its folders. (A phone may not offer a choice of a
+        folder; then use a ZIP archive.)
+      </li>
+      <li value="6">
+        <b>New folder</b>: a folder in the place where you are.
+      </li>
+      <li value="7">
+        <b>Export all</b>: saves the whole library as a ZIP archive.
+      </li>
+      <li value="8">
+        <b>Paste text</b>: creates a set from a text that you type or paste.
+      </li>
+      <li value="9">
+        <b>Search</b>: finds sets by a part of the name.
+      </li>
+      <li value="10">
+        <b>Path</b>: where you are; press a name to go back to that folder.
+      </li>
+      <li value="11">
+        <b>Folder</b>: press to open it. The number is the count of sets in it.
+        The first folder is a language (Dutch).
+      </li>
+      <li value="12">
+        <b>Menu of the folder</b> (⋯): Open, Rename, Export, Delete.
+      </li>
+    </ol>
+    <p class="help-note">
+      Under the list the program shows how much of the memory of the browser
+      the library uses. When the sets of the folder with the program were
+      deleted, the button «Restore folder sets» brings them back.
+    </p>
+
+    <h3>Choosing several sets</h3>
+    <figure class="help-shot" data-shot="sets-selection">
+      <img src="docs/help/img/sets-selection.png" alt="Sets: several chosen" loading="lazy" />
+      <figcaption>Several sets chosen</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1"><b>Path</b> of the folder with the sets.</li>
+      <li value="2">
+        <b>Select all</b>: marks all sets of the folder (and the bar with
+        the actions appears as soon as one set is marked).
+      </li>
+      <li value="3"><b>Move selected</b>: to another folder.</li>
+      <li value="4"><b>Export selected</b>: one set is saved as a text file, several as a ZIP archive.</li>
+      <li value="5"><b>Delete selected</b>: after a question; the records and the switched-off words of these sets are lost.</li>
+      <li value="6"><b>Mark</b> of a set.</li>
+      <li value="7">
+        <b>Name</b> of the set (the pale beginning is the topic that the name
+        of its folder already shows) and the number of pairs.
+      </li>
+      <li value="8"><b>Menu of the set</b> (⋯).</li>
+    </ol>
+
+    <h3>Menu of a set</h3>
+    <figure class="help-shot" data-shot="set-menu">
+      <img src="docs/help/img/set-menu.png" alt="Menu of a set" loading="lazy" />
+      <figcaption>Menu of a set</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1"><b>Open</b>: makes this the set of the games.</li>
+      <li value="2">
+        <b>Edit words</b>: the text of the set in a window; after «Save» the
+        set has the new words (the place in the games starts from the
+        beginning).
+      </li>
+      <li value="3"><b>Move to…</b>: choose a folder (or create one).</li>
+      <li value="4"><b>Rename</b>: another name in the library; «Export» writes it into the file as «# name:».</li>
+      <li value="5"><b>Export</b>: saves the set as a text file.</li>
+      <li value="6"><b>Delete</b>: removes the set with its records.</li>
+    </ol>
   </section>
 
-  <section class="help-section" id="help-file">
-    <h2>The file with the words</h2>
-    <p>A plain text file (UTF-8), for example:</p>
-    <pre dir="ltr">nl;ru
-huis;дом
-boom;дерево
-water;вода</pre>
-    <ul class="help-legend">
-      <li>
-        The first line has the codes of the two languages (<bdi dir="ltr"
-          >nl</bdi
-        >, <bdi dir="ltr">ru</bdi>, <bdi dir="ltr">en</bdi>…). They are used for
-        the pronunciation.
+  <section class="help-section" id="help-files">
+    <h2>Loading files and the preview</h2>
+    <p>
+      One file opens at once. Several files, a folder or a ZIP archive first
+      open the window «Import» with a preview.
+    </p>
+    <figure class="help-shot" data-shot="import">
+      <img src="docs/help/img/import.png" alt="Import preview" loading="lazy" />
+      <figcaption>Import preview</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1">
+        <b>Summary</b>: how many sets are new, how many will be replaced, how
+        many are in the library already and how many files were skipped
+        because they are not word sets.
       </li>
-      <li>
-        Every next line is a pair of words. The separator is a tab or a
-        semicolon, the same as in the first line. Empty lines are skipped.
+      <li value="2">
+        <b>A set that replaces another</b> (the sign ↻): a set with the same
+        name in the same folder, or a file with the same title, is replaced in
+        place. The records and the place in the games are kept as far as the
+        words are the same.
       </li>
-      <li>
-        A word should be in the file only once. The content of the file is not
-        checked.
+      <li value="3">
+        <b>A new set</b>: the line shows the folder where it will be put.
       </li>
-    </ul>
+      <li value="4"><b>Import</b>: does it (the number is the count of sets).</li>
+      <li value="5"><b>Cancel</b>: nothing is changed.</li>
+    </ol>
+
+    <h3>The file</h3>
+    <p>
+      A word set is a text file (UTF-8). The first line holds the codes of two
+      languages, then one pair per line. The separator is a tab or a semicolon
+      (the first line decides which one):
+    </p>
+    <pre class="help-code">nl;en
+huis;house
+kat;cat</pre>
+    <p>Two optional lines at the very top place and name the set:</p>
+    <pre class="help-code"># path: nl/A2/Animals
+# name: Pets
+nl;en
+hond;dog</pre>
+    <p>
+      The folder of a set is found in this order: where you moved it; the line
+      «# path:» of the file; the folder or the ZIP path it was loaded from; the
+      name of the file when it looks like «Topic A2 01» (the folder
+      language / level / topic); the language of the file. «Export» writes the
+      path into the files, so a library can be moved to another device and
+      comes back in the same folders. A file may have up to the number of pairs
+      that is set in the program settings (the largest number of pairs in a
+      set, 50 as a start).
+    </p>
   </section>
 
   <section class="help-section" id="help-settings">
-    <h2>Settings</h2>
+    <h2>Program settings</h2>
     <p>
       Open the settings with the
       <span class="help-framed"
@@ -116,95 +534,75 @@ water;вода</pre>
       ></span>
       button or from the menu. A change is applied at once.
     </p>
+    <figure class="help-shot" data-shot="settings">
+      <img src="docs/help/img/settings.png" alt="Program settings" loading="lazy" />
+      <figcaption>Program settings</figcaption>
+    </figure>
     <ol class="help-legend">
-      <li>
-        <b>Pairs in a game</b>: from 4 to 10. If the file has fewer pairs, all
-        of them are used.
+      <li value="1">
+        <b>Pairs in a game</b>: the number of pairs in Word Pairs and Word
+        Rows.
       </li>
-      <li>
-        <b>Order of the words</b>: Random (by default) takes any pairs of the
-        file. As in the file takes the next pairs one game after another and,
-        at the end of the file, goes on from its beginning.
+      <li value="2">
+        <b>Largest number of pairs in a set</b>: a file with more pairs is
+        refused.
       </li>
-      <li>
-        <b>Pronounce the words</b>: says the word of a tapped tile. A new tap
-        stops the previous word. <b>Voice</b>: the voice for each of the two
-        languages; Automatic chooses the best one the browser has.
+      <li value="3">
+        <b>Sets in the Recent list</b>: 5, 10, 20, 30 or 50.
       </li>
-      <li>
-        <b>Sounds</b>: short signals for a right pair, a mistake and the end of
-        the game.
+      <li value="4"><b>Voice</b> for the first language of the set.</li>
+      <li value="5"><b>Voice</b> for the second language.</li>
+      <li value="6">
+        <b>Record</b> of the set for the number of pairs of the settings.
       </li>
-      <li>
-        <b>Record</b>: the record for the chosen number of pairs.
-        <b>Reset records</b> clears the records of all numbers of pairs of this
-        dictionary (the program asks first).
+      <li value="7"><b>Reset records</b>: deletes the records of this set.</li>
+      <li value="8">
+        <b>Interface</b>: the language of the program (13 languages).
       </li>
-      <li>
-        <b>Interface</b>: the language of the program. It does not change the
-        words of the dictionary.
+      <li value="9"><b>Theme</b>: the colour palette.</li>
+      <li value="10">
+        <b>Mode</b>: Contrast, Normal, Evening or Night. It works together
+        with the Mode button of the main screen.
       </li>
-      <li><b>Theme</b>: the colour palette of the program.</li>
-      <li>
-        <b>Mode</b>: Contrast, Normal, Evening or Night. It works together with
-        the Mode button on the main screen.
-      </li>
-      <li>
+      <li value="11">
         <b>Reset defaults</b>
         <svg class="help-ico" aria-hidden="true"><use href="#i-reset" /></svg>:
-        returns all settings to their original values. The dictionary and the
-        records are not changed.
+        returns all settings to their original values. The sets are not
+        deleted.
       </li>
     </ol>
   </section>
 
   <section class="help-section" id="help-install">
     <h2>Install as an app</h2>
-    <p>
-      The program can be installed as an app. It then opens in its own window or
-      from the home screen, like any other app.
-    </p>
+    <p>The program can be installed as an app. It then opens in its own window or from the home screen, like any other app.</p>
     <ul class="help-legend">
-      <li>
-        <b>Windows, macOS, Linux, Android</b> (Chrome, Edge and other Chromium
-        browsers): the install icon in the address bar, or «Install app» in the
-        browser menu.
-      </li>
+      <li><b>Windows, macOS, Linux, Android</b> (Chrome, Edge and other Chromium browsers): the install icon in the address bar, or «Install app» in the browser menu.</li>
       <li><b>iPhone and iPad</b>: Share → Add to Home Screen.</li>
       <li><b>Safari on a Mac</b>: File → Add to Dock.</li>
     </ul>
-    <p class="help-note">
-      The names in the menu depend on the browser and its version. The program
-      works without the internet; the dictionary is kept in the browser.
-    </p>
+    <p class="help-note">The names in the menu depend on the browser and its version. The program works without the internet; the pronunciation depends on the voices of your device.</p>
   </section>
 
   <section class="help-section" id="help-keys">
     <h2>Keyboard</h2>
     <ul class="help-legend">
       <li><b>F1</b>: opens this window.</li>
-      <li>
-        <b><bdi dir="ltr">Ctrl + ,</bdi></b
-        >: opens the settings (in any keyboard layout).
-      </li>
-      <li><b>Esc</b>: closes the open window.</li>
-      <li>
-        <b>Space</b>: starts a game, goes on after a pause, or plays again.
-      </li>
-      <li>
-        <b><bdi dir="ltr">← →</bdi></b> (Word Cards): the previous or the next
-        word. Moving the card sideways or turning the mouse wheel over it does
-        the same.
-      </li>
-      <li><b><bdi dir="ltr">↑ ↓</bdi></b> (Word Cards): shows or hides the translation.</li>
+      <li><b>Esc</b>: closes the open window (in the library it goes one level up first); with no window open, it ends the game or leaves the full screen.</li>
+      <li><b>Space</b>: starts a game, goes on after a pause or plays again; in Word Cards it switches the word off or on.</li>
+      <li><b>Enter</b>: turns the card (Word Cards) or goes to the next question (Word Choice).</li>
+      <li><b>← →</b>: the previous and the next word (Word Cards); <b>↑ ↓</b> turn the card.</li>
+      <li><b><bdi dir="ltr">1</bdi> – <bdi dir="ltr">4</bdi></b>: choose an answer in Word Choice.</li>
     </ul>
   </section>
 
   <section class="help-section" id="help-data">
     <h2>Data</h2>
     <p class="help-note">
-      The dictionary, the position in the file and the records are kept in the
-      browser until another file is loaded. Nothing is sent anywhere.
+      The sets, the records, the place in the games and the settings are saved
+      in the browser of this device only; nothing is sent anywhere. Clearing the
+      data of the site in the browser deletes them. Use «Export all» to keep a
+      copy of the sets.
     </p>
   </section>
 </div>
