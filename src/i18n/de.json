@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Sets suchen",
     "libraryNoResults": "Nichts gefunden",
     "folderEmptyText": "Dieser Ordner ist leer",
+    "setsCount": {"one": "{n} Set", "other": "{n} Sets"},
+    "pairsCount": {"one": "{n} Paar", "other": "{n} Paare"},
     "folderSetsText": "Sets: {n}",
     "setLearnedText": "Gelernt: {a} / {b}",
     "rowMenuTitle": "Menü",

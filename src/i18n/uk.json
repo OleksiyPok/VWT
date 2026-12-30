@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Пошук наборів",
     "libraryNoResults": "Нічого не знайдено",
     "folderEmptyText": "Тека порожня",
+    "setsCount": {"one": "{n} набір", "few": "{n} набори", "many": "{n} наборів", "other": "{n} набору"},
+    "pairsCount": {"one": "{n} пара", "few": "{n} пари", "many": "{n} пар", "other": "{n} пари"},
     "folderSetsText": "Наборів: {n}",
     "setLearnedText": "Вивчено: {a} / {b}",
     "rowMenuTitle": "Меню",

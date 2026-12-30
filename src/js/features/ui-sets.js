@@ -63,6 +63,16 @@ export function createUiSets(ctx, { languageName, onManage }) {
   const pathLabel = (folder) => folder.map((n, i) => folderLabel(n, i)).join(" \u203A ");
   const sameFolder = (a, b) => folderKey(a) === folderKey(b);
 
+  // "1 set", "5 sets": the word after the number in the form that the language needs
+  const countText = (key, n) => {
+    const forms = t()[key] || {};
+    let form = "other";
+    try {
+      form = new Intl.PluralRules(view.lang || "en").select(n);
+    } catch (e) {}
+    return fill(forms[form] || forms.other || "{n}", { n });
+  };
+
   const dateText = (ms) => {
     try {
       return new Date(ms).toLocaleDateString(view.lang || undefined, { day: "numeric", month: "short", year: "numeric" });
@@ -116,7 +126,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
   };
 
   // A row: [check] name ... count [menu]; the details are in the tooltip
-  function row({ name, prefix, count, title, sub, current, selectedRow, folder, onOpen, menu, pick }) {
+  function row({ name, count, title, sub, current, selectedRow, folder, onOpen, menu, pick }) {
     const el = document.createElement("div");
     el.className = "set-row" + (folder ? " folder-row" : "") + (current ? " is-current" : "") + (selectedRow ? " is-selected" : "");
     const openBtn = document.createElement("button");
@@ -127,9 +137,11 @@ export function createUiSets(ctx, { languageName, onManage }) {
     main.className = "set-row-main";
     const nameEl = document.createElement("span");
     nameEl.className = "set-row-name";
-    // The topic (the same in the folder) is pale
-    if (prefix) {
-      nameEl.append(Object.assign(document.createElement("span"), { className: "set-row-prefix", textContent: prefix }), name.slice(prefix.length));
+    // In the name of a set the language level is bold: A1 ... C2 as a separate word
+    const level = folder ? null : /(?<![\p{L}\p{N}])[ABC][12](?![\p{L}\p{N}])/u.exec(name);
+    if (level) {
+      const levelEl = Object.assign(document.createElement("b"), { className: "set-row-level", textContent: level[0] });
+      nameEl.append(name.slice(0, level.index), levelEl, name.slice(level.index + level[0].length));
     } else nameEl.textContent = name;
     main.append(nameEl);
     if (sub) {
@@ -152,7 +164,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     const label = folderLabel(folder[folder.length - 1], folder.length - 1);
     const el = row({
       name: label,
-      count: inside.length ? String(inside.length) : "",
+      count: inside.length ? countText("setsCount", inside.length) : "",
       title: inside.length ? `${label} \u00B7 ${fill(t().folderSetsText, { n: inside.length })} \u00B7 ${learnedText(inside)}` : `${label} \u00B7 ${t().folderEmptyText}`,
       folder: true,
       onOpen: () => goTo(folder),
@@ -178,12 +190,9 @@ export function createUiSets(ctx, { languageName, onManage }) {
       render();
     });
     pick.append(check);
-    const topic = item.folder.length ? item.folder[item.folder.length - 1] : "";
-    const prefix = !query.trim() && topic && item.name.length > topic.length + 1 && item.name.toLowerCase().startsWith(`${topic.toLowerCase()} `) ? item.name.slice(0, topic.length + 1) : "";
     const el = row({
       name: query.trim() ? item.title || item.name : item.name,
-      prefix,
-      count: String(item.pairs),
+      count: countText("pairsCount", item.pairs),
       title: `${item.name} \u00B7 ${tip.join(" \u00B7 ")}`,
       sub: query.trim() ? pathLabel(item.folder) || t().libraryRoot : "",
       current: item.id === list.currentId,

@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Buscar conjuntos",
     "libraryNoResults": "No se encontró nada",
     "folderEmptyText": "Esta carpeta está vacía",
+    "setsCount": {"one": "{n} conjunto", "other": "{n} conjuntos"},
+    "pairsCount": {"one": "{n} par", "other": "{n} pares"},
     "folderSetsText": "Conjuntos: {n}",
     "setLearnedText": "Aprendidas: {a} / {b}",
     "rowMenuTitle": "Menú",

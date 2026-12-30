@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Hledat sady",
     "libraryNoResults": "Nic nenalezeno",
     "folderEmptyText": "Tato složka je prázdná",
+    "setsCount": {"one": "{n} sada", "few": "{n} sady", "many": "{n} sady", "other": "{n} sad"},
+    "pairsCount": {"one": "{n} pár", "few": "{n} páry", "many": "{n} páru", "other": "{n} párů"},
     "folderSetsText": "Sady: {n}",
     "setLearnedText": "Naučeno: {a} / {b}",
     "rowMenuTitle": "Nabídka",

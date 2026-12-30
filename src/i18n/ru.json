@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Поиск наборов",
     "libraryNoResults": "Ничего не найдено",
     "folderEmptyText": "Папка пуста",
+    "setsCount": {"one": "{n} набор", "few": "{n} набора", "many": "{n} наборов", "other": "{n} набора"},
+    "pairsCount": {"one": "{n} пара", "few": "{n} пары", "many": "{n} пар", "other": "{n} пары"},
     "folderSetsText": "Наборов: {n}",
     "setLearnedText": "Выучено: {a} / {b}",
     "rowMenuTitle": "Меню",

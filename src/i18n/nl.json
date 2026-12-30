@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Sets zoeken",
     "libraryNoResults": "Niets gevonden",
     "folderEmptyText": "Deze map is leeg",
+    "setsCount": {"one": "{n} set", "other": "{n} sets"},
+    "pairsCount": {"one": "{n} paar", "other": "{n} paren"},
     "folderSetsText": "Sets: {n}",
     "setLearnedText": "Geleerd: {a} / {b}",
     "rowMenuTitle": "Menu",

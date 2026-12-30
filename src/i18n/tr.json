@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Setlerde ara",
     "libraryNoResults": "Hiçbir şey bulunamadı",
     "folderEmptyText": "Bu klasör boş",
+    "setsCount": {"one": "{n} set", "other": "{n} set"},
+    "pairsCount": {"one": "{n} çift", "other": "{n} çift"},
     "folderSetsText": "Set: {n}",
     "setLearnedText": "Öğrenilen: {a} / {b}",
     "rowMenuTitle": "Menü",

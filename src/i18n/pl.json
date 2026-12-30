@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Szukaj zestawów",
     "libraryNoResults": "Nic nie znaleziono",
     "folderEmptyText": "Ten folder jest pusty",
+    "setsCount": {"one": "{n} zestaw", "few": "{n} zestawy", "many": "{n} zestawów", "other": "{n} zestawu"},
+    "pairsCount": {"one": "{n} para", "few": "{n} pary", "many": "{n} par", "other": "{n} pary"},
     "folderSetsText": "Zestawy: {n}",
     "setLearnedText": "Nauczone: {a} / {b}",
     "rowMenuTitle": "Menu",

@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Cerca set",
     "libraryNoResults": "Nessun risultato",
     "folderEmptyText": "Questa cartella è vuota",
+    "setsCount": {"one": "{n} set", "other": "{n} set"},
+    "pairsCount": {"one": "{n} coppia", "other": "{n} coppie"},
     "folderSetsText": "Set: {n}",
     "setLearnedText": "Imparate: {a} / {b}",
     "rowMenuTitle": "Menu",

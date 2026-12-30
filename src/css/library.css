@@ -343,12 +343,14 @@
 /* Long names wrap */
 #setsAppModal .set-row-name {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
-#setsAppModal .set-row-prefix {
-  font-weight: 400;
-  color: var(--lib-muted);
+#setsAppModal .folder-row .set-row-name {
+  font-weight: 500;
+}
+#setsAppModal .set-row-level {
+  font-weight: 700;
 }
 #setsAppModal .set-row-sub {
   font-size: 12px;

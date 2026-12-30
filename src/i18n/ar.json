@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "ابحث في المجموعات",
     "libraryNoResults": "لا شيء",
     "folderEmptyText": "هذا المجلد فارغ",
+    "setsCount": {"zero": "{n} مجموعة", "one": "مجموعة واحدة", "two": "مجموعتان", "few": "{n} مجموعات", "many": "{n} مجموعة", "other": "{n} مجموعة"},
+    "pairsCount": {"zero": "{n} زوج", "one": "زوج واحد", "two": "زوجان", "few": "{n} أزواج", "many": "{n} زوجًا", "other": "{n} زوج"},
     "folderSetsText": "المجموعات: {n}",
     "setLearnedText": "تم تعلّمه: {a} / {b}",
     "rowMenuTitle": "القائمة",

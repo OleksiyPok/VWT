@@ -92,6 +92,8 @@
     "setsSearchPlaceholder": "Rechercher des jeux",
     "libraryNoResults": "Aucun résultat",
     "folderEmptyText": "Ce dossier est vide",
+    "setsCount": {"one": "{n} série", "other": "{n} séries"},
+    "pairsCount": {"one": "{n} paire", "other": "{n} paires"},
     "folderSetsText": "Jeux : {n}",
     "setLearnedText": "Appris : {a} / {b}",
     "rowMenuTitle": "Menu",
