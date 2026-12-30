@@ -137,12 +137,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     main.className = "set-row-main";
     const nameEl = document.createElement("span");
     nameEl.className = "set-row-name";
-    // In the name of a set the language level is bold: A1 ... C2 as a separate word
-    const level = folder ? null : /(?<![\p{L}\p{N}])[ABC][12](?![\p{L}\p{N}])/u.exec(name);
-    if (level) {
-      const levelEl = Object.assign(document.createElement("b"), { className: "set-row-level", textContent: level[0] });
-      nameEl.append(name.slice(0, level.index), levelEl, name.slice(level.index + level[0].length));
-    } else nameEl.textContent = name;
+    nameEl.textContent = name;
     main.append(nameEl);
     if (sub) {
       const subEl = document.createElement("span");
@@ -198,7 +193,14 @@ export function createUiSets(ctx, { languageName, onManage }) {
       current: item.id === list.currentId,
       selectedRow: selected.has(item.id),
       onOpen: () => bus.emit(EventTypes.SET_OPEN, { id: item.id }),
-      menu: menuButton(t().rowMenuTitle, () => openSheet({ type: "set", item })),
+      menu: menuButton(t().rowMenuTitle, () => {
+        // The menu works with this set only: other marks are removed
+        if ([...selected].some((id) => id !== item.id)) {
+          selected = new Set(selected.has(item.id) ? [item.id] : []);
+          render();
+        }
+        openSheet({ type: "set", item });
+      }),
       pick,
     });
     el.querySelector(".set-open").dataset.id = item.id;
