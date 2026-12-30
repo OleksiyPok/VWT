@@ -29,28 +29,21 @@ export function suggestFileName(topic) {
 }
 
 export function buildPrompt({ langA, langB, topic, count, name }) {
-  const a = `${englishName(langA)} (${langA})`;
-  const b = `${englishName(langB)} (${langB})`;
+  const a = englishName(langA);
+  const b = englishName(langB);
   const lines = [
-    `Create a vocabulary list for learning ${englishName(langA)}. Translation language: ${englishName(langB)}.`,
+    `Make a ${a} vocabulary list with ${b} translations.`,
     `Topic: ${String(topic).trim()}`,
-    `Number of pairs: exactly ${count}.`,
+    `Exactly ${count} pairs.`,
     "",
-    "Answer with the file content only: one code block, nothing before or after it.",
-    "Format:",
-    `- Line 1 is exactly: ${langA};${langB}`,
-    `- Then one pair per line: a word or short phrase in ${a};its translation in ${b}`,
-    "- The separator is a semicolon (;). Do not use a semicolon inside a word or translation.",
-    "- No empty lines, numbering, headings, comments or explanations.",
+    "Reply with one code block only:",
+    `- line 1: ${langA};${langB}`,
+    `- then one pair per line: ${a};${b}`,
     "",
-    "Rules:",
-    "- Every word must be directly about the topic. No generic words.",
-    "- No duplicates and no near-duplicates (the same word in another form).",
-    "- Correct standard spelling. Use base forms: nouns in the singular, verbs in the infinitive.",
-    "- Use only words that really exist. If you are not sure about a word, leave it out and take another.",
-    "- Short, accurate translations (the most usual meaning in this topic).",
+    "Use real words or short phrases on the topic, correct spelling, base forms, the usual translation.",
+    'No duplicates, numbering, empty lines or ";" inside a word.',
     "",
-    `Suggested file name: ${name || "Words 01"}.txt (UTF-8)`,
+    `File name: ${name || "Words 01"}.txt (UTF-8)`,
   ];
   return lines.join("\n");
 }

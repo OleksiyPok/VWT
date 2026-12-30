@@ -313,7 +313,9 @@ export function createUiSets(ctx, { languageName, onManage }) {
       form.b = cur?.langB || "en";
     }
     const max = Number(ctx.store.getSettings().maxPairs) || 50;
-    form.count = Math.min(max, Math.max(4, Math.round(Number(form.count)) || 30));
+    // The number of pairs goes in tens, up to the largest set of the settings
+    const counts = Array.from({ length: Math.floor(max / 10) }, (_, i) => (i + 1) * 10);
+    form.count = Math.min(counts[counts.length - 1], form.count || 30);
     if (form.lang !== view.lang) {
       form.lang = view.lang;
       const codes = (current) => [...new Set([...PROMPT_LANGS, current])];
@@ -332,9 +334,10 @@ export function createUiSets(ctx, { languageName, onManage }) {
       select.value = code;
     }
     if (document.activeElement !== E.promptTopic) E.promptTopic.value = form.topic;
-    if (document.activeElement !== E.promptCount) E.promptCount.value = form.count;
-    E.promptCount.min = 4;
-    E.promptCount.max = max;
+    if (E.promptCount.options.length !== counts.length) {
+      E.promptCount.replaceChildren(...counts.map((n) => Object.assign(document.createElement("option"), { value: n, textContent: n })));
+    }
+    E.promptCount.value = form.count;
     if (!form.touched) form.name = suggestFileName(form.topic);
     if (document.activeElement !== E.promptName) E.promptName.value = form.name;
     const ready = !!form.topic.trim();
@@ -628,12 +631,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     E.promptLangA?.addEventListener("change", () => ((form.a = E.promptLangA.value), render()));
     E.promptLangB?.addEventListener("change", () => ((form.b = E.promptLangB.value), render()));
     E.promptTopic?.addEventListener("input", () => ((form.topic = E.promptTopic.value), render()));
-    E.promptCount?.addEventListener("input", () => {
-      const n = Math.round(Number(E.promptCount.value));
-      if (n) form.count = n;
-      renderPrompt();
-    });
-    E.promptCount?.addEventListener("change", () => ((E.promptCount.value = form.count), render()));
+    E.promptCount?.addEventListener("change", () => ((form.count = Number(E.promptCount.value)), render()));
     E.promptName?.addEventListener("input", () => {
       form.name = E.promptName.value;
       form.touched = !!form.name.trim();
