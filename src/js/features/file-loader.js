@@ -49,7 +49,7 @@ export function createFileLoader({ bus, store, ui }) {
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
   bus.on(EventTypes.SETS_EXPORT_READY, ({ files }) => {
-    if (files.length === 1) download(new Blob([files[0].text], { type: "text/plain;charset=utf-8" }), files[0].path.split("/").pop());
+    if (files.length === 1) download(new Blob([files[0].text], { type: "text/plain;charset=utf-8" }), files[0].single || files[0].path.split("/").pop());
     else download(new Blob([writeZip(files.map((f) => ({ name: f.path, text: f.text })))], { type: "application/zip" }), "VWT-sets.zip");
   });
 

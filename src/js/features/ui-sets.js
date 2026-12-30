@@ -179,7 +179,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     const topic = item.folder.length ? item.folder[item.folder.length - 1] : "";
     const prefix = !query.trim() && topic && item.name.length > topic.length + 1 && item.name.toLowerCase().startsWith(`${topic.toLowerCase()} `) ? item.name.slice(0, topic.length + 1) : "";
     const el = row({
-      name: item.name,
+      name: query.trim() ? item.title || item.name : item.name,
       prefix,
       count: String(item.pairs),
       title: `${item.name} \u00B7 ${tip.join(" \u00B7 ")}`,
@@ -297,7 +297,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       btn.className = "recent-row" + (item.id === list.currentId ? " is-current" : "");
       btn.dataset.id = item.id;
       btn.title = item.folder.length ? pathLabel(item.folder) : t().libraryRoot;
-      const name = Object.assign(document.createElement("span"), { className: "recent-name", textContent: item.name });
+      const name = Object.assign(document.createElement("span"), { className: "recent-name", textContent: item.title || item.name });
       const date = Object.assign(document.createElement("span"), { className: "recent-date", textContent: dateText(item.lastUsed) });
       btn.append(name, date);
       btn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
@@ -366,7 +366,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     E.setsSheetPath.textContent = "";
     if (sheet.type === "set") {
       const item = sheet.item;
-      E.setsSheetTitle.textContent = item.name;
+      E.setsSheetTitle.textContent = item.title || item.name;
       rows.push(
         sheetBtn(t().menuOpen, () => bus.emit(EventTypes.SET_OPEN, { id: item.id })),
         sheetBtn(t().menuEdit, () => bus.emit(EventTypes.SET_EDIT_REQUEST, { id: item.id })),

@@ -60,6 +60,14 @@ export const pairFolder = (langA, langB) => (LANG_RE.test(langA) && LANG_RE.test
 export function withPair(folder, langA, langB) {
   return folder?.length && folder[0] === langA && LANG_RE.test(langA) && LANG_RE.test(langB) ? [pairFolder(langA, langB), ...folder.slice(1)] : folder;
 }
+// The title of a set outside its folder: "topic · name" (the topic is the last folder, below the language pair).
+// A name that starts with the topic already ("Reizen B1 01") is shown as it is.
+export function displayTitle({ name, folder }) {
+  const topic = folder?.length > 1 ? folder[folder.length - 1] : "";
+  if (!topic || name.toLowerCase().startsWith(topic.toLowerCase())) return name;
+  return `${topic} \u00B7 ${name}`;
+}
+
 // Where a set goes: the folder written in its file, then the folders where the file lay (dirs), then the pair of its languages
 export function resolveFolder({ meta, dirs, langA, langB }) {
   const found = validFolder(meta) || (dirs?.length ? validFolder(dirs) : null);
