@@ -338,6 +338,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     E.setsCrumbs?.classList.add("is-hidden");
     E.setsBar?.classList.add("is-hidden");
     E.setsStorage?.classList.add("is-hidden");
+    E.setsEmpty?.classList.add("is-hidden");
     const recent = list.items
       .filter((x) => x.lastUsed > 0)
       .sort((a, b) => b.lastUsed - a.lastUsed)
@@ -354,7 +355,12 @@ export function createUiSets(ctx, { languageName, onManage }) {
       btn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
       return btn;
     });
-    if (!nodes.length) nodes.push(Object.assign(document.createElement("p"), { className: "hint-text", textContent: t().recentEmpty }));
+    if (nodes.length) {
+      const clear = () => ctx.confirmAction("clearHistoryConfirm") && bus.emit(EventTypes.SETS_HISTORY_CLEAR);
+      nodes.push(sheetBtn(t().clearHistoryBtn, clear, "is-danger recent-clear"));
+    } else {
+      nodes.push(Object.assign(document.createElement("p"), { className: "hint-text", textContent: t().recentEmpty }));
+    }
     E.setsList.replaceChildren(...nodes);
     E.setsList.classList.add("recent-list");
     renderSheet();

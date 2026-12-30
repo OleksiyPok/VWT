@@ -37,6 +37,7 @@ export const EventTypes = Object.freeze({
   SET_OPEN: "set:open",
   // Delete one set from the history: { id }; delete the whole history
   SET_REMOVE_MANY: "set:removeMany", // { ids }
+  SETS_HISTORY_CLEAR: "set:clearHistory", // the list "Recent" gets empty, the sets stay
   SET_MOVE: "set:move", // { ids, folder }: the sets go to a folder (a list of names; [] = the top)
   SET_EDIT_REQUEST: "set:editRequest", // { id }: the store answers with SET_EDIT_TEXT
   SET_EDIT_TEXT: "set:editText", // { id, text }: the set as the text of a file

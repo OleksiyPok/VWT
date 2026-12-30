@@ -355,37 +355,21 @@
   font-size: 14px;
   color: var(--text-muted);
 }
-/* The word list is one table: the names of the languages on top, then a row for every pair, a line between the columns */
-.words-langs,
+/* The word list is one table: a row for every pair, a line between the columns. Only the rows scroll */
 .word-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 60px;
   align-items: stretch;
+  flex-shrink: 0;
 }
-.words-langs {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  border: 2px solid var(--border-color);
-  border-bottom-width: 1px;
-  border-radius: 12px 12px 0 0;
-  background: var(--surface-color);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.words-langs > span {
-  padding: 8px 10px;
-}
-.words-list {
+.words-body > .words-list {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   border: 2px solid var(--border-color);
-  border-top: none;
-  border-radius: 0 0 12px 12px;
+  border-radius: 12px;
   background: var(--surface-color);
 }
 .word-row + .word-row {
@@ -400,8 +384,7 @@
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
-/* The vertical lines between the columns (also under the names of the languages) */
-.words-langs > span + span,
+/* The vertical lines between the columns */
 .word-row > * + * {
   border-inline-start: 1px solid var(--border-color);
 }
@@ -467,6 +450,11 @@ input[type="checkbox"].switch:disabled {
 }
 
 /* The window "Words of the set" is a column of the same width as the settings window (the library: library.css) */
+.words-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 .words-body > * {
   flex-shrink: 0;
   width: 100%;

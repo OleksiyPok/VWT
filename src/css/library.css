@@ -435,6 +435,10 @@
   color: var(--lib-muted);
 }
 
+#setsAppModal .recent-clear {
+  margin-top: 12px;
+}
+
 /* Sheet */
 #setsAppModal .sets-sheet {
   position: absolute;

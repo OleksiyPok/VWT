@@ -260,6 +260,13 @@ export function createSetStore({ bus, store }) {
   }
   bus.on(EventTypes.SET_REMOVE_MANY, ({ ids }) => removeSets(Array.isArray(ids) ? ids : []));
 
+  // The list "Recent" is emptied: the sets, their records and switched off words stay
+  bus.on(EventTypes.SETS_HISTORY_CLEAR, () => {
+    items.forEach((item) => (item.lastUsed = 0));
+    write();
+    reportList();
+  });
+
   // The deleted sets of the folder (and the new files of it) come back
   bus.on(EventTypes.SETS_RESTORE, async () => {
     seen = seen.filter((file) => items.some((x) => x.id === `b:${file}`));

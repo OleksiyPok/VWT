@@ -64,11 +64,13 @@ export function createUiWords(ctx, { languageName }) {
       input.setAttribute("aria-label", title);
       row.classList.toggle("is-off", !included);
     });
-    // The names of the two languages over the two columns
-    if (E.wordsLangA) E.wordsLangA.textContent = languageName(set.langA);
-    if (E.wordsLangB) E.wordsLangB.textContent = languageName(set.langB);
     if (E.wordsAllBtn) E.wordsAllBtn.disabled = off.size === 0;
-    if (E.wordsCount) E.wordsCount.textContent = fill(view.texts.wordsInGame, { n: active, total: set.pairs.length });
+    if (E.wordsCount) {
+      // The arrow goes from the first column to the second one
+      const arrow = document.documentElement.dir === "rtl" ? "\u2190" : "\u2192";
+      const count = fill(view.texts.wordsInGame, { n: active, total: set.pairs.length });
+      E.wordsCount.textContent = `${languageName(set.langA)} ${arrow} ${languageName(set.langB)} \u00b7 ${count}`;
+    }
   }
 
   function bind() {
