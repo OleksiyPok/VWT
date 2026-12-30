@@ -1,0 +1,32 @@
+# path: en-uk/C1/Teamwork
+en;uk
+rapport;взаєморозуміння
+synergy;синергія
+cohesion;згуртованість
+camaraderie;товариськість
+mediate;виступати посередником
+de-escalate;знижувати напругу
+foster;плекати
+empower;наділяти повноваженнями
+undermine;підривати
+micromanage;надмірно контролювати
+transparency;прозорість
+inclusiveness;інклюзивність
+psychological safety;психологічна безпека
+candid;щирий і прямий
+diplomatic;дипломатичний
+assertive;наполегливий і впевнений
+forthcoming;охочий ділитися
+receptive;сприйнятливий
+reciprocate;відповідати взаємністю
+liaise;підтримувати зв’язок
+spearhead;очолювати
+alleviate;полегшувати
+friction;тертя
+grievance;скарга
+rift;розкол
+buy-in;згода й підтримка
+clear the air;розрядити обстановку
+read between the lines;читати між рядків
+go the extra mile;докладати додаткових зусиль
+play it by ear;діяти за обставинами

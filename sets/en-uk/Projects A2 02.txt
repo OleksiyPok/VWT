@@ -1,0 +1,32 @@
+# path: en-uk/A2/Projects
+en;uk
+speaker;доповідач
+audience;слухачі
+table;таблиця
+photo;фото
+video;відео
+file;файл
+folder;папка
+note;нотатка
+date;дата
+time;час
+week;тиждень
+month;місяць
+result;результат
+aim;ціль
+point;пункт
+open;відкривати
+close;закривати
+save;зберігати
+print;друкувати
+copy;копіювати
+draw;малювати
+count;рахувати
+prepare;готувати
+decide;вирішувати
+repeat;повторювати
+short;короткий
+long;довгий
+clear;зрозумілий
+same;той самий
+different;інший

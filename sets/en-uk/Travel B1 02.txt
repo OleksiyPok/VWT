@@ -1,0 +1,32 @@
+# path: en-uk/B1/Travel
+en;uk
+old town;старе місто
+landmark;пам’ятка-орієнтир
+guesthouse;гостьовий будинок
+lift;ліфт
+stairs;сходи
+air conditioning;кондиціонер
+key card;ключ-картка
+single room;одномісний номер
+full board;повний пансіон
+vacancy;вільний номер
+border;кордон
+visa;віза
+insurance;страхування
+delayed;затриманий рейс
+cancelled;скасований
+connection;стикувальний рейс
+aisle seat;місце біля проходу
+hand luggage;ручна поклажа
+petrol station;заправка
+motorway;автомагістраль
+car park;паркінг
+roundabout;круговий рух
+pavement;тротуар
+pedestrian crossing;пішохідний перехід
+take off;злітати
+land;приземлятися
+get on;сідати в транспорт
+get off;виходити з транспорту
+set off;вирушати
+souvenir;сувенір

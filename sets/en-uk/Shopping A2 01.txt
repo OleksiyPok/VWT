@@ -1,0 +1,32 @@
+# path: en-uk/A2/Shopping
+en;uk
+shop;крамниця
+market;ринок
+supermarket;супермаркет
+money;гроші
+price;ціна
+buy;купувати
+sell;продавати
+pay;платити
+cheap;дешевий
+expensive;дорогий
+cash;готівка
+card;банківська картка
+bread;хліб
+milk;молоко
+fruit;фрукти
+vegetables;овочі
+meat;м’ясо
+clothes;одяг
+shoes;взуття
+shirt;сорочка
+dress;сукня
+size;розмір
+big;великий
+small;малий
+colour;колір
+basket;кошик
+sale;розпродаж
+shop assistant;продавець
+shopping list;список покупок
+closed;зачинено

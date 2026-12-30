@@ -1,0 +1,32 @@
+# path: en-uk/C1/Travel
+en;uk
+wanderlust;жага мандрів
+sojourn;тимчасове перебування
+expedition;експедиція
+pilgrimage;паломництво
+thoroughfare;головна магістраль
+precinct;квартал особливого призначення
+hinterland;глибинка
+metropolis;мегаполіс
+skyline;обрис міста
+facade;фасад
+gentrification;джентрифікація
+urban sprawl;розповзання міста
+congestion charge;плата за в’їзд у центр
+park-and-ride;перехоплювальна парковка
+gridlock;транспортний колапс
+rolling stock;рухомий склад
+level crossing;залізничний переїзд
+interchange;транспортна розв’язка
+hard shoulder;узбіччя автостради
+red-eye flight;нічний авіарейс
+connecting hub;пересадковий вузол
+diversion;зміна маршруту
+grounded;не допущений до вильоту
+disembark;сходити на берег
+embark;підніматися на борт
+refundable;з поверненням коштів
+incidentals;дрібні додаткові витрати
+turndown service;вечірня підготовка номера
+boutique hotel;невеликий стильний готель
+dilapidated;занедбаний

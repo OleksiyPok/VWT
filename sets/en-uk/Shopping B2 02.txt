@@ -1,0 +1,32 @@
+# path: en-uk/B2/Shopping
+en;uk
+packaging;упаковка
+perishable;швидкопсувний
+shelf life;строк зберігання
+bulk buying;купівля великими партіями
+bundle;набір за однією ціною
+gift wrapping;подарункове пакування
+fitting;примірка
+alteration;підгонка одягу
+tailor-made;пошитий на замовлення
+off-the-peg;готовий одяг
+trendy;модний зараз
+outdated;застарілий
+top up;поповнювати рахунок
+direct debit;автосписання з рахунку
+transaction;транзакція
+invoice;рахунок-фактура
+proof of purchase;підтвердження покупки
+terms and conditions;умови та положення
+hidden fee;прихований платіж
+free trial;безплатний пробний період
+browse;переглядати без поспіху
+stock up;запасатися
+queue jumper;той, хто лізе без черги
+run out of;вичерпати запас
+sell like hot cakes;розлітатися як гарячі пиріжки
+cost an arm and a leg;коштувати шалені гроші
+be spoilt for choice;губитися від надміру вибору
+splash out on;тринькнути на щось
+money well spent;гроші, витрачені з користю
+buyer’s remorse;жаль після покупки

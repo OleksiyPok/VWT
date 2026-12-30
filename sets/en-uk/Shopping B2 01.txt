@@ -1,0 +1,32 @@
+# path: en-uk/B2/Shopping
+en;uk
+retailer;роздрібний продавець
+wholesale;оптовий продаж
+merchandise;товари на продаж
+outlet;магазин уцінених товарів
+chain store;мережевий магазин
+flagship store;головний магазин бренду
+self-checkout;каса самообслуговування
+barcode;штрихкод
+overcharge;взяти зайве
+rip-off;обдирання покупців
+markdown;уцінка
+clearance;ліквідація залишків
+impulse buy;спонтанна покупка
+splurge;розщедритися на себе
+shop around;порівнювати ціни
+haggle;торгуватися
+consumer;споживач
+warranty;гарантійне зобов’язання
+defective;бракований
+durable;довговічний
+counterfeit;підробка
+genuine;справжній, оригінальний
+subscription;передплата
+courier;кур’єр
+parcel;посилка
+shipping;пересилання
+backorder;замовлення відсутнього товару
+store credit;кредит магазину
+shopping spree;загул по магазинах
+value for money;вигідне співвідношення ціни і якості

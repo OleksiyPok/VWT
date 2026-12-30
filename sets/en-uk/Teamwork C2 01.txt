@@ -1,0 +1,32 @@
+# path: en-uk/C2/Teamwork
+en;uk
+collegiality;колегіальність
+esprit de corps;корпоративний дух
+magnanimous;великодушний
+obsequious;улесливий
+sycophant;підлабузник
+acrimony;озлобленість
+ostracize;піддавати остракізму
+placate;заспокоювати поступками
+appease;умиротворяти
+cajole;умовляти лестощами
+admonish;робити зауваження
+commiserate;співчувати
+banter;дружні підколювання
+repartee;дотепна перепалка
+circumlocution;багатослівні натяки
+equivocate;говорити двозначно
+obfuscate;затуманювати суть
+forthright;відвертий
+taciturn;мовчазний
+garrulous;балакучий
+officious;нав’язливо запопадливий
+recalcitrant;непокірний
+intransigence;непоступливість
+amicable;полюбовний
+convivial;привітно-невимушений
+schism;глибокий розбрат
+brinkmanship;балансування на межі
+tacit;мовчазно прийнятий
+quid pro quo;послуга за послугу
+bone of contention;яблуко розбрату

@@ -1,0 +1,32 @@
+# path: en-uk/C2/Shopping
+en;uk
+profligate;марнотратний понад міру
+spendthrift;гультіпака-марнотрат
+parsimony;скнарість
+penurious;злиденно ощадний
+miserly;скупий, як кощій
+opulent;пишно багатий
+ostentatious;показний
+garish;крикливо яскравий
+tawdry;дешево-блискучий
+kitsch;кітч
+sumptuous;розкішний на вигляд
+exquisite;витончений
+connoisseur;знавець
+aficionado;затятий шанувальник
+purveyor;постачальник вишуканого
+emporium;великий торговий дім
+bazaar;східний базар
+huckster;нахрапистий торгаш
+peddle;торгувати врознос
+barter;обмінюватися без грошей
+covet;жадати
+procure;роздобувати
+amass;нагромаджувати
+squander;розтринькувати
+fritter away;розпорошувати по дрібницях
+recoup;повернути витрачене
+defray;покривати витрати
+remuneration;грошова винагорода
+gratuity;чайові
+surfeit;надмір

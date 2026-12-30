@@ -1,0 +1,32 @@
+# path: en-uk/C2/Emotions
+en;uk
+beatific;блаженний
+disconsolate;невтішний
+incandescent;розпечений від гніву
+nonplussed;ошелешений
+blasé;пересичено байдужий
+solicitous;турботливо уважний
+punctilious;педантично церемонний
+pusillanimous;малодушний
+intrepid;безстрашний
+diffident;несміливий
+bellicose;войовничий
+misanthropic;людиноненависницький
+narcissistic;самозакоханий
+mendacious;брехливий
+ingenuous;простодушний
+urbane;світськи вишуканий
+uncouth;неотесаний
+parsimonious;скупуватий
+munificent;щедрий по-царськи
+capricious;примхливий
+wear a brave face;робити вигляд, що все гаразд
+seethe;кипіти всередині
+pine;марніти від туги
+wallow;упиватися своїм горем
+revel;розкошувати від утіхи
+bristle;наїжачуватися
+wince;кривитися від незручності
+balk;сахатися перед кроком
+be beside oneself;не тямити себе
+chip on one’s shoulder;комплекс давньої образи

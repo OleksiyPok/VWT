@@ -1,0 +1,32 @@
+# path: en-uk/A2/Travel
+en;uk
+city;місто
+town;містечко
+village;село
+hotel;готель
+room;номер, кімната
+bed;ліжко
+key;ключ
+bus;автобус
+train;поїзд
+plane;літак
+taxi;таксі
+car;автомобіль
+ticket;квиток
+station;вокзал
+airport;аеропорт
+street;вулиця
+map;карта
+bag;сумка
+suitcase;валіза
+passport;паспорт
+trip;поїздка
+holiday;відпустка
+museum;музей
+park;парк
+left;ліворуч
+right;праворуч
+straight on;прямо
+near;близько
+far;далеко
+arrive;прибувати

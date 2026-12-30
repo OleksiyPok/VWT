@@ -1,0 +1,32 @@
+# path: en-uk/C1/Teamwork
+en;uk
+interpersonal;міжособистісний
+hierarchy;ієрархія
+autonomy;самостійність
+mutual;взаємний
+adversarial;ворожо налаштований
+condescending;зверхній
+evasive;ухильний
+blunt;занадто прямий
+conciliatory;примирливий
+convey;доносити зміст
+elaborate;розповісти детальніше
+paraphrase;перефразувати
+reiterate;повторити ще раз
+defer to;поступатися чиїйсь думці
+weigh in;висловити вагому думку
+rally;згуртовувати
+icebreaker;вправа для знайомства
+scapegoat;цап-відбувайло
+turf war;боротьба за сфери впливу
+red tape;бюрократична тяганина
+groupthink;групове мислення
+attrition;плинність кадрів
+etiquette;етикет
+nuance;нюанс
+innuendo;натяк із підтекстом
+bring up to speed;ввести в курс справ
+bounce ideas off;обкатувати ідеї з кимось
+bury the hatchet;помиритися
+pull one’s weight;виконувати свою частку
+sugar-coat;прикрашати неприємне

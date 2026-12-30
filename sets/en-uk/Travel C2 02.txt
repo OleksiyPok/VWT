@@ -1,0 +1,32 @@
+# path: en-uk/C2/Travel
+en;uk
+conurbation;злита міська агломерація
+enclave;анклав
+bucolic;пасторальний
+verdant;буяючий зеленню
+vista;далека перспектива краєвиду
+environs;навколишні місця
+terra incognita;незвідана земля
+port of call;порт заходу
+way station;проміжна станція шляху
+gangway;трап
+berth;спальна полиця, причал
+bulkhead;перегородка в салоні
+tarmac;льотне покриття
+concourse;головний вестибюль вокзалу
+turnstile;турнікет
+cattle class;жартома про економклас
+gallivant;вештатися заради розваги
+traipse;плентатися втомлено
+saunter;прогулюватися вальяжно
+decamp;нишком вибратися
+repatriate;повертати на батьківщину
+expatriate;той, хто живе за кордоном
+itch to be off;нетерпляче рватися в дорогу
+as the crow flies;по прямій
+off the grid;без зв’язку з цивілізацією
+beat a retreat;поспіхом відступити
+make a beeline;попрямувати найкоротшим шляхом
+get one’s bearings;зорієнтуватися
+home from home;як удома
+the back of beyond;край світу

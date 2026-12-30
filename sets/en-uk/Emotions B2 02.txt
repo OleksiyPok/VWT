@@ -1,0 +1,32 @@
+# path: en-uk/B2/Emotions
+en;uk
+irritable;дратівливий
+insecure;невпевнений у собі
+vulnerable;вразливий
+enthusiastic;сповнений ентузіазму
+cynical;цинічний
+naive;наївний
+shrewd;кмітливий
+tolerant;толерантний
+spontaneous;спонтанний
+reserved;стриманий
+affectionate;ніжний
+possessive;власницький
+manipulative;маніпулятивний
+humble;смиренний
+vain;марнославний
+witty;дотепний
+gullible;легковірний
+level-headed;тверезомислячий
+thick-skinned;товстошкірий
+hot-tempered;запальний
+down-to-earth;приземлений і простий
+mixed feelings;суперечливі почуття
+peace of mind;душевний спокій
+bottle up;тримати в собі
+snap at;огризатися на
+mope;нудьгувати й кукситися
+sulk;дутися
+burst into tears;розридатися
+be over the moon;бути на сьомому небі
+get on one’s nerves;діяти на нерви

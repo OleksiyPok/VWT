@@ -1,0 +1,32 @@
+# path: en-uk/C1/Projects
+en;uk
+stipulate;обумовлювати
+earmark;виділяти кошти наперед
+expedite;прискорювати
+curtail;урізати
+forgo;відмовитися від
+consolidate;об’єднувати
+recalibrate;переналаштовувати
+synthesize;синтезувати
+posit;висувати тезу
+refute;спростовувати
+concede;визнати слушність
+contend;стверджувати
+drawback;недолік
+pitfall;підводний камінь
+hindsight;погляд заднім числом
+foresight;передбачливість
+momentum;набраний темп
+traction;перші ознаки успіху
+headway;помітне просування
+impetus;поштовх
+metric;показник
+baseline;вихідний рівень
+snapshot;миттєвий зріз
+deep dive;глибокий розбір
+elephant in the room;очевидна незручна тема
+low-hanging fruit;легкодосяжна вигода
+move the needle;дати відчутний зсув
+back to the drawing board;почати все спочатку
+in a nutshell;у двох словах
+food for thought;пожива для роздумів

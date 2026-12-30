@@ -1,0 +1,32 @@
+# path: en-uk/C2/Projects
+en;uk
+ballpark figure;приблизна цифра
+sine qua non;неодмінна умова
+modus operandi;спосіб дії
+status quo;наявний стан речей
+fait accompli;доконаний факт
+tour de force;блискуче досягнення
+magnum opus;головна праця життя
+hubris;зухвала самовпевненість
+perfunctory;формальний, для галочки
+meticulous;скрупульозний
+slapdash;зроблений абияк
+quixotic;донкіхотський
+Sisyphean;сізіфів
+Herculean;титанічний
+serendipitous;щасливо випадковий
+foregone conclusion;наперед відомий підсумок
+moot point;спірне питання
+red herring;відволікальний маневр
+straw man;викривлений аргумент опонента
+litmus test;лакмусовий папірець
+acid test;вирішальна перевірка
+jury is still out;остаточної відповіді ще немає
+cut the Gordian knot;розрубати гордіїв вузол
+split hairs;чіплятися до дрібниць
+belabour the point;надто довго розжовувати
+gloss over;замовчувати побіжно
+flesh out;наповнювати деталями
+iron out;залагоджувати дрібниці
+hit a snag;натрапити на перешкоду
+come to fruition;дати плоди

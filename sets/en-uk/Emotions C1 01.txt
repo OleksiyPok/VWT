@@ -1,0 +1,32 @@
+# path: en-uk/C1/Emotions
+en;uk
+elated;окрилений
+despondent;зневірений
+exasperated;доведений до відчаю
+indignant;обурений
+bewildered;розгублений
+disheartened;занепалий духом
+wistful;мрійливо-сумний
+sullen;насуплений
+apathetic;апатичний
+jaded;пересичений
+complacent;самовдоволений
+empathetic;емпатичний
+altruistic;альтруїстичний
+meddlesome;охочий пхати носа
+pretentious;претензійний
+obstinate;норовисто впертий
+volatile;непередбачувано мінливий
+stoic;стоїчний
+placid;незлобиво тихий
+exuberant;бурхливо життєрадісний
+integrity;порядність
+composure;самовладання
+disposition;схильність натури
+remorse;каяття
+resentment;затаєна образа
+euphoria;ейфорія
+melancholy;меланхолія
+serenity;безтурботний спокій
+angst;екзистенційна тривога
+self-pity;жаль до себе

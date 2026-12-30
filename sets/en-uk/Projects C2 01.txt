@@ -1,0 +1,32 @@
+# path: en-uk/C2/Projects
+en;uk
+exigency;нагальна потреба
+quagmire;трясовина проблем
+conundrum;головоломна дилема
+crux;суть проблеми
+linchpin;наріжний камінь
+harbinger;передвісник
+panacea;панацея
+paradigm shift;зміна парадигми
+cogent;вагомо аргументований
+trenchant;гостро влучний
+perspicuous;кришталево ясний
+convoluted;заплутаний
+tenuous;хиткий
+specious;оманливо правдоподібний
+untenable;неспроможний
+inexorable;невблаганний
+onerous;обтяжливий
+propitious;сприятливий
+expedient;доцільний у моменті
+nascent;зародковий
+moribund;занепадаючий
+adumbrate;ескізно накреслити
+promulgate;офіційно оприлюднити
+obviate;усувати потребу
+vitiate;зводити нанівець
+stymie;заганяти в глухий кут
+hamstring;паралізувати дії
+bolster;зміцнювати
+whittle down;поступово скорочувати
+dovetail;ідеально узгоджуватися

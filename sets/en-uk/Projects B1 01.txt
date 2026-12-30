@@ -1,0 +1,32 @@
+# path: en-uk/B1/Projects
+en;uk
+deadline;крайній термін
+budget;бюджет
+customer;клієнт
+product;продукт
+report;звіт
+chart;діаграма
+graph;графік
+introduction;вступ
+conclusion;висновок
+summary;короткий виклад
+research;дослідження
+data;дані
+step;крок
+stage;етап
+progress;поступ
+priority;пріоритет
+requirement;вимога
+improve;покращувати
+develop;розробляти
+draw up a plan;складати план
+present;представляти
+describe;описувати
+compare;порівнювати
+discuss;обговорювати
+assign;призначати
+complete;завершувати
+delay;затримка
+risk;ризик
+quality;якість
+handout;роздатковий матеріал

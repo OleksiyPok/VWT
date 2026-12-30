@@ -1,0 +1,32 @@
+# path: en-uk/B1/Teamwork
+en;uk
+teammate;товариш по команді
+newcomer;новачок
+experience;досвід
+skill;навичка
+role;роль
+goal;мета
+achievement;досягнення
+mistake;помилка
+solution;рішення
+misunderstanding;непорозуміння
+interrupt;перебивати
+mention;згадувати
+confirm;підтверджувати
+inform;повідомляти
+recommend;радити
+encourage;заохочувати
+volunteer;зголоситися
+replace;замінювати
+join;приєднуватися
+rely on;покладатися на
+get along;ладити
+catch up;наздоганяти новини
+in charge of;відповідальний за
+on time;вчасно
+by the way;до речі
+as soon as possible;якнайшвидше
+sick leave;лікарняний
+promotion;підвищення
+training;навчання персоналу
+atmosphere;атмосфера

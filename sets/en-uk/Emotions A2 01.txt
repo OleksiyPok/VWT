@@ -1,0 +1,32 @@
+# path: en-uk/A2/Emotions
+en;uk
+happy;щасливий
+sad;сумний
+angry;сердитий
+tired;втомлений
+hungry;голодний
+thirsty;спраглий
+scared;наляканий
+excited;схвильований від радості
+bored;знуджений
+surprised;здивований
+worried;стурбований
+calm;спокійний
+kind;добрий
+nice;милий
+shy;сором’язливий
+funny;смішний
+serious;серйозний
+clever;розумний
+lazy;ледачий
+brave;сміливий
+love;любов
+fear;страх
+smile;усмішка
+laugh;сміятися
+cry;плакати
+feel;відчувати
+mood;настрій
+sick;хворий
+well;здоровий
+glad;радий

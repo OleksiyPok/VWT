@@ -1,0 +1,32 @@
+# path: en-uk/C2/Travel
+en;uk
+peregrination;тривалі поневіряння
+odyssey;одіссея
+jaunt;коротка прогулянкова вилазка
+foray;вилазка в незнайоме
+wayfarer;подорожній
+itinerant;мандрівний
+nomadic;кочовий
+peripatetic;той, що постійно переїжджає
+cosmopolitan;космополітичний
+provincial;провінційний
+parochial;містечково обмежений
+idyllic;ідилічний
+halcyon;безхмарний, про дні
+arduous;виснажливо важкий
+circuitous;кружний
+serpentine;звивистий
+labyrinthine;лабіринтоподібний
+ramshackle;хиткий і обшарпаний
+palatial;палацовий
+spartan;спартанськи скромний
+hostelry;заїзд, корчма
+caravanserai;караван-сарай
+promenade;набережна для прогулянок
+esplanade;еспланада
+colonnade;колонада
+cloister;монастирська галерея
+rampart;оборонний вал
+spire;шпиль
+gargoyle;горгуля
+cul-de-sac;глухий кут вулиці

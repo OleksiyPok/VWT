@@ -1,0 +1,32 @@
+# path: en-uk/B2/Projects
+en;uk
+milestone;ключовий етап
+deliverable;очікуваний результат
+stakeholder;зацікавлена сторона
+scope;обсяг робіт
+timeline;часова шкала
+roadmap;дорожня карта
+allocate;розподіляти
+implement;впроваджувати
+outline;окреслювати
+demonstrate;демонструвати
+emphasize;наголошувати
+justify;обґрунтовувати
+feasible;здійсненний
+viable;життєздатний
+outcome;підсумок
+benchmark;еталон порівняння
+trade-off;вибір з поступками
+constraint;обмеження
+dependency;залежність
+contingency plan;запасний план
+kick-off;стартова зустріч
+walk through;пройтися по пунктах
+wrap up;завершувати виступ
+action item;доручення
+backlog;накопичені завдання
+sprint;короткий робочий цикл
+prototype;прототип
+rollout;поетапне впровадження
+visual aid;наочний засіб
+key takeaway;головний висновок

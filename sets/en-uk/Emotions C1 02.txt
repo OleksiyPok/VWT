@@ -1,0 +1,32 @@
+# path: en-uk/C1/Emotions
+en;uk
+livid;лютий
+mortified;згораючий від сорому
+aghast;нажаханий
+enthralled;зачарований
+perturbed;занепокоєний не на жарт
+crestfallen;похнюплений
+contrite;розкаяний
+smitten;по вуха закоханий
+forlorn;покинуто-нещасний
+skittish;полохливий
+fickle;непостійний
+callous;черствий
+vindictive;мстивий
+spiteful;злостивий
+tenacious;чіпко наполегливий
+prudent;обачний
+frugal;ощадливий
+discerning;проникливий
+impetuous;нестримно поспішний
+self-effacing;схильний себе применшувати
+happy-go-lucky;безжурний
+highly strung;з натягнутими нервами
+wear one’s heart on one’s sleeve;не приховувати почуттів
+keep a stiff upper lip;триматися мужньо
+be at the end of one’s tether;бути на межі терпіння
+have cold feet;злякатися в останню мить
+a lump in one’s throat;клубок у горлі
+butterflies in one’s stomach;трепет усередині
+on edge;на нервах
+in high spirits;у піднесеному настрої

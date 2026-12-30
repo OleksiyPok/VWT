@@ -1,0 +1,32 @@
+# path: en-uk/A2/Travel
+en;uk
+tourist;турист
+guide;екскурсовод
+bridge;міст
+river;річка
+square;площа
+castle;замок
+church;церква
+beach;пляж
+mountain;гора
+bike;велосипед
+ship;корабель
+tram;трамвай
+metro;метро
+bus stop;автобусна зупинка
+platform;платформа
+seat;місце для сидіння
+window seat;місце біля вікна
+bathroom;ванна кімната
+shower;душ
+towel;рушник
+breakfast;сніданок
+travel;подорожувати
+leave;від’їжджати
+book;бронювати
+stay;зупинятися на ночівлю
+drive;їхати за кермом
+fly;летіти
+walk;гуляти пішки
+corner;ріг вулиці
+entrance;вхід

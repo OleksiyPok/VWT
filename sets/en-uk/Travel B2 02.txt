@@ -1,0 +1,32 @@
+# path: en-uk/B2/Travel
+en;uk
+overbooking;продаж зайвих місць
+standby;черга на вільне місце
+upgrade;підвищення класу
+stopover;зупинка в дорозі
+departure lounge;зал вильоту
+customs declaration;митна декларація
+excess baggage;перевага багажу
+road works;дорожні роботи
+breakdown;поломка авто
+tow truck;евакуатор
+season ticket;проїзний абонемент
+ticket inspector;контролер
+validate a ticket;компостувати квиток
+sleeper train;нічний поїзд
+ferry;пором
+cruise;круїз
+harbour;гавань
+cobbled street;брукована вулиця
+alley;провулок
+viewpoint;оглядовий майданчик
+bustling;гамірний
+picturesque;мальовничий
+off the beaten track;далеко від туристичних стежок
+hit the road;рушати в путь
+drop off;висаджувати
+pick up;забирати пасажира
+see off;проводжати
+stop over;зробити проміжну ночівлю
+fully booked;повністю заброньований
+travel light;подорожувати без зайвих речей

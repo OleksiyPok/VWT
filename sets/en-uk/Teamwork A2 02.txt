@@ -1,0 +1,32 @@
+# path: en-uk/A2/Teamwork
+en;uk
+group;група
+member;учасник
+leader;лідер
+worker;працівник
+desk;робочий стіл
+computer;комп’ютер
+phone;телефон
+chat;чат
+news;новини
+problem;проблема
+send;надсилати
+share;ділитися
+explain;пояснювати
+understand;розуміти
+agree;погоджуватися
+start;починати
+finish;закінчувати
+wait;чекати
+meet;зустрічатися
+invite;запрошувати
+friendly;приязний
+polite;ввічливий
+ready;готовий
+important;важливий
+today;сьогодні
+tomorrow;завтра
+schedule;розклад
+day off;вихідний день
+See you soon;до скорої зустрічі
+Good luck;успіхів

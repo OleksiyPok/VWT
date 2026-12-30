@@ -1,0 +1,32 @@
+# path: en-uk/C1/Shopping
+en;uk
+consumerism;споживацтво
+purchasing power;купівельна спроможність
+discretionary spending;необов’язкові витрати
+price gouging;грабіжницьке завищення цін
+loss leader;приманка зі збитковою ціною
+upselling;нав’язування дорожчого
+cross-selling;пропозиція супутнього
+footfall;потік відвідувачів
+turnover;товарообіг
+markup;торгова надбавка
+inventory;товарні запаси
+replenish;поповнювати запаси
+recall a product;відкликати товар
+redeem;обміняти купон
+reimburse;відшкодовувати
+forfeit;втрачати право
+exorbitant;захмарний, про ціну
+extortionate;здирницький
+affordable;по кишені
+lavish;розкішно щедрий
+thrifty;економний
+extravagance;марнотратство
+frivolous;легковажний
+coveted;омріяний
+sought-after;дуже затребуваний
+bespoke;індивідуального виготовлення
+artisanal;кустарний, ручної роботи
+shoddy;неякісний
+flimsy;тендітно-хисткий
+knock-off;дешева копія

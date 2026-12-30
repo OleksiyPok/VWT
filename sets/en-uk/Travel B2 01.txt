@@ -1,0 +1,32 @@
+# path: en-uk/B2/Travel
+en;uk
+itinerary;маршрут подорожі
+layover;довга пересадка
+boarding;посадка на борт
+baggage claim;видача багажу
+overhead locker;верхня багажна полиця
+turbulence;турбулентність
+jet lag;збій біоритмів
+surcharge;доплата
+deposit;завдаток
+complimentary;безкоштовний від закладу
+amenities;зручності в номері
+housekeeping;прибирання номерів
+concierge;консьєрж
+suite;номер-люкс
+self-catering;з самостійним харчуванням
+off-season;несезон
+peak hours;години пік
+commuter;той, хто щодня їздить на роботу
+transfer;трансфер
+shuttle;автобус-човник
+car hire;прокат авто
+mileage;пробіг
+toll road;платна дорога
+detour;об’їзд
+outskirts;околиці
+suburb;передмістя
+district;район міста
+sights;визначні пам’ятки
+excursion;екскурсія
+package tour;пакетний тур

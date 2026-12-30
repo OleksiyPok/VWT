@@ -1,0 +1,32 @@
+# path: en-uk/B1/Projects
+en;uk
+objective;мета проєкту
+strategy;стратегія
+proposal;проєктна пропозиція
+feature;функція
+version;версія
+draft;чернетка
+template;шаблон
+survey;опитування
+test;випробування
+resources;ресурси
+cost;вартість
+profit;прибуток
+competitor;конкурент
+target group;цільова група
+issue;проблемне питання
+update;оновлення
+agenda;порядок денний
+minutes;протокол наради
+approve;схвалювати
+reject;відхиляти
+estimate;оцінювати приблизно
+organize;організовувати
+launch;запускати
+deliver;здавати результат
+review;переглядати
+highlight;виділяти головне
+summarize;підсумовувати
+ahead of schedule;з випередженням графіка
+to-do list;список справ
+overview;огляд

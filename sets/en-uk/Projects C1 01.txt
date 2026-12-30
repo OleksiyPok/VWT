@@ -1,0 +1,32 @@
+# path: en-uk/C1/Projects
+en;uk
+feasibility study;техніко-економічне обґрунтування
+proof of concept;перевірка концепції
+value proposition;ціннісна пропозиція
+scalability;масштабованість
+leverage;використати перевагу
+mitigate;зменшувати ризик
+incentivize;стимулювати
+substantiate;підкріплювати доказами
+articulate;чітко формулювати
+underscore;підкреслювати
+delineate;розмежовувати
+extrapolate;екстраполювати
+overarching;всеохопний
+granular;деталізований
+actionable;придатний до дії
+compelling;переконливий
+succinct;лаконічний
+tangible;відчутний
+incremental;поступовий
+iterative;повторюваний циклами
+holistic;цілісний
+pivotal;ключовий за значенням
+caveat;застереження
+shortfall;нестача
+scope creep;розповзання вимог
+burn rate;темп витрачання коштів
+critical path;критичний шлях
+due diligence;ретельна перевірка
+go-ahead;дозвіл починати
+segue;плавний перехід

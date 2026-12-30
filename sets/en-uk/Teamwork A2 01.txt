@@ -1,0 +1,32 @@
+# path: en-uk/A2/Teamwork
+en;uk
+team;команда
+colleague;колега
+boss;начальник
+meeting;нарада
+office;офіс
+job;робота
+task;завдання
+help;допомагати
+ask;запитувати
+answer;відповідати
+message;повідомлення
+call;дзвонити
+email;електронний лист
+talk;розмовляти
+listen;слухати
+question;питання
+idea;ідея
+plan;план
+together;разом
+busy;зайнятий
+free;вільний
+late;запізнілий
+early;ранній
+break;перерва
+lunch;обід
+thank you;дякую
+sorry;вибачте
+please;будь ласка
+hello;привіт
+goodbye;до побачення

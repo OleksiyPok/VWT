@@ -1,0 +1,32 @@
+# path: en-uk/B2/Teamwork
+en;uk
+collaboration;співпраця
+delegate;делегувати
+commitment;відданість справі
+accountability;підзвітність
+initiative;ініціатива
+compromise;компроміс
+conflict;конфлікт
+resolve;врегульовувати
+negotiate;вести переговори
+clarify;уточнювати
+keep in the loop;тримати в курсі
+follow up;повертатися до питання
+reach out;звертатися
+chip in;долучитися
+pitch in;підсобити
+brainstorm;проводити мозковий штурм
+consensus;консенсус
+constructive;конструктивний
+supportive;готовий підтримати
+approachable;відкритий до спілкування
+tactful;тактовний
+remote work;віддалена робота
+onboarding;введення в посаду
+mentor;наставник
+morale;бойовий дух
+bottleneck;вузьке місце
+workflow;робочий процес
+handover;передача справ
+assumption;припущення
+concern;занепокоєння

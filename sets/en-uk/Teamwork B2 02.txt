@@ -1,0 +1,32 @@
+# path: en-uk/B2/Teamwork
+en;uk
+cross-functional;міжфункціональний
+stand-up;коротка щоденна нарада
+one-on-one;зустріч віч-на-віч
+team player;командний гравець
+peer review;взаємна перевірка
+team spirit;командний дух
+shared goal;спільна мета
+open-door policy;політика відкритих дверей
+burnout;професійне вигорання
+work-life balance;баланс роботи й життя
+gossip;плітки
+tension;напруженість
+boundaries;особисті межі
+empathy;емпатія
+recognition;визнання заслуг
+contribute;робити внесок
+coordinate;координувати
+prioritize;визначати пріоритети
+acknowledge;визнавати
+address an issue;взятися за проблему
+raise a point;порушити питання
+back someone up;підстрахувати когось
+step in;втрутитися на допомогу
+hold back;стримуватися
+speak up;висловитися
+touch base;коротко зв’язатися
+heads-up;попередження наперед
+on the same page;однакове розуміння
+be swamped;бути заваленим роботою
+take over;перебрати на себе

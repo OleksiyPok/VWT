@@ -1,0 +1,32 @@
+# path: en-uk/C1/Shopping
+en;uk
+shoplifting;крадіжка в магазині
+store detective;охоронець у цивільному
+window dresser;оформлювач вітрин
+mystery shopper;таємний покупець
+haberdashery;галантерея
+delicatessen;гастрономія з делікатесами
+confectioner;кондитер
+stationer;продавець канцтоварів
+ironmonger;торговець залізними виробами
+thrift store;крамниця вживаних речей
+flea market;блошиний ринок
+pop-up shop;тимчасова крамничка
+e-tailer;онлайн-рітейлер
+drop-shipping;продаж без власного складу
+planned obsolescence;запланований вихід з ладу
+fair trade;справедлива торгівля
+greenwashing;удавана екологічність
+sales pitch;рекламні вмовляння
+gimmick;рекламний трюк
+fine print;дрібний шрифт угоди
+snap up;миттєво розхапати
+fork out;неохоче викласти гроші
+tighten one’s belt;затягнути пасок
+break the bank;спустошити бюджет
+pay through the nose;переплачувати втридорога
+a steal;майже задарма
+go halves;ділити навпіл
+foot the bill;оплатити рахунок за всіх
+make ends meet;зводити кінці з кінцями
+live beyond one’s means;жити не по кишені

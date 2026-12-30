@@ -1,0 +1,32 @@
+# path: en-uk/B2/Emotions
+en;uk
+overwhelmed;приголомшений навалою
+frustrated;фрустрований
+resentful;сповнений образи
+content;вдоволений
+thrilled;у захваті
+devastated;спустошений горем
+exhausted;виснажений
+restless;непосидючий
+apprehensive;повний лихих передчуттів
+indifferent;байдужий
+compassionate;жалісливий
+considerate;уважний до інших
+conscientious;сумлінний
+determined;рішучий
+impulsive;імпульсивний
+introverted;інтровертний
+extroverted;екстравертний
+self-conscious;зніяковілий через увагу
+narrow-minded;обмежений у поглядах
+trustworthy;гідний довіри
+resilience;стійкість духу
+self-esteem;самооцінка
+temperament;темперамент
+outburst;спалах емоцій
+grief;горе
+longing;туга
+contempt;презирство
+awe;благоговіння
+delight;захоплення
+dread;жах очікування

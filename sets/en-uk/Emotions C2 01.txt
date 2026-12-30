@@ -1,0 +1,32 @@
+# path: en-uk/C2/Emotions
+en;uk
+ebullient;бурхливо піднесений
+lugubrious;похмуро-тужливий
+sanguine;бадьоро впевнений
+phlegmatic;флегматичний
+choleric;холеричний
+mercurial;мінливий, мов ртуть
+irascible;гнівливий
+querulous;вічно ниючий
+truculent;задерикуватий
+morose;понурий
+pensive;задумливий
+equanimity;незворушність духу
+ennui;нудьга від пересиченості
+trepidation;острах
+chagrin;прикрість
+consternation;сум’яття
+exhilaration;радісне піднесення
+rapture;екстаз
+despair;відчай
+ambivalence;амбівалентність
+magnetism;особиста чарівність
+probity;кришталева чесність
+fortitude;сила духу
+guile;лукавство
+candour;прямодушність
+petulance;примхлива дратівливість
+bonhomie;добродушність
+sangfroid;холоднокровність
+schadenfreude;зловтіха
+nostalgia;ностальгія

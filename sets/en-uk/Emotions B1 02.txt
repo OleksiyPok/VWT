@@ -1,0 +1,32 @@
+# path: en-uk/B1/Emotions
+en;uk
+emotion;емоція
+feeling;почуття
+personality;особистість
+behaviour;поведінка
+temper;вдача
+courage;мужність
+pride;гордість
+shame;сором
+guilt;провина
+envy;заздрість
+hopeful;сповнений надії
+hopeless;безнадійний
+careless;безтурботно необачний
+careful;обережний
+reasonable;розсудливий
+independent;незалежний
+creative;творчий
+loyal;вірний
+arrogant;зарозумілий
+bossy;владний
+moody;з мінливим настроєм
+easy-going;легкий у спілкуванні
+hard-working;працьовитий
+open-minded;без упереджень
+cheer up;підбадьорити
+calm down;заспокоїтися
+fall in love;закохатися
+lose one’s temper;вийти з себе
+look forward to;чекати з нетерпінням
+be fed up;бути ситим по горло

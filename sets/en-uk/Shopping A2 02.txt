@@ -1,0 +1,32 @@
+# path: en-uk/A2/Shopping
+en;uk
+bakery;пекарня
+butcher;м’ясник
+pharmacy;аптека
+bookshop;книгарня
+trousers;штани
+skirt;спідниця
+coat;пальто
+hat;капелюх
+socks;шкарпетки
+jacket;куртка
+bottle;пляшка
+box;коробка
+packet;пачка
+kilo;кілограм
+half;половина
+coin;монета
+banknote;банкнота
+purse;гаманець для монет
+wallet;гаманець
+carrier bag;пакет для покупок
+gift;подарунок
+toy;іграшка
+queue;черга
+how much;скільки коштує
+need;потребувати
+want;хотіти
+try on;приміряти
+wear;носити одяг
+fresh;свіжий
+free of charge;безкоштовно

@@ -1,0 +1,32 @@
+# path: en-uk/B2/Projects
+en;uk
+pitch;презентація ідеї
+keynote;основна доповідь
+bullet point;пункт переліку
+pie chart;кругова діаграма
+bar chart;стовпчикова діаграма
+trend;тенденція
+forecast;прогноз
+revenue;виручка
+expenditure;витрати
+investment;інвестиція
+procurement;закупівля
+vendor;постачальник
+sign-off;остаточне погодження
+workaround;тимчасовий обхід
+setback;невдача на шляху
+overrun;перевищення ліміту
+streamline;спрощувати процес
+evaluate;оцінювати якість
+monitor;відстежувати
+validate;перевіряти обґрунтованість
+convince;переконувати
+field questions;відповідати на запитання залу
+digress;відхилятися від теми
+recap;коротко повторити
+break down;розкласти на частини
+put forward;висунути
+carry out;здійснювати
+fall behind;відставати
+on track;за графіком
+bottom line;головний підсумок

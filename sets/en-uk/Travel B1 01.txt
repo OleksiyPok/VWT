@@ -1,0 +1,32 @@
+# path: en-uk/B1/Travel
+en;uk
+reservation;бронювання
+reception;рецепція
+luggage;багаж
+backpack;рюкзак
+departure;відправлення
+arrival;прибуття
+flight;рейс
+gate;вихід на посадку
+boarding pass;посадковий талон
+customs;митниця
+passenger;пасажир
+timetable;розклад руху
+fare;плата за проїзд
+return ticket;квиток в обидва боки
+single ticket;квиток в один бік
+change trains;робити пересадку
+miss a train;спізнитися на поїзд
+accommodation;житло
+hostel;хостел
+double room;двомісний номер
+check in;заселятися
+check out;виселятися
+sightseeing;огляд визначних місць
+destination;пункт призначення
+journey;мандрівка
+abroad;за кордоном
+currency;валюта
+traffic jam;затор
+crossroads;перехрестя
+directions;пояснення дороги

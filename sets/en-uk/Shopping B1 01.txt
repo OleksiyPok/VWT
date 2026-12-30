@@ -1,0 +1,32 @@
+# path: en-uk/B1/Shopping
+en;uk
+customer service;обслуговування покупців
+receipt;чек
+refund;повернення коштів
+exchange;обмін товару
+discount;знижка
+bargain;вигідна покупка
+brand;торгова марка
+model;модель товару
+changing room;примірочна
+fit;пасувати за розміром
+suit;личити
+department store;універмаг
+shopping centre;торговий центр
+checkout;каса
+cashier;касир
+trolley;візок
+shelf;полиця
+aisle;ряд між полицями
+special offer;спеціальна пропозиція
+in stock;є в наявності
+sold out;розпродано
+order;замовляти
+delivery;доставка
+online shop;інтернет-магазин
+afford;дозволити собі купити
+save up;заощаджувати
+spend;витрачати
+borrow;позичати в когось
+change;решта
+guarantee;гарантія

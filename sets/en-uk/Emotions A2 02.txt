@@ -1,0 +1,32 @@
+# path: en-uk/A2/Emotions
+en;uk
+friend;друг
+heart;серце
+like;подобатися
+hate;ненавидіти
+hope;надія
+joy;радість
+afraid;боятися
+unhappy;нещасний
+fine;у порядку
+great;чудово
+terrible;жахливо
+quiet;тихий
+loud;гучний
+honest;чесний
+rude;грубий
+generous;щедрий
+greedy;жадібний
+strong;сильний
+weak;слабкий
+cheerful;веселий
+proud;гордий
+lonely;самотній
+sleepy;сонний
+interested;зацікавлений
+nervous;знервований
+miss;сумувати за
+enjoy;насолоджуватися
+hug;обіймати
+shout;кричати
+relax;відпочивати душею

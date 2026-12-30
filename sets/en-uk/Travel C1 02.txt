@@ -1,0 +1,32 @@
+# path: en-uk/C1/Travel
+en;uk
+quaint;старомодно милий
+secluded;усамітнений
+unspoilt;незайманий
+sweeping view;панорамний краєвид
+tourist trap;пастка для туристів
+overtourism;надмірний туризм
+globetrotter;невтомний мандрівник
+stowaway;безквитковий прихований пасажир
+chauffeur;особистий водій
+hitchhike;їздити автостопом
+meander;неквапно блукати
+traverse;перетинати
+venture;наважитися вирушити
+roam;блукати світом
+trek;долати пішки довгий шлях
+backtrack;повертатися тим самим шляхом
+get stranded;застрягнути в дорозі
+bump off a flight;зняти з переповненого рейсу
+break the journey;перервати поїздку на відпочинок
+live out of a suitcase;жити на валізах
+a stone’s throw;рукою подати
+in the middle of nowhere;у глушині
+rush hour crush;тиснява в годину пік
+right of way;перевага в русі
+jaywalking;перехід у недозволеному місці
+bollard;стовпчик-обмежувач
+kerb;бордюр
+viaduct;віадук
+funicular;фунікулер
+cable car;канатна дорога

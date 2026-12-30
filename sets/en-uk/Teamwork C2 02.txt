@@ -1,0 +1,32 @@
+# path: en-uk/C2/Teamwork
+en;uk
+interlocutor;співрозмовник
+diatribe;гнівна тирада
+platitude;банальність
+euphemism;евфемізм
+veiled;завуальований
+disingenuous;нещирий
+sanctimonious;святенницький
+supercilious;пихатий
+deferential;шанобливий
+unflappable;незворушний
+gregarious;товариський
+aloof;відсторонений
+insular;замкнений у своєму колі
+factionalism;поділ на угруповання
+nepotism;кумівство
+inveigle;заманювати хитрощами
+browbeat;залякувати
+stonewall;глухо опиратися
+extol;вихваляти
+castigate;нещадно критикувати
+vindicate;доводити правоту
+exonerate;знімати звинувачення
+mollify;пом’якшувати гнів
+galvanize;спонукати до дії
+hobnob;водити компанію з впливовими
+water under the bridge;що було, те загуло
+walk on eggshells;ходити навшпиньки
+toe the line;дотримуватися загальної лінії
+cross swords;схрестити шпаги
+a meeting of minds;повна єдність поглядів

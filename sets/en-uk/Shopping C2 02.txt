@@ -1,0 +1,32 @@
+# path: en-uk/C2/Shopping
+en;uk
+glut;затоварення ринку
+dearth;гостра нестача
+buyer’s market;ринок покупця
+price elasticity;цінова еластичність
+conspicuous consumption;демонстративне споживання
+retail therapy;шопінг для настрою
+compulsive buying;нав’язливе скуповування
+hoarding;патологічне накопичення
+bric-a-brac;дрібні старожитності
+curio;дивовижна дрібничка
+heirloom;родинна реліквія
+trinket;брязкальце-прикраса
+knick-knack;статуетка-дрібничка
+accoutrements;супутнє причандалля
+paraphernalia;спорядження з купою дрібниць
+wares;крам
+sundries;різна дрібнота
+haute couture;висока мода
+sartorial;пов’язаний з манерою одягатися
+dapper;елегантно вбраний
+frumpy;старомодно несмаковитий
+no-quibble returns;повернення без зайвих питань
+highway robbery;відвертий грабунок
+a pretty penny;кругленька сума
+for a song;за безцінь
+go for broke;поставити все на карту
+flash the cash;хизуватися грішми
+keep up with the Joneses;тягнутися за сусідами
+rob Peter to pay Paul;латати одну дірку, роблячи іншу
+the lion’s share;левова частка

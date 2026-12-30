@@ -1,0 +1,32 @@
+# path: en-uk/B1/Shopping
+en;uk
+stall;ятка
+greengrocer;овочевий магазин
+hardware shop;господарський магазин
+jeweller;ювелір
+florist;квіткар
+second-hand;уживаний
+fashion;мода
+style;стиль
+material;тканина
+cotton;бавовна
+leather;шкіра
+wool;вовна
+tight;тісний
+loose;вільний за кроєм
+label;етикетка
+expiry date;термін придатності
+ingredients;склад продукту
+frozen food;заморожені продукти
+tinned food;консерви
+household goods;товари для дому
+price tag;цінник
+contactless;безконтактний
+PIN code;пін-код
+instalments;оплата частинами
+return an item;повернути товар
+complain;скаржитися
+window shopping;розглядати вітрини
+opening hours;години роботи
+loyalty card;картка постійного клієнта
+voucher;ваучер

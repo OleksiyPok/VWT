@@ -1,0 +1,32 @@
+# path: en-uk/B1/Teamwork
+en;uk
+support;підтримувати
+cooperate;співпрацювати
+responsibility;відповідальність
+duty;обов’язок
+shift;зміна
+staff;персонал
+department;відділ
+manager;керівник
+advice;порада
+suggestion;пропозиція
+opinion;думка
+discussion;обговорення
+agreement;згода
+disagree;не погоджуватися
+apologize;вибачатися
+remind;нагадувати
+arrange;домовлятися про
+cancel;скасовувати
+postpone;відкладати
+reply;відповідь на лист
+attach;прикріплювати
+available;доступний
+reliable;надійний
+helpful;корисний у допомозі
+workload;навантаження
+overtime;понаднормові години
+small talk;світська бесіда
+feedback;зворотний зв’язок
+trust;довіра
+respect;повага

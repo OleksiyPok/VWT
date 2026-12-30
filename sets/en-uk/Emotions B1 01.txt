@@ -1,0 +1,32 @@
+# path: en-uk/B1/Emotions
+en;uk
+anxious;тривожний
+annoyed;роздратований
+upset;засмучений
+disappointed;розчарований
+embarrassed;збентежений
+jealous;ревнивий
+grateful;вдячний
+confident;впевнений у собі
+curious;допитливий
+patient;терплячий
+impatient;нетерплячий
+optimistic;оптимістичний
+pessimistic;песимістичний
+sensitive;чутливий
+stubborn;упертий
+selfish;егоїстичний
+ambitious;амбітний
+sociable;комунікабельний
+modest;скромний
+sincere;щирий
+stress;стрес
+relief;полегшення
+anger;гнів
+happiness;щастя
+sadness;смуток
+loneliness;самотність
+frightened;переляканий
+amazed;вражений
+satisfied;задоволений
+confused;спантеличений
