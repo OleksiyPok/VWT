@@ -139,7 +139,7 @@
     "promptOutputEmpty": "Wpisz temat, aby otrzymać tekst.",
     "promptCopy": "Kopiuj",
     "promptCopied": "Skopiowano",
-    "promptIntro": "Skopiuj tekst do czatu AI. Odpowiedź dodaj w „Biblioteka”: „Utwórz zestaw” (wklej) lub „Wczytaj plik” (zapisany plik).",
+    "promptIntro": "Pomaga tworzyć zestawy słów do tej aplikacji. Skopiuj tekst do czatu AI, potem dodaj jego odpowiedź w „Biblioteka”: „Utwórz zestaw” (wklej tekst) lub „Wczytaj plik” (jako .txt).",
     "promptTopicHolder": "Temat zestawu",
     "promptNameHolder": "Tworzona z tematu"
   },

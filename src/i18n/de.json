@@ -139,7 +139,7 @@
     "promptOutputEmpty": "Gib ein Thema ein, um den Text zu erhalten.",
     "promptCopy": "Kopieren",
     "promptCopied": "Kopiert",
-    "promptIntro": "Text in einen KI-Chat kopieren. Die Antwort unter „Bibliothek“ hinzufügen: „Set erstellen“ (einfügen) oder „Datei laden“ (gespeicherte Datei).",
+    "promptIntro": "Hilft, Wortsets für diese App zu erstellen. Text in einen KI-Chat kopieren, dann die Antwort unter „Bibliothek“ hinzufügen: „Set erstellen“ (Text einfügen) oder „Datei laden“ (als .txt-Datei).",
     "promptTopicHolder": "Thema des Sets",
     "promptNameHolder": "Wird aus dem Thema erzeugt"
   },

@@ -33,16 +33,11 @@ export function buildPrompt({ langA, langB, topic, count, name }) {
   const b = englishName(langB);
   const lines = [
     `Make a ${a} vocabulary list with ${b} translations.`,
-    `Topic: ${String(topic).trim()}`,
-    `Exactly ${count} pairs.`,
-    "",
+    `Topic: ${String(topic).trim()}. Exactly ${count} pairs.`,
     "Reply with one code block only:",
     `- line 1: ${langA};${langB}`,
     `- then one pair per line: ${a};${b}`,
-    "",
-    "Use real words or short phrases on the topic, correct spelling, base forms, the usual translation.",
-    'No duplicates, numbering, empty lines or ";" inside a word.',
-    "",
+    'Real words on the topic, correct spelling, base forms, the usual translation, no duplicates. No numbering, empty lines or ";" inside a word.',
     `File name: ${name || "Words 01"}.txt (UTF-8)`,
   ];
   return lines.join("\n");

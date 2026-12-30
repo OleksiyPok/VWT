@@ -139,7 +139,7 @@
     "promptOutputEmpty": "Zadejte téma, abyste získali text.",
     "promptCopy": "Kopírovat",
     "promptCopied": "Zkopírováno",
-    "promptIntro": "Zkopírujte text do AI chatu. Odpověď přidejte v části „Knihovna“: „Vytvořit sadu“ (vložit) nebo „Načíst soubor“ (uložený soubor).",
+    "promptIntro": "Pomáhá vytvářet sady slov pro tuto aplikaci. Zkopírujte text do AI chatu a odpověď přidejte v části „Knihovna“: „Vytvořit sadu“ (vložit text) nebo „Načíst soubor“ (jako .txt).",
     "promptTopicHolder": "Téma sady",
     "promptNameHolder": "Vytvoří se z tématu"
   },

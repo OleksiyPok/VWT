@@ -139,7 +139,7 @@
     "promptOutputEmpty": "Enter a topic to get the text.",
     "promptCopy": "Copy",
     "promptCopied": "Copied",
-    "promptIntro": "Copy the text into any AI chat. Add the answer in Library: “Create set” (paste it) or “Load file” (saved file).",
+    "promptIntro": "Helps create word sets for this app. Copy the text into any AI chat, then add its answer in Library: “Create set” (paste the text) or “Load file” (as a .txt file).",
     "promptTopicHolder": "Topic of the set",
     "promptNameHolder": "Made from the topic"
   },

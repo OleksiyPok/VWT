@@ -139,7 +139,7 @@
     "promptOutputEmpty": "Metni almak için bir konu girin.",
     "promptCopy": "Kopyala",
     "promptCopied": "Kopyalandı",
-    "promptIntro": "Metni bir yapay zekâ sohbetine kopyalayın. Yanıtı “Kitaplık” bölümünde ekleyin: “Set oluştur” (yapıştır) veya “Dosya yükle” (kayıtlı dosya).",
+    "promptIntro": "Bu uygulama için kelime setleri oluşturmaya yardım eder. Metni bir yapay zekâ sohbetine kopyalayın, yanıtını “Kitaplık” bölümünde ekleyin: “Set oluştur” (metni yapıştır) veya “Dosya yükle” (.txt olarak).",
     "promptTopicHolder": "Setin konusu",
     "promptNameHolder": "Konudan oluşturulur"
   },

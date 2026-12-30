@@ -139,7 +139,7 @@
     "promptOutputEmpty": "Saisissez un thème pour obtenir le texte.",
     "promptCopy": "Copier",
     "promptCopied": "Copié",
-    "promptIntro": "Copiez le texte dans un chat IA. Ajoutez la réponse dans « Bibliothèque » : « Créer une série » (collez-la) ou « Charger un fichier » (fichier enregistré).",
+    "promptIntro": "Aide à créer des jeux de mots pour cette application. Copiez le texte dans un chat IA, puis ajoutez sa réponse dans « Bibliothèque » : « Créer une série » (coller le texte) ou « Charger un fichier » (au format .txt).",
     "promptTopicHolder": "Thème du jeu de mots",
     "promptNameHolder": "Créé à partir du thème"
   },

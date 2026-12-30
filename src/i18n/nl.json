@@ -139,7 +139,7 @@
     "promptOutputEmpty": "Vul een onderwerp in om de tekst te krijgen.",
     "promptCopy": "Kopiëren",
     "promptCopied": "Gekopieerd",
-    "promptIntro": "Kopieer de tekst naar een AI-chat. Voeg het antwoord toe in Bibliotheek: “Set maken” (plakken) of “Bestand laden” (opgeslagen bestand).",
+    "promptIntro": "Helpt bij het maken van woordensets voor deze app. Kopieer de tekst naar een AI-chat en voeg het antwoord toe in Bibliotheek: “Set maken” (tekst plakken) of “Bestand laden” (als .txt-bestand).",
     "promptTopicHolder": "Thema van de set",
     "promptNameHolder": "Wordt gemaakt uit het thema"
   },
