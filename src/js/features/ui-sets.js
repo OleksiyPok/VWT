@@ -324,11 +324,8 @@ export function createUiSets(ctx, { languageName, onManage }) {
     if (document.activeElement !== E.promptCount) E.promptCount.value = form.count;
     E.promptCount.min = 4;
     E.promptCount.max = max;
-    const example = suggestFileName(form.topic) || t().promptNameExampleValue;
     if (!form.touched) form.name = suggestFileName(form.topic);
     if (document.activeElement !== E.promptName) E.promptName.value = form.name;
-    E.promptName.placeholder = example;
-    E.promptNameHint.textContent = fill(t().promptNameHint, { example: t().promptNameExampleValue });
     const ready = !!form.topic.trim();
     E.promptOutput.value = ready ? buildPrompt({ langA: form.a, langB: form.b, topic: form.topic, count: form.count, name: cleanFileName(form.name) || suggestFileName(form.topic) }) : "";
     E.promptOutput.placeholder = t().promptOutputEmpty;

@@ -59,7 +59,6 @@ export const SELECTORS = {
   promptTopic: "#promptTopic",
   promptCount: "#promptCount",
   promptName: "#promptName",
-  promptNameHint: "#promptNameHint",
   promptOutput: "#promptOutput",
   promptCopyBtn: "#promptCopyBtn",
   setsAddRow: "#setsAddRow",

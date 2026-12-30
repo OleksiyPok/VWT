@@ -129,16 +129,15 @@
     "promptLangA": "Taal om te leren",
     "promptLangB": "Vertaaltaal",
     "promptTopic": "Onderwerp",
-    "promptTopicExample": "Reizen in de bergen",
     "promptCount": "Aantal woorden",
     "promptName": "Bestandsnaam",
-    "promptNameHint": "Aanbevolen: onderwerp en nummer, bijv. “{example}”.",
-    "promptNameExampleValue": "Reizen 01",
     "promptOutput": "Tekst voor de AI",
     "promptOutputEmpty": "Vul een onderwerp in om de tekst te krijgen.",
     "promptCopy": "Kopiëren",
     "promptCopied": "Gekopieerd",
-    "promptHint": "Plak deze tekst in een willekeurige AI-chat. Sla het antwoord op als .txt met de naam hierboven (UTF-8) en gebruik “Bestand laden”, of kopieer het antwoord en gebruik “Tekst plakken”."
+    "promptIntro": "Helpt bij het maken van woordensets voor deze app. Het formulier geeft een kant-en-klare vraag voor elke AI-chat; het antwoord sla je op als bestand en laad je hier.",
+    "promptTopicHolder": "Thema van de set",
+    "promptNameHolder": "Wordt gemaakt uit het thema"
   },
   "languages": {
     "en": "Engels",

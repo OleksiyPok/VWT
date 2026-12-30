@@ -129,16 +129,15 @@
     "promptLangA": "Język do nauki",
     "promptLangB": "Język tłumaczenia",
     "promptTopic": "Temat",
-    "promptTopicExample": "Podróże w góry",
     "promptCount": "Liczba słów",
     "promptName": "Nazwa pliku",
-    "promptNameHint": "Zalecane: temat i numer, np. „{example}”.",
-    "promptNameExampleValue": "Podróże 01",
     "promptOutput": "Tekst dla AI",
     "promptOutputEmpty": "Wpisz temat, aby otrzymać tekst.",
     "promptCopy": "Kopiuj",
     "promptCopied": "Skopiowano",
-    "promptHint": "Wklej ten tekst do dowolnego czatu AI. Zapisz odpowiedź jako .txt z nazwą powyżej (UTF-8) i użyj „Wczytaj plik” albo skopiuj odpowiedź i użyj „Wklej tekst”."
+    "promptIntro": "Pomaga tworzyć zestawy słów do tej aplikacji. Formularz daje gotowe zapytanie do dowolnego czatu AI; odpowiedź zapisuje się w pliku i wczytuje tutaj.",
+    "promptTopicHolder": "Temat zestawu",
+    "promptNameHolder": "Tworzona z tematu"
   },
   "languages": {
     "en": "Angielski",

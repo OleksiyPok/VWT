@@ -129,16 +129,15 @@
     "promptLangA": "Idioma a aprender",
     "promptLangB": "Idioma de tradução",
     "promptTopic": "Tema",
-    "promptTopicExample": "Viajar nas montanhas",
     "promptCount": "Número de palavras",
     "promptName": "Nome do arquivo",
-    "promptNameHint": "Recomendado: tema e número, p. ex. “{example}”.",
-    "promptNameExampleValue": "Viagens 01",
     "promptOutput": "Texto para a IA",
     "promptOutputEmpty": "Digite um tema para obter o texto.",
     "promptCopy": "Copiar",
     "promptCopied": "Copiado",
-    "promptHint": "Cole este texto em qualquer chat de IA. Salve a resposta como .txt com o nome acima (UTF-8) e use “Carregar arquivo”, ou copie a resposta e use “Colar texto”."
+    "promptIntro": "Ajuda a criar conjuntos de palavras para este app. O formulário dá um pedido pronto para qualquer chat de IA; a resposta é salva como arquivo e carregada aqui.",
+    "promptTopicHolder": "Tema do conjunto",
+    "promptNameHolder": "Criado a partir do tema"
   },
   "languages": {
     "en": "Inglês",

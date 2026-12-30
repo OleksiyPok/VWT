@@ -129,16 +129,15 @@
     "promptLangA": "Lingua da imparare",
     "promptLangB": "Lingua di traduzione",
     "promptTopic": "Argomento",
-    "promptTopicExample": "Viaggiare in montagna",
     "promptCount": "Numero di parole",
     "promptName": "Nome del file",
-    "promptNameHint": "Consigliato: argomento e numero, ad es. «{example}».",
-    "promptNameExampleValue": "Viaggi 01",
     "promptOutput": "Testo per l’IA",
     "promptOutputEmpty": "Inserisci un argomento per ottenere il testo.",
     "promptCopy": "Copia",
     "promptCopied": "Copiato",
-    "promptHint": "Incolla questo testo in una qualsiasi chat IA. Salva la risposta come .txt con il nome sopra (UTF-8) e usa «Carica file», oppure copia la risposta e usa «Incolla testo»."
+    "promptIntro": "Aiuta a creare set di parole per questa app. Il modulo fornisce una richiesta pronta per qualsiasi chat IA; la risposta si salva come file e si carica qui.",
+    "promptTopicHolder": "Argomento del set",
+    "promptNameHolder": "Creato dall’argomento"
   },
   "languages": {
     "en": "Inglese",

@@ -129,16 +129,15 @@
     "promptLangA": "Jazyk k učení",
     "promptLangB": "Jazyk překladu",
     "promptTopic": "Téma",
-    "promptTopicExample": "Cestování po horách",
     "promptCount": "Počet slov",
     "promptName": "Název souboru",
-    "promptNameHint": "Doporučeno: téma a číslo, např. „{example}“.",
-    "promptNameExampleValue": "Cestování 01",
     "promptOutput": "Text pro AI",
     "promptOutputEmpty": "Zadejte téma, abyste získali text.",
     "promptCopy": "Kopírovat",
     "promptCopied": "Zkopírováno",
-    "promptHint": "Vložte tento text do libovolného AI chatu. Odpověď uložte jako .txt s názvem výše (UTF-8) a použijte „Načíst soubor“, nebo odpověď zkopírujte a použijte „Vložit text“."
+    "promptIntro": "Pomáhá vytvářet sady slov pro tuto aplikaci. Formulář poskytne hotový dotaz pro libovolný AI chat; odpověď se uloží do souboru a načte sem.",
+    "promptTopicHolder": "Téma sady",
+    "promptNameHolder": "Vytvoří se z tématu"
   },
   "languages": {
     "en": "Angličtina",

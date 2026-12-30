@@ -480,19 +480,18 @@ water;вода</pre>
             </div>
           </div>
           <div class="lib-prompt is-hidden" id="setsPrompt">
+            <p class="hint-text" data-i18n="promptIntro"></p>
             <div class="lib-prompt-row">
               <label class="lib-field"><span data-i18n="promptLangA">Language to learn</span><select class="lib-input" id="promptLangA"></select></label>
               <label class="lib-field"><span data-i18n="promptLangB">Translation language</span><select class="lib-input" id="promptLangB"></select></label>
             </div>
-            <label class="lib-field"><span data-i18n="promptTopic">Topic</span><input type="text" class="lib-input" id="promptTopic" maxlength="80" autocomplete="off" data-i18n-placeholder="promptTopicExample" /></label>
+            <label class="lib-field"><span data-i18n="promptTopic">Topic</span><input type="text" class="lib-input" id="promptTopic" maxlength="80" autocomplete="off" data-i18n-placeholder="promptTopicHolder" /></label>
             <div class="lib-prompt-row">
               <label class="lib-field"><span data-i18n="promptCount">Number of words</span><input type="number" class="lib-input" id="promptCount" inputmode="numeric" /></label>
-              <label class="lib-field"><span data-i18n="promptName">File name</span><input type="text" class="lib-input" id="promptName" maxlength="60" autocomplete="off" /></label>
+              <label class="lib-field"><span data-i18n="promptName">File name</span><input type="text" class="lib-input" id="promptName" maxlength="60" autocomplete="off" data-i18n-placeholder="promptNameHolder" /></label>
             </div>
-            <p class="hint-text" id="promptNameHint"></p>
             <label class="lib-field"><span data-i18n="promptOutput">Text for the AI</span><textarea class="lib-input sets-sheet-text" id="promptOutput" rows="10" readonly spellcheck="false"></textarea></label>
             <button type="button" class="lib-btn is-primary" id="promptCopyBtn" disabled data-i18n="promptCopy">Copy</button>
-            <p class="hint-text" id="promptHint" data-i18n="promptHint"></p>
           </div>
           <div class="lib-actions" id="setsAddRow">
             <div class="lib-group">

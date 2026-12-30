@@ -129,16 +129,15 @@
     "promptLangA": "Langue à apprendre",
     "promptLangB": "Langue de traduction",
     "promptTopic": "Thème",
-    "promptTopicExample": "Voyager en montagne",
     "promptCount": "Nombre de mots",
     "promptName": "Nom du fichier",
-    "promptNameHint": "Recommandé : thème et numéro, p. ex. « {example} ».",
-    "promptNameExampleValue": "Voyages 01",
     "promptOutput": "Texte pour l’IA",
     "promptOutputEmpty": "Saisissez un thème pour obtenir le texte.",
     "promptCopy": "Copier",
     "promptCopied": "Copié",
-    "promptHint": "Collez ce texte dans n’importe quel chat IA. Enregistrez la réponse en .txt avec le nom ci-dessus (UTF-8), puis utilisez « Charger un fichier », ou copiez la réponse et utilisez « Coller le texte »."
+    "promptIntro": "Aide à créer des jeux de mots pour cette application. Le formulaire fournit une requête prête pour n’importe quel chat IA ; la réponse est enregistrée dans un fichier et chargée ici.",
+    "promptTopicHolder": "Thème du jeu de mots",
+    "promptNameHolder": "Créé à partir du thème"
   },
   "languages": {
     "en": "Anglais",

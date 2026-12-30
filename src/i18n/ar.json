@@ -129,16 +129,15 @@
     "promptLangA": "لغة التعلّم",
     "promptLangB": "لغة الترجمة",
     "promptTopic": "الموضوع",
-    "promptTopicExample": "السفر في الجبال",
     "promptCount": "عدد الكلمات",
     "promptName": "اسم الملف",
-    "promptNameHint": "موصى به: الموضوع والرقم، مثل «{example}».",
-    "promptNameExampleValue": "سفر 01",
     "promptOutput": "نص للذكاء الاصطناعي",
     "promptOutputEmpty": "أدخل موضوعًا للحصول على النص.",
     "promptCopy": "نسخ",
     "promptCopied": "تم النسخ",
-    "promptHint": "الصق هذا النص في أي محادثة ذكاء اصطناعي. احفظ الإجابة بصيغة ‎.txt‎ بالاسم أعلاه (UTF-8) ثم استخدم «تحميل ملف»، أو انسخ الإجابة واستخدم «لصق نص»."
+    "promptIntro": "يساعد على إنشاء مجموعات كلمات لهذا التطبيق. يعطي النموذج طلبًا جاهزًا لأي محادثة ذكاء اصطناعي، وتُحفظ إجابتها في ملف وتُحمَّل هنا.",
+    "promptTopicHolder": "موضوع المجموعة",
+    "promptNameHolder": "يُنشأ من الموضوع"
   },
   "languages": {
     "en": "الإنجليزية",

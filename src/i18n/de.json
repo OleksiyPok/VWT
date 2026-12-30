@@ -129,16 +129,15 @@
     "promptLangA": "Zu lernende Sprache",
     "promptLangB": "Übersetzungssprache",
     "promptTopic": "Thema",
-    "promptTopicExample": "Reisen in den Bergen",
     "promptCount": "Anzahl der Wörter",
     "promptName": "Dateiname",
-    "promptNameHint": "Empfohlen: Thema und Nummer, z. B. „{example}“.",
-    "promptNameExampleValue": "Reisen 01",
     "promptOutput": "Text für die KI",
     "promptOutputEmpty": "Gib ein Thema ein, um den Text zu erhalten.",
     "promptCopy": "Kopieren",
     "promptCopied": "Kopiert",
-    "promptHint": "Füge diesen Text in einen beliebigen KI-Chat ein. Speichere die Antwort als .txt mit dem Namen oben (UTF-8) und nutze „Datei laden“, oder kopiere die Antwort und nutze „Text einfügen“."
+    "promptIntro": "Hilft, Wortsets für diese App zu erstellen. Das Formular liefert eine fertige Anfrage für einen beliebigen KI-Chat; die Antwort wird als Datei gespeichert und hier geladen.",
+    "promptTopicHolder": "Thema des Sets",
+    "promptNameHolder": "Wird aus dem Thema erzeugt"
   },
   "languages": {
     "en": "Englisch",
