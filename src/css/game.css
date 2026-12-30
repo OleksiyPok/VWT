@@ -1115,6 +1115,17 @@ body.is-rows-playing .rows-foot {
   min-height: 0;
   overflow-y: auto;
 }
+/* A wide screen: a narrow window in the middle, not the whole screen */
+@media (min-width: 640px) {
+  #gameSettingsModal {
+    align-items: center;
+  }
+  #gameSettingsModal .app-modal-content {
+    width: min(480px, 92vw);
+    max-width: 480px;
+    border-radius: 10px;
+  }
+}
 .game-info {
   /* A fixed space from the indicators (it does not depend on the digits) */
   margin-inline-start: 10px;
