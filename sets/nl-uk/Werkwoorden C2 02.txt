@@ -1,0 +1,32 @@
+# path: nl-uk/C2/Werkwoorden
+nl;uk
+aanschurken tegen;підлабузнюватися до
+bedwelmen;одурманювати
+beschimpen;лаяти
+bezigen;вживати
+bezwadderen;паплюжити
+dedaigneren;зневажати
+delibereren;довго радитися
+echoën;відлунювати
+fulmineren;громити
+gruwen;жахатися
+hekkensluiten;бути останнім
+inpalmen;підкорювати
+kissebissen;сперечатися
+koeioneren;знущатися
+kwinkeleren;щебетати
+lanterfanten;байдикувати
+lispelen;шепелявити
+mijmeren;мріяти
+neerbuigen;зверхньо ставитися
+ontfutselen;видурювати
+oreren;виголошувати промову
+paaien;улещувати
+piekeren;журитися
+prakkiseren;ламати голову
+ringeloren;командувати
+smalen;глузувати
+sakkeren;бурчати
+temporiseren;тягнути час
+verbloemen;маскувати
+verfoeien;ненавидіти

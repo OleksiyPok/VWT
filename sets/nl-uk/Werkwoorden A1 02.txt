@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Werkwoorden
+nl;uk
+rennen;бігти
+vallen;падати
+gooien;кидати
+trekken;тягнути
+dragen;нести
+poetsen;чистити
+bedanken;дякувати
+regenen;йти (про дощ)
+schijnen;світити
+wonen;жити
+werken;працювати
+leren;вчити
+spreken;говорити
+kopen;купувати
+verkopen;продавати
+betalen;платити
+vragen;питати
+antwoorden;відповідати
+beginnen;починати
+stoppen;зупиняти
+wachten;чекати
+helpen;допомагати
+denken;думати
+kennen;знати
+weten;знати
+vinden;знаходити
+zoeken;шукати
+nemen;брати
+geven;давати
+brengen;приносити

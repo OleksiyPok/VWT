@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Werkwoorden
+nl;uk
+schrijven;писати
+lezen;читати
+luisteren;слухати
+kijken;дивитися
+slapen;спати
+schoonmaken;прибирати
+verhuizen;переїжджати
+passen;приміряти
+sturen;надсилати
+begrijpen;розуміти
+overstappen;пересідати
+strijken;прасувати
+trouwen;одружуватися
+feliciteren;вітати
+vertellen;розповідати
+controleren;перевіряти
+gebruiken;використовувати
+vertrekken;вирушати
+worden;ставати
+moeten;мусити
+zullen;буду (майбутній час)
+krijgen;отримувати
+laten;дозволяти
+houden;тримати
+blijven;залишатися
+mogen;мати дозвіл
+volgen;слідувати
+praten;розмовляти
+lijken;здаватися
+leven;жити

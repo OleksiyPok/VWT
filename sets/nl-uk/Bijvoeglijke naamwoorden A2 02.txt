@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Bijvoeglijke naamwoorden
+nl;uk
+ongeduldig;нетерплячий
+jaloers;заздрісний
+dankbaar;вдячний
+tevreden;задоволений
+geschikt;придатний
+ingewikkeld;складний
+eenvoudig;простий
+voorlopig;тимчасовий
+gratis;безкоштовний
+slordig;недбалий
+onverschillig;байдужий
+blond;світловолосий
+welkom;ласкаво просимо
+ongelukkig;нещасний
+eenzaam;самотній
+mager;худий
+zeker;певний
+dood;мертвий
+vast;постійний
+prachtig;розкішний
+mogelijk;можливий
+bekend;відомий
+verschillend;різний
+vreselijk;жахливий
+donker;темний
+gek;божевільний
+vrij;вільний
+vrolijk;веселий
+duidelijk;зрозумілий
+heerlijk;чудовий

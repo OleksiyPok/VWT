@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Werkwoorden
+nl;uk
+zijn;бути
+hebben;мати
+gaan;йти
+komen;приходити
+doen;робити
+maken;виготовляти
+eten;їсти
+drinken;пити
+lopen;ходити
+zitten;сидіти
+staan;стояти
+liggen;лежати
+zien;бачити
+horen;чути
+zeggen;казати
+heten;називатися
+spelen;грати
+wassen;мити
+fietsen;їздити на велосипеді
+rijden;їхати
+zwemmen;плавати
+dansen;танцювати
+bellen;телефонувати
+lachen;сміятися
+huilen;плакати
+willen;хотіти
+kunnen;могти
+pakken;хапати
+leggen;класти
+zetten;ставити

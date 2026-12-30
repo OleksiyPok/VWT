@@ -1,0 +1,32 @@
+# path: nl-uk/C1/Bijwoorden
+nl;uk
+nochtans;утім
+niettemin;тим не менш
+desalniettemin;проте
+dientengevolge;внаслідок цього
+onverwijld;без зволікання
+allengs;потроху
+veeleer;радше
+wellicht;мабуть
+bijwijlen;подекуди
+terloops;мимохідь
+onverhoopt;зненацька
+ternauwernood;ледве-ледве
+schoorvoetend;неохоче
+stelselmatig;систематично
+gaandeweg;поступово
+alsnog;все ж таки
+vooralsnog;поки що
+immer;завжди
+zijdelings;побічно
+ettelijke malen;не раз
+met name;зокрема
+bij uitstek;якнайбільше
+ten slotte;нарешті
+in wezen;по суті
+naar verluidt;за чутками
+tot dusver;досі
+van meet af aan;від самого початку
+in allerijl;нашвидкуруч
+op slag;одразу
+bij voorbaat;заздалегідь

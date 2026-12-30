@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Zelfstandige naamwoorden
+nl;uk
+de opleiding;освіта
+de klacht;скарга
+de rekening;рахунок
+het bericht;повідомлення
+het gebruik;використання
+de toekomst;майбутнє
+het verleden;минуле
+de ervaring;досвід
+het gesprek;розмова
+het verschil;різниця
+het voordeel;перевага
+de oplossing;розв'язання
+de fout;помилка
+de regel;правило
+de huur;оренда
+de werkgever;роботодавець
+de werknemer;працівник
+de vergadering;нарада
+de gezondheid;здоров'я
+het medicijn;ліки
+het verkeer;рух
+de inwoner;мешканець
+de vrijwilliger;волонтер
+de ontwikkeling;розвиток
+de voorstelling;вистава
+het publiek;публіка
+de krant;газета
+de uitzending;трансляція
+de advertentie;оголошення
+de boete;штраф

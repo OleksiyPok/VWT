@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Bijvoeglijke naamwoorden
+nl;uk
+boos;злий
+bang;наляканий
+ander;інший
+echt;справжній
+ver;далекий
+gewoon;звичайний
+leuk;приємний
+eigen;власний
+belangrijk;важливий
+hard;твердий
+nodig;потрібний
+lekker;смачний
+vreemd;дивний
+zacht;м'який
+lief;милий
+stil;тихий
+klaar;готовий
+fijn;чудовий
+waar;правдивий
+wakker;неспящий
+bijzonder;особливий
+dezelfde;той самий
+extra;додатковий
+bruin;коричневий
+verdrietig;сумний
+verbaasd;здивований
+normaal;нормальний
+ruim;просторий
+engels;англійський
+interessant;цікавий

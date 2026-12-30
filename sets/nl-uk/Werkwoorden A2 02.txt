@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Werkwoorden
+nl;uk
+huren;орендувати
+sparen;заощаджувати
+lenen;позичати
+ruilen;обмінювати
+kiezen;вибирати
+ontvangen;одержувати
+invullen;заповнювати
+oefenen;вправлятися
+herhalen;повторювати
+uitleggen;пояснювати
+vergeten;забувати
+missen;пропускати
+hopen;сподіватися
+voelen;відчувати
+rusten;відпочивати
+wandelen;прогулюватися
+instappen;сідати
+uitstappen;виходити
+opladen;заряджати
+ophangen;вішати
+inpakken;пакувати
+meenemen;брати з собою
+terugbrengen;повертати
+afhalen;забирати
+ophalen;забирати
+wegbrengen;відвозити
+parkeren;паркувати
+tanken;заправляти
+oversteken;переходити
+afslaan;повертати

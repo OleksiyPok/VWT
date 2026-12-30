@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Werkwoorden
+nl;uk
+volstaan;вистачати
+ontbreken;бракувати
+voortvloeien;випливати
+afzien van;відмовлятися від
+rekening houden met;брати до уваги
+verstrekken;надавати
+verlenen;жалувати
+toekennen;присуджувати
+vernietigen;знищувати
+herstellen;відновлювати
+vernieuwen;оновлювати
+samenvatten;підсумовувати
+onderbouwen;обґрунтовувати
+weergeven;відтворювати
+samenhangen;бути пов'язаним
+overschatten;переоцінювати
+onderschatten;недооцінювати
+verzwijgen;приховувати
+onthullen;розкривати
+vrijspreken;виправдовувати
+bemiddelen;посередничати
+toezien;наглядати
+aftreden;йти у відставку
+integreren;інтегрувати
+ondervragen;допитувати
+verkennen;досліджувати місцевість
+aanspreken;звертатися
+beoefenen;займатися
+klikken;клацати
+vervullen;виконувати

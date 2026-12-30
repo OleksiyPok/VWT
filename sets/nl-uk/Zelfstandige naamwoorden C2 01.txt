@@ -1,0 +1,32 @@
+# path: nl-uk/C2/Zelfstandige naamwoorden
+nl;uk
+de beslommering;щоденний клопіт
+de bravoure;бравада
+het conglomeraat;конгломерат
+de deemoed;смирення
+het echec;фіаско
+de eigengereidheid;норовистість
+de franje;оздоби
+de gril;примха
+de hachelijkheid;ризикованість
+de hang;потяг
+de kift;заздрість
+de lankmoedigheid;довготерпіння
+het mededogen;співчуття
+de mikmak;усяка всячина
+de obstinatie;впертість
+de onmin;незлагода
+het onbehagen;дискомфорт
+de opsmuk;прикраса
+het palet;палітра
+de pendant;парна річ
+de ratjetoe;мішанина
+de scepsis;скептицизм
+het soelaas;полегшення
+de teloorgang;занепад
+de tijdgeest;дух часу
+het vernuft;кмітливість
+de wansmaak;несмак
+de wrevel;досада
+het zelfbeklag;жалість до себе
+de zweem;відтінок

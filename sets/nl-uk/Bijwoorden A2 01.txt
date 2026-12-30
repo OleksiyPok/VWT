@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Bijwoorden
+nl;uk
+gisteren;вчора
+vaak;часто
+overal;всюди
+meestal;зазвичай
+later;пізніше
+nog steeds;досі
+eindelijk;нарешті
+opeens;раптом
+vanavond;цього вечора
+vannacht;цієї ночі
+morgenochtend;завтра зранку
+overmorgen;післязавтра
+eergisteren;позавчора
+binnenkort;незабаром
+precies;точно
+erg;дуже
+vooral;особливо
+natuurlijk;звичайно
+helaas;на жаль
+gelukkig;на щастя
+vooruit;уперед
+achteruit;назад
+dagelijks;щодня
+vroeger;раніше
+intussen;тим часом
+minstens;щонайменше
+tenminste;принаймні
+inderdaad;справді
+trouwens;до речі
+bovendien;крім того

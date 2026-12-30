@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Zelfstandige naamwoorden
+nl;uk
+de meningsuiting;свобода слова
+de verrijking;збагачення
+de ladder;драбина
+de vlieg;муха
+de luchthaven;аеропорт
+de crèche;ясла
+het symptoom;симптом
+het imago;імідж
+de sterkte;міцність
+het standbeeld;статуя
+de transparantie;прозорість
+de vervalsing;підробка
+de hittegolf;хвиля спеки
+de legende;легенда
+de kerktoren;дзвіниця
+de grafiek;графік
+de cliënt;клієнт
+de opkomst;зростання
+de werkgroep;робоча група
+de natie;нація
+het tarief;тариф
+de woordenschat;словниковий запас
+de kenner;знавець
+het behoud;збереження
+het handboek;підручник
+het object;об'єкт
+de brochure;брошура
+de nachtmerrie;кошмар
+de vloek;прокляття
+het gerucht;чутка

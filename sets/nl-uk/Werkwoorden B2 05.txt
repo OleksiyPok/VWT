@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Werkwoorden
+nl;uk
+onderdrukken;пригнічувати
+schatten;оцінювати
+beletten;перешкоджати
+goedkeuren;схвалювати
+omzetten;перетворювати
+misleiden;вводити в оману
+uitschakelen;вимикати
+wijden;присвячувати
+suggereren;натякати
+falen;зазнавати невдачі
+aanleren;опановувати
+verleiden;спокушати
+inrichten;обладнувати
+intrigeren;інтригувати
+ordenen;впорядковувати
+presteren;досягати результатів
+toebrengen;завдавати
+aantreffen;заставати
+overstromen;затоплювати
+bundelen;об'єднувати
+bemannen;укомплектовувати персоналом
+wijzigen;змінювати
+emigreren;емігрувати
+aanraden;рекомендувати
+importeren;імпортувати
+inruilen;обмінювати
+waarnemen;сприймати
+verwoorden;висловлювати словами
+waarborgen;забезпечувати
+betreden;ступати

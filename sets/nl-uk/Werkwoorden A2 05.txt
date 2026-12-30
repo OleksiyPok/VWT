@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Werkwoorden
+nl;uk
+plagen;дражнити
+verrassen;дивувати
+onderhandelen;вести переговори
+beschuldigen;звинувачувати
+voorkomen;запобігати
+aanpassen;пристосовувати
+onderzoeken;досліджувати
+verhogen;підвищувати
+verminderen;зменшувати
+bereiken;досягати
+waarschuwen;попереджати
+voorspellen;передбачати
+bespreken;обговорювати
+erven;успадковувати
+heffen;стягувати
+stimuleren;стимулювати
+afnemen;зменшуватися
+instemmen;погоджуватися
+intrekken;скасовувати
+veroordelen;засуджувати
+schreeuwen;кричати
+duren;тривати
+verbazen;дивувати
+roepen;гукати
+knikken;кивати
+bestaan;існувати
+slaan;бити
+gebeuren;траплятися
+stellen;ставити
+hoeven;потребувати

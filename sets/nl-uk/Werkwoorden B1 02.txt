@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Werkwoorden
+nl;uk
+afschrijven;списувати
+ruzie maken;сваритися
+goedmaken;виправляти
+beïnvloeden;впливати
+overwegen;обмірковувати
+verwijzen;посилатися
+handhaven;забезпечувати дотримання
+verzoeken;просити
+ondernemen;вживати заходів
+beperken;обмежувати
+uitbreiden;розширювати
+ondersteunen;підтримувати
+vertegenwoordigen;представляти
+beoordelen;оцінювати
+concluderen;робити висновок
+investeren;інвестувати
+bezuinigen;економити
+verbeteren;покращувати
+toenemen;збільшуватися
+verwerken;обробляти
+vermelden;згадувати
+aanduiden;позначати
+onderscheiden;розрізняти
+aanklagen;притягати до відповідальності
+ingrijpen;втручатися
+optreden;діяти
+aanwijzen;призначати
+benoemen;призначати на посаду
+oprichten;засновувати
+hangen;висіти

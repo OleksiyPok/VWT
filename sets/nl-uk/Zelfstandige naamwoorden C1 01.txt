@@ -1,0 +1,32 @@
+# path: nl-uk/C1/Zelfstandige naamwoorden
+nl;uk
+de nuance;нюанс
+de strekking;суть
+het dilemma;дилема
+de tegenstrijdigheid;суперечність
+de misvatting;хибне уявлення
+de zienswijze;погляд
+de gevolgtrekking;умовивід
+het uitgangspunt;відправна точка
+de kanttekening;застереження
+de randvoorwaarde;передумова
+het spanningsveld;поле напруги
+de wisselwerking;взаємодія
+de doelstelling;мета
+het draagvlak;суспільна підтримка
+de aanleiding;привід
+de schaarste;дефіцит
+het evenwicht;рівновага
+de afweging;зважування
+de beschouwing;роздум
+de achterstand;відставання
+de verwevenheid;переплетеність
+de handelwijze;спосіб дій
+de toelichting;пояснювальна записка
+het gedachtegoed;ідейна спадщина
+de tegemoetkoming;компенсація
+de toetsing;перевірка
+de bewijslast;тягар доведення
+het perspectief;перспектива
+de aanbeveling;рекомендація
+de hoofdlijn;основна лінія

@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Bijvoeglijke naamwoorden
+nl;uk
+verplicht;обов'язковий
+aanzienlijk;значний
+geleidelijk;поступовий
+hardnekkig;упертий
+doeltreffend;дієвий
+omstreden;суперечливий
+voordelig;вигідний
+aannemelijk;правдоподібний
+gelijkwaardig;рівноцінний
+beknopt;стислий
+terughoudend;стриманий
+vooruitstrevend;прогресивний
+behoudend;консервативний
+veelzijdig;різнобічний
+eenzijdig;однобічний
+wederzijds;взаємний
+ingrijpend;кардинальний
+nauwkeurig;точний
+vastberaden;рішучий
+verontwaardigd;обурений
+welvarend;заможний
+schaars;дефіцитний
+overvloedig;рясний
+intelligent;розумний
+onduidelijk;незрозумілий
+arrogant;зарозумілий
+talloos;незліченний
+gehandicapt;з інвалідністю
+vrouwelijk;жіночий
+koloniaal;колоніальний

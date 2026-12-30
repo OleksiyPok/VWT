@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Zelfstandige naamwoorden
+nl;uk
+het kussen;подушка
+de deken;ковдра
+de la;шухляда
+het plafond;стеля
+het dak;дах
+de schutting;паркан
+de portemonnee;гаманець
+de paraplu;парасолька
+de bril;окуляри
+de oplader;зарядний пристрій
+het toetsenbord;клавіатура
+de postzegel;поштова марка
+het pakket;посилка
+de rij;черга
+de ingang;вхід
+de uitgang;вихід
+het stoplicht;світлофор
+de rotonde;кругова розв'язка
+de uitleg;пояснення
+de reden;причина
+de kans;шанс
+het doel;мета
+de gewoonte;звичка
+het onderwerp;тема
+de omgeving;оточення
+de bijeenkomst;зустріч
+het besluit;рішення
+het stadhuis;ратуша
+de belasting;податок
+het onderzoek;дослідження

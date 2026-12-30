@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Werkwoorden
+nl;uk
+protesteren;протестувати
+verrichten;виконувати
+experimenteren;експериментувати
+samenwonen;жити разом
+scoren;забивати
+afstuderen;закінчувати навчання
+begeleiden;супроводжувати
+registreren;реєструвати
+profiteren;мати вигоду
+opgroeien;дорослішати
+toelaten;допускати
+doorbrengen;проводити
+berekenen;обчислювати
+stamelen;белькотіти
+weggooien;викидати
+respecteren;поважати
+opbellen;дзвонити
+vervoeren;перевозити
+inzetten;задіювати
+pesten;цькувати
+uitkiezen;добирати
+stikken;задихатися
+verbreken;розривати
+verwarren;плутати
+boeien;захоплювати
+toevoegen;додавати
+verblijven;перебувати
+voorzien;передбачати
+aanvaarden;погоджуватися
+vervuilen;забруднювати

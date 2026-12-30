@@ -1,0 +1,32 @@
+# path: nl-uk/C1/Werkwoorden
+nl;uk
+aanzwengelen;запускати
+afkalven;розмиватися
+afzwakken;пом'якшувати
+bekokstoven;задумувати потайки
+beknotten;жорстко обмежувати
+bestempelen;вважати
+bevroeden;здогадуватися
+boycotten;бойкотувати
+doordrukken;пробивати
+gispen;різко критикувати
+heroverwegen;переглядати рішення
+indammen;стримувати
+inkleden;формулювати делікатно
+kortwieken;підрізати крила
+loochenen;заперечувати
+omzeilen;обходити
+ontzenuwen;спростовувати
+oprakelen;ворушити минуле
+overhevelen;переказувати
+pareren;відбивати
+rechtzetten;виправляти
+stroken met;узгоджуватися з
+strekken tot;слугувати
+tarten;кидати виклик
+uitmonden in;закінчуватися
+verdoezelen;замовчувати
+verkondigen;проголошувати
+verloochenen;зрікатися
+volharden;наполягати
+wraken;відводити

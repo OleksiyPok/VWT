@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Zelfstandige naamwoorden
+nl;uk
+de man;чоловік
+de vrouw;жінка
+het kind;дитина
+het meisje;дівчинка
+de vader;батько
+de moeder;мати
+de broer;брат
+de zus;сестра
+de vriend;друг
+de school;школа
+het boek;книга
+het bed;ліжко
+de hond;собака
+de kat;кіт
+het water;вода
+de appel;яблуко
+het ei;яйце
+de koffie;кава
+de dag;день
+de schoen;взуття
+de tuin;сад
+de zon;сонце
+het oog;око
+de voet;ступня
+de oma;бабуся
+de zoon;син
+de dochter;дочка
+het bord;тарілка
+het vlees;м'ясо
+de winkel;магазин

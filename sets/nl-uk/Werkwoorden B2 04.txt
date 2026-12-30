@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Werkwoorden
+nl;uk
+blokkeren;блокувати
+kalmeren;заспокоюватися
+inhuren;наймати
+verdringen;витісняти
+beëindigen;припиняти
+garanderen;гарантувати
+verkrijgen;здобувати
+verwijderen;видаляти
+negeren;ігнорувати
+worstelen;боротися
+promoten;просувати
+constateren;констатувати
+afspelen;відтворювати
+definiëren;визначати
+voorafgaan;передувати
+verantwoorden;обґрунтовувати
+vergroten;збільшувати
+aanbrengen;наносити
+uitlenen;давати в позику
+inloggen;входити в систему
+doorbreken;прориватися
+karakteriseren;характеризувати
+vergezellen;супроводжувати
+fungeren;виступати в ролі
+verontrusten;тривожити
+afbreken;руйнувати
+inlichten;повідомляти
+domineren;домінувати
+uitkijken;остерігатися
+selecteren;відбирати

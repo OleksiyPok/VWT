@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Bijvoeglijke naamwoorden
+nl;uk
+nuttig;корисний
+simpel;простий
+dringend;нагальний
+succesvol;успішний
+schadelijk;шкідливий
+academisch;академічний
+vierkant;квадратний
+definitief;остаточний
+degelijk;солідний
+krachtig;потужний
+opvallend;помітний
+zorgvuldig;ретельний
+onzeker;невпевнений
+militair;військовий
+emotioneel;емоційний
+avontuurlijk;пригодницький
+wereldberoemd;всесвітньо відомий
+professioneel;професійний
+deskundig;фаховий
+ambitieus;амбітний
+alleenstaand;неодружений
+plaatselijk;місцевий
+gevoelig;чутливий
+massaal;масовий
+indrukwekkend;вражаючий
+commercieel;комерційний
+specifiek;конкретний
+puur;чистий
+automatisch;автоматичний
+letterlijk;буквальний

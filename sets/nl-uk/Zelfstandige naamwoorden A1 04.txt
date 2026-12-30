@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Zelfstandige naamwoorden
+nl;uk
+het idee;ідея
+de zee;море
+het haar;волосся
+de leerling;учень
+de dokter;лікар
+het antwoord;відповідь
+de soort;вид
+het hoofdstuk;розділ
+de reis;подорож
+de informatie;інформація
+de kerk;церква
+de euro;євро
+de les;урок
+de minuut;хвилина
+het plan;план
+de vriendin;подруга
+de muziek;музика
+het strand;пляж
+de slaapkamer;спальня
+de klas;клас
+de ochtend;ранок
+de thee;чай
+het bier;пиво
+de kleur;колір
+de fles;пляшка
+het product;продукт
+de website;вебсайт
+de organisatie;організація
+de kaart;карта
+de telefoon;телефон

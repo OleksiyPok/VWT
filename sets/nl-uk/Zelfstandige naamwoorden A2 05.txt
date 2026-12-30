@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Zelfstandige naamwoorden
+nl;uk
+de schuld;борг
+de aanbetaling;завдаток
+de voorraad;запас
+de overheid;влада
+de maatschappij;суспільство
+de economie;економіка
+de belangstelling;зацікавленість
+de waarde;цінність
+de aandacht;увага
+het gevaar;небезпека
+de verwachting;очікування
+de voorwaarde;умова
+de oorzaak;причина
+het bewijs;доказ
+de winst;прибуток
+de aardappel;картопля
+de knie;коліно
+de tekening;малюнок
+het voetbal;футбол
+de boterham;бутерброд
+de koek;печиво
+het appartement;квартира
+het lawaai;шум
+de verdieping;поверх
+de tijd;час
+de koning;король
+het verhaal;історія
+het woord;слово
+de wereld;світ
+het dier;тварина

@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Werkwoorden
+nl;uk
+knuffelen;обіймати
+aanzetten;вмикати
+wegen;важити
+overwinnen;долати
+uitvinden;винаходити
+opzeggen;розривати договір
+verlengen;продовжувати
+benadrukken;підкреслювати
+bijdragen;сприяти
+bevestigen;підтверджувати
+vaststellen;встановлювати
+nastreven;прагнути
+vermoeden;підозрювати
+verduidelijken;уточнювати
+afwijzen;відхиляти
+naleven;дотримуватися
+toelichten;роз'яснювати
+afhandelen;залагоджувати
+aantonen;продемонструвати
+veronderstellen;припускати
+benaderen;підходити
+inschatten;оцінювати
+signaleren;сигналізувати
+aankaarten;порушувати питання
+betogen;обстоювати
+vergoeden;відшкодовувати
+aansporen;спонукати
+belemmeren;заважати
+bevorderen;просувати
+verslechteren;погіршуватися

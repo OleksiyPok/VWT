@@ -1,0 +1,32 @@
+# path: nl-uk/C1/Werkwoorden
+nl;uk
+aanvechten;оскаржувати
+bewerkstelligen;домагатися
+doorgronden;осягати
+onderschrijven;підтримувати
+ontkrachten;спростовувати
+overschrijden;перевищувати
+verwaarlozen;нехтувати
+bagatelliseren;применшувати
+benadelen;завдавати шкоди
+bestendigen;закріплювати
+betwisten;заперечувати
+doorvoeren;проводити
+herzien;переглядати
+incasseren;витримувати удар
+naderen;наближатися
+onderkennen;усвідомлювати
+ontlopen;ухилятися
+opleggen;накладати
+opheffen;скасовувати
+overbruggen;долати розрив
+schorsen;призупиняти
+stroomlijnen;впорядковувати
+tegemoetkomen;йти назустріч
+toeschrijven;приписувати
+uitsluiten;виключати
+verankeren;закріплювати
+verwerven;набувати
+weerleggen;спростовувати
+relativeren;дивитися з відстані
+verhelderen;прояснювати

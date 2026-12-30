@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Bijwoorden
+nl;uk
+rechtdoor;прямо
+desondanks;попри це
+bijgevolg;отже
+kennelijk;вочевидь
+vermoedelijk;імовірно
+ogenschijnlijk;нібито
+voorheen;раніше
+destijds;тоді
+grotendeels;здебільшого
+deels;частково
+uitsluitend;виключно
+hoofdzakelijk;переважно
+geenszins;аж ніяк
+allerminst;аж ніяк не
+zodoende;таким чином
+derhalve;тож
+aanvankelijk;спочатку
+kortom;коротше кажучи
+althans;принаймні
+ongetwijfeld;безсумнівно
+hooguit;щонайбільше
+driemaal;тричі
+tweemaal;двічі
+voort;далі
+hiervan;з цього
+waaraan;до чого
+zopas;щойно
+daaruit;з цього
+doorgaans;як правило
+tussenbeide;поміж

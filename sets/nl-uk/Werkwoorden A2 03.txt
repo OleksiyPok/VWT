@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Werkwoorden
+nl;uk
+verdwalen;заблукати
+verkouden worden;застудитися
+hoesten;кашляти
+niezen;чхати
+genezen;одужувати
+groeien;рости
+ontdekken;відкривати
+herinneren;нагадувати
+zich herinneren;пам'ятати
+veranderen;змінювати
+proberen;пробувати
+lukken;вдаватися
+mislukken;зазнавати невдачі
+ontwikkelen;розвивати
+bewijzen;доводити
+merken;помічати
+verbieden;забороняти
+weigeren;відмовлятися
+bedoelen;мати на увазі
+deelnemen;брати участь
+uitnodigen;запрошувати
+bestellen;замовляти
+reserveren;бронювати
+aankomen;прибувати
+solliciteren;подавати заявку на роботу
+aanmelden;реєструвати
+uitstellen;відкладати
+regelen;влаштовувати
+beslissen;вирішувати
+overtuigen;переконувати

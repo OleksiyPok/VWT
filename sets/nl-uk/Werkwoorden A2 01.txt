@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Werkwoorden
+nl;uk
+koken;готувати
+zingen;співати
+tekenen;малювати
+springen;стрибати
+vangen;ловити
+duwen;штовхати
+douchen;приймати душ
+winkelen;ходити по магазинах
+tellen;рахувати
+noemen;називати
+groeten;вітатися
+kussen;цілувати
+fluiten;свистіти
+vliegen;літати
+varen;плисти
+sneeuwen;йти (про сніг)
+waaien;дути
+kloppen;стукати
+drukken;натискати
+draaien;крутити
+reizen;подорожувати
+halen;приносити
+openen;відкривати
+sluiten;закривати
+opstaan;вставати
+aankleden;одягатися
+ontbijten;снідати
+opruimen;прибирати
+bakken;пекти
+snijden;різати

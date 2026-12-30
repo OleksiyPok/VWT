@@ -1,0 +1,32 @@
+# path: nl-uk/C2/Bijwoorden
+nl;uk
+onderhand;тим часом
+gemeenlijk;зазвичай
+veelal;здебільшого
+evenzeer;так само
+temeer;тим більше
+allerwegen;повсюди
+alras;невдовзі
+wederom;знову
+voorwaar;воістину
+bijster;надто
+ietwat;трохи
+goeddeels;здебільшого
+louter;суто
+zonder meer;безперечно
+bij nader inzien;якщо добре подумати
+te elfder ure;в останню хвилину
+van lieverlede;мало-помалу
+in genen dele;ані трохи
+bij tijd en wijle;час від часу
+ten enenmale;цілковито
+op stel en sprong;негайно
+te pas en te onpas;доречно й недоречно
+met dien verstande;з тією умовою
+tot overmaat van ramp;на довершення лиха
+in het wilde weg;навмання
+uit den boze;абсолютно неприпустимо
+ten overstaan van;в присутності
+heden ten dage;в наш час
+onverhoeds;несподівано
+languit;на весь зріст

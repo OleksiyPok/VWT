@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Werkwoorden
+nl;uk
+wijzen;вказувати
+geloven;вірити
+klinken;звучати
+tonen;показувати
+behoren;належати
+dienen;служити
+verklaren;заявляти
+produceren;виробляти
+creëren;створювати
+betrekken;залучати
+interesseren;цікавити
+voldoen;відповідати вимогам
+vestigen;оселятися
+starten;запускати
+lijden;страждати
+publiceren;публікувати
+verspreiden;поширювати
+uitvoeren;виконувати
+bevinden;знаходитися
+beheersen;опановувати
+beschouwen;розглядати
+terechtkomen;потрапляти
+verbinden;з'єднувати
+beschikken;мати в розпорядженні
+opleveren;давати результат
+vermijden;уникати
+bevatten;містити
+plaatsvinden;відбуватися
+aantrekken;приваблювати
+ervaren;переживати

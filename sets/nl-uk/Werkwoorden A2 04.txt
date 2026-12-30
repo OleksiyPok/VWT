@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Werkwoorden
+nl;uk
+klagen;скаржитися
+beloven;обіцяти
+vertrouwen;довіряти
+twijfelen;сумніватися
+verwachten;очікувати
+schrikken;лякатися
+genieten;насолоджуватися
+wennen;звикати
+besteden;витрачати
+verdienen;заробляти
+uitgeven;витрачати гроші
+repareren;ремонтувати
+verzamelen;збирати
+ontslaan;звільняти
+verzorgen;доглядати
+beschermen;захищати
+opgeven;здаватися
+nadenken;міркувати
+bedenken;придумувати
+uitzoeken;з'ясовувати
+zich vergissen;помилятися
+zich haasten;поспішати
+zich vervelen;нудьгувати
+zich schamen;соромитися
+zich ergeren;дратуватися
+zich inschrijven;записуватися
+storten;вносити
+opnemen;знімати
+terugbetalen;повертати гроші
+troosten;втішати

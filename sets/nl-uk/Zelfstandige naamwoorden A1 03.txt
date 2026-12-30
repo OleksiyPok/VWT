@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Zelfstandige naamwoorden
+nl;uk
+het fruit;фрукти
+de collega;колега
+de koelkast;холодильник
+de kast;шафа
+de vloer;підлога
+het horloge;годинник
+de file;затор
+de mens;людина
+het jaar;рік
+het land;країна
+het uur;година
+de keer;раз
+het leven;життя
+het paar;пара
+de beet;укус
+de naam;ім'я
+de familie;рідні
+het ding;річ
+de boot;човен
+het probleem;проблема
+de brief;лист
+de meneer;пан
+de vraag;питання
+de taal;мова
+de maand;місяць
+de grond;земля
+de baas;начальник
+de avond;вечір
+de stem;голос
+de mevrouw;пані

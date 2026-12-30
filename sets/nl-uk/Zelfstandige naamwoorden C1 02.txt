@@ -1,0 +1,32 @@
+# path: nl-uk/C1/Zelfstandige naamwoorden
+nl;uk
+de teneur;тон
+de tendens;тенденція
+de discrepantie;розбіжність
+de willekeur;свавілля
+de terughoudendheid;стриманість
+de voortvarendheid;енергійність
+de doortastendheid;рішучість
+de weerbaarheid;стійкість
+de kentering;поворотний момент
+de impasse;глухий кут
+het manco;вада
+het euvel;хиба
+de inbreuk;порушення
+de aantijging;звинувачення
+het verweer;захист
+de bezinning;осмислення
+de zelfgenoegzaamheid;самовдоволеність
+de eensgezindheid;одностайність
+de verdeeldheid;розбрат
+de speelruimte;простір для маневру
+de slagkracht;дієвість
+de reikwijdte;охоплення
+de grondslag;підґрунтя
+het oogmerk;намір
+de beweegreden;мотив
+de nasleep;наслідки
+de wildgroei;безконтрольне розростання
+het knelpunt;вузьке місце
+de tweespalt;розкол
+de volharding;наполегливість

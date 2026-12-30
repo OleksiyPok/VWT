@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Zelfstandige naamwoorden
+nl;uk
+de lezer;читач
+het effect;ефект
+het kenmerk;ознака
+het geweld;насильство
+de vereniging;об'єднання
+de samenvatting;резюме
+de reactie;реакція
+de taak;завдання
+de inlichting;відомості
+het materiaal;матеріал
+de norm;норма
+de deelnemer;учасник
+het parlement;парламент
+het bestuur;правління
+het verband;зв'язок
+de identiteit;особистість
+het examen;іспит
+de controle;перевірка
+de ambtenaar;службовець
+de consument;споживач
+de partner;партнер
+de kwaliteit;якість
+de generatie;покоління
+het zuiden;південь
+het systeem;система
+de bestemming;пункт призначення
+de regio;регіон
+de bezoeker;відвідувач
+de campagne;кампанія
+de behoefte;потреба

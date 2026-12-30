@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Werkwoorden
+nl;uk
+afschaffen;скасовувати
+beheren;керувати
+pleiten;виступати на захист
+voltooien;завершувати
+bekennen;зізнаватися
+meedelen;повідомляти
+opmerken;зауважувати
+verplaatsen;переміщувати
+koppelen;пов'язувати
+verkiezen;віддавати перевагу
+afwijken;відхилятися
+verenigen;об'єднувати
+inspireren;надихати
+indelen;класифікувати
+associëren;асоціювати
+functioneren;функціонувати
+vertonen;демонструвати
+stichten;засновувати
+opbrengen;приносити дохід
+afronden;округлювати
+zich afvragen;запитувати себе
+versterken;зміцнювати
+introduceren;запроваджувати
+uitroepen;вигукувати
+imiteren;наслідувати
+dateren;датуватися
+vereren;шанувати
+aanvragen;подавати запит
+besmetten;заражати
+lesgeven;викладати

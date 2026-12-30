@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Zelfstandige naamwoorden
+nl;uk
+het gezicht;обличчя
+de eeuw;століття
+de plaats;місце
+het stuk;шматок
+de kapitein;капітан
+de heer;джентльмен
+het deel;частина
+de student;студент
+de dood;смерть
+de groep;група
+het aantal;кількість
+de kant;сторона
+de regering;уряд
+de minister;міністр
+de samenleving;спільнота
+de dienst;послуга
+de discussie;дискусія
+de media;медіа
+de situatie;ситуація
+de titel;назва
+het feit;факт
+de actie;акція
+de sigaret;сигарета
+het artikel;стаття
+het thema;тема
+de assistent;помічник
+de basis;основа
+het initiatief;ініціатива
+de conclusie;висновок
+de handel;торгівля

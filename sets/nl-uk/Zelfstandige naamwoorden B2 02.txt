@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Zelfstandige naamwoorden
+nl;uk
+de weerlegging;спростування
+de samenhang;зв'язність
+de krimp;скорочення
+de vraag naar;попит на
+de omzet;оборот
+de begroting;бюджет
+de uitgave;витрата
+de opbrengst;виручка
+de politiek;політика
+de buitenlander;іноземець
+het onderdeel;складник
+het excuus;виправдання
+de toegang;доступ
+de auteur;автор
+de gebeurtenis;подія
+de tiener;підліток
+de pil;таблетка
+de beweging;рух
+de term;термін
+de productie;виробництво
+de winnaar;переможець
+de opvoeding;виховання
+de inspanning;зусилля
+de godsdienst;релігія
+de voorkeur;перевага
+de advocaat;адвокат
+het wachtwoord;пароль
+het instrument;інструмент
+het taalgebruik;мовлення
+het pretpark;парк розваг

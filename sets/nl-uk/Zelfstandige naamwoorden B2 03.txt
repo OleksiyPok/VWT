@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Zelfstandige naamwoorden
+nl;uk
+het bezwaar;заперечення
+de som;сума
+de filosofie;філософія
+het dialect;діалект
+de hoogleraar;професор
+het misbruik;зловживання
+het ontwerp;проєкт
+de migrant;мігрант
+de balans;баланс
+de democratie;демократія
+de specerij;прянощі
+de knuffel;м'яка іграшка
+de factor;чинник
+het besef;усвідомлення
+de discipline;дисципліна
+het voorwerp;предмет
+de kern;ядро
+de mislukking;невдача
+de schilderkunst;живопис
+het kanaal;канал
+de ondergang;занепад
+de bedenker;винахідник
+de uitkomst;підсумок
+de collectie;колекція
+de aard;природа
+de laag;шар
+de context;контекст
+de atleet;атлет
+de oprichting;заснування
+de leverancier;постачальник

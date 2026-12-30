@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Bijwoorden
+nl;uk
+namelijk;а саме
+zelfs;навіть
+nogal;досить
+tegelijk;водночас
+vanzelf;саме собою
+voortaan;відтепер
+onderweg;дорогою
+vervolgens;потім
+ongeveer;приблизно
+helemaal;повністю
+genoeg;досить
+terug;назад
+weg;геть
+toch;все-таки
+daarom;тому
+anders;інакше
+opnieuw;заново
+even;на хвилинку
+steeds;усе
+net;щойно
+eens;колись
+toen;тоді
+nou;ну
+ineens;раптово
+juist;саме
+ooit;коли-небудь
+zeer;надзвичайно
+daardoor;через це
+neer;вниз
+daarvoor;перед цим

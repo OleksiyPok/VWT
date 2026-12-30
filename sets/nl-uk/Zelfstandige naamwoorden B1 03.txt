@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Zelfstandige naamwoorden
+nl;uk
+de omstandigheid;обставина
+de gelegenheid;нагода
+de vergrijzing;старіння населення
+de armoede;бідність
+de welvaart;добробут
+de verkiezing;вибори
+het kabinet;кабінет міністрів
+de maatregel;захід
+de weerstand;опір
+de doorbraak;прорив
+het inzicht;розуміння
+de houding;ставлення
+het gedrag;поведінка
+de omvang;розмір
+de werkgelegenheid;зайнятість
+de grondstof;сировина
+de uitspraak;вирок
+de getuige;свідок
+de instantie;інстанція
+de onderhandeling;переговори
+het standpunt;позиція
+de stelling;теза
+de verhouding;співвідношення
+het aandeel;частка
+de stijging;зростання
+de daling;зниження
+de groei;ріст
+het aanbod;пропозиція
+de concurrentie;конкуренція
+het verlies;втрата

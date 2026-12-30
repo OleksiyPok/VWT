@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Zelfstandige naamwoorden
+nl;uk
+de gelovige;віруючий
+de fantasie;уява
+de criticus;критик
+de afloop;завершення
+het netwerk;мережа
+de oorsprong;походження
+de optie;варіант
+de overtreding;порушення
+het bedrijfsleven;бізнес
+de deelname;участь
+de schoorsteen;димар
+de vakbond;профспілка
+het werkwoord;дієслово
+de uiting;вираження
+de stroming;течія
+het landschap;краєвид
+de troost;розрада
+de moraal;мораль
+de innovatie;інновація
+de koper;покупець
+de mentaliteit;менталітет
+de sympathie;симпатія
+de begeleider;наставник
+de piek;пік
+de oogst;урожай
+de schipper;шкіпер
+de bereidheid;готовність
+de definitie;визначення
+de visie;бачення
+het bewustzijn;свідомість

@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Zelfstandige naamwoorden
+nl;uk
+de jongen;хлопчик
+de pen;ручка
+de vis;риба
+de boom;дерево
+de bloem;квітка
+de nacht;ніч
+de hand;рука
+het hoofd;голова
+de neus;ніс
+het oor;вухо
+de mond;рот
+de tand;зуб
+de arm;рука
+het been;нога
+de buik;живіт
+de rug;спина
+de baby;немовля
+de opa;дідусь
+de vork;виделка
+het mes;ніж
+de lepel;ложка
+de beker;кружка
+de soep;суп
+de rijst;рис
+de suiker;цукор
+de boter;масло
+de regen;дощ
+de sneeuw;сніг
+de maan;місяць
+de ster;зірка

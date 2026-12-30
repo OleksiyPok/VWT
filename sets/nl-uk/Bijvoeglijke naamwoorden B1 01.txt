@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Bijvoeglijke naamwoorden
+nl;uk
+lui;лінивий
+betrouwbaar;надійний
+behulpzaam;послужливий
+geduldig;терплячий
+teleurgesteld;розчарований
+overbodig;зайвий
+noodzakelijk;необхідний
+beschikbaar;доступний
+gebruikelijk;звичний
+zeldzaam;рідкісний
+tijdelijk;тимчасовий
+vrijwillig;добровільний
+zuinig;ощадливий
+royaal;щедрий
+afwezig;відсутній
+bekwaam;здібний
+breekbaar;крихкий
+houdbaar;тривалого зберігання
+grondig;ґрунтовний
+kwetsbaar;вразливий
+vanzelfsprekend;само собою зрозумілий
+nadelig;невигідний
+onvermijdelijk;неминучий
+uitvoerig;докладний
+luid;гучний
+uniek;унікальний
+blind;сліпий
+koninklijk;королівський
+persoonlijk;особистий
+financieel;фінансовий

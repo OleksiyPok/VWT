@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Werkwoorden
+nl;uk
+eisen;вимагати
+combineren;поєднувати
+schoppen;копати ногою
+bedragen;становити
+behouden;зберігати
+vrezen;боятися
+handelen;діяти
+communiceren;спілкуватися
+baseren;ґрунтувати
+bestuderen;вивчати
+afsluiten;закривати
+invoeren;запроваджувати
+ontwerpen;проєктувати
+dwingen;примушувати
+aansluiten;приєднуватися
+bestrijden;боротися
+behalen;здобувати
+kennismaken;знайомитися
+uiten;висловлювати
+hanteren;застосовувати
+hechten;надавати значення
+verbouwen;реконструювати
+verzekeren;страхувати
+omhelzen;обіймати
+indienen;подавати
+blozen;червоніти
+overblijven;залишатися
+aangeven;вказувати
+opzoeken;шукати
+confronteren;ставити віч-на-віч

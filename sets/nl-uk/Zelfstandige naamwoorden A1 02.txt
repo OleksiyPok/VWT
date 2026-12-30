@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Zelfstandige naamwoorden
+nl;uk
+de straat;вулиця
+de stad;місто
+het dorp;село
+de trein;потяг
+de bus;автобус
+het station;вокзал
+de fiets;велосипед
+de auto;автомобіль
+het huis;будинок
+de keuken;кухня
+de kamer;кімната
+de tafel;стіл
+het raam;вікно
+de deur;двері
+het geld;гроші
+de prijs;ціна
+de jas;пальто
+de melk;молоко
+de zomer;літо
+de winter;зима
+de week;тиждень
+het feest;свято
+het werk;робота
+de afspraak;домовленість
+de huisarts;сімейний лікар
+het ziekenhuis;лікарня
+de verjaardag;день народження
+het cadeau;подарунок
+de vakantie;відпустка
+de groente;овочі

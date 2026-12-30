@@ -1,0 +1,32 @@
+# path: nl-uk/C1/Zelfstandige naamwoorden
+nl;uk
+de aanzet;перший поштовх
+de bedenking;сумнів
+de beteugeling;приборкання
+het blijk;свідчення
+de dubbelzinnigheid;двозначність
+de eenduidigheid;однозначність
+de gedaanteverwisseling;метаморфоза
+het gelijk;правота
+de gewetensnood;муки сумління
+de hoogmoed;гординя
+de inschikkelijkheid;поступливість
+de kortzichtigheid;недалекоглядність
+de laksheid;недбалість
+het misbaar;галас
+de ommezwaai;різкий поворот
+de ontvankelijkheid;сприйнятливість
+het overwicht;перевага
+de rechtvaardiging;виправдання
+de strijdigheid;невідповідність
+de toedracht;перебіг подій
+het tumult;сум'яття
+de uitwas;крайнощі
+het vooruitzicht;перспектива
+de wankelmoedigheid;вагання
+de weerklank;відгук
+de wisselvalligheid;мінливість
+het zwaartepunt;центр ваги
+de gretigheid;жадібність
+de argwaan;недовіра
+het ontzag;благоговіння

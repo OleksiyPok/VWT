@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Bijwoorden
+nl;uk
+onlangs;нещодавно
+tegenwoordig;нині
+voortdurend;постійно
+regelmatig;регулярно
+zelden;рідко
+hoogstens;щонайбільше
+waarschijnlijk;імовірно
+blijkbaar;очевидно
+slechts;лише
+nauwelijks;ледве
+tamelijk;досить
+uiteindelijk;зрештою
+onmiddellijk;негайно
+expres;навмисно
+per ongeluk;випадково
+echter;проте
+daarentegen;натомість
+sindsdien;відтоді
+eveneens;так само
+enigszins;певною мірою
+overigens;до речі
+uiteraard;природно
+tenslotte;зрештою
+weliswaar;щоправда
+daarmee;цим
+erop;на цьому
+daarbij;до того ж
+omhoog;угору
+immers;адже
+midden;посередині

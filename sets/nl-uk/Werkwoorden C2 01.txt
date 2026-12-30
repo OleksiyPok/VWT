@@ -1,0 +1,32 @@
+# path: nl-uk/C2/Werkwoorden
+nl;uk
+bakkeleien;пересварюватися
+bedisselen;залагоджувати за лаштунками
+beknibbelen;скупитися
+bestieren;керувати
+billijken;виправдовувати
+boekstaven;занотовувати
+chargeren;перебільшувати
+debiteren;верзти
+uitdiepen;заглиблюватися
+fnuiken;калічити
+gewagen van;згадувати
+goochelen met;жонглювати
+hunkeren;жадати
+kapittelen;картати
+laken;осуджувати
+marchanderen;торгуватися
+memoreren;нагадувати
+ontberen;обходитися без
+ontluisteren;ганьбити
+ontsporen;збиватися зі шляху
+prevaleren;переважати
+ridiculiseren;висміювати
+schipperen;лавірувати
+sorteren (effect);справляти
+talmen;баритися
+veinzen;вдавати
+zich verkneukelen;зловтішатися
+vermurwen;перемагати опір
+versjteren;псувати
+wedijveren;змагатися

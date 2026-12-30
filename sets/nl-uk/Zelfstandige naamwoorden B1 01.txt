@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Zelfstandige naamwoorden
+nl;uk
+de vertraging;затримка
+de wasmachine;пральна машина
+de kraan;кран
+het scherm;екран
+de herinnering;спогад
+het gevolg;наслідок
+de mogelijkheid;можливість
+de verantwoordelijkheid;відповідальність
+de vooruitgang;прогрес
+de verzekering;страхування
+het gezelschap;компанія
+de vacature;вакансія
+het contract;договір
+de storing;збій
+de vaardigheid;навичка
+de mening;думка
+het voorstel;пропозиція
+het nadeel;недолік
+de vergunning;дозвіл
+de aanvraag;заява
+de termijn;термін
+het bedrag;сума
+de hypotheek;іпотека
+het inkomen;дохід
+de uitkering;виплата
+de behandeling;лікування
+het milieu;довкілля
+het evenement;подія
+de tentoonstelling;виставка
+het tijdschrift;журнал

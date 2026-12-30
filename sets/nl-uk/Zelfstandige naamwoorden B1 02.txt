@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Zelfstandige naamwoorden
+nl;uk
+de aflevering;серія
+de reclame;реклама
+het energieverbruik;споживання енергії
+de afvalverwerking;переробка відходів
+de uitstoot;викиди
+de opwarming;потепління
+de overstroming;повінь
+de droogte;посуха
+de toeslag;надбавка
+de subsidie;субсидія
+de spaarrekening;ощадний рахунок
+het tekort;нестача
+het overschot;надлишок
+de offerte;комерційна пропозиція
+de factuur;рахунок-фактура
+de levering;доставка
+het vooroordeel;упередження
+de samenwerking;співпраця
+de invloed;вплив
+de eis;вимога
+de uitdaging;виклик
+het vermogen;здатність
+de ambitie;амбіція
+het belang;значення
+de bevoegdheid;повноваження
+het onderscheid;відмінність
+de bijdrage;внесок
+de overeenkomst;угода
+de uitzondering;виняток
+het beleid;політика

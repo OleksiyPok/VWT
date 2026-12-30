@@ -1,0 +1,32 @@
+# path: nl-uk/B2/Zelfstandige naamwoorden
+nl;uk
+de korting;знижка
+de brievenbus;поштова скринька
+de sollicitatie;заява на роботу
+de aangifte;податкова декларація
+de wetgeving;законодавство
+de werkloosheid;безробіття
+de afhankelijkheid;залежність
+de aanpak;підхід
+de verplichting;зобов'язання
+het streven;прагнення
+de naleving;дотримання
+het gebrek;брак
+de duurzaamheid;сталість
+de ongelijkheid;нерівність
+de gemeenteraad;міська рада
+de rechtspraak;правосуддя
+de handhaving;забезпечення виконання
+de bedreiging;загроза
+de vernieuwing;оновлення
+de neiging;схильність
+het verschijnsel;явище
+de vaststelling;констатація
+de tekortkoming;недолік
+de betrokkenheid;залученість
+de rechtszaak;судова справа
+de verdachte;підозрюваний
+het toezicht;нагляд
+de regelgeving;регулювання
+het verdrag;договір
+het betoog;аргументація

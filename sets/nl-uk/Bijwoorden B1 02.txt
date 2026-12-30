@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Bijwoorden
+nl;uk
+zomaar;просто так
+naartoe;до
+ervan;від цього
+eraan;до цього
+zowel;як… так і
+enkel;лише
+waarover;про що
+tegelijkertijd;одночасно
+aldus;таким чином
+vandaar;звідси
+vrijwel;майже
+hierin;у цьому
+dikwijls;нерідко
+amper;ледь
+integendeel;навпаки
+elders;в іншому місці
+waarna;після чого
+circa;приблизно
+hierover;про це
+mede;почасти завдяки
+langzamerhand;поступово
+volop;у достатку
+tevens;а також
+achteraf;постфактум
+evenmin;так само не
+linksaf;ліворуч
+evengoed;так само добре
+anderzijds;з іншого боку
+enzovoort;і так далі
+reeds;уже

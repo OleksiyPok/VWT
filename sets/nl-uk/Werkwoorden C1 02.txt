@@ -1,0 +1,32 @@
+# path: nl-uk/C1/Werkwoorden
+nl;uk
+aanwakkeren;розпалювати
+afdingen op;применшувати цінність
+beamen;підтакувати
+bekrachtigen;ратифікувати
+beogen;мати на меті
+berusten op;ґрунтуватися на
+bespoedigen;прискорювати
+bezwijken;піддаватися
+dwarsbomen;перешкоджати
+gedogen;терпіти
+hekelen;таврувати
+inperken;обмежувати
+kenschetsen;змальовувати
+miskennen;недооцінювати
+nopen;змушувати
+ondermijnen;підривати
+ontwrichten;розладнувати
+opperen;висловлювати припущення
+schetsen;змальовувати
+staven;підкріплювати
+teweegbrengen;спричиняти
+tornen aan;зазіхати на
+uitbannen;викорінювати
+verergeren;загострювати
+verguizen;зневажати
+verkwisten;марнотратити
+vrijwaren;убезпечувати
+wijten aan;ставити за провину
+zwichten;поступатися
+aanmoedigen;підбадьорювати

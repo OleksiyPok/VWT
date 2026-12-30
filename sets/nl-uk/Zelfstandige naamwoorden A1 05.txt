@@ -1,0 +1,32 @@
+# path: nl-uk/A1/Zelfstandige naamwoorden
+nl;uk
+het kantoor;офіс
+de hulp;допомога
+de foto;фотографія
+de activiteit;діяльність
+de ruimte;простір
+de kus;поцілунок
+de haven;порт
+het eiland;острів
+het papier;папір
+de groet;привітання
+de honger;голод
+de stok;палиця
+het weekend;вихідні
+de relatie;стосунки
+de televisie;телебачення
+het centrum;центр
+het park;парк
+de geschiedenis;історія
+het afscheid;прощання
+de badkamer;ванна кімната
+het adres;адреса
+het plezier;задоволення
+de woonkamer;вітальня
+het zwembad;басейн
+het balkon;балкон
+het vliegtuig;літак
+het project;проєкт
+het noorden;північ
+het huishouden;домогосподарство
+de leraar;учитель

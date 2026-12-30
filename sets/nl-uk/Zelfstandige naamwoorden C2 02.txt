@@ -1,0 +1,32 @@
+# path: nl-uk/C2/Zelfstandige naamwoorden
+nl;uk
+de aflaat;індульгенція
+de apotheose;апофеоз
+de bakermat;колиска
+de banvloek;анафема
+de bluf;блеф
+de brandhaard;осередок
+de chicane;крутійство
+het dedain;зневага
+de dweepzucht;фанатизм
+het epistel;послання
+de gemeenplaats;банальність
+de hersenschim;химера
+de hovaardij;пихатість
+de kwinkslag;дотеп
+het luchtkasteel;повітряний замок
+de malaise;занепад
+de mijmering;мрійливе розмірковування
+het ongemak;незручність
+de onverlaat;негідник
+het pleidooi;промова на захист
+de reuring;метушня
+het rookgordijn;димова завіса
+de spitsvondigheid;мудрування
+de stoethaspel;незграба
+de tirade;тирада
+de vete;ворожнеча
+de wederwaardigheid;життєві перипетії
+het wangedrocht;потвора
+de weemoed;смуток
+de zielenroerselen;рухи душі

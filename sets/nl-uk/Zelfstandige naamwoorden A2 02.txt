@@ -1,0 +1,32 @@
+# path: nl-uk/A2/Zelfstandige naamwoorden
+nl;uk
+de vogel;птах
+de markt;ринок
+de stoel;стілець
+de tas;сумка
+het brood;хліб
+de kaas;сир
+het weer;погода
+de apotheek;аптека
+de buurman;сусід
+de koffer;валіза
+het kaartje;квиток
+de halte;зупинка
+de brug;міст
+de hoek;ріг
+de boodschappen;продукти
+de kassa;каса
+de bon;чек
+de maaltijd;їжа
+de zolder;горище
+de kelder;підвал
+de trap;сходи
+de sleutel;ключ
+de buurt;район
+de pauze;перерва
+de cursus;курс
+het huiswerk;домашнє завдання
+het fornuis;плита
+de oven;духовка
+de spiegel;дзеркало
+de handdoek;рушник

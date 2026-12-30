@@ -1,0 +1,32 @@
+# path: nl-uk/B1/Werkwoorden
+nl;uk
+uitzetten;вимикати
+afdrogen;витирати
+stofzuigen;пилососити
+uitpakken;розпаковувати
+inchecken;реєструватися
+trakteren;пригощати
+meten;вимірювати
+afhangen van;залежати від
+beweren;стверджувати
+toestaan;дозволяти
+accepteren;приймати
+erkennen;визнавати
+zorgen voor;піклуватися про
+annuleren;скасовувати
+terugkeren;повертатися
+afzeggen;відмовляти
+overleggen;радитися
+adviseren;радити
+aanschaffen;придбавати
+vervangen;замінювати
+vergelijken;порівнювати
+samenwerken;співпрацювати
+opleiden;навчати
+volhouden;витримувати
+nagaan;перевіряти
+opvallen;впадати в око
+tegenvallen;розчаровувати
+meevallen;виявитися кращим
+zich aanstellen;вередувати
+overmaken;переказувати
