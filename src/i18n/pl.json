@@ -124,7 +124,21 @@
     "importReplaces": "zastąpi istniejący zestaw",
     "recentTab": "Ostatnie",
     "recentEmpty": "Nic jeszcze nie otwarto",
-    "recentCountLabel": "Zestawy na liście „Ostatnie”"
+    "recentCountLabel": "Zestawy na liście „Ostatnie”",
+    "promptTab": "Prompt dla AI",
+    "promptLangA": "Język do nauki",
+    "promptLangB": "Język tłumaczenia",
+    "promptTopic": "Temat",
+    "promptTopicExample": "Podróże w góry",
+    "promptCount": "Liczba słów",
+    "promptName": "Nazwa pliku",
+    "promptNameHint": "Zalecane: temat i numer, np. „{example}”.",
+    "promptNameExampleValue": "Podróże 01",
+    "promptOutput": "Tekst dla AI",
+    "promptOutputEmpty": "Wpisz temat, aby otrzymać tekst.",
+    "promptCopy": "Kopiuj",
+    "promptCopied": "Skopiowano",
+    "promptHint": "Wklej ten tekst do dowolnego czatu AI. Zapisz odpowiedź jako .txt z nazwą powyżej (UTF-8) i użyj „Wczytaj plik” albo skopiuj odpowiedź i użyj „Wklej tekst”."
   },
   "languages": {
     "en": "Angielski",

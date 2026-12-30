@@ -124,7 +124,21 @@
     "importReplaces": "يستبدل المجموعة الموجودة",
     "recentTab": "الأخيرة",
     "recentEmpty": "لم يتم فتح أي شيء بعد",
-    "recentCountLabel": "عدد المجموعات في قائمة «الأخيرة»"
+    "recentCountLabel": "عدد المجموعات في قائمة «الأخيرة»",
+    "promptTab": "موجّه للذكاء الاصطناعي",
+    "promptLangA": "لغة التعلّم",
+    "promptLangB": "لغة الترجمة",
+    "promptTopic": "الموضوع",
+    "promptTopicExample": "السفر في الجبال",
+    "promptCount": "عدد الكلمات",
+    "promptName": "اسم الملف",
+    "promptNameHint": "موصى به: الموضوع والرقم، مثل «{example}».",
+    "promptNameExampleValue": "سفر 01",
+    "promptOutput": "نص للذكاء الاصطناعي",
+    "promptOutputEmpty": "أدخل موضوعًا للحصول على النص.",
+    "promptCopy": "نسخ",
+    "promptCopied": "تم النسخ",
+    "promptHint": "الصق هذا النص في أي محادثة ذكاء اصطناعي. احفظ الإجابة بصيغة ‎.txt‎ بالاسم أعلاه (UTF-8) ثم استخدم «تحميل ملف»، أو انسخ الإجابة واستخدم «لصق نص»."
   },
   "languages": {
     "en": "الإنجليزية",

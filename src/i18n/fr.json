@@ -124,7 +124,21 @@
     "importReplaces": "remplace le jeu existant",
     "recentTab": "Récents",
     "recentEmpty": "Rien n’a encore été ouvert",
-    "recentCountLabel": "Jeux dans la liste « Récents »"
+    "recentCountLabel": "Jeux dans la liste « Récents »",
+    "promptTab": "Prompt IA",
+    "promptLangA": "Langue à apprendre",
+    "promptLangB": "Langue de traduction",
+    "promptTopic": "Thème",
+    "promptTopicExample": "Voyager en montagne",
+    "promptCount": "Nombre de mots",
+    "promptName": "Nom du fichier",
+    "promptNameHint": "Recommandé : thème et numéro, p. ex. « {example} ».",
+    "promptNameExampleValue": "Voyages 01",
+    "promptOutput": "Texte pour l’IA",
+    "promptOutputEmpty": "Saisissez un thème pour obtenir le texte.",
+    "promptCopy": "Copier",
+    "promptCopied": "Copié",
+    "promptHint": "Collez ce texte dans n’importe quel chat IA. Enregistrez la réponse en .txt avec le nom ci-dessus (UTF-8), puis utilisez « Charger un fichier », ou copiez la réponse et utilisez « Coller le texte »."
   },
   "languages": {
     "en": "Anglais",

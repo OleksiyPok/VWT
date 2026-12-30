@@ -124,7 +124,21 @@
     "importReplaces": "replaces the set that is here",
     "recentTab": "Recent",
     "recentEmpty": "Nothing has been opened yet",
-    "recentCountLabel": "Sets in the Recent list"
+    "recentCountLabel": "Sets in the Recent list",
+    "promptTab": "AI prompt",
+    "promptLangA": "Language to learn",
+    "promptLangB": "Translation language",
+    "promptTopic": "Topic",
+    "promptTopicExample": "Travelling in the mountains",
+    "promptCount": "Number of words",
+    "promptName": "File name",
+    "promptNameHint": "Recommended: topic and number, e.g. “{example}”.",
+    "promptNameExampleValue": "Travel 01",
+    "promptOutput": "Text for the AI",
+    "promptOutputEmpty": "Enter a topic to get the text.",
+    "promptCopy": "Copy",
+    "promptCopied": "Copied",
+    "promptHint": "Paste this text into any AI chat. Save its answer as a .txt file with the name above (UTF-8), then use “Load file”, or copy the answer and use “Paste text”."
   },
   "languages": {
     "en": "English",

@@ -124,7 +124,21 @@
     "importReplaces": "ersetzt das vorhandene Set",
     "recentTab": "Zuletzt",
     "recentEmpty": "Noch nichts geöffnet",
-    "recentCountLabel": "Sets in der Liste „Zuletzt“"
+    "recentCountLabel": "Sets in der Liste „Zuletzt“",
+    "promptTab": "KI-Prompt",
+    "promptLangA": "Zu lernende Sprache",
+    "promptLangB": "Übersetzungssprache",
+    "promptTopic": "Thema",
+    "promptTopicExample": "Reisen in den Bergen",
+    "promptCount": "Anzahl der Wörter",
+    "promptName": "Dateiname",
+    "promptNameHint": "Empfohlen: Thema und Nummer, z. B. „{example}“.",
+    "promptNameExampleValue": "Reisen 01",
+    "promptOutput": "Text für die KI",
+    "promptOutputEmpty": "Gib ein Thema ein, um den Text zu erhalten.",
+    "promptCopy": "Kopieren",
+    "promptCopied": "Kopiert",
+    "promptHint": "Füge diesen Text in einen beliebigen KI-Chat ein. Speichere die Antwort als .txt mit dem Namen oben (UTF-8) und nutze „Datei laden“, oder kopiere die Antwort und nutze „Text einfügen“."
   },
   "languages": {
     "en": "Englisch",

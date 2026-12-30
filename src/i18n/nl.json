@@ -124,7 +124,21 @@
     "importReplaces": "vervangt de bestaande set",
     "recentTab": "Recent",
     "recentEmpty": "Nog niets geopend",
-    "recentCountLabel": "Sets in de lijst Recent"
+    "recentCountLabel": "Sets in de lijst Recent",
+    "promptTab": "AI-prompt",
+    "promptLangA": "Taal om te leren",
+    "promptLangB": "Vertaaltaal",
+    "promptTopic": "Onderwerp",
+    "promptTopicExample": "Reizen in de bergen",
+    "promptCount": "Aantal woorden",
+    "promptName": "Bestandsnaam",
+    "promptNameHint": "Aanbevolen: onderwerp en nummer, bijv. “{example}”.",
+    "promptNameExampleValue": "Reizen 01",
+    "promptOutput": "Tekst voor de AI",
+    "promptOutputEmpty": "Vul een onderwerp in om de tekst te krijgen.",
+    "promptCopy": "Kopiëren",
+    "promptCopied": "Gekopieerd",
+    "promptHint": "Plak deze tekst in een willekeurige AI-chat. Sla het antwoord op als .txt met de naam hierboven (UTF-8) en gebruik “Bestand laden”, of kopieer het antwoord en gebruik “Tekst plakken”."
   },
   "languages": {
     "en": "Engels",

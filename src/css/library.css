@@ -154,7 +154,7 @@
 }
 #setsAppModal .lib-tabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 #setsAppModal .lib-tab {
@@ -541,7 +541,7 @@
     padding-inline-end: 8px;
   }
   #setsAppModal .lib-tabs {
-    grid-template-columns: repeat(2, 132px);
+    grid-template-columns: repeat(3, 132px);
     justify-content: start;
   }
   #setsAppModal .lib-btn:hover,
@@ -570,4 +570,41 @@
   #setsAppModal .lib-actions {
     grid-template-columns: repeat(6, 132px);
   }
+}
+
+/* Tab "AI prompt": a form and the text for an AI client */
+#setsAppModal .lib-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#setsAppModal .lib-prompt.is-hidden {
+  display: none;
+}
+#setsAppModal .lib-prompt-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#setsAppModal .lib-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--lib-muted);
+}
+#setsAppModal .lib-prompt .hint-text {
+  margin: 0;
+}
+#setsAppModal .lib-prompt .lib-input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+#setsAppModal .lib-prompt select.lib-input {
+  height: 36px;
+}
+#setsAppModal .lib-prompt input.lib-input {
+  height: 36px;
 }

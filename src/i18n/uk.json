@@ -124,7 +124,21 @@
     "importReplaces": "замінить наявний набір",
     "recentTab": "Нещодавні",
     "recentEmpty": "Поки що нічого не відкривалося",
-    "recentCountLabel": "Наборів у списку «Нещодавні»"
+    "recentCountLabel": "Наборів у списку «Нещодавні»",
+    "promptTab": "Промт для ШІ",
+    "promptLangA": "Мова вивчення",
+    "promptLangB": "Мова перекладу",
+    "promptTopic": "Тема",
+    "promptTopicExample": "Подорож у гори",
+    "promptCount": "Кількість слів",
+    "promptName": "Назва файлу",
+    "promptNameHint": "Рекомендовано: тема й номер, наприклад «{example}».",
+    "promptNameExampleValue": "Подорожі 01",
+    "promptOutput": "Текст для ШІ",
+    "promptOutputEmpty": "Введіть тему, щоб отримати текст.",
+    "promptCopy": "Копіювати",
+    "promptCopied": "Скопійовано",
+    "promptHint": "Вставте цей текст у будь-який чат зі ШІ. Відповідь збережіть як .txt із зазначеною назвою (UTF-8) і завантажте через «Завантажити файл» або скопіюйте відповідь і скористайтеся «Вставити текст»."
   },
   "languages": {
     "en": "Англійська",

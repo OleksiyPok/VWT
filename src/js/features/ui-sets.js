@@ -2,6 +2,7 @@
 // One sheet (#setsSheet) does the menus, "Move to", names, paste, edit and the import check.
 // "Back" goes up one step: sheet, search, folder, then the window closes.
 import { EventTypes } from "../core/event-types.js";
+import { PROMPT_LANGS, buildPrompt, cleanFileName, suggestFileName } from "../core/prompt.js";
 import { MAX_FOLDER_DEPTH, PAIR_RE, cleanFolderName, folderKey, isInside } from "../core/wordset.js";
 
 // localStorage is about 5 million characters (an estimate, the browser does not tell the limit)
@@ -33,7 +34,8 @@ export function createUiSets(ctx, { languageName, onManage }) {
   let selected = new Set();
   let path = []; // the folder that is shown
   let query = "";
-  let tab = "recent"; // "recent" | "library"
+  let tab = "recent"; // "recent" | "library" | "prompt"
+  const form = { a: "", b: "", topic: "", count: 30, name: "", touched: false, lang: "" };
   let sheet = null; // { type: "set" | "folder" | "move" | "name", ... }
 
   const isOpen = () => !E.setsAppModal?.classList.contains("hidden");
@@ -227,11 +229,22 @@ export function createUiSets(ctx, { languageName, onManage }) {
     // A folder that is gone: go up to the nearest one
     while (path.length && !list.folders.some((f) => sameFolder(f, path))) path = path.slice(0, -1);
     selected = new Set([...selected].filter((id) => items.some((x) => x.id === id)));
-    const recent = tab === "recent" && items.length > 0;
-    E.setsTabs?.classList.toggle("is-hidden", !items.length);
-    E.setsTabLibrary?.classList.toggle("is-active", !recent);
+    const prompt = tab === "prompt";
+    const recent = tab === "recent" && items.length > 0 && !prompt;
+    E.setsTabs?.classList.remove("is-hidden");
+    E.setsTabRecent?.classList.toggle("is-hidden", !items.length);
+    E.setsTabLibrary?.classList.toggle("is-active", !recent && !prompt);
     E.setsTabRecent?.classList.toggle("is-active", recent);
-    E.setsAddRow?.classList.toggle("is-hidden", recent);
+    E.setsTabPrompt?.classList.toggle("is-active", prompt);
+    E.setsPrompt?.classList.toggle("is-hidden", !prompt);
+    E.setsAddRow?.classList.toggle("is-hidden", recent || prompt);
+    if (prompt) {
+      E.setsList.replaceChildren();
+      for (const el of [E.setsSearch, E.setsCrumbs, E.setsBar, E.setsStorage, E.setsEmpty]) el?.classList.add("is-hidden");
+      renderPrompt();
+      renderSheet();
+      return;
+    }
     if (recent) {
       renderRecent();
       return;
@@ -279,6 +292,47 @@ export function createUiSets(ctx, { languageName, onManage }) {
     }
     E.setsList.replaceChildren(...nodes);
     renderSheet();
+  }
+
+  // "AI prompt": the form and the text for an AI client
+  function renderPrompt() {
+    const cur = list.items.find((x) => x.id === list.currentId);
+    if (!form.a) {
+      form.a = cur?.langA || "nl";
+      form.b = cur?.langB || "en";
+    }
+    const max = Number(ctx.store.getSettings().maxPairs) || 50;
+    form.count = Math.min(max, Math.max(4, Math.round(Number(form.count)) || 30));
+    if (form.lang !== view.lang) {
+      form.lang = view.lang;
+      const codes = (current) => [...new Set([...PROMPT_LANGS, current])];
+      const fillSelect = (select, current) => {
+        const opts = codes(current)
+          .map((code) => ({ code, label: languageName(code) }))
+          .sort((x, y) => collator.compare(x.label, y.label))
+          .map(({ code, label }) => Object.assign(document.createElement("option"), { value: code, textContent: label }));
+        select.replaceChildren(...opts);
+      };
+      fillSelect(E.promptLangA, form.a);
+      fillSelect(E.promptLangB, form.b);
+    }
+    for (const [select, code] of [[E.promptLangA, form.a], [E.promptLangB, form.b]]) {
+      if (![...select.options].some((o) => o.value === code)) select.append(Object.assign(document.createElement("option"), { value: code, textContent: languageName(code) }));
+      select.value = code;
+    }
+    if (document.activeElement !== E.promptTopic) E.promptTopic.value = form.topic;
+    if (document.activeElement !== E.promptCount) E.promptCount.value = form.count;
+    E.promptCount.min = 4;
+    E.promptCount.max = max;
+    const example = suggestFileName(form.topic) || t().promptNameExampleValue;
+    if (!form.touched) form.name = suggestFileName(form.topic);
+    if (document.activeElement !== E.promptName) E.promptName.value = form.name;
+    E.promptName.placeholder = example;
+    E.promptNameHint.textContent = fill(t().promptNameHint, { example: t().promptNameExampleValue });
+    const ready = !!form.topic.trim();
+    E.promptOutput.value = ready ? buildPrompt({ langA: form.a, langB: form.b, topic: form.topic, count: form.count, name: cleanFileName(form.name) || suggestFileName(form.topic) }) : "";
+    E.promptOutput.placeholder = t().promptOutputEmpty;
+    E.promptCopyBtn.disabled = !ready;
   }
 
   // "Recent": the sets that were opened, the newest first
@@ -556,6 +610,38 @@ export function createUiSets(ctx, { languageName, onManage }) {
     };
     E.setsTabLibrary?.addEventListener("click", () => setTab("library"));
     E.setsTabRecent?.addEventListener("click", () => setTab("recent"));
+    E.setsTabPrompt?.addEventListener("click", () => setTab("prompt"));
+    E.promptLangA?.addEventListener("change", () => ((form.a = E.promptLangA.value), render()));
+    E.promptLangB?.addEventListener("change", () => ((form.b = E.promptLangB.value), render()));
+    E.promptTopic?.addEventListener("input", () => ((form.topic = E.promptTopic.value), render()));
+    E.promptCount?.addEventListener("input", () => {
+      const n = Math.round(Number(E.promptCount.value));
+      if (n) form.count = n;
+      renderPrompt();
+    });
+    E.promptCount?.addEventListener("change", () => ((E.promptCount.value = form.count), render()));
+    E.promptName?.addEventListener("input", () => {
+      form.name = E.promptName.value;
+      form.touched = !!form.name.trim();
+      render();
+    });
+    E.promptCopyBtn?.addEventListener("click", async () => {
+      const text = E.promptOutput.value;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        E.promptOutput.focus();
+        E.promptOutput.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {
+          return;
+        }
+      }
+      E.promptCopyBtn.textContent = t().promptCopied;
+      setTimeout(() => (E.promptCopyBtn.textContent = t().promptCopy), 1500);
+    });
     E.setsPasteBtn?.addEventListener("click", () => openSheet({ type: "paste" }));
     E.setsSearch?.addEventListener("input", () => {
       const was = !!query.trim();

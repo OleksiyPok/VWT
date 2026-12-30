@@ -124,7 +124,21 @@
     "importReplaces": "заменит имеющийся набор",
     "recentTab": "Недавние",
     "recentEmpty": "Пока ничего не открывалось",
-    "recentCountLabel": "Наборов в списке «Недавние»"
+    "recentCountLabel": "Наборов в списке «Недавние»",
+    "promptTab": "Промт для ИИ",
+    "promptLangA": "Язык изучения",
+    "promptLangB": "Язык перевода",
+    "promptTopic": "Тема",
+    "promptTopicExample": "Путешествие в горы",
+    "promptCount": "Количество слов",
+    "promptName": "Название файла",
+    "promptNameHint": "Рекомендуется: тема и номер, например «{example}».",
+    "promptNameExampleValue": "Путешествия 01",
+    "promptOutput": "Текст для ИИ",
+    "promptOutputEmpty": "Введите тему, чтобы получить текст.",
+    "promptCopy": "Копировать",
+    "promptCopied": "Скопировано",
+    "promptHint": "Вставьте этот текст в любой ИИ-чат. Ответ сохраните как .txt с указанным именем (UTF-8) и загрузите через «Загрузить файл» либо скопируйте ответ и используйте «Вставить текст»."
   },
   "languages": {
     "en": "Английский",

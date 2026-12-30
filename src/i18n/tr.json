@@ -124,7 +124,21 @@
     "importReplaces": "mevcut seti değiştirir",
     "recentTab": "Son kullanılanlar",
     "recentEmpty": "Henüz hiçbir şey açılmadı",
-    "recentCountLabel": "Son kullanılanlar listesindeki set sayısı"
+    "recentCountLabel": "Son kullanılanlar listesindeki set sayısı",
+    "promptTab": "Yapay zekâ istemi",
+    "promptLangA": "Öğrenilecek dil",
+    "promptLangB": "Çeviri dili",
+    "promptTopic": "Konu",
+    "promptTopicExample": "Dağlarda seyahat",
+    "promptCount": "Kelime sayısı",
+    "promptName": "Dosya adı",
+    "promptNameHint": "Önerilen: konu ve numara, örn. “{example}”.",
+    "promptNameExampleValue": "Seyahat 01",
+    "promptOutput": "Yapay zekâ için metin",
+    "promptOutputEmpty": "Metni almak için bir konu girin.",
+    "promptCopy": "Kopyala",
+    "promptCopied": "Kopyalandı",
+    "promptHint": "Bu metni herhangi bir yapay zekâ sohbetine yapıştırın. Yanıtı yukarıdaki adla .txt olarak (UTF-8) kaydedin ve “Dosya yükle”yi kullanın ya da yanıtı kopyalayıp “Metni yapıştır”ı kullanın."
   },
   "languages": {
     "en": "İngilizce",

@@ -124,7 +124,21 @@
     "importReplaces": "sostituisce il set esistente",
     "recentTab": "Recenti",
     "recentEmpty": "Non è ancora stato aperto nulla",
-    "recentCountLabel": "Set nell’elenco «Recenti»"
+    "recentCountLabel": "Set nell’elenco «Recenti»",
+    "promptTab": "Prompt per l’IA",
+    "promptLangA": "Lingua da imparare",
+    "promptLangB": "Lingua di traduzione",
+    "promptTopic": "Argomento",
+    "promptTopicExample": "Viaggiare in montagna",
+    "promptCount": "Numero di parole",
+    "promptName": "Nome del file",
+    "promptNameHint": "Consigliato: argomento e numero, ad es. «{example}».",
+    "promptNameExampleValue": "Viaggi 01",
+    "promptOutput": "Testo per l’IA",
+    "promptOutputEmpty": "Inserisci un argomento per ottenere il testo.",
+    "promptCopy": "Copia",
+    "promptCopied": "Copiato",
+    "promptHint": "Incolla questo testo in una qualsiasi chat IA. Salva la risposta come .txt con il nome sopra (UTF-8) e usa «Carica file», oppure copia la risposta e usa «Incolla testo»."
   },
   "languages": {
     "en": "Inglese",

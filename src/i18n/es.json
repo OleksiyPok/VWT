@@ -124,7 +124,21 @@
     "importReplaces": "reemplaza el conjunto existente",
     "recentTab": "Recientes",
     "recentEmpty": "Aún no se ha abierto nada",
-    "recentCountLabel": "Conjuntos en la lista «Recientes»"
+    "recentCountLabel": "Conjuntos en la lista «Recientes»",
+    "promptTab": "Prompt para IA",
+    "promptLangA": "Idioma a aprender",
+    "promptLangB": "Idioma de traducción",
+    "promptTopic": "Tema",
+    "promptTopicExample": "Viajar por la montaña",
+    "promptCount": "Número de palabras",
+    "promptName": "Nombre del archivo",
+    "promptNameHint": "Recomendado: tema y número, p. ej. «{example}».",
+    "promptNameExampleValue": "Viajes 01",
+    "promptOutput": "Texto para la IA",
+    "promptOutputEmpty": "Escribe un tema para obtener el texto.",
+    "promptCopy": "Copiar",
+    "promptCopied": "Copiado",
+    "promptHint": "Pega este texto en cualquier chat de IA. Guarda la respuesta como .txt con el nombre de arriba (UTF-8) y usa «Cargar archivo», o copia la respuesta y usa «Pegar texto»."
   },
   "languages": {
     "en": "Inglés",
