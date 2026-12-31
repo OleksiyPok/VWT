@@ -43,7 +43,7 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
     // "18" or, when some pairs are switched off in the word list, "15 / 18"
     const total = set.pairs.length;
     const active = total - (set.excluded || []).length;
-    E.setName.textContent = set.title || set.name;
+    E.setName.textContent = set.name;
     E.setMeta.textContent = `${languageName(set.langA)} \u21C4 ${languageName(set.langB)} \u00B7 ${fill(view.texts.pairsCountText, { n: active === total ? total : `${active} / ${total}` })}`;
   }
 

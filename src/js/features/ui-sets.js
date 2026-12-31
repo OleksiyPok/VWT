@@ -186,7 +186,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     });
     pick.append(check);
     const el = row({
-      name: query.trim() ? item.title || item.name : item.name,
+      name: item.name,
       count: countText("pairsCount", item.pairs),
       title: `${item.name} \u00B7 ${tip.join(" \u00B7 ")}`,
       sub: query.trim() ? pathLabel(item.folder) || t().libraryRoot : "",
@@ -363,9 +363,12 @@ export function createUiSets(ctx, { languageName, onManage }) {
       btn.className = "recent-row" + (item.id === list.currentId ? " is-current" : "");
       btn.dataset.id = item.id;
       btn.title = item.folder.length ? pathLabel(item.folder) : t().libraryRoot;
-      const name = Object.assign(document.createElement("span"), { className: "recent-name", textContent: item.title || item.name });
+      const name = Object.assign(document.createElement("span"), { className: "recent-name", textContent: item.name });
+      const where = Object.assign(document.createElement("span"), { className: "recent-path", textContent: item.folder.length ? pathLabel(item.folder) : t().libraryRoot });
+      const main = Object.assign(document.createElement("span"), { className: "recent-main" });
+      main.append(name, where);
       const date = Object.assign(document.createElement("span"), { className: "recent-date", textContent: dateText(item.lastUsed) });
-      btn.append(name, date);
+      btn.append(main, date);
       btn.addEventListener("click", () => bus.emit(EventTypes.SET_OPEN, { id: item.id }));
       return btn;
     });
@@ -437,7 +440,8 @@ export function createUiSets(ctx, { languageName, onManage }) {
     E.setsSheetPath.textContent = "";
     if (sheet.type === "set") {
       const item = sheet.item;
-      E.setsSheetTitle.textContent = item.title || item.name;
+      E.setsSheetTitle.textContent = item.name;
+      E.setsSheetPath.textContent = item.folder.length ? pathLabel(item.folder) : t().libraryRoot;
       rows.push(
         sheetBtn(t().menuOpen, () => bus.emit(EventTypes.SET_OPEN, { id: item.id })),
         sheetBtn(t().menuEdit, () => bus.emit(EventTypes.SET_EDIT_REQUEST, { id: item.id })),

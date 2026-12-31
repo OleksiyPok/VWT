@@ -5,9 +5,8 @@
 //   line 1:   two language codes, e.g.  nl;ru   (the separator is a tab or ";")
 //   line 2..: a pair of words,          huis;дом
 // Empty lines are skipped. Lines that start with "#" are information about the set:
-//   # path: nl-en/A2/Topic   the folder in the library (parts divided by "/"); without it: the folder of the language pair, "nl-en"
-//   # name: My name        the shown name (default: the name of the file)
-// Other "# key: value" lines are ignored.
+//   # path: nl-en/A2/Topic   the folder in the library (parts divided by "/"); without it: the root of the library
+// The name of a set is the name of its file (without ".txt"). Other "# key: value" lines are ignored.
 
 import { GAME_IDS, PAIR_OPTIONS } from "./config.js";
 
@@ -29,7 +28,7 @@ function cleanCell(value) {
 
 // "my words.txt" -> "my words"
 export function nameFromFile(fileName) {
-  const name = String(fileName || "").replace(/\.[^.]*$/, "").trim();
+  const name = String(fileName || "").replace(/\.(txt|csv|tsv)$/i, "").trim();
   return name || "Word set";
 }
 
@@ -60,18 +59,9 @@ export const pairFolder = (langA, langB) => (LANG_RE.test(langA) && LANG_RE.test
 export function withPair(folder, langA, langB) {
   return folder?.length && folder[0] === langA && LANG_RE.test(langA) && LANG_RE.test(langB) ? [pairFolder(langA, langB), ...folder.slice(1)] : folder;
 }
-// The title of a set outside its folder: "topic · name" (the topic is the last folder, below the language pair).
-// A name that starts with the topic already ("Reizen B1 01") is shown as it is.
-export function displayTitle({ name, folder }) {
-  const topic = folder?.length > 1 ? folder[folder.length - 1] : "";
-  if (!topic || name.toLowerCase().startsWith(topic.toLowerCase())) return name;
-  return `${topic} \u00B7 ${name}`;
-}
-
-// Where a set goes: the folder written in its file, then the folders where the file lay (dirs), then the pair of its languages
-export function resolveFolder({ meta, dirs, langA, langB }) {
-  const found = validFolder(meta) || (dirs?.length ? validFolder(dirs) : null);
-  return found ? withPair(found, langA, langB) : [pairFolder(langA, langB)];
+// Where a set goes: the folder written in its file (# path:); without it the root of the library. Nothing else is used.
+export function resolveFolder({ meta }) {
+  return validFolder(meta) || [];
 }
 
 // A short number from a text (djb2): it tells two versions of a file with one name apart
@@ -116,7 +106,7 @@ export function parseWordSet(text, fileName, limits = {}) {
 
   const fileTitle = nameFromFile(fileName);
   const id = `u:${fileTitle}:${hashText(JSON.stringify([langA, langB, pairs]))}`;
-  const name = info.name ? info.name.slice(0, 80) : fileTitle;
+  const name = fileTitle.slice(0, 80);
   return { ok: true, set: { id, source: "user", path: "", name, langA, langB, pairs, folderMeta: folderFromText(info.path), progress: {}, excluded: [] } };
 }
 
@@ -148,9 +138,8 @@ export function sanitizeWordSet(raw) {
   const name = String(raw.name || "Word set");
   // The folder: the choice of the user and the place of a loaded set are kept; a built-in set takes it from its file
   const own = validFolder(raw.folder);
-  const dirs = Array.isArray(raw.dirs) ? raw.dirs : id.startsWith("b:") ? id.slice(2).split("/").slice(0, -1) : null;
   const folderUser = raw.folderUser === true && own !== null;
-  const folder = folderUser || (source === "user" && own !== null) ? own : resolveFolder({ meta: raw.folderMeta, dirs, langA: raw.langA, langB: raw.langB });
+  const folder = folderUser || (source === "user" && own !== null) ? own : resolveFolder({ meta: raw.folderMeta });
   // folderMeta: the folder written in the built-in file (null: none; missing: the file is not read yet)
   const folderMeta = source === "builtin" && raw.folderMeta !== undefined ? validFolder(raw.folderMeta) : undefined;
   return { id, source, path, lastUsed, name, renamed: raw.renamed === true, folder, folderUser, folderMeta, langA: raw.langA, langB: raw.langB, pairs, progress, excluded };
@@ -276,12 +265,11 @@ export function formatTime(ms) {
   return minutes ? `${minutes}:${String(seconds).padStart(2, "0")}.${tenth}` : `${seconds}.${tenth}`;
 }
 
-// The set as the text of a file (the way it can be loaded again): the information lines, the header, the pairs.
+// The set as the text of a file (the way it can be loaded again): the line "# path:", the header, the pairs. The name is the name of the file.
 // This is the only place where the folder is written into a file (the export).
 export function serializeWordSet(set, { path = true } = {}) {
   const lines = [];
   if (path && set.folder?.length) lines.push(`# path: ${folderKey(set.folder)}`);
-  if (set.name) lines.push(`# name: ${set.name}`);
   lines.push(`${set.langA};${set.langB}`);
   for (const [a, b] of set.pairs) lines.push(`${a.replace(/;/g, ",")};${b.replace(/;/g, ",")}`);
   return lines.join("\n") + "\n";

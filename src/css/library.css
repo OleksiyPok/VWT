@@ -420,6 +420,23 @@
 #setsAppModal .recent-row.is-current .recent-name {
   font-weight: 600;
 }
+#setsAppModal .recent-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* The place of the set in the library: small, on a wide screen only */
+#setsAppModal .recent-path {
+  display: none;
+  font-size: 12px;
+  color: var(--lib-muted);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  #setsAppModal .recent-path {
+    display: block;
+  }
+}
 #setsAppModal .recent-name {
   min-width: 0;
   color: var(--lib-accent);

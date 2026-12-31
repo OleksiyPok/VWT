@@ -3,7 +3,7 @@
 
 import { BUILTIN_SETS_DIR, BUILTIN_SETS_INDEX, MAX_SET_BYTES, SETS_KEY } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
-import { MAX_FOLDER_DEPTH, serializeWordSet, cleanFolderName, folderKey, isInside, mergeChangedSet, parseWordSet, resolveFolder, samePairs, sanitizeWordSet, validFolder, viewForGame, withPair, displayTitle } from "../core/wordset.js";
+import { MAX_FOLDER_DEPTH, serializeWordSet, cleanFolderName, folderKey, isInside, mergeChangedSet, parseWordSet, resolveFolder, samePairs, sanitizeWordSet, validFolder, viewForGame, withPair } from "../core/wordset.js";
 import { GAME_IDS } from "../core/config.js";
 
 // The format of the saved data
@@ -59,14 +59,13 @@ export function createSetStore({ bus, store }) {
   const activeGame = () => (GAME_IDS.includes(store.getSettings().game) ? store.getSettings().game : GAME_IDS[0]);
   const snapshot = (item) => {
     const view = viewForGame(item, activeGame());
-    return { ...view, title: displayTitle(item), pairs: item.pairs.map((p) => [...p]), excluded: [...(item.excluded || [])], progress: undefined };
+    return { ...view, pairs: item.pairs.map((p) => [...p]), excluded: [...(item.excluded || [])], progress: undefined };
   };
   // Has the set something that is lost when it is deleted (records, switched-off words)?
   const hasProgress = (item) => (item.excluded || []).length > 0 || Object.values(item.progress || {}).some((p) => Object.keys(p.records || {}).length > 0);
   const summary = (item) => ({
     id: item.id,
     name: item.name,
-    title: displayTitle(item),
     langA: item.langA,
     langB: item.langB,
     pairs: item.pairs.length,
@@ -127,14 +126,13 @@ export function createSetStore({ bus, store }) {
     return { ...parsed.set, folderMeta: parsed.set.folderMeta ?? null };
   }
 
-  const dirsOf = (id) => id.slice(2).split("/").slice(0, -1);
   const urlOf = (file) => BUILTIN_SETS_DIR + file.split("/").map(encodeURIComponent).join("/");
 
   async function refreshBuiltin(item, quiet = false) {
     if (item.source !== "builtin" || !item.path) return;
     try {
       const fresh = await fetchBuiltin(item.path);
-      const folder = item.folderUser ? item.folder : resolveFolder({ meta: fresh.folderMeta, dirs: dirsOf(item.id), langA: fresh.langA, langB: fresh.langB });
+      const folder = item.folderUser ? item.folder : resolveFolder({ meta: fresh.folderMeta });
       const sameFolder = folderKey(folder) === folderKey(item.folder);
       if (samePairs(item.pairs, fresh.pairs) && item.langA === fresh.langA && item.langB === fresh.langB && sameFolder && item.folderMeta !== undefined && (item.renamed || item.name === fresh.name)) return;
       Object.assign(item, mergeChangedSet(item, fresh), { folder, folderMeta: fresh.folderMeta });
@@ -192,7 +190,7 @@ export function createSetStore({ bus, store }) {
         let path = `${dir ? dir + "/" : ""}${base}.txt`;
         for (let n = 2; used.has(path.toLowerCase()); n++) path = `${dir ? dir + "/" : ""}${base} (${n}).txt`;
         used.add(path.toLowerCase());
-        return { path, text: serializeWordSet(item), single: `${displayTitle(item).replace(/\s*\u00B7\s*/g, " ").replace(/[\\/:*?"<>|]+/g, "-").trim() || base}.txt` };
+        return { path, text: serializeWordSet(item), single: `${base}.txt` };
       });
     if (files.length) bus.emit(EventTypes.SETS_EXPORT_READY, { files });
   });
@@ -310,7 +308,7 @@ export function createSetStore({ bus, store }) {
       return;
     }
     const merged = mergeChangedSet(item, parsed.set);
-    Object.assign(item, merged, { name: parsed.set.name, renamed: parsed.set.name !== item.name || item.renamed, source: "user", path: "", folderUser: true });
+    Object.assign(item, merged, { name: item.name, source: "user", path: "", folderUser: true });
     write();
     if (item.id === currentId) bus.emit(EventTypes.SET_LOADED, { set: snapshot(item), restored: true });
     reportList();
@@ -468,7 +466,7 @@ export function createSetStore({ bus, store }) {
       if (item) {
         item.id = `b:${file}`;
         item.path = urlOf(file);
-        if (!item.folderUser) item.folder = resolveFolder({ dirs: dirsOf(item.id), langA: item.langA, langB: item.langB });
+        if (!item.folderUser) item.folder = resolveFolder({ meta: item.folderMeta });
         if (currentId === `b:${oldFile}`) currentId = item.id;
       }
       seen = seen.map((f) => (f === oldFile ? file : f));

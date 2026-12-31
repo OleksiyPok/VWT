@@ -99,7 +99,7 @@ export function createFileLoader({ bus, store, ui }) {
         badNames.push(f.path);
         continue;
       }
-      sets.push({ ...parsed.set, dirs: parts.slice(0, -1) });
+      sets.push(parsed.set);
     }
     bus.emit(EventTypes.SET_IMPORT_PREVIEW, { sets, bad, badNames });
   }
