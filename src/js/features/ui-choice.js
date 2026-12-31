@@ -39,12 +39,13 @@ export function createUiChoice(ctx) {
       E.choiceWord.textContent = choice.word.text;
       E.choiceWord.lang = choice.word.lang || "";
       E.choiceWord.dir = "auto";
+      E.choiceWord.dataset.side = choice.word.side || "A";
       const buttons = choice.options.map((option, i) => {
         const el = document.createElement("button");
         el.type = "button";
         el.className = "tile choice-answer";
         el.dataset.option = i;
-        el.dataset.side = "B";
+        el.dataset.side = option.side || "B";
         el.lang = option.lang || "";
         el.dir = "auto";
         const number = document.createElement("span");

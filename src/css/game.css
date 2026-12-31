@@ -262,7 +262,7 @@
 /* Words of the first language in their colour; the tiles keep one colour */
 .game-area[data-colors="language"] .tile[data-side="A"],
 .game-area[data-colors="language"] .study-face[data-side="A"],
-.game-area[data-colors="language"] .choice-word {
+.game-area[data-colors="language"] .choice-word[data-side="A"] {
   color: var(--word-a);
 }
 
@@ -1100,6 +1100,14 @@ body.is-rows-playing .rows-foot {
 .game-flag.is-none {
   display: none;
 }
+/* Word Choice: the direction (word -> translation / translation -> word) */
+.game-flag .dir-rev,
+.game-flag.is-reverse .dir-fwd {
+  display: none;
+}
+.game-flag.is-reverse .dir-rev {
+  display: block;
+}
 #gameSettingsModal .app-modal-content {
   display: flex;
   flex-direction: column;
@@ -1340,8 +1348,15 @@ body.is-rows-playing .rows-foot {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.game-btn:disabled {
+.game-btn:disabled,
+.game-btn.is-idle {
   opacity: 0.45;
+}
+/* The speaker: a long press changes "Auto-speak words" (no menu of the system, no selection) */
+[data-speak] {
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 /* The bar of the round: the timer stays in the middle whatever the width of the buttons at the sides */

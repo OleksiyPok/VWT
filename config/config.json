@@ -26,7 +26,8 @@
       "soundOk": false,
       "soundFail": false,
       "autoExclude": true,
-      "autoExcludeAfter": 3
+      "autoExcludeAfter": 3,
+      "reverse": false
     },
     "pairs": {
       "colorByLang": true,

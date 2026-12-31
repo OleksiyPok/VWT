@@ -60,6 +60,17 @@
         <path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
       </symbol>
 
+      <!-- The speaker with the letter A: the words are spoken automatically -->
+      <symbol id="i-speak-auto" viewBox="0 0 24 24">
+        <path d="M2.5 9h3.5l4.5-3.7v13.4L6 15H2.5zM14 19l3.7-9.5L21.5 19M15.3 15.6h4.8" />
+      </symbol>
+      <symbol id="i-dir-fwd" viewBox="0 0 24 24">
+        <path d="M3 12h16M14 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-dir-rev" viewBox="0 0 24 24">
+        <path d="M21 12H5M10 6l-6 6 6 6" />
+      </symbol>
+
       <symbol id="i-shuffle" viewBox="0 0 24 24">
         <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
       </symbol>
@@ -234,6 +245,7 @@ water;вода</pre>
                 <button type="button" class="game-flag" data-flag="random" data-i18n-title="orderRandom" title="Random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></button>
                 <button type="button" class="game-flag" data-flag="sequential" data-i18n-title="orderSequential" title="As in the file"><svg aria-hidden="true"><use href="#i-sequence" /></svg></button>
                 <button type="button" class="game-flag" data-flag="auto"><svg aria-hidden="true"><use href="#i-autoexclude" /></svg><b class="game-flag-n"></b></button>
+                <button type="button" class="game-flag" data-flag="direction"><svg class="dir-fwd" aria-hidden="true"><use href="#i-dir-fwd" /></svg><svg class="dir-rev" aria-hidden="true"><use href="#i-dir-rev" /></svg></button>
               </div>
               <div class="game-info"></div>
               <button type="button" class="wide-btn primary-btn game-action" id="choiceRestartBtn" data-i18n="studyRestartBtn">Restart</button>
@@ -258,7 +270,7 @@ water;вода</pre>
           <div class="game-bar is-hidden" id="previewBar">
             <button type="button" class="game-btn" data-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
             <div class="game-bar-mid"><div class="timer preview-timer" id="previewTimer" data-i18n="previewTimer">Press Start</div></div>
-            <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce" disabled><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
+            <button type="button" class="game-btn is-idle" data-speak aria-label="Pronounce" title="Pronounce" aria-disabled="true"><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
           </div>
 
           <!-- The look of the field before the game: grey stripes instead of words, not a game -->
@@ -273,7 +285,7 @@ water;вода</pre>
               <!-- Instead of the full screen button on a small phone, where the round is played in the full screen only -->
               <button type="button" class="game-btn game-btn-text" id="barFinishBtn" data-i18n="finishBtn">Finish</button>
               <div class="game-bar-mid"><div class="timer" id="timer" aria-live="off"><span id="timerValue">0.0</span></div></div>
-              <button type="button" class="game-btn" data-speak aria-label="Pronounce" title="Pronounce" disabled><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
+              <button type="button" class="game-btn is-idle" data-speak aria-label="Pronounce" title="Pronounce" aria-disabled="true"><svg aria-hidden="true"><use href="#i-speak" /></svg></button>
             </div>
             <div class="board" id="board"></div>
             <!-- Word Rows -->
@@ -331,6 +343,7 @@ water;вода</pre>
           <label class="switch-row" data-games="rows"><span data-i18n="rowsKeepPlaces">Keep places on the right</span><input type="checkbox" class="switch" data-game-setting="rowsPool" data-on="gaps" data-off="collapse" /></label>
           <label class="switch-row" data-games="study choice"><span data-i18n="autoExcludeLabel">Auto-exclude</span><input type="checkbox" class="switch" data-game-setting="autoExclude" data-auto-exclude /></label>
           <label class="switch-row is-sub" data-games="study choice"><span data-i18n="autoExcludeAfterLabel">Correct in a row to exclude</span><select class="option-select game-setting-select" data-game-setting="autoExcludeAfter" data-auto-exclude><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label class="switch-row" data-games="choice"><span data-i18n="choiceReverseLabel">Reverse translation</span><input type="checkbox" class="switch" data-game-setting="reverse" /></label>
           <label class="switch-row" data-games="study choice pairs rows"><span data-i18n="gameSpeakLabel">Speak on tap</span><input type="checkbox" class="switch" data-game-setting="speech" /></label>
           <label class="switch-row" data-games="choice pairs rows"><span data-i18n="soundOkLabel">Sound for a right pair</span><input type="checkbox" class="switch" data-game-setting="soundOk" /></label>
           <label class="switch-row" data-games="choice pairs rows"><span data-i18n="soundFailLabel">Sound for a mistake</span><input type="checkbox" class="switch" data-game-setting="soundFail" /></label>

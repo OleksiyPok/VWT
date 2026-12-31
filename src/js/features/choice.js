@@ -33,13 +33,18 @@ export function createChoice({ bus, store }) {
   const active = () => store.getSettings().game === ID;
   const isOff = (i) => (set?.excluded || []).includes(i);
   const sequential = () => store.getSettings().order === "sequential";
+  // Reverse translation: the word of the translation language is asked, the words of the first language are the answers
+  const reverse = () => store.getSettings().reverse === true;
+  const askCol = () => (reverse() ? 1 : 0);
+  const answerCol = () => (reverse() ? 0 : 1);
+  let reverseShown = false; // the direction the question was made for
   const autoExclude = () => store.getSettings().autoExclude === true && autoExcludeAvailable(store.getSettings());
   // As in Word Cards: the words go in circles, at the end of the circle a new one begins
   const canNext = () => activeIndices(set).length > 0;
 
   // The translations to choose from: the right one and up to three others (different words), mixed
   function makeQuestion() {
-    const text = (i) => String(set.pairs[i][1]).trim().toLowerCase();
+    const text = (i) => String(set.pairs[i][answerCol()]).trim().toLowerCase();
     const wanted = activeIndices(set).filter((i) => i !== index);
     const others = shuffle([...wanted, ...set.pairs.map((_, i) => i).filter((i) => i !== index && !wanted.includes(i))]);
     const picked = [];
@@ -52,6 +57,7 @@ export function createChoice({ bus, store }) {
     }
     const options = shuffle([index, ...picked]);
     question = { options, correct: options.indexOf(index), chosen: null };
+    reverseShown = reverse();
   }
 
   function report() {
@@ -75,8 +81,8 @@ export function createChoice({ bus, store }) {
               place: circle.place(set),
               left: activeIndices(set).length,
               excluded: isOff(index),
-              word: { text: pair[0], lang: set.langA },
-              options: question.options.map((i) => ({ text: set.pairs[i][1], lang: set.langB })),
+              word: { text: pair[askCol()], lang: reverse() ? set.langB : set.langA, side: reverse() ? "B" : "A" },
+              options: question.options.map((i) => ({ text: set.pairs[i][answerCol()], lang: reverse() ? set.langA : set.langB, side: reverse() ? "A" : "B" })),
               correct: question.correct,
               chosen: question.chosen,
               canNext: canNext(),
@@ -105,7 +111,7 @@ export function createChoice({ bus, store }) {
 
   function say(force = false) {
     if (!set || index < 0) return;
-    bus.emit(EventTypes.SPEAK, { text: set.pairs[index][0], lang: set.langA, side: "A", force });
+    bus.emit(EventTypes.SPEAK, { text: set.pairs[index][askCol()], lang: reverse() ? set.langB : set.langA, side: reverse() ? "B" : "A", force });
   }
 
   function next() {
@@ -190,6 +196,15 @@ export function createChoice({ bus, store }) {
     // The game was chosen (the word is taken if there is none), the order was changed
     bus.on(EventTypes.SETTINGS_SAVE, () => {
       if (!active()) return clearTimeout(timer);
+      // The direction was changed: the same word is asked the other way round
+      if (set && index >= 0 && reverseShown !== reverse() && question) {
+        clearTimeout(timer);
+        makeQuestion();
+        serial += 1;
+        report();
+        say();
+        return;
+      }
       if (set && index < 0) begin();
       else if (set && index >= 0 && randomMode !== !sequential()) {
         randomMode = !sequential();

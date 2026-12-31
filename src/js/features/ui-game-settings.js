@@ -39,10 +39,16 @@ export function createUiGameSettings(ctx) {
     const random = settings.order === "random";
     const hasAuto = "autoExclude" in settings;
     const auto = hasAuto && settings.autoExclude === true && autoExcludeAvailable(settings);
+    const hasDirection = "reverse" in settings;
+    const texts = ctx.view?.texts || {};
     document.querySelectorAll(".game-flag").forEach((el) => {
       const kind = el.dataset.flag;
       // Random and "in the order of the file" are two signs of one setting: only the one that is on is shown
-      el.classList.toggle("is-none", kind === "random" ? !random : kind === "sequential" ? random : !hasAuto);
+      el.classList.toggle("is-none", kind === "random" ? !random : kind === "sequential" ? random : kind === "direction" ? !hasDirection : !hasAuto);
+      if (kind === "direction") {
+        el.classList.toggle("is-reverse", settings.reverse === true);
+        el.title = (settings.reverse === true ? texts.choiceDirReverse : texts.choiceDirForward) || "";
+      }
       el.classList.toggle("is-on", kind === "auto" ? auto : true);
       // The number can be changed only while auto-exclude works
       if (kind === "auto") el.disabled = !auto;
@@ -70,6 +76,10 @@ export function createUiGameSettings(ctx) {
     const settings = store.getSettings();
     if (el.dataset.flag === "auto") {
       bus.emit(EventTypes.GAME_SETTING, { key: "autoExcludeAfter", value: (Number(settings.autoExcludeAfter) % 5) + 1 });
+      return;
+    }
+    if (el.dataset.flag === "direction") {
+      bus.emit(EventTypes.GAME_SETTING, { key: "reverse", value: settings.reverse !== true });
       return;
     }
     const focused = document.activeElement === el;

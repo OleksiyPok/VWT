@@ -67,9 +67,14 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     }
     if (!texts.speakBtn) return;
     document.querySelectorAll("[data-speak]").forEach((btn) => {
-      btn.title = texts.speakBtn;
+      btn.title = texts.speakHoldHint ? `${texts.speakBtn}. ${texts.speakHoldHint}` : texts.speakBtn;
       btn.setAttribute("aria-label", texts.speakBtn);
     });
+  };
+  // The sign on the speaker: the speaker alone, or with the letter A when the words are spoken automatically
+  const updateSpeakIcons = () => {
+    const auto = store.getSettings().speech === true;
+    document.querySelectorAll("[data-speak] use").forEach((use) => use.setAttribute("href", auto ? "#i-speak-auto" : "#i-speak"));
   };
 
   const modalHistory = createModalHistory({
@@ -107,6 +112,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   function onSettingsApplied() {
     applyTileColors(store.getSettings());
     gameSettings.refresh();
+    updateSpeakIcons();
     screens.render();
     selects.render();
     sets.render();
@@ -124,6 +130,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setSelect(elements.maxPairsSelect, s.maxPairs, "50");
     setSelect(elements.recentCountSelect, s.recentCount, "10");
     gameSettings.refresh();
+    updateSpeakIcons();
     applyTileColors(store.getSettings());
     selects.reset();
     theme.applyThemeFromSettings({ thema: raw.thema ?? s.thema });
@@ -159,12 +166,38 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     choice.bind();
     fullscreen.bind();
     gameSettings.bind();
-    document.querySelectorAll("[data-speak]").forEach((btn) =>
+    // The speaker: a tap says the word again; a long press (1.5 s) switches "Auto-speak words" of the game on or off
+    const HOLD_MS = 1500;
+    document.querySelectorAll("[data-speak]").forEach((btn) => {
+      let timer = 0;
+      let held = false;
+      const cancel = () => clearTimeout(timer);
+      btn.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        held = false;
+        cancel();
+        timer = setTimeout(() => {
+          held = true;
+          bus.emit(EventTypes.GAME_SETTING, { key: "speech", value: store.getSettings().speech !== true });
+          try {
+            navigator.vibrate?.(40);
+          } catch (err) {}
+        }, HOLD_MS);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach((type) => btn.addEventListener(type, cancel));
+      btn.addEventListener("contextmenu", (e) => e.preventDefault());
       btn.addEventListener("click", (e) => {
+        if (held) {
+          held = false; // the long press has done its work: this click is not a tap
+          if (e.detail > 0) btn.blur();
+          return;
+        }
+        if (btn.classList.contains("is-idle")) return;
         bus.emit(EventTypes.SPEAK_AGAIN);
         if (e.detail > 0) btn.blur();
-      }),
-    );
+      });
+    });
+    updateSpeakIcons();
     // The result screen: a tap on a word of the finished field says it at once (there is no button "Pronounce" then)
     E.screenPlaying?.addEventListener("click", (e) => {
       if (!E.screenPlaying.classList.contains("is-final")) return;
@@ -175,7 +208,10 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     });
     bus.on(EventTypes.SPEAK_READY, ({ ready }) => {
       const btn = E.screenPlaying?.querySelector("[data-speak]");
-      if (btn) btn.disabled = !ready;
+      if (btn) {
+        btn.classList.toggle("is-idle", !ready);
+        btn.setAttribute("aria-disabled", String(!ready));
+      }
     });
     screens.bind();
     gameSwitch.bind();
