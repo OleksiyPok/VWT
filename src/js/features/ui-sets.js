@@ -40,7 +40,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
 
   const isOpen = () => !E.setsAppModal?.classList.contains("hidden");
   const open = () => {
-    tab = list.items.some((x) => x.lastUsed > 0) ? "recent" : "library";
+    tab = "library";
     E.setsAppModal?.classList.remove("hidden");
   };
   const close = () => {

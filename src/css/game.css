@@ -1343,6 +1343,7 @@ body.is-rows-playing .rows-foot {
   width: 22px;
   height: 22px;
   fill: none;
+  overflow: visible;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
