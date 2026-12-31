@@ -61,6 +61,16 @@ export function createUiSets(ctx, { languageName, onManage }) {
     return depth === 0 && /^[a-z]{2,3}$/.test(name) ? languageName(name) : name;
   };
   const pathLabel = (folder) => folder.map((n, i) => folderLabel(n, i)).join(" \u203A ");
+  // The arrows of a path are drawn by CSS: a font may put the character too low
+  const withArrows = (text) => {
+    const box = document.createElement("span");
+    box.append(
+      ...String(text)
+        .split(/(\s+[\u2192\u203A](?:\s+|$))/)
+        .map((part, i) => (i % 2 ? Object.assign(document.createElement("span"), { className: part.includes("\u2192") ? "arrow-pair" : "arrow-step", textContent: part }) : part)),
+    );
+    return box;
+  };
   const sameFolder = (a, b) => folderKey(a) === folderKey(b);
 
   // "1 set", "5 sets": the word after the number in the form that the language needs
@@ -137,12 +147,12 @@ export function createUiSets(ctx, { languageName, onManage }) {
     main.className = "set-row-main";
     const nameEl = document.createElement("span");
     nameEl.className = "set-row-name";
-    nameEl.textContent = name;
+    nameEl.append(withArrows(name));
     main.append(nameEl);
     if (sub) {
       const subEl = document.createElement("span");
       subEl.className = "set-row-sub";
-      subEl.textContent = sub;
+      subEl.append(withArrows(sub));
       main.append(subEl);
     }
     const countEl = document.createElement("span");
@@ -225,13 +235,13 @@ export function createUiSets(ctx, { languageName, onManage }) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "crumb" + (last ? " is-last" : "");
-      btn.textContent = label;
+      btn.append(withArrows(label));
       if (!last) btn.addEventListener("click", () => goTo(folder));
       return btn;
     };
     const parts = [crumb(t().libraryRoot, [], false)];
     path.forEach((name, i) => parts.push(crumb(folderLabel(name, i), path.slice(0, i + 1), i === path.length - 1)));
-    nav.replaceChildren(...parts.flatMap((p, i) => (i ? [Object.assign(document.createElement("span"), { className: "crumb-sep", textContent: "\u203A" }), p] : [p])));
+    nav.replaceChildren(...parts.flatMap((p, i) => (i ? [Object.assign(document.createElement("span"), { className: "crumb-sep arrow-step", textContent: "\u203A" }), p] : [p])));
   }
 
   function render() {
@@ -364,7 +374,8 @@ export function createUiSets(ctx, { languageName, onManage }) {
       btn.dataset.id = item.id;
       btn.title = item.folder.length ? pathLabel(item.folder) : t().libraryRoot;
       const name = Object.assign(document.createElement("span"), { className: "recent-name", textContent: item.name });
-      const where = Object.assign(document.createElement("span"), { className: "recent-path", textContent: item.folder.length ? pathLabel(item.folder) : t().libraryRoot });
+      const where = Object.assign(document.createElement("span"), { className: "recent-path" });
+      where.append(withArrows(item.folder.length ? pathLabel(item.folder) : t().libraryRoot));
       const main = Object.assign(document.createElement("span"), { className: "recent-main" });
       main.append(name, where);
       const date = Object.assign(document.createElement("span"), { className: "recent-date", textContent: dateText(item.lastUsed) });
@@ -416,7 +427,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `lib-btn ${cls}`.trim();
-    btn.textContent = label;
+    btn.append(withArrows(label));
     btn.addEventListener("click", handler);
     return btn;
   };
@@ -441,7 +452,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     if (sheet.type === "set") {
       const item = sheet.item;
       E.setsSheetTitle.textContent = item.name;
-      E.setsSheetPath.textContent = item.folder.length ? pathLabel(item.folder) : t().libraryRoot;
+      E.setsSheetPath.replaceChildren(withArrows(item.folder.length ? pathLabel(item.folder) : t().libraryRoot));
       rows.push(
         sheetBtn(t().menuOpen, () => bus.emit(EventTypes.SET_OPEN, { id: item.id })),
         sheetBtn(t().menuEdit, () => bus.emit(EventTypes.SET_EDIT_REQUEST, { id: item.id })),
@@ -458,7 +469,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       );
     } else if (sheet.type === "folder") {
       const folder = sheet.folder;
-      E.setsSheetTitle.textContent = folderName(folder);
+      E.setsSheetTitle.replaceChildren(withArrows(folderName(folder)));
       rows.push(
         sheetBtn(t().menuOpen, () => {
           dismiss();
@@ -507,7 +518,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
       fresh.slice(0, 200).forEach((x) => {
         const row = document.createElement("div");
         row.className = "import-row";
-        row.textContent = `${x.folder.length ? pathLabel(x.folder) + " \u203A " : ""}${x.name}${x.kind === "update" ? ` \u21BB ${t().importReplaces}` : ""}`;
+        row.append(x.folder.length ? withArrows(pathLabel(x.folder) + " \u203A ") : "", `${x.name}${x.kind === "update" ? ` \u21BB ${t().importReplaces}` : ""}`);
         rows.push(row);
       });
       if (fresh.length > 200) rows.push(Object.assign(document.createElement("div"), { className: "import-row", textContent: `\u2026 +${fresh.length - 200}` }));
@@ -530,7 +541,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
     } else if (sheet.type === "move") {
       const move = sheet;
       E.setsSheetTitle.textContent = t().moveTitle;
-      E.setsSheetPath.textContent = move.at.length ? pathLabel(move.at) : t().libraryRoot;
+      E.setsSheetPath.replaceChildren(withArrows(move.at.length ? pathLabel(move.at) : t().libraryRoot));
       if (move.at.length) rows.push(sheetBtn("\u2039 " + t().setsBackBtn, () => show({ ...move, at: move.at.slice(0, -1) }), "sheet-up"));
       // A folder cannot be moved into itself
       subfolders(move.at)

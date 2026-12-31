@@ -226,8 +226,9 @@
   font-size: 13px;
 }
 #setsAppModal .crumb {
-  height: 28px;
-  padding: 0 4px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
   font-size: 13px;
   color: var(--lib-accent);
   border: 0;
@@ -245,6 +246,42 @@
 }
 #setsAppModal .crumb-sep {
   color: var(--lib-muted);
+}
+/* The character stays in the text (size 0), the sign itself is drawn */
+#setsAppModal .arrow-step,
+#setsAppModal .arrow-pair {
+  display: inline-block;
+  font-size: 0;
+  vertical-align: middle;
+}
+#setsAppModal .arrow-step {
+  margin: 0 7px;
+}
+#setsAppModal .arrow-pair {
+  margin: 0 3px;
+}
+#setsAppModal .arrow-step::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+#setsAppModal .arrow-pair::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(0 40%, 55% 40%, 55% 0, 100% 50%, 55% 100%, 55% 60%, 0 60%);
+}
+[dir="rtl"] #setsAppModal .arrow-step::before {
+  transform: rotate(-135deg);
+}
+[dir="rtl"] #setsAppModal .arrow-pair::before {
+  transform: scaleX(-1);
 }
 #setsAppModal .lib-selbar {
   display: grid;
