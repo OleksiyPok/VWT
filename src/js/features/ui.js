@@ -166,8 +166,8 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     choice.bind();
     fullscreen.bind();
     gameSettings.bind();
-    // The speaker: a tap says the word again; a long press (1.5 s) switches "Auto-speak words" of the game on or off
-    const HOLD_MS = 1500;
+    // The speaker: a tap says the word again; a long press (1 s) switches "Auto-speak words" of the game on or off
+    const HOLD_MS = 1000;
     document.querySelectorAll("[data-speak]").forEach((btn) => {
       let timer = 0;
       let held = false;
