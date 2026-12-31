@@ -110,6 +110,8 @@
     "sheetCancel": "Отмена",
     "setsNewFolderBtn": "Новая папка",
     "setsMoveSelected": "Переместить выбранные ({n})",
+    "folderMergeConfirm": "Папка «{name}» там уже есть. Объединить?",
+    "folderTooDeep": "Здесь получится слишком много уровней папок.",
     "folderDeleteConfirm": "Удалить папку «{name}»? Её наборы и папки переместятся на уровень выше.",
     "loadFolderBtn": "Загрузить папку",
     "menuExport": "Экспортировать",

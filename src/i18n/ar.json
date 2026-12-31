@@ -110,6 +110,8 @@
     "sheetCancel": "إلغاء",
     "setsNewFolderBtn": "مجلد جديد",
     "setsMoveSelected": "نقل المحدد ({n})",
+    "folderMergeConfirm": "المجلد «{name}» موجود هناك بالفعل. هل تريد دمجهما؟",
+    "folderTooDeep": "مستويات المجلدات هنا أكثر من المسموح.",
     "folderDeleteConfirm": "هل تحذف المجلد «{name}»؟ ستنتقل مجموعاته ومجلداته مستوى واحدًا للأعلى.",
     "loadFolderBtn": "تحميل مجلد",
     "menuExport": "تصدير",

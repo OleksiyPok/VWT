@@ -110,6 +110,8 @@
     "sheetCancel": "İptal",
     "setsNewFolderBtn": "Yeni klasör",
     "setsMoveSelected": "Seçilenleri taşı ({n})",
+    "folderMergeConfirm": "“{name}” klasörü orada zaten var. Birleştirilsin mi?",
+    "folderTooDeep": "Burada klasör düzeyi sayısı fazla olur.",
     "folderDeleteConfirm": "“{name}” klasörü silinsin mi? İçindeki setler ve klasörler bir üst seviyeye taşınır.",
     "loadFolderBtn": "Klasör yükle",
     "menuExport": "Dışa aktar",

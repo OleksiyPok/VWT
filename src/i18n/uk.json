@@ -110,6 +110,8 @@
     "sheetCancel": "Скасувати",
     "setsNewFolderBtn": "Нова тека",
     "setsMoveSelected": "Перемістити вибрані ({n})",
+    "folderMergeConfirm": "Папка «{name}» там уже є. Об’єднати?",
+    "folderTooDeep": "Тут вийде забагато рівнів папок.",
     "folderDeleteConfirm": "Видалити теку «{name}»? Її набори й теки перемістяться на рівень вище.",
     "loadFolderBtn": "Завантажити теку",
     "menuExport": "Експортувати",

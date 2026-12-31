@@ -110,6 +110,8 @@
     "sheetCancel": "Annulla",
     "setsNewFolderBtn": "Nuova cartella",
     "setsMoveSelected": "Sposta selezionati ({n})",
+    "folderMergeConfirm": "La cartella «{name}» esiste già lì. Unirle?",
+    "folderTooDeep": "Qui ci sarebbero troppi livelli di cartelle.",
     "folderDeleteConfirm": "Eliminare la cartella «{name}»? I suoi set e le sue cartelle salgono di un livello.",
     "loadFolderBtn": "Carica cartella",
     "menuExport": "Esporta",

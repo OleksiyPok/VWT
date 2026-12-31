@@ -110,6 +110,8 @@
     "sheetCancel": "Annuleren",
     "setsNewFolderBtn": "Nieuwe map",
     "setsMoveSelected": "Geselecteerde verplaatsen ({n})",
+    "folderMergeConfirm": "De map “{name}” bestaat daar al. Samenvoegen?",
+    "folderTooDeep": "Hier worden het te veel mapniveaus.",
     "folderDeleteConfirm": "De map “{name}” verwijderen? De sets en mappen erin gaan een niveau omhoog.",
     "loadFolderBtn": "Map laden",
     "menuExport": "Exporteren",

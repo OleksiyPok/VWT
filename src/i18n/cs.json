@@ -110,6 +110,8 @@
     "sheetCancel": "Zrušit",
     "setsNewFolderBtn": "Nová složka",
     "setsMoveSelected": "Přesunout vybrané ({n})",
+    "folderMergeConfirm": "Složka „{name}“ tam už je. Sloučit?",
+    "folderTooDeep": "Zde by bylo příliš mnoho úrovní složek.",
     "folderDeleteConfirm": "Smazat složku „{name}“? Její sady a složky se přesunou o úroveň výš.",
     "loadFolderBtn": "Načíst složku",
     "menuExport": "Exportovat",

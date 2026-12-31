@@ -110,6 +110,8 @@
     "sheetCancel": "Cancel",
     "setsNewFolderBtn": "New folder",
     "setsMoveSelected": "Move selected ({n})",
+    "folderMergeConfirm": "The folder “{name}” is already there. Merge them?",
+    "folderTooDeep": "Too many folder levels here.",
     "folderDeleteConfirm": "Delete the folder “{name}”? Its sets and folders move one level up.",
     "loadFolderBtn": "Load folder",
     "menuExport": "Export",

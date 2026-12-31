@@ -110,6 +110,8 @@
     "sheetCancel": "Cancelar",
     "setsNewFolderBtn": "Nueva carpeta",
     "setsMoveSelected": "Mover seleccionados ({n})",
+    "folderMergeConfirm": "La carpeta «{name}» ya existe allí. ¿Combinarlas?",
+    "folderTooDeep": "Aquí habría demasiados niveles de carpetas.",
     "folderDeleteConfirm": "¿Eliminar la carpeta «{name}»? Sus conjuntos y carpetas suben un nivel.",
     "loadFolderBtn": "Cargar carpeta",
     "menuExport": "Exportar",

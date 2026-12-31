@@ -349,6 +349,29 @@ export function createSetStore({ bus, store }) {
     changedLibrary();
   });
 
+  // Move a folder with everything in it; a folder of the same name at the new place takes the content in
+  bus.on(EventTypes.FOLDER_MOVE, ({ folder, to }) => {
+    if (!folderOk(folder) || !folder.length || !folderOk(to) || isInside(to, folder)) return;
+    const target = [...to, folder[folder.length - 1]];
+    if (folderKey(target) === folderKey(folder)) return;
+    const height = Math.max(folder.length, ...allFolders().filter((f) => isInside(f, folder)).map((f) => f.length)) - folder.length + 1;
+    if (to.length + height > MAX_FOLDER_DEPTH) return;
+    const shift = (f) => [...target, ...f.slice(folder.length)];
+    let currentMoved = false;
+    items.forEach((item) => {
+      if (!isInside(item.folder, folder)) return;
+      item.folder = shift(item.folder);
+      item.folderUser = true;
+      if (item.id === currentId) currentMoved = true;
+    });
+    const moved = folders.map((f) => (isInside(f, folder) ? shift(f) : f));
+    // The folder itself stays known even when it is empty, and so does the one it came from
+    const kept = [target, folder.slice(0, -1)].filter((f) => f.length);
+    folders = [...new Map([...moved, ...kept].map((f) => [folderKey(f), f])).values()];
+    changedLibrary();
+    if (currentMoved) bus.emit(EventTypes.SET_UPDATED, { set: snapshot(current()) });
+  });
+
   // Delete a folder: its content goes one level up
   bus.on(EventTypes.FOLDER_DELETE, ({ folder }) => {
     if (!folderOk(folder) || !folder.length) return;

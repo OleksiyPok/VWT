@@ -110,6 +110,8 @@
     "sheetCancel": "Cancelar",
     "setsNewFolderBtn": "Nova pasta",
     "setsMoveSelected": "Mover selecionados ({n})",
+    "folderMergeConfirm": "A pasta «{name}» já existe nesse local. Juntar?",
+    "folderTooDeep": "Aqui haveria demasiados níveis de pastas.",
     "folderDeleteConfirm": "Excluir a pasta “{name}”? Seus conjuntos e pastas sobem um nível.",
     "loadFolderBtn": "Carregar pasta",
     "menuExport": "Exportar",

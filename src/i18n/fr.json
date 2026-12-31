@@ -110,6 +110,8 @@
     "sheetCancel": "Annuler",
     "setsNewFolderBtn": "Nouveau dossier",
     "setsMoveSelected": "Déplacer la sélection ({n})",
+    "folderMergeConfirm": "Le dossier « {name} » existe déjà à cet endroit. Les fusionner ?",
+    "folderTooDeep": "Trop de niveaux de dossiers ici.",
     "folderDeleteConfirm": "Supprimer le dossier « {name} » ? Ses jeux et dossiers remontent d’un niveau.",
     "loadFolderBtn": "Charger un dossier",
     "menuExport": "Exporter",

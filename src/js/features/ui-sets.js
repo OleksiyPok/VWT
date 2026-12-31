@@ -464,6 +464,8 @@ export function createUiSets(ctx, { languageName, onManage }) {
           dismiss();
           goTo(folder);
         }),
+        // The folder of a language pair stays at the top
+        ...(folder.length === 1 && PAIR_RE.test(folder[0]) ? [] : [sheetBtn(t().menuMove, () => show({ type: "move", from: folder, ids: [], at: folder.slice(0, -1) }))]),
         sheetBtn(t().menuRename, () => show({ type: "name", mode: "folderName", folder })),
         sheetBtn(t().menuExport, () => {
           dismiss();
@@ -530,18 +532,33 @@ export function createUiSets(ctx, { languageName, onManage }) {
       E.setsSheetTitle.textContent = t().moveTitle;
       E.setsSheetPath.textContent = move.at.length ? pathLabel(move.at) : t().libraryRoot;
       if (move.at.length) rows.push(sheetBtn("\u2039 " + t().setsBackBtn, () => show({ ...move, at: move.at.slice(0, -1) }), "sheet-up"));
-      subfolders(move.at).forEach((f) => rows.push(sheetBtn(folderName(f) + " \u203A", () => show({ ...move, at: f }), "sheet-folder")));
-      actions.push(
-        sheetBtn(
-          t().sheetMoveHere,
-          () => {
+      // A folder cannot be moved into itself
+      subfolders(move.at)
+        .filter((f) => !move.from || !isInside(f, move.from))
+        .forEach((f) => rows.push(sheetBtn(folderName(f) + " \u203A", () => show({ ...move, at: f }), "sheet-folder")));
+      const here = sheetBtn(
+        t().sheetMoveHere,
+        () => {
+          if (move.from) {
+            const name = move.from[move.from.length - 1];
+            const clash = list.folders.some((f) => sameFolder(f, [...move.at, name]));
+            if (clash && !ctx.confirmAction("folderMergeConfirm", { name: folderName(move.from) })) return;
+            bus.emit(EventTypes.FOLDER_MOVE, { folder: move.from, to: move.at });
+          } else {
             bus.emit(EventTypes.SET_MOVE, { ids: move.ids, folder: move.at });
             selected = new Set();
-            dismiss();
-          },
-          "is-primary",
-        ),
+          }
+          dismiss();
+        },
+        "is-primary",
       );
+      if (move.from) {
+        const height = Math.max(...list.folders.filter((f) => isInside(f, move.from)).map((f) => f.length)) - move.from.length + 1;
+        const tooDeep = move.at.length + height > MAX_FOLDER_DEPTH;
+        here.disabled = tooDeep || sameFolder(move.at, move.from.slice(0, -1));
+        if (tooDeep) rows.push(Object.assign(document.createElement("p"), { className: "hint-text", textContent: t().folderTooDeep }));
+      }
+      actions.push(here);
       if (move.at.length < MAX_FOLDER_DEPTH) actions.push(sheetBtn(t().setsNewFolderBtn, () => show({ type: "name", mode: "moveFolder", move })));
     } else if (sheet.type === "name") {
       const { mode } = sheet;

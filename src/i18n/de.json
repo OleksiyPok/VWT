@@ -110,6 +110,8 @@
     "sheetCancel": "Abbrechen",
     "setsNewFolderBtn": "Neuer Ordner",
     "setsMoveSelected": "Ausgewählte verschieben ({n})",
+    "folderMergeConfirm": "Der Ordner „{name}“ ist dort schon vorhanden. Zusammenführen?",
+    "folderTooDeep": "Hier entstehen zu viele Ordnerebenen.",
     "folderDeleteConfirm": "Ordner „{name}“ löschen? Seine Sets und Ordner rücken eine Ebene nach oben.",
     "loadFolderBtn": "Ordner laden",
     "menuExport": "Exportieren",

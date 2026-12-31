@@ -110,6 +110,8 @@
     "sheetCancel": "Anuluj",
     "setsNewFolderBtn": "Nowy folder",
     "setsMoveSelected": "Przenieś zaznaczone ({n})",
+    "folderMergeConfirm": "Folder „{name}” już tam jest. Połączyć?",
+    "folderTooDeep": "Tutaj byłoby zbyt wiele poziomów folderów.",
     "folderDeleteConfirm": "Usunąć folder „{name}”? Jego zestawy i foldery przejdą o poziom wyżej.",
     "loadFolderBtn": "Wczytaj folder",
     "menuExport": "Eksportuj",

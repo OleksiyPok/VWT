@@ -46,6 +46,7 @@ export const EventTypes = Object.freeze({
   SET_RENAME: "set:rename", // { id, name }
   FOLDER_CREATE: "folder:create", // { folder }
   FOLDER_RENAME: "folder:rename", // { folder, name }: the last name of the folder changes
+  FOLDER_MOVE: "folder:move", // { folder, to }: the folder with its content goes into the folder "to" ([] = the top)
   FOLDER_DELETE: "folder:delete", // { folder }: the sets of it go one level up
   SETS_RESTORE: "set:restore", // the deleted sets of the folder come back
   // The history changed (a new order, a set added or deleted): { items: [{ id, name, langA, langB, pairs, source }], currentId }
