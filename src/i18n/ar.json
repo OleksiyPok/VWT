@@ -84,7 +84,7 @@
     "storageUsage": "يشغل VWT ‏{own}. ذاكرة المتصفح لهذا الموقع: {all} من نحو {limit} ({percent}%).",
     "fontSmallerBtn": "خط أصغر",
     "fontLargerBtn": "خط أكبر",
-    "studyIncludeLabel": "إظهار الكلمة",
+    "studyIncludeLabel": "استخدام الكلمة",
     "gameSettingsTitle": "إعدادات اللعبة",
     "gameColorByLang": "لون حسب اللغة",
     "rowsKeepPlaces": "الاحتفاظ بأماكن الكلمات على اليمين",

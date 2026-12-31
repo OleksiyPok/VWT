@@ -84,7 +84,7 @@
     "storageUsage": "VWT belegt {own}. Browser-Speicher dieser Seite: {all} von etwa {limit} ({percent} %).",
     "fontSmallerBtn": "Kleinere Schrift",
     "fontLargerBtn": "Größere Schrift",
-    "studyIncludeLabel": "Wort anzeigen",
+    "studyIncludeLabel": "Wort verwenden",
     "gameSettingsTitle": "Spieleinstellungen",
     "gameColorByLang": "Farbe je Sprache",
     "rowsKeepPlaces": "Plätze rechts behalten",

@@ -81,6 +81,7 @@ export function createChoice({ bus, store }) {
               place: circle.place(set),
               left: activeIndices(set).length,
               excluded: isOff(index),
+              reverse: reverse(),
               word: { text: pair[askCol()], lang: reverse() ? set.langB : set.langA, side: reverse() ? "B" : "A" },
               options: question.options.map((i) => ({ text: set.pairs[i][answerCol()], lang: reverse() ? set.langA : set.langB, side: reverse() ? "A" : "B" })),
               correct: question.correct,
@@ -109,8 +110,9 @@ export function createChoice({ bus, store }) {
     show(circle.start(set, randomMode, sequential() ? (from ?? set.position) : null));
   }
 
+  // Reverse: the shown word is the translation, it is not spoken; only the right answer (the source word) is, after it is chosen
   function say(force = false) {
-    if (!set || index < 0) return;
+    if (!set || index < 0 || reverse()) return;
     bus.emit(EventTypes.SPEAK, { text: set.pairs[index][askCol()], lang: reverse() ? set.langB : set.langA, side: reverse() ? "B" : "A", force });
   }
 
@@ -125,6 +127,7 @@ export function createChoice({ bus, store }) {
     if (!set || !active() || allLearned(set) || !question || question.chosen !== null || !(option >= 0 && option < question.options.length)) return;
     question.chosen = option;
     const ok = option === question.correct;
+    if (ok && reverse()) bus.emit(EventTypes.SPEAK, { text: set.pairs[index][answerCol()], lang: set.langA, side: "A", force: false });
     bus.emit(ok ? EventTypes.MATCH_OK : EventTypes.MATCH_FAIL, { ids: [index] });
     if (autoExclude()) bus.emit(EventTypes.WORD_STREAK, { game: ID, index, correct: ok, after: store.getSettings().autoExcludeAfter });
     report();

@@ -84,7 +84,7 @@
     "storageUsage": "VWT займає {own}. Пам’ять браузера для цього сайту: {all} із приблизно {limit} ({percent}%).",
     "fontSmallerBtn": "Зменшити шрифт",
     "fontLargerBtn": "Збільшити шрифт",
-    "studyIncludeLabel": "Показувати слово",
+    "studyIncludeLabel": "Використовувати слово",
     "gameSettingsTitle": "Налаштування гри",
     "gameColorByLang": "Колір за мовою",
     "rowsKeepPlaces": "Зберігати місця справа",
