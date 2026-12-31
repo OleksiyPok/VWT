@@ -128,7 +128,7 @@ export function createUiStudy(ctx) {
     if (E.studyIncludeCheck) {
       E.studyIncludeCheck.dataset.index = String(study.index);
       E.studyIncludeCheck.checked = !study.excluded;
-      E.studyIncludeCheck.disabled = !study.excluded && !study.canExclude;
+      E.studyIncludeCheck.disabled = false;
     }
   }
 

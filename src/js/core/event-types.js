@@ -61,6 +61,7 @@ export const EventTypes = Object.freeze({
   // A pair is switched on or off in the word list: { index, included } (index = place in the file)
   WORD_STREAK: "set:wordStreak", // { game, index, correct, after }: the right answers of a word in a row; after `after` of them it is switched off
   STREAK_RESET: "set:streakReset", // { game, all }: the counts of right answers start anew (of the current set, or of all sets); the switched off words stay off
+  LEARNED_RESTART: "set:learnedRestart", // the screen "All words learned": every word is on again, the counts start anew
   WORDS_ENABLE_ALL: "set:wordsEnableAll", // every word of the set is switched on
   WORD_TOGGLE: "set:wordToggle",
   // The file cannot be used: { key, params? } (key = key of the text in src/i18n, params fill its {n} places)

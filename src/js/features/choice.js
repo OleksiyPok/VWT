@@ -2,7 +2,7 @@
 // A tap on a translation shows at once if it is right (the right one is marked, a wrong one too), then the next word comes by itself.
 // As Word Cards it is for learning: no timer, no result screen, no records. It does not use game-base.js.
 // The order of the words ("random" / as in the file) and the words that are switched off work as in Word Cards.
-import { activeIndices } from "../core/wordset.js";
+import { activeIndices, allLearned } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { autoExcludeAvailable } from "../core/state.js";
 import { createCircle } from "../core/circle.js";
@@ -75,7 +75,6 @@ export function createChoice({ bus, store }) {
               place: circle.place(set),
               left: activeIndices(set).length,
               excluded: isOff(index),
-              canExclude: set.pairs.length - (set.excluded || []).length > 1, // the last word that is on stays on
               word: { text: pair[0], lang: set.langA },
               options: question.options.map((i) => ({ text: set.pairs[i][1], lang: set.langB })),
               correct: question.correct,
@@ -110,14 +109,14 @@ export function createChoice({ bus, store }) {
   }
 
   function next() {
-    if (!set || !active() || index < 0 || !canNext()) return;
+    if (!set || !active() || index < 0 || !canNext() || allLearned(set)) return;
     show(circle.next(set, !sequential()));
     report();
     say();
   }
 
   function choose({ option }) {
-    if (!set || !active() || !question || question.chosen !== null || !(option >= 0 && option < question.options.length)) return;
+    if (!set || !active() || allLearned(set) || !question || question.chosen !== null || !(option >= 0 && option < question.options.length)) return;
     question.chosen = option;
     const ok = option === question.correct;
     bus.emit(ok ? EventTypes.MATCH_OK : EventTypes.MATCH_FAIL, { ids: [index] });
@@ -130,7 +129,7 @@ export function createChoice({ bus, store }) {
   // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then a new circle:
   // from the first word of the file (in the order of the file) or from any word (at random)
   function restart() {
-    if (!set || !active()) return;
+    if (!set || !active() || allLearned(set)) return;
     const someOff = (set.excluded || []).length > 0;
     bus.emit(EventTypes.STREAK_RESET, { game: ID });
     if (someOff) bus.emit(EventTypes.WORDS_ENABLE_ALL);
@@ -145,7 +144,7 @@ export function createChoice({ bus, store }) {
   function init() {
     bus.on(EventTypes.CHOICE_RESTART, restart);
     bus.on(EventTypes.CHOICE_TOGGLE_WORD, () => {
-      if (set && index >= 0 && active()) bus.emit(EventTypes.WORD_TOGGLE, { index, included: isOff(index) });
+      if (set && index >= 0 && active() && !allLearned(set)) bus.emit(EventTypes.WORD_TOGGLE, { index, included: isOff(index) });
     });
     bus.on(EventTypes.CHOICE_CHOOSE, choose);
     bus.on(EventTypes.CHOICE_SAY, () => active() && say());
@@ -174,7 +173,18 @@ export function createChoice({ bus, store }) {
     });
     // The switches of the words changed: the question stays, the next one uses the new data
     bus.on(EventTypes.SET_UPDATED, ({ set: updated }) => {
+      const wasLearned = allLearned(set);
       set = updated;
+      if (allLearned(set)) clearTimeout(timer);
+      // "Start again" after "All words learned": a new circle from the beginning
+      if (wasLearned && !allLearned(set) && active()) {
+        circle.clear();
+        randomMode = !sequential();
+        show(circle.start(set, randomMode, sequential() ? 0 : null));
+        report();
+        say();
+        return;
+      }
       report();
     });
     // The game was chosen (the word is taken if there is none), the order was changed

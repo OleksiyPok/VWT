@@ -1,6 +1,6 @@
 // The screens of the main page: empty, ready, playing, paused, finished (one is shown, the others are hidden),
 // the word set block, the timer and the record in the settings window.
-import { activeIndices, fitPairsCount, formatTime } from "../core/wordset.js";
+import { activeIndices, allLearned, fitPairsCount, formatTime } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 
@@ -42,7 +42,7 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
     if (!set) return;
     // "18" or, when some pairs are switched off in the word list, "15 / 18"
     const total = set.pairs.length;
-    const active = activeIndices(set).length;
+    const active = total - (set.excluded || []).length;
     E.setName.textContent = set.title || set.name;
     E.setMeta.textContent = `${languageName(set.langA)} \u21C4 ${languageName(set.langB)} \u00B7 ${fill(view.texts.pairsCountText, { n: active === total ? total : `${active} / ${total}` })}`;
   }
@@ -91,6 +91,8 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
     const { state, tiles, selected } = view.game;
     renderSet();
     renderRecordSettings();
+    // All words are learned: nothing to play, the screen with "Start again" stands in place of the game
+    const learned = allLearned(view.set) && ["study", "choice", "ready"].includes(state);
     const playing = state === "playing";
     const paused = state === "paused";
     // The result screen keeps the layout of the game (the set and the tabs stay hidden), the field does not move
@@ -110,22 +112,25 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
     E.screenPlaying?.classList.toggle("is-rows", gameId === "rows");
     document.body.classList.toggle("is-rows-playing", gameId === "rows" && playing);
     show(E.screenEmpty, state === "empty");
-    show(E.studyGame, state === "study");
-    show(E.choiceGame, state === "choice");
-    if (state === "study") study.build(view.game.study);
+    show(E.screenLearned, learned);
+    if (learned && E.learnedText) E.learnedText.textContent = fill(view.texts.learnedText, { n: view.set.pairs.length });
+    show(E.studyGame, state === "study" && !learned);
+    show(E.choiceGame, state === "choice" && !learned);
+    if (state === "study" && !learned) study.build(view.game.study);
     else study.clear();
-    if (state === "choice") choice.build(view.game.choice);
+    if (state === "choice" && !learned) choice.build(view.game.choice);
     else choice.clear();
-    show(E.screenReady, state === "ready");
-    show(E.previewBar, state === "ready");
-    show(E.preview, state === "ready");
+    const ready = state === "ready" && !learned;
+    show(E.screenReady, ready);
+    show(E.previewBar, ready);
+    show(E.preview, ready);
     // The result screen shows the field of the finished game (it is not played any more)
     const finished = state === "finished";
     show(E.screenPlaying, playing || finished);
     E.screenPlaying?.classList.toggle("is-final", finished);
     show(E.screenPaused, paused);
     show(E.screenFinished, finished);
-    if (state === "ready") {
+    if (ready) {
       renderReady();
       preview.build(gameId, pairsInGame());
     } else preview.clear();
@@ -174,6 +179,8 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
       el.addEventListener("change", () => bus.emit(EventTypes.ORDER_SELECT, { order: el.checked ? "random" : "sequential" })),
     );
     E.startBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
+    E.learnedRestartBtn?.addEventListener("click", () => bus.emit(EventTypes.LEARNED_RESTART));
+    E.learnedSetsBtn?.addEventListener("click", () => bus.emit(EventTypes.UI_SETS_MODAL_OPEN));
     E.againBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_START));
     E.resumeBtn?.addEventListener("click", () => bus.emit(EventTypes.GAME_RESUME));
     [E.finishBtn, E.barFinishBtn, E.rowsFinishBtn, E.pausedFinishBtn, E.closeBtn].forEach((btn) => btn?.addEventListener("click", () => bus.emit(EventTypes.GAME_ABORT)));

@@ -141,7 +141,6 @@ export function sanitizeWordSet(raw) {
   }
   // Pairs that the user has switched off in the word list: places in the file, without repeats
   let excluded = Array.isArray(raw.excluded) ? [...new Set(raw.excluded.filter((i) => Number.isInteger(i) && i >= 0 && i < pairs.length))].sort((a, b) => a - b) : [];
-  if (excluded.length >= pairs.length) excluded = [];
   const source = raw.source === "builtin" ? "builtin" : "user";
   const path = source === "builtin" && typeof raw.path === "string" ? raw.path : "";
   const id = typeof raw.id === "string" && raw.id ? raw.id : `${source === "builtin" ? "b" : "u"}:${raw.name}`;
@@ -194,7 +193,10 @@ export function shuffle(items, random = Math.random) {
 }
 
 // The places in the file of the pairs that take part in the games (the switched off ones are not there).
-// If everything is switched off, all pairs are used.
+// If everything is switched off (all words are learned, see allLearned) the games are not played; all pairs stand in as a safety net.
+// Every word is switched off (learned): there is nothing to play, the screen "All words learned" is shown
+export const allLearned = (set) => !!set && set.pairs.length > 0 && (set.excluded || []).length >= set.pairs.length;
+
 export function activeIndices(set) {
   const off = new Set(set.excluded || []);
   const all = set.pairs.map((_, i) => i);

@@ -1447,3 +1447,26 @@ body.is-full .game-area {
 body:not(.is-full):not(.is-rows-playing) .layout {
   min-height: var(--page-height, auto);
 }
+
+/* All words of the set are learned */
+.learned-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-gap);
+  text-align: center;
+}
+.learned-screen.is-hidden {
+  display: none;
+}
+.learned-title {
+  margin: 0;
+  font-size: 20px;
+}
+.learned-screen .hint-text {
+  margin: 0;
+}
+.learned-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--inner-gap);
+}

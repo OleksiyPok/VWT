@@ -58,8 +58,6 @@ export function createUiWords(ctx, { languageName }) {
     rows.forEach(({ row, input }, i) => {
       const included = !off.has(i);
       input.checked = included;
-      // The last pair that is on stays on
-      input.disabled = included && active <= 1;
       input.title = title;
       input.setAttribute("aria-label", title);
       row.classList.toggle("is-off", !included);

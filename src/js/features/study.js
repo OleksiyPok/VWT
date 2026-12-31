@@ -2,7 +2,7 @@
 // With "show both words" the card has both words at once.
 // For the first learning of the words: no timer, no result, no records. It does not use game-base.js:
 // it has no "ready" and "finished" screens, only the card.
-import { activeIndices } from "../core/wordset.js";
+import { activeIndices, allLearned } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { autoExcludeAvailable } from "../core/state.js";
 import { createCircle } from "../core/circle.js";
@@ -55,7 +55,7 @@ export function createStudy({ bus, store }) {
       tiles: [],
       selected: null,
       rows: null,
-      study: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, place: placeAmongLeft(), left: activeIndices(set).length, sequential: sequential(), canNext: canNext(), excluded: (set.excluded || []).includes(index), canExclude: set.pairs.length - (set.excluded || []).length > 1, turned, canPrev: canPrev(), both: store.getSettings().studyBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
+      study: pair ? { key: serial, dir: moveDir, index, pairs: set.pairs, place: placeAmongLeft(), left: activeIndices(set).length, sequential: sequential(), canNext: canNext(), excluded: (set.excluded || []).includes(index), turned, canPrev: canPrev(), both: store.getSettings().studyBoth === true, front: { text: pair[0], lang: set.langA }, back: { text: pair[1], lang: set.langB } } : null,
     });
   }
 
@@ -77,7 +77,7 @@ export function createStudy({ bus, store }) {
   }
 
   function next() {
-    if (!set || !active() || index < 0 || !canNext()) return;
+    if (!set || !active() || index < 0 || !canNext() || allLearned(set)) return;
     moveDir = 1;
     if (countable && !isOff(index)) count(true);
     show(circle.next(set, !sequential()));
@@ -87,7 +87,7 @@ export function createStudy({ bus, store }) {
 
   // The card that was before in the circle
   function prev() {
-    if (!set || !active()) return;
+    if (!set || !active() || allLearned(set)) return;
     if (!canPrev()) return;
     moveDir = -1;
     show(circle.previous(set));
@@ -99,7 +99,7 @@ export function createStudy({ bus, store }) {
   // "Restart": every word of the set is switched on again, the counts of right answers start anew. Then a new circle:
   // from the first word of the file (in the order of the file) or from any word (at random)
   function restart() {
-    if (!set || !active()) return;
+    if (!set || !active() || allLearned(set)) return;
     const someOff = (set.excluded || []).length > 0;
     bus.emit(EventTypes.STREAK_RESET, { game: ID });
     if (someOff) bus.emit(EventTypes.WORDS_ENABLE_ALL);
@@ -114,7 +114,7 @@ export function createStudy({ bus, store }) {
 
   // A tap speaks only the word of the first language (the translation: the button "Pronounce")
   function turn() {
-    if (!set || index < 0 || !active()) return;
+    if (!set || index < 0 || !active() || allLearned(set)) return;
     if (store.getSettings().studyBoth === true) return say("A"); // both words are on the card: nothing to turn
     turned = !turned;
     if (turned) {
@@ -127,7 +127,7 @@ export function createStudy({ bus, store }) {
 
   // The key Space: the word is switched off (learned) or on, as the switch in the list of words
   function toggleWord() {
-    if (!set || index < 0 || !active()) return;
+    if (!set || index < 0 || !active() || allLearned(set)) return;
     bus.emit(EventTypes.WORD_TOGGLE, { index, included: isOff(index) });
   }
 
@@ -159,7 +159,18 @@ export function createStudy({ bus, store }) {
     });
     // The position or the switches of the words changed: the card stays, the new data are used by the next card
     bus.on(EventTypes.SET_UPDATED, ({ set: next }) => {
+      const wasLearned = allLearned(set);
       set = next;
+      // "Start again" after "All words learned": a new circle from the beginning
+      if (wasLearned && !allLearned(set) && active()) {
+        circle.clear();
+        moveDir = 2;
+        randomMode = !sequential();
+        show(circle.start(set, randomMode, sequential() ? 0 : null));
+        report();
+        say("A");
+        return;
+      }
       report(); // the switch "Exclude the word" follows the list of words
     });
     // The game was chosen (the card is taken if there is none), the order was changed: the circle goes on in the new order

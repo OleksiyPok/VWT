@@ -11,7 +11,7 @@
 // Only the chosen game (setting "game") answers the commands and reports; the other one waits.
 // It does not touch the page: it listens to commands and reports with events.
 import { FINISH_DELAY_MS } from "../core/config.js";
-import { activeIndices, pickRound } from "../core/wordset.js";
+import { activeIndices, allLearned, pickRound } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 
 export function createGameBase({ bus, store, id, hooks }) {
@@ -58,7 +58,7 @@ export function createGameBase({ bus, store, id, hooks }) {
   }
 
   function start() {
-    if (!set || state === "playing") return;
+    if (!set || state === "playing" || allLearned(set)) return;
     dropGame();
     result = null;
     const settings = store.getSettings();

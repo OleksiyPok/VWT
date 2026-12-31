@@ -391,13 +391,13 @@ export function createSetStore({ bus, store }) {
   // "Reset records": the records of the chosen game
   bus.on(EventTypes.RECORD_RESET, () => updateProgress(activeGame(), { records: {} }));
 
-  // A pair is switched off / on. The last pair that is on cannot be switched off (a game needs a pair).
+  // A pair is switched off / on. When the last one is off, all words are learned (the games show that).
   bus.on(EventTypes.WORD_TOGGLE, ({ index, included }) => {
     const item = current();
     if (!item || !Number.isInteger(index) || index < 0 || index >= item.pairs.length) return;
     const off = new Set(item.excluded || []);
     if (included) off.delete(index);
-    else if (item.pairs.length - off.size > 1) off.add(index);
+    else off.add(index);
     // The person decided about the word: its count starts anew
     const progress = Object.fromEntries(
       Object.entries(item.progress).map(([game, p]) => {
@@ -418,7 +418,7 @@ export function createSetStore({ bus, store }) {
     const streaks = { ...progress.streaks };
     const count = correct ? (streaks[index] || 0) + 1 : 0;
     const off = new Set(item.excluded || []);
-    const exclude = count >= after && !off.has(index) && item.pairs.length - off.size > 1;
+    const exclude = count >= after && !off.has(index);
     if (count && !exclude) streaks[index] = count;
     else delete streaks[index];
     if (!exclude) {
@@ -441,6 +441,14 @@ export function createSetStore({ bus, store }) {
 
   // "Enable all" in the list of the words
   bus.on(EventTypes.WORDS_ENABLE_ALL, () => update({ excluded: [] }));
+
+  // "Start again" on the screen "All words learned": every word is on, the counts of right answers start anew
+  bus.on(EventTypes.LEARNED_RESTART, () => {
+    const item = current();
+    if (!item) return;
+    const progress = Object.fromEntries(Object.entries(item.progress).map(([game, p]) => [game, { ...p, streaks: {} }]));
+    update({ excluded: [], progress });
+  });
 
   // The history became shorter in the settings
   let shownGame = null;

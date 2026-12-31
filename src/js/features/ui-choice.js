@@ -75,7 +75,7 @@ export function createUiChoice(ctx) {
     if (E.choiceIncludeCheck) {
       E.choiceIncludeCheck.dataset.index = String(choice.index);
       E.choiceIncludeCheck.checked = !choice.excluded;
-      E.choiceIncludeCheck.disabled = !choice.excluded && !choice.canExclude;
+      E.choiceIncludeCheck.disabled = false;
     }
     fit();
   }
