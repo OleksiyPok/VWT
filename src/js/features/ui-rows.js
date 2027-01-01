@@ -58,6 +58,20 @@ export function createUiRows(ctx) {
     column?.scrollBy({ top: Number(tab.dataset.dir) * Math.max(tileHeight, column.clientHeight - tileHeight * 2), behavior: "smooth" });
   }
 
+  // The last word left the pool: the page goes down to the buttons, a moment after the word is seen on its place
+  const END_DELAY_MS = 350;
+  let poolEmpty = false;
+  let endTimer = 0;
+  function showEnd() {
+    clearTimeout(endTimer);
+    endTimer = setTimeout(() => {
+      const sc = scroller();
+      if (!sc || !poolEmpty) return;
+      fromColumn = false; // not a gesture on a column: the page is not held at the field
+      sc.scrollTo({ top: sc.scrollHeight, behavior: "smooth" });
+    }, END_DELAY_MS);
+  }
+
   // Draws the whole screen from the report of the game
   function build(row, final = false) {
     const board = E.rowsBoard;
@@ -125,9 +139,14 @@ export function createUiRows(ctx) {
     if (first && !final) showField();
     fitText();
     markHidden();
+    const wasEmpty = poolEmpty;
+    poolEmpty = !final && pool.every((id) => id === null);
+    if (poolEmpty && !wasEmpty) showEnd();
   }
 
   function clear() {
+    clearTimeout(endTimer);
+    poolEmpty = false;
     E.rowsBoard?.replaceChildren();
   }
 
