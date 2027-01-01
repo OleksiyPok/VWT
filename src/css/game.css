@@ -255,6 +255,14 @@
 :root {
   --word-a: #1e40af; /* dark blue */
 }
+:root[class*="-contrast"] {
+  --word-a: #17307f; /* darker blue */
+}
+/* Contrast mode may have dark button labels; the switch knob and the tick stay white */
+:root[class*="-contrast"] input[type="checkbox"].switch:checked::before,
+:root[class*="-contrast"] input[type="checkbox"]:not(.switch):checked::before {
+  background: #ffffff;
+}
 :root[class*="-night"] {
   --word-a: #7f97bd; /* muted blue, not brighter than the text */
 }
