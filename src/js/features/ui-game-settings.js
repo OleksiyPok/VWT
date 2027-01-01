@@ -50,7 +50,7 @@ export function createUiGameSettings(ctx) {
         el.classList.toggle("is-reverse", settings.reverse === true);
         el.title = (settings.reverse === true ? texts.choiceDirReverse : texts.choiceDirForward) || "";
       }
-      // One card or two: the shape shows the setting "Show both words"
+      // A card of one or two parts: the shape shows the setting "Show both words"
       if (kind === "both") {
         el.classList.toggle("is-both", settings.studyBoth === true);
         el.setAttribute("aria-pressed", String(settings.studyBoth === true));
