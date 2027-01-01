@@ -847,6 +847,11 @@ body.is-rows-playing .rows-foot {
   font-size: 18px;
 }
 .preview-mid .preview-timer {
+  /* The same gap to the button as on the side of the record */
+  text-align: end;
+  padding-inline-end: 8px;
+  /* A long word must not stick out of its part on a narrow phone */
+  min-width: min-content;
   font-size: 16px;
   font-weight: 600;
   line-height: 20px;
