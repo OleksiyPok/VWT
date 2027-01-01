@@ -617,6 +617,78 @@ input[type="checkbox"].switch:disabled {
 #rowsGame.is-chain .rows-pool {
   overscroll-behavior-y: auto;
 }
+/* Words off the screen: a thin line at that edge of the column and a tab with an arrow. Both lie over the words */
+#rowsGame:not(.is-final) .rows-list,
+#rowsGame:not(.is-final) .rows-pool,
+.rows-edge {
+  grid-row: 1;
+}
+#rowsGame:not(.is-final) .rows-list,
+.rows-edge[data-column="rows-list"] {
+  grid-column: 1;
+}
+#rowsGame:not(.is-final) .rows-pool,
+.rows-edge[data-column="rows-pool"] {
+  grid-column: 2;
+}
+.rows-edge {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  height: 2px;
+  background: var(--border-color);
+  box-shadow: 0 3px 6px color-mix(in srgb, var(--border-color) 55%, transparent);
+  pointer-events: none;
+}
+.rows-edge.is-bottom {
+  align-self: end;
+  box-shadow: 0 -3px 6px color-mix(in srgb, var(--border-color) 55%, transparent);
+}
+.rows-edge.is-hidden {
+  display: none;
+}
+.rows-edge-tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  background: var(--border-color);
+  border: 0;
+  border-radius: 0 0 32px 32px;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rows-edge-tab:hover {
+  background: var(--border-color);
+}
+.rows-edge.is-bottom .rows-edge-tab {
+  top: auto;
+  bottom: 0;
+  border-radius: 32px 32px 0 0;
+}
+/* The arrow */
+.rows-edge-tab::before {
+  content: "";
+  display: block;
+  box-sizing: content-box;
+  width: 7px;
+  height: 7px;
+  margin: 3px auto 0;
+  border-top: 3px solid var(--background-color);
+  border-left: 3px solid var(--background-color);
+  transform: rotate(45deg);
+}
+.rows-edge.is-bottom .rows-edge-tab::before {
+  margin: -3px auto 0;
+  transform: rotate(225deg);
+}
 /* The page is not at the field (the foot is shown): the columns do not scroll, a finger on them moves the page */
 #rowsGame.is-held .rows-list,
 #rowsGame.is-held .rows-pool {

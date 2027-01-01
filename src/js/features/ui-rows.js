@@ -25,6 +25,39 @@ export function createUiRows(ctx) {
     return el;
   }
 
+  // A column that has words off the screen shows it at that edge: a line and a tab with an arrow.
+  // A tap on the tab scrolls the column by a screen (one tile stays in sight)
+  function edge(column, dir) {
+    const el = document.createElement("div");
+    el.className = `rows-edge is-${dir < 0 ? "top" : "bottom"} is-hidden`;
+    el.dataset.column = column;
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "rows-edge-tab";
+    tab.dataset.dir = dir;
+    tab.tabIndex = -1;
+    tab.setAttribute("aria-hidden", "true");
+    el.append(tab);
+    return el;
+  }
+
+  function markHidden() {
+    E.rowsBoard?.querySelectorAll(".rows-edge").forEach((el) => {
+      const column = E.rowsBoard.querySelector(`.${el.dataset.column}`);
+      if (!column) return;
+      // The padding under the last word is not a hidden word
+      const pad = parseFloat(getComputedStyle(column).paddingBottom) || 0;
+      const hidden = el.classList.contains("is-top") ? column.scrollTop > 1 : column.scrollTop + column.clientHeight < column.scrollHeight - pad - 1;
+      el.classList.toggle("is-hidden", !hidden);
+    });
+  }
+
+  function page(tab) {
+    const column = E.rowsBoard.querySelector(`.${tab.parentElement.dataset.column}`);
+    const tileHeight = column?.querySelector(".tile")?.offsetHeight || 48;
+    column?.scrollBy({ top: Number(tab.dataset.dir) * Math.max(tileHeight, column.clientHeight - tileHeight * 2), behavior: "smooth" });
+  }
+
   // Draws the whole screen from the report of the game
   function build(row, final = false) {
     const board = E.rowsBoard;
@@ -78,7 +111,7 @@ export function createUiRows(ctx) {
     const main = document.createElement("div");
     main.className = "rows-main";
     main.append(list);
-    if (!final) main.append(poolEl);
+    if (!final) main.append(poolEl, edge("rows-list", -1), edge("rows-list", 1), edge("rows-pool", -1), edge("rows-pool", 1));
     board.style.setProperty("--rows", lefts.length);
     const first = !board.firstChild;
     // A tap changes the words, not the place where the columns are scrolled to
@@ -91,6 +124,7 @@ export function createUiRows(ctx) {
     markEdges();
     if (first && !final) showField();
     fitText();
+    markHidden();
   }
 
   function clear() {
@@ -188,7 +222,14 @@ export function createUiRows(ctx) {
   }
 
   function bind() {
-    E.rowsBoard?.addEventListener("scroll", markEdges, { passive: true, capture: true });
+    E.rowsBoard?.addEventListener(
+      "scroll",
+      () => {
+        markEdges();
+        markHidden();
+      },
+      { passive: true, capture: true },
+    );
     scroller()?.addEventListener("scroll", onPageScroll, { passive: true });
     E.rowsBoard?.addEventListener("touchstart", begin, { passive: true });
     E.rowsBoard?.addEventListener("touchend", settle, { passive: true });
@@ -204,6 +245,7 @@ export function createUiRows(ctx) {
     if (window.ResizeObserver && E.rowsBoard) new ResizeObserver(() => {
         layout();
         fitText();
+        markHidden();
       }).observe(E.rowsBoard);
     // The height of the screen changed (the bars of the browser, the full screen): the field is measured again
     // and the page stays at the field or at the foot, where it was
@@ -213,6 +255,7 @@ export function createUiRows(ctx) {
       const atFoot = sc.scrollTop > fieldTop() + 2;
       layout();
       fitText();
+      markHidden();
       requestAnimationFrame(() => {
         sc.scrollTop = atFoot ? sc.scrollHeight : fieldTop();
         markEdges();
@@ -222,6 +265,8 @@ export function createUiRows(ctx) {
     window.visualViewport?.addEventListener("resize", remeasure);
     document.addEventListener("fullscreenchange", remeasure);
     E.rowsBoard?.addEventListener("click", (e) => {
+      const tab = e.target.closest(".rows-edge-tab");
+      if (tab) return page(tab);
       const left = e.target.closest(".rows-left");
       if (left) {
         // with a chosen word of the pool a tap on a word of the column is a tap on its place (that says the word too)
