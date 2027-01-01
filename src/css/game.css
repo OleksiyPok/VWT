@@ -983,6 +983,9 @@ body.is-rows-playing .rows-foot {
   align-items: center;
   justify-content: space-between;
   gap: var(--inner-gap);
+  /* As high as the row above the field of the other games (.game-bar): the field stands at one place in all games.
+     The switch is in the middle between the top block and the field, the size of the letters stays at the field */
+  min-height: 44px;
 }
 .study-counter {
   margin-inline-start: auto;
@@ -1526,6 +1529,7 @@ body.is-full #developer {
 /* The buttons of the size of the letters: beside the switch of the word, in the full screen too */
 .study-size {
   display: flex;
+  align-self: flex-end;
   align-items: center;
   gap: 4px;
   /* One frame round the arrows and the number: thin and pale, the element is not important */
