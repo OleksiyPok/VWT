@@ -255,9 +255,8 @@
 :root {
   --word-a: #1e40af; /* dark blue */
 }
-:root[class*="-evening"],
 :root[class*="-night"] {
-  --word-a: #8ab4ff;
+  --word-a: #7f97bd; /* muted blue, not brighter than the text */
 }
 /* Words of the first language in their colour; the tiles keep one colour */
 .game-area[data-colors="language"] .tile[data-side="A"],
