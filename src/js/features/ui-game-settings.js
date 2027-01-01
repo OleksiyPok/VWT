@@ -40,14 +40,21 @@ export function createUiGameSettings(ctx) {
     const hasAuto = "autoExclude" in settings;
     const auto = hasAuto && settings.autoExclude === true && autoExcludeAvailable(settings);
     const hasDirection = "reverse" in settings;
+    const hasBoth = "studyBoth" in settings;
     const texts = ctx.view?.texts || {};
     document.querySelectorAll(".game-flag").forEach((el) => {
       const kind = el.dataset.flag;
       // Random and "in the order of the file" are two signs of one setting: only the one that is on is shown
-      el.classList.toggle("is-none", kind === "random" ? !random : kind === "sequential" ? random : kind === "direction" ? !hasDirection : !hasAuto);
+      el.classList.toggle("is-none", kind === "random" ? !random : kind === "sequential" ? random : kind === "direction" ? !hasDirection : kind === "both" ? !hasBoth : !hasAuto);
       if (kind === "direction") {
         el.classList.toggle("is-reverse", settings.reverse === true);
         el.title = (settings.reverse === true ? texts.choiceDirReverse : texts.choiceDirForward) || "";
+      }
+      // One card or two: the shape shows the setting "Show both words"
+      if (kind === "both") {
+        el.classList.toggle("is-both", settings.studyBoth === true);
+        el.setAttribute("aria-pressed", String(settings.studyBoth === true));
+        el.title = text("studyBothLabel");
       }
       el.classList.toggle("is-on", kind === "auto" ? auto : true);
       // The number is changed only while auto-exclude works. The button itself is dead only where auto-exclude cannot
@@ -81,6 +88,10 @@ export function createUiGameSettings(ctx) {
     if (el.dataset.flag === "auto") {
       if (settings.autoExclude !== true) return;
       bus.emit(EventTypes.GAME_SETTING, { key: "autoExcludeAfter", value: (Number(settings.autoExcludeAfter) % 5) + 1 });
+      return;
+    }
+    if (el.dataset.flag === "both") {
+      bus.emit(EventTypes.GAME_SETTING, { key: "studyBoth", value: settings.studyBoth !== true });
       return;
     }
     if (el.dataset.flag === "direction") {

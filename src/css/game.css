@@ -1242,6 +1242,14 @@ body.is-rows-playing .rows-foot {
 .game-flag.is-reverse .dir-rev {
   display: block;
 }
+/* Word Cards: one word (one card) or both words (two cards) */
+.game-flag .two-words,
+.game-flag.is-both .one-word {
+  display: none;
+}
+.game-flag.is-both .two-words {
+  display: block;
+}
 #gameSettingsModal .app-modal-content {
   display: flex;
   flex-direction: column;
