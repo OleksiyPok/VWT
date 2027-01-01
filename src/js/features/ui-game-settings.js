@@ -88,8 +88,37 @@ export function createUiGameSettings(ctx) {
     if (focused) el.parentElement.querySelector(".game-flag[data-flag]:not(.is-none)")?.focus();
   }
 
+  // A long press (1 s) on the indicator of auto-exclude switches it off, as its switch in the window does
+  const HOLD_MS = 1000;
+  function bindFlag(el) {
+    let timer = 0;
+    let held = false;
+    const cancel = () => clearTimeout(timer);
+    if (el.dataset.flag === "auto") {
+      el.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        held = false;
+        cancel();
+        timer = setTimeout(() => {
+          held = true;
+          bus.emit(EventTypes.GAME_SETTING, { key: "autoExclude", value: false });
+          try {
+            navigator.vibrate?.(40);
+          } catch (err) {}
+        }, HOLD_MS);
+      });
+      el.addEventListener("keydown", () => (held = false));
+      ["pointerup", "pointerleave", "pointercancel"].forEach((type) => el.addEventListener(type, cancel));
+      el.addEventListener("contextmenu", (e) => e.preventDefault());
+    }
+    el.addEventListener("click", () => {
+      if (!held) return onFlag(el);
+      held = false; // the long press has done its work: this click is not a tap
+    });
+  }
+
   function bind() {
-    document.querySelectorAll(".game-flag").forEach((el) => el.addEventListener("click", () => onFlag(el)));
+    document.querySelectorAll(".game-flag").forEach(bindFlag);
     inputs().forEach((el) => el.addEventListener("change", () => bus.emit(EventTypes.GAME_SETTING, { key: el.dataset.gameSetting, value: valueOf(el) })));
   }
 

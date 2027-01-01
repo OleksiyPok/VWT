@@ -1213,6 +1213,11 @@ body.is-rows-playing .rows-foot {
   font-variant-numeric: tabular-nums;
   direction: ltr;
 }
+/* A long press on auto-exclude: no menu of the system, no selection */
+.game-flag[data-flag="auto"] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
 .game-flag:disabled {
   opacity: 0.3;
   background: transparent;
