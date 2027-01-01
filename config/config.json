@@ -42,7 +42,8 @@
       "speech": false,
       "soundOk": false,
       "soundFail": false,
-      "rowsPool": "gaps"
+      "rowsPool": "gaps",
+      "reverse": false
     }
   },
   "developerMode": false,

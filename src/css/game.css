@@ -1100,13 +1100,25 @@ body.is-rows-playing .rows-foot {
 .game-flag.is-none {
   display: none;
 }
-/* Word Choice: the direction (word -> translation / translation -> word) */
+/* The direction (word -> translation / translation -> word) */
 .game-flag .dir-rev,
 .game-flag.is-reverse .dir-fwd {
   display: none;
 }
 .game-flag.is-reverse .dir-rev {
   display: block;
+}
+/* "Ready" of Word Pairs has no direction: its place is kept, the record stands where it stands in Word Rows */
+#screenReady .game-flag[data-flag="direction"].is-none {
+  display: inline-flex;
+  visibility: hidden;
+}
+/* The record stands in two lines (name, time): there is room for it beside the indicators on a narrow screen */
+#screenReady .game-info .stat-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  height: 36px;
 }
 #gameSettingsModal .app-modal-content {
   display: flex;

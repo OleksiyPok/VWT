@@ -1,4 +1,4 @@
-// The screen of Word Rows: the words of the first language with a place for each, the pool of the other words.
+// The screen of Word Rows: the words of one language with a place for each, the pool of the words of the other one.
 // On a narrow screen a place stands under its word, on a wide one beside it (see game.css); the pool is the last column.
 import { EventTypes } from "../core/event-types.js";
 import { largerSizes } from "./larger-text.js";
@@ -35,12 +35,12 @@ export function createUiRows(ctx) {
     lefts.forEach((left) => {
       const item = document.createElement("div");
       item.className = "rows-item";
-      const leftTile = tile("rows-left", "A", left.lang, left.text);
+      const leftTile = tile("rows-left", left.side, left.lang, left.text);
       leftTile.dataset.left = left.i;
       const place = document.createElement("div");
       place.className = "rows-place";
       const wordId = slots[left.i];
-      const slot = wordId === null ? tile("rows-slot is-empty", "B", "", "") : tile("rows-slot", "B", words[wordId].lang, words[wordId].text);
+      const slot = wordId === null ? tile("rows-slot is-empty", words[left.i].side, "", "") : tile("rows-slot", words[wordId].side, words[wordId].lang, words[wordId].text);
       slot.dataset.slot = left.i;
       if (locked[left.i]) slot.classList.add("is-locked");
       if (wrong[left.i]) slot.classList.add("is-wrong");
@@ -69,7 +69,7 @@ export function createUiRows(ctx) {
         poolEl.append(gap);
         return;
       }
-      const el = tile("rows-word", "B", words[id].lang, words[id].text);
+      const el = tile("rows-word", words[id].side, words[id].lang, words[id].text);
       el.dataset.word = id;
       if (id === selected) el.classList.add("is-selected");
       poolEl.append(el);
@@ -224,7 +224,7 @@ export function createUiRows(ctx) {
     E.rowsBoard?.addEventListener("click", (e) => {
       const left = e.target.closest(".rows-left");
       if (left) {
-        // with a chosen word of the pool a tap on a word of the first language is a tap on its place (that says the word too)
+        // with a chosen word of the pool a tap on a word of the column is a tap on its place (that says the word too)
         const place = E.rowsBoard.querySelector(".rows-word.is-selected") && left.closest(".rows-item")?.querySelector(".rows-slot");
         if (place) bus.emit(EventTypes.ROWS_SLOT, { slot: Number(place.dataset.slot) });
         else bus.emit(EventTypes.ROWS_LEFT, { index: Number(left.dataset.left) });

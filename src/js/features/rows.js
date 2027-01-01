@@ -7,14 +7,15 @@ import { EventTypes } from "../core/event-types.js";
 import { createGameBase } from "./game-base.js";
 
 export function createRows({ bus, store }) {
-  let lefts = []; // the words of the first language, in the order of the round: { i, text, lang }
-  let words = []; // the words of the second language: { id, text, lang }; id = place of its pair in the round
+  let lefts = []; // the words that stand in the column, in the order of the round: { i, text, lang, side }
+  let words = []; // the words of the pool: { id, text, lang, side }; id = place of its pair in the round
   let slots = []; // slots[i] = id of the word on the place i, or null
   let locked = []; // the word of the place is right (checked)
   let wrong = []; // the word of the place was checked and is wrong
   let pool = []; // the words that wait: ids; in the mode "gaps" a taken word leaves null
   let selected = null; // id of the chosen word of the pool
   let checks = 0;
+  let reverse = false; // the setting "reverse": the translations stand in the column, the first language is in the pool
   let home = []; // home[id] = the cell of the word in the pool at the start (the mode "gaps" brings it back there)
   let collapse = false; // the setting "rowsPool": the pool closes its gaps
 
@@ -40,8 +41,10 @@ export function createRows({ bus, store }) {
     hooks: {
       begin(round, set) {
         const n = round.pairs.length;
-        lefts = round.pairs.map(([a], i) => ({ i, text: a, lang: set.langA }));
-        words = round.pairs.map(([, b], id) => ({ id, text: b, lang: set.langB }));
+        reverse = store.getSettings().reverse === true;
+        const word = (pair, col) => ({ text: pair[col], lang: col ? set.langB : set.langA, side: col ? "B" : "A" });
+        lefts = round.pairs.map((pair, i) => ({ i, ...word(pair, reverse ? 1 : 0) }));
+        words = round.pairs.map((pair, id) => ({ id, ...word(pair, reverse ? 0 : 1) }));
         slots = Array(n).fill(null);
         locked = Array(n).fill(false);
         wrong = Array(n).fill(false);
@@ -70,13 +73,14 @@ export function createRows({ bus, store }) {
 
   const playing = () => base.active() && base.isPlaying();
 
-  // Only the words of the first language are pronounced (the words of the pool are the translations and the answers)
-  const sayLeft = (i) => {
-    const left = lefts[i];
-    if (left) bus.emit(EventTypes.SPEAK, { text: left.text, lang: left.lang, side: "A" });
+  // Only the words of the first language are pronounced. Reverse: they are the answers, so the word of a place
+  // is pronounced only when it is checked as right
+  const sayPlace = (i) => {
+    const word = !reverse ? lefts[i] : locked[i] ? words[slots[i]] : null;
+    if (word) bus.emit(EventTypes.SPEAK, { text: word.text, lang: word.lang, side: "A" });
   };
   bus.on(EventTypes.ROWS_LEFT, ({ index }) => {
-    if (playing()) sayLeft(index);
+    if (playing()) sayPlace(index);
   });
 
   // A word of the pool: chosen or the choice is removed
@@ -94,7 +98,7 @@ export function createRows({ bus, store }) {
   // without a chosen word the word of the place goes back to the pool
   bus.on(EventTypes.ROWS_SLOT, ({ slot }) => {
     if (!playing() || locked[slot] === undefined) return;
-    sayLeft(slot); // the word of the first language of this place
+    sayPlace(slot);
     if (locked[slot]) return;
     const old = slots[slot];
     if (selected !== null) {
@@ -143,7 +147,7 @@ export function createRows({ bus, store }) {
     slots.forEach((w, i) => {
       if (w === null || locked[i] || wrong[i]) return;
       // The same word twice in the file: any of them is right
-      if (words[w].text === words[i].text) locked[i] = true;
+      if (words[w].text === words[i].text || lefts[w].text === lefts[i].text) locked[i] = true;
       else {
         wrong[i] = true;
         anyWrong = true;

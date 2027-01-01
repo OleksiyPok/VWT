@@ -192,6 +192,7 @@ water;вода</pre>
               <button type="button" class="game-flag" data-flag="random" data-i18n-title="orderRandom" title="Random"><svg aria-hidden="true"><use href="#i-shuffle" /></svg></button>
               <button type="button" class="game-flag" data-flag="sequential" data-i18n-title="orderSequential" title="As in the file"><svg aria-hidden="true"><use href="#i-sequence" /></svg></button>
               <button type="button" class="game-flag" data-flag="auto"><svg aria-hidden="true"><use href="#i-autoexclude" /></svg><b class="game-flag-n"></b></button>
+              <button type="button" class="game-flag" data-flag="direction"><svg class="dir-fwd" aria-hidden="true"><use href="#i-dir-fwd" /></svg><svg class="dir-rev" aria-hidden="true"><use href="#i-dir-rev" /></svg></button>
             </div>
             <div class="game-info">
               <div class="stat-row">
@@ -346,7 +347,7 @@ water;вода</pre>
           <label class="switch-row" data-games="rows"><span data-i18n="rowsKeepPlaces">Keep places on the right</span><input type="checkbox" class="switch" data-game-setting="rowsPool" data-on="gaps" data-off="collapse" /></label>
           <label class="switch-row" data-games="study choice"><span data-i18n="autoExcludeLabel">Auto-exclude</span><input type="checkbox" class="switch" data-game-setting="autoExclude" data-auto-exclude /></label>
           <label class="switch-row is-sub" data-games="study choice"><span data-i18n="autoExcludeAfterLabel">Correct in a row to exclude</span><select class="option-select game-setting-select" data-game-setting="autoExcludeAfter" data-auto-exclude><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
-          <label class="switch-row" data-games="choice"><span data-i18n="choiceReverseLabel">Reverse translation</span><input type="checkbox" class="switch" data-game-setting="reverse" /></label>
+          <label class="switch-row" data-games="choice rows"><span data-i18n="choiceReverseLabel">Reverse translation</span><input type="checkbox" class="switch" data-game-setting="reverse" /></label>
           <label class="switch-row" data-games="study choice pairs rows"><span data-i18n="gameSpeakLabel">Speak on tap</span><input type="checkbox" class="switch" data-game-setting="speech" /></label>
           <label class="switch-row" data-games="choice pairs rows"><span data-i18n="soundOkLabel">Sound for a right pair</span><input type="checkbox" class="switch" data-game-setting="soundOk" /></label>
           <label class="switch-row" data-games="choice pairs rows"><span data-i18n="soundFailLabel">Sound for a mistake</span><input type="checkbox" class="switch" data-game-setting="soundFail" /></label>
