@@ -50,8 +50,12 @@ export function createUiGameSettings(ctx) {
         el.title = (settings.reverse === true ? texts.choiceDirReverse : texts.choiceDirForward) || "";
       }
       el.classList.toggle("is-on", kind === "auto" ? auto : true);
-      // The number can be changed only while auto-exclude works
-      if (kind === "auto") el.disabled = !auto;
+      // The number is changed only while auto-exclude works. The button itself is dead only where auto-exclude cannot
+      // work: a long press must reach it while the switch is off
+      if (kind === "auto") {
+        el.disabled = !(hasAuto && autoExcludeAvailable(settings));
+        el.setAttribute("aria-disabled", String(!auto));
+      }
       // The texts of Random / "as in the file" come from the page (data-i18n-title); the auto-exclude one has the number
       if (kind === "auto") {
         el.title = `${text("autoExcludeLabel")}: ${settings.autoExcludeAfter ?? ""}`;
@@ -75,6 +79,7 @@ export function createUiGameSettings(ctx) {
   function onFlag(el) {
     const settings = store.getSettings();
     if (el.dataset.flag === "auto") {
+      if (settings.autoExclude !== true) return;
       bus.emit(EventTypes.GAME_SETTING, { key: "autoExcludeAfter", value: (Number(settings.autoExcludeAfter) % 5) + 1 });
       return;
     }
@@ -88,7 +93,7 @@ export function createUiGameSettings(ctx) {
     if (focused) el.parentElement.querySelector(".game-flag[data-flag]:not(.is-none)")?.focus();
   }
 
-  // A long press (1 s) on the indicator of auto-exclude switches it off, as its switch in the window does
+  // A long press (1 s) on the indicator of auto-exclude switches it on or off, as its switch in the window does
   const HOLD_MS = 1000;
   function bindFlag(el) {
     let timer = 0;
@@ -101,7 +106,7 @@ export function createUiGameSettings(ctx) {
         cancel();
         timer = setTimeout(() => {
           held = true;
-          bus.emit(EventTypes.GAME_SETTING, { key: "autoExclude", value: false });
+          bus.emit(EventTypes.GAME_SETTING, { key: "autoExclude", value: store.getSettings().autoExclude !== true });
           try {
             navigator.vibrate?.(40);
           } catch (err) {}

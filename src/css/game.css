@@ -1226,6 +1226,11 @@ body.is-rows-playing .rows-foot {
 .game-flag.is-on {
   opacity: 0.9;
 }
+/* Auto-exclude is switched off: it looks inactive, only a long press does something */
+.game-flag[aria-disabled="true"] {
+  background: transparent;
+  cursor: default;
+}
 .game-flag.is-none {
   display: none;
 }
