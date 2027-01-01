@@ -831,18 +831,23 @@ body.is-rows-playing .rows-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: center;
+  /* The left edge of "Record" stays at one place, whatever the time is (or the dash) */
+  justify-content: flex-start;
+  text-align: start;
+  padding-inline-start: 8px;
+  /* A little wider than the hint beside it, so that the time stays on the same line */
+  flex-grow: 1.35;
   column-gap: 5px;
   line-height: 20px;
 }
 .preview-record .stat-label {
-  font-size: 14px;
+  font-size: 15px;
 }
 .preview-record .stat-value {
-  font-size: 17px;
+  font-size: 18px;
 }
 .preview-mid .preview-timer {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 20px;
   direction: inherit;
