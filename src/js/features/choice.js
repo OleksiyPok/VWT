@@ -110,9 +110,9 @@ export function createChoice({ bus, store }) {
     show(circle.start(set, randomMode, sequential() ? (from ?? set.position) : null));
   }
 
-  // Reverse: the shown word is the translation, it is not spoken; only the right answer (the source word) is, after it is chosen
+  // Reverse: the shown word is the translation, it is spoken only by the button; the right answer (the source word) is spoken after it is chosen
   function say(force = false) {
-    if (!set || index < 0 || reverse()) return;
+    if (!set || index < 0 || (reverse() && !force)) return;
     bus.emit(EventTypes.SPEAK, { text: set.pairs[index][askCol()], lang: reverse() ? set.langB : set.langA, side: reverse() ? "B" : "A", force });
   }
 

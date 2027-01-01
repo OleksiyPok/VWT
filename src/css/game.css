@@ -736,37 +736,37 @@ body.is-rows-playing .rows-foot {
   font-weight: 700;
   color: var(--text-muted);
 }
-/* "Press Start" and the record in one row */
+/* One row: the record in the left half (information), what to do next in the right half */
 .preview-mid {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
+  gap: 8px;
 }
+.preview-record,
 .preview-mid .preview-timer {
+  flex: 1 1 0;
   min-width: 0;
-  direction: inherit;
 }
 .preview-record {
+  order: -1;
   display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  line-height: 18px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 5px;
+  line-height: 20px;
 }
 .preview-record .stat-label {
-  font-size: 13px;
+  font-size: 14px;
 }
 .preview-record .stat-value {
-  font-size: 15px;
+  font-size: 17px;
 }
-@media (max-width: 399px) {
-  .preview-mid {
-    gap: 10px;
-  }
-  .preview-mid .preview-timer {
-    font-size: 19px;
-  }
+.preview-mid .preview-timer {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  direction: inherit;
 }
 .preview .tile {
   --tile-bg: color-mix(in oklab, var(--surface-color) 82%, #808080);
@@ -1381,8 +1381,7 @@ body.is-rows-playing .rows-foot {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.game-btn:disabled,
-.game-btn.is-idle {
+.game-btn:disabled {
   opacity: 0.45;
 }
 /* The speaker: a long press changes "Auto-speak words" (no menu of the system, no selection) */

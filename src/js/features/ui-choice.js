@@ -34,12 +34,6 @@ export function createUiChoice(ctx) {
 
   function build(choice) {
     if (!choice || !E.choiceAnswers) return clear();
-    // Reverse: the shown word is not spoken by hand, the button is idle
-    const speakBtn = E.choiceGame?.querySelector("[data-speak]");
-    if (speakBtn) {
-      speakBtn.classList.toggle("is-idle", Boolean(choice.reverse));
-      speakBtn.setAttribute("aria-disabled", String(Boolean(choice.reverse)));
-    }
     if (key !== choice.key) {
       key = choice.key;
       E.choiceWord.textContent = choice.word.text;
