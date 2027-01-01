@@ -11,7 +11,7 @@
 // Only the chosen game (setting "game") answers the commands and reports; the other one waits.
 // It does not touch the page: it listens to commands and reports with events.
 import { FINISH_DELAY_MS } from "../core/config.js";
-import { activeIndices, allLearned, pickRound } from "../core/wordset.js";
+import { activeIndices, allLearned, pickRound, recordKey } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 
 export function createGameBase({ bus, store, id, hooks }) {
@@ -26,7 +26,6 @@ export function createGameBase({ bus, store, id, hooks }) {
 
   const active = () => store.getSettings().game === id;
   const isPlayed = () => state === "playing" || state === "paused";
-  const recordFor = (count) => set?.records?.[count] ?? null;
 
   bus.on(EventTypes.TIMER_STOPPED, ({ ms }) => {
     lastMs = ms;
@@ -65,6 +64,7 @@ export function createGameBase({ bus, store, id, hooks }) {
     // A game can adjust the number of pairs (Word Pairs fills a rectangle)
     const wanted = Math.min(settings.pairsCount, activeIndices(set).length);
     round = pickRound(set, { count: hooks.fit ? hooks.fit(wanted) : wanted, order: settings.order });
+    round.reverse = settings.reverse === true;
     hooks.begin(round, set);
     setState("playing");
     bus.emit(EventTypes.TIMER_START);
@@ -103,10 +103,11 @@ export function createGameBase({ bus, store, id, hooks }) {
     bus.emit(EventTypes.TIMER_STOP);
     const ms = Math.round(lastMs);
     const count = round.pairs.length;
-    const record = recordFor(count);
+    const key = recordKey(count, round.reverse);
+    const record = set?.records?.[key] ?? null;
     const newRecord = record == null || ms < record;
     result = { ms, count, newRecord, record: newRecord ? ms : record, pairs: round.pairs, indices: round.indices, ...extra };
-    bus.emit(EventTypes.GAME_END, { game: id, completed: true, ms, count, newRecord, position: round.nextPosition });
+    bus.emit(EventTypes.GAME_END, { game: id, completed: true, ms, recordKey: key, newRecord, position: round.nextPosition });
     // The last move is seen for a moment first
     finishTimer = setTimeout(() => setState("finished"), FINISH_DELAY_MS);
   }

@@ -736,6 +736,38 @@ body.is-rows-playing .rows-foot {
   font-weight: 700;
   color: var(--text-muted);
 }
+/* "Press Start" and the record in one row */
+.preview-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.preview-mid .preview-timer {
+  min-width: 0;
+  direction: inherit;
+}
+.preview-record {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  line-height: 18px;
+}
+.preview-record .stat-label {
+  font-size: 13px;
+}
+.preview-record .stat-value {
+  font-size: 15px;
+}
+@media (max-width: 399px) {
+  .preview-mid {
+    gap: 10px;
+  }
+  .preview-mid .preview-timer {
+    font-size: 19px;
+  }
+}
 .preview .tile {
   --tile-bg: color-mix(in oklab, var(--surface-color) 82%, #808080);
   background: var(--tile-bg);
@@ -1107,18 +1139,6 @@ body.is-rows-playing .rows-foot {
 }
 .game-flag.is-reverse .dir-rev {
   display: block;
-}
-/* "Ready" of Word Pairs has no direction: its place is kept, the record stands where it stands in Word Rows */
-#screenReady .game-flag[data-flag="direction"].is-none {
-  display: inline-flex;
-  visibility: hidden;
-}
-/* The record stands in two lines (name, time): there is room for it beside the indicators on a narrow screen */
-#screenReady .game-info .stat-row {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  height: 36px;
 }
 #gameSettingsModal .app-modal-content {
   display: flex;

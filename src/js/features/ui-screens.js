@@ -1,6 +1,6 @@
 // The screens of the main page: empty, ready, playing, paused, finished (one is shown, the others are hidden),
 // the word set block, the timer and the record in the settings window.
-import { activeIndices, allLearned, fitPairsCount, formatTime } from "../core/wordset.js";
+import { activeIndices, allLearned, fitPairsCount, formatTime, recordKey } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
 import { MAX_PAIRS, MIN_PAIRS } from "../core/config.js";
 
@@ -30,7 +30,7 @@ export function createUiScreens(ctx, { board, rows, preview, study, choice, game
   }
 
   const recordText = (count) => {
-    const ms = view.set?.records?.[count];
+    const ms = view.set?.records?.[recordKey(count, store.getSettings().reverse === true)];
     return ms ? formatTime(ms) : "\u2014";
   };
 

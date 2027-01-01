@@ -110,6 +110,9 @@ export function parseWordSet(text, fileName, limits = {}) {
   return { ok: true, set: { id, source: "user", path: "", name, langA, langB, pairs, folderMeta: folderFromText(info.path), progress: {}, excluded: [] } };
 }
 
+// The key of a record: the number of pairs; the reverse translation has its own records ("8r")
+export const recordKey = (count, reverse) => (reverse ? `${count}r` : String(count));
+
 // A word set read back from localStorage: null if it is damaged
 export function sanitizeWordSet(raw) {
   if (!raw || typeof raw !== "object" || !Array.isArray(raw.pairs)) return null;
@@ -121,7 +124,7 @@ export function sanitizeWordSet(raw) {
     const src = raw.progress?.[game] || {};
     const records = {};
     for (const [count, ms] of Object.entries(src.records || {})) {
-      if (/^\d+$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;
+      if (/^\d+r?$/.test(count) && Number.isFinite(ms) && ms > 0) records[count] = ms;
     }
     const position = Number.isInteger(src.position) && src.position >= 0 ? src.position % pairs.length : 0;
     // Right answers in a row of the words (auto exclude)

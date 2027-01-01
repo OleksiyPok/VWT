@@ -31,6 +31,8 @@ export function createPairs({ bus, store }) {
     },
   });
 
+  const say = ({ text, lang, side }, quiet = false) => bus.emit(EventTypes.SPEAK, { text, lang, side, quiet });
+
   function tap({ id }) {
     if (!base.active() || !base.isPlaying()) return;
     const tile = tiles[id];
@@ -41,8 +43,8 @@ export function createPairs({ bus, store }) {
       bus.emit(EventTypes.TILE_SELECT, { id, selected: false });
       return;
     }
-    // A tap on a word of the first language can be pronounced (it is cancelled by the next tap); the translations are silent
-    if (tile.side === "A") bus.emit(EventTypes.SPEAK, { text: tile.text, lang: tile.lang, side: tile.side });
+    // A tapped word of the first language is kept for the button "Pronounce", it is not spoken by the tap
+    if (tile.side === "A") say(tile, true);
     if (selected === null) {
       selected = id;
       bus.emit(EventTypes.TILE_SELECT, { id, selected: true });
@@ -56,6 +58,8 @@ export function createPairs({ bus, store }) {
       first.gone = tile.gone = true;
       left -= 2;
       bus.emit(EventTypes.MATCH_OK, { ids });
+      // "Auto-speak words": the word of the first language, when its pair is right and leaves the field
+      say(first.side === "A" ? first : tile);
       if (left === 0) base.finish();
     } else {
       bus.emit(EventTypes.MATCH_FAIL, { ids });

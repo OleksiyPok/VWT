@@ -392,15 +392,15 @@ export function createSetStore({ bus, store }) {
     reportList();
   }
 
-  // A finished game: { position?, record?: { count, ms } }
-  bus.on(EventTypes.GAME_END, ({ game, completed, position, count, ms, newRecord }) => {
+  // A finished game: { position?, recordKey, ms, newRecord }
+  bus.on(EventTypes.GAME_END, ({ game, completed, position, recordKey, ms, newRecord }) => {
     const item = current();
     if (!completed || !item) return;
     const progress = item.progress[game];
     if (!progress) return;
     const change = {};
     if (Number.isInteger(position)) change.position = position;
-    if (newRecord) change.records = { ...progress.records, [count]: ms };
+    if (newRecord) change.records = { ...progress.records, [recordKey]: ms };
     if (Object.keys(change).length) updateProgress(game, change);
   });
 

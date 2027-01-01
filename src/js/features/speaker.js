@@ -29,9 +29,10 @@ export function createSpeaker({ bus, store }) {
     bus.emit(EventTypes.SPEAK_READY, { ready: Boolean(word) });
   }
 
-  function speak({ text, lang, side, force }) {
+  // `quiet`: the word is only kept for the button "Pronounce"
+  function speak({ text, lang, side, force, quiet }) {
     if (matching() && !force) keep({ text, lang, side });
-    if (!synth || (!force && !store.getSettings().speech)) return;
+    if (!synth || (!force && (quiet || !store.getSettings().speech))) return;
     try {
       synth.cancel();
       const utterance = new SpeechSynthesisUtterance(text);

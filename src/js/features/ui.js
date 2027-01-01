@@ -73,7 +73,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   };
   // The sign on the speaker: the speaker alone, or with the letter A when the words are spoken automatically
   const updateSpeakIcons = () => {
-    const auto = store.getSettings().speech === true;
+    const auto = store.getSettings().speech === true && store.getSettings().game !== "rows";
     document.querySelectorAll("[data-speak] use").forEach((use) => use.setAttribute("href", auto ? "#i-speak-auto" : "#i-speak"));
   };
 
@@ -176,6 +176,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         held = false;
         cancel();
+        if (store.getSettings().game === "rows") return; // Word Rows has no "Auto-speak words"
         timer = setTimeout(() => {
           held = true;
           bus.emit(EventTypes.GAME_SETTING, { key: "speech", value: store.getSettings().speech !== true });

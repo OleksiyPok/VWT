@@ -73,11 +73,11 @@ export function createRows({ bus, store }) {
 
   const playing = () => base.active() && base.isPlaying();
 
-  // Only the words of the first language are pronounced. Reverse: they are the answers, so the word of a place
-  // is pronounced only when it is checked as right
+  // Nothing is spoken by itself: the tapped word of the first language is kept for the button "Pronounce".
+  // Reverse: these words are the answers, so the word of a place is kept only when it is checked as right
   const sayPlace = (i) => {
     const word = !reverse ? lefts[i] : locked[i] ? words[slots[i]] : null;
-    if (word) bus.emit(EventTypes.SPEAK, { text: word.text, lang: word.lang, side: "A" });
+    if (word) bus.emit(EventTypes.SPEAK, { text: word.text, lang: word.lang, side: "A", quiet: true });
   };
   bus.on(EventTypes.ROWS_LEFT, ({ index }) => {
     if (playing()) sayPlace(index);
