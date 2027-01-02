@@ -1,6 +1,7 @@
 // The game Word Rows: the words of the first language stand in a column, every one has a place;
 // the words of the second language (the pool) are put on the places by two taps (a word, then a place).
 // "Check" shows which words are in the right places: they are locked, the wrong ones are marked.
+// It is done by itself when the last word of the pool is put on a place.
 // The states, the timer and the records are in game-base.js.
 import { poolOrder } from "../core/wordset.js";
 import { EventTypes } from "../core/event-types.js";
@@ -113,7 +114,9 @@ export function createRows({ bus, store }) {
       return;
     }
     wrong[slot] = false;
-    base.report();
+    // The last word left the pool: the places are checked at once
+    if (pool.every((id) => id === null)) check();
+    else base.report();
   });
 
   // The button of a place: its word goes back to the pool
@@ -138,9 +141,9 @@ export function createRows({ bus, store }) {
     base.report();
   });
 
-  // "Check": the words that were not checked yet are locked if they are right, marked if they are wrong
-  bus.on(EventTypes.ROWS_CHECK, () => {
-    if (!playing() || !canCheck()) return;
+  // The words that were not checked yet are locked if they are right, marked if they are wrong
+  function check() {
+    if (!canCheck()) return;
     checks += 1;
     selected = null;
     let anyWrong = false;
@@ -156,6 +159,11 @@ export function createRows({ bus, store }) {
     bus.emit(anyWrong ? EventTypes.MATCH_FAIL : EventTypes.MATCH_OK, { ids: [] });
     base.report();
     if (locked.every(Boolean)) base.finish({ checks });
+  }
+
+  // "Check"
+  bus.on(EventTypes.ROWS_CHECK, () => {
+    if (playing()) check();
   });
 
   function init() {
