@@ -53,6 +53,16 @@
   margin-top: 0;
 }
 
+/* More air before the name of the next section */
+.help-content .help-section + .help-section {
+  margin-top: 40px;
+}
+
+.help-content h4 {
+  margin: 18px 0 6px;
+  font-size: 1em;
+}
+
 .help-content h3 {
   margin: 22px 0 8px;
   font-size: 1.05em;
