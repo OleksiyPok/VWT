@@ -54,18 +54,38 @@
     <p>Each game keeps its own settings and its own place in every set, so you can change games at any moment. <bdi dir="ltr">Esc</bdi> closes the menu.</p>
   </section>
 
+  <section class="help-section" id="help-gsettings">
+    <h2>Game settings</h2>
+    <p>Each game has its own settings, opened with its gear <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span>. The menus are much alike, so they are described here once. A setting has the same number on all four pictures; where it is not in every game, the games are named.</p>
+    <figure class="help-shot" data-shot="game-settings-all">
+      <img src="docs/help/img/game-settings-all.png" alt="Game settings of the four games" loading="lazy" />
+      <figcaption>Game settings of the four games</figcaption>
+    </figure>
+    <ol class="help-legend">
+      <li value="1"><b>Colour by language</b>: the two languages have different colours.</li>
+      <li value="2"><b>Random order</b>; off means as in the file.</li>
+      <li value="3"><b>Show both words</b>: the word together with its translation. <i>Word Cards.</i></li>
+      <li value="4"><b>Auto-exclude</b>: a known word is switched off by itself. <i>Word Cards, Word Choice.</i></li>
+      <li value="5"><b>Correct in a row to exclude</b>: 1 to 5. <i>Word Cards, Word Choice.</i></li>
+      <li value="6"><b>Keep places on the right</b>: a taken word leaves its place empty. <i>Word Rows.</i></li>
+      <li value="7"><b>Reverse translation</b>: translation → word; in Word Rows the columns swap. <i>Word Choice, Word Rows.</i></li>
+      <li value="8"><b>Auto-speak words</b>: words are read aloud. <i>Word Cards, Word Choice, Word Pairs.</i></li>
+      <li value="9"><b>Sound for a right pair</b>. <i>Word Choice, Word Rows, Word Pairs.</i></li>
+      <li value="10"><b>Sound for a mistake</b>. <i>Word Choice, Word Rows, Word Pairs.</i></li>
+    </ol>
+  </section>
+
   <section class="help-section" id="help-cards">
     <h2>Word Cards</h2>
-    <h3>Screen and quick buttons</h3>
     <figure class="help-shot" data-shot="cards">
       <img src="docs/help/img/cards.png" alt="Word Cards" loading="lazy" />
       <figcaption>Word Cards</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Game settings</b> <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span>.</li>
-      <li value="2"><b>Order</b>: <svg class="help-ico" aria-hidden="true"><use href="#i-shuffle" /></svg> random or <svg class="help-ico" aria-hidden="true"><use href="#i-sequence" /></svg> as in the file. Press to change.</li>
-      <li value="3"><b>Auto-exclude</b> <svg class="help-ico" aria-hidden="true"><use href="#i-autoexclude" /></svg>: after this many times in a row a known word is switched off. A press changes the number (1–5); holding the button for a second turns auto-exclude on or off.</li>
-      <li value="4"><b>One or both words</b>: show only the word, or the word and its translation together.</li>
+      <li value="1"><b>Game settings</b> <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span>: opens the menu (see Game settings).</li>
+      <li value="2"><b>Order</b>: <svg class="help-ico" aria-hidden="true"><use href="#i-shuffle" /></svg> random or <svg class="help-ico" aria-hidden="true"><use href="#i-sequence" /></svg> as in the file. Press to change (see Game settings, 2).</li>
+      <li value="3"><b>Auto-exclude</b> <svg class="help-ico" aria-hidden="true"><use href="#i-autoexclude" /></svg>: a press changes the number (1–5), holding for a second turns it on or off (see Game settings, 4, 5).</li>
+      <li value="4"><b>One or both words</b>: the word alone or with its translation (see Game settings, 3).</li>
       <li value="5"><b>Restart</b>: begins the set again.</li>
       <li value="6"><b>Size of the letters</b>: smaller and larger.</li>
       <li value="7"><b>Use the word</b>: switch it off when you know the word; it will not come again.</li>
@@ -73,36 +93,21 @@
       <li value="9"><b>Side zones</b>: the previous and the next word. A word you leave without opening the translation counts as known.</li>
       <li value="10"><b>Full screen</b>.</li>
       <li value="11"><b>Counter</b>: the current word and the number of words in the game.</li>
-      <li value="12"><b>Pronounce</b>: reads the word aloud. Holding the button for a second turns «Auto-speak words» on or off.</li>
-    </ol>
-    <h3>Game settings</h3>
-    <p>Opened with the gear <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span> of the game.</p>
-    <figure class="help-shot" data-shot="settings-cards">
-      <img src="docs/help/img/settings-cards.png" alt="Game settings of Word Cards" loading="lazy" />
-      <figcaption>Game settings of Word Cards</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Colour by language</b>: the two languages have different colours.</li>
-      <li value="2"><b>Random</b> order; off means as in the file. The same as the order button.</li>
-      <li value="3"><b>Show both words</b>. The same as the button «one or both words».</li>
-      <li value="4"><b>Auto-exclude</b>: a known word is switched off by itself. Holding the quick button for a second does the same.</li>
-      <li value="5"><b>Correct in a row to exclude</b>: 1 to 5. A press on the quick button changes it too.</li>
-      <li value="6"><b>Auto-speak words</b>: words are read aloud. Holding the pronounce button for a second does the same.</li>
+      <li value="12"><b>Pronounce</b>: reads the word aloud. Holding for a second turns auto-speak on or off (see Game settings, 8).</li>
     </ol>
   </section>
 
   <section class="help-section" id="help-choice">
     <h2>Word Choice</h2>
-    <h3>Screen and quick buttons</h3>
     <figure class="help-shot" data-shot="choice">
       <img src="docs/help/img/choice.png" alt="Word Choice" loading="lazy" />
       <figcaption>Word Choice</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Game settings</b> <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span>.</li>
-      <li value="2"><b>Order</b>: <svg class="help-ico" aria-hidden="true"><use href="#i-shuffle" /></svg> random or <svg class="help-ico" aria-hidden="true"><use href="#i-sequence" /></svg> as in the file.</li>
-      <li value="3"><b>Auto-exclude</b> <svg class="help-ico" aria-hidden="true"><use href="#i-autoexclude" /></svg>: a press changes the number, holding turns it on or off.</li>
-      <li value="4"><b>Direction</b> <svg class="help-ico" aria-hidden="true"><use href="#i-dir-fwd" /></svg>: word → translation, or translation → word.</li>
+      <li value="1"><b>Game settings</b> <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span>: opens the menu (see Game settings).</li>
+      <li value="2"><b>Order</b>: <svg class="help-ico" aria-hidden="true"><use href="#i-shuffle" /></svg> random or <svg class="help-ico" aria-hidden="true"><use href="#i-sequence" /></svg> as in the file (see Game settings, 2).</li>
+      <li value="3"><b>Auto-exclude</b> <svg class="help-ico" aria-hidden="true"><use href="#i-autoexclude" /></svg>: a press changes the number, holding turns it on or off (see Game settings, 4, 5).</li>
+      <li value="4"><b>Direction</b> <svg class="help-ico" aria-hidden="true"><use href="#i-dir-fwd" /></svg>: word → translation, or translation → word (see Game settings, 7).</li>
       <li value="5"><b>Restart</b>.</li>
       <li value="6"><b>Size of the letters</b>.</li>
       <li value="7"><b>Use the word</b>: switches the current word off or on.</li>
@@ -110,23 +115,7 @@
       <li value="9"><b>Answers</b>: press one, or use the keys <bdi dir="ltr">1</bdi>–<bdi dir="ltr">4</bdi>. The right and the wrong answer are marked; then go to the next question.</li>
       <li value="10"><b>Counter</b> of questions.</li>
     </ol>
-    <p>Full screen and pronounce are under the answers, as in Word Cards.</p>
-    <h3>Game settings</h3>
-    <p>Opened with the gear <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span> of the game.</p>
-    <figure class="help-shot" data-shot="settings-choice">
-      <img src="docs/help/img/settings-choice.png" alt="Game settings of Word Choice" loading="lazy" />
-      <figcaption>Game settings of Word Choice</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Colour by language</b>: the two languages have different colours.</li>
-      <li value="2"><b>Random</b> order; off means as in the file. The same as the order button.</li>
-      <li value="3"><b>Auto-exclude</b>: a known word is switched off by itself. Holding the quick button for a second does the same.</li>
-      <li value="4"><b>Correct in a row to exclude</b>: 1 to 5. A press on the quick button changes it too.</li>
-      <li value="5"><b>Reverse translation</b>. The same as the direction button.</li>
-      <li value="6"><b>Auto-speak words</b>: words are read aloud. Holding the pronounce button for a second does the same.</li>
-      <li value="7"><b>Sound for a right pair</b>.</li>
-      <li value="8"><b>Sound for a mistake</b>.</li>
-    </ol>
+    <p>Full screen and pronounce are under the answers, as in Word Cards; holding pronounce turns auto-speak on or off (see Game settings, 8).</p>
   </section>
 
   <section class="help-section" id="help-rows">
@@ -137,27 +126,13 @@
       <figcaption>Word Rows: before the game</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Game settings</b>.</li>
-      <li value="2"><b>Order</b> of the words.</li>
-      <li value="3"><b>Direction</b>: which language stands in the left column.</li>
+      <li value="1"><b>Game settings</b>: opens the menu (see Game settings).</li>
+      <li value="2"><b>Order</b> of the words: random or as in the file (see Game settings, 2).</li>
+      <li value="3"><b>Direction</b>: which language stands in the left column (see Game settings, 7).</li>
       <li value="4"><b>Start</b> (or the Space key).</li>
       <li value="5"><b>Record</b>: your best time; a dash means none yet.</li>
       <li value="6"><b>Press Start</b>: the place of the timer.</li>
       <li value="7"><b>Field</b>: grey tiles show its shape before the start.</li>
-    </ol>
-    <h3>Game settings</h3>
-    <p>Opened with the gear <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span> of the game.</p>
-    <figure class="help-shot" data-shot="settings-rows">
-      <img src="docs/help/img/settings-rows.png" alt="Game settings of Word Rows" loading="lazy" />
-      <figcaption>Game settings of Word Rows</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Colour by language</b>: the two languages have different colours.</li>
-      <li value="2"><b>Random</b> order; off means as in the file. The same as the order button.</li>
-      <li value="3"><b>Keep places on the right</b>: a taken word leaves its place empty.</li>
-      <li value="4"><b>Reverse translation</b>: swaps the columns. The same as the direction button.</li>
-      <li value="5"><b>Sound for a right pair</b>.</li>
-      <li value="6"><b>Sound for a mistake</b>.</li>
     </ol>
     <h3>The game</h3>
     <p>On a small phone the round is played on the full screen.</p>
@@ -175,7 +150,7 @@
       <li value="7"><b>Reset</b>: returns the words that are not locked.</li>
       <li value="8"><b>Finish</b>: ends the game.</li>
     </ol>
-    <p>When the last word on the right is placed, the check is made by itself. The game is over when every word is in its right place. The fewer checks and the less time, the better.</p>
+    <p>The game is over when every word is in its place. The fewer checks and the less time, the better.</p>
   </section>
 
   <section class="help-section" id="help-pairs">
@@ -186,26 +161,14 @@
       <figcaption>Word Pairs: before the game</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Game settings</b>.</li>
-      <li value="2"><b>Order</b> of the words.</li>
+      <li value="1"><b>Game settings</b>: opens the menu (see Game settings).</li>
+      <li value="2"><b>Order</b> of the words: random or as in the file (see Game settings, 2).</li>
       <li value="3"><b>Start</b> (or the Space key).</li>
       <li value="4"><b>Record</b>: your best time for this number of pairs; a dash means none yet.</li>
       <li value="5"><b>Press Start</b>: the place of the timer.</li>
       <li value="6"><b>Field</b>: grey tiles show its shape before the start.</li>
     </ol>
-    <h3>Game settings</h3>
-    <p>Opened with the gear <span class="help-framed"><svg class="help-ico" aria-hidden="true"><use href="#i-gear" /></svg></span> of the game.</p>
-    <figure class="help-shot" data-shot="settings-pairs">
-      <img src="docs/help/img/settings-pairs.png" alt="Game settings of Word Pairs" loading="lazy" />
-      <figcaption>Game settings of Word Pairs</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Colour by language</b>: the two languages have different colours.</li>
-      <li value="2"><b>Random</b> order; off means as in the file. The same as the order button.</li>
-      <li value="3"><b>Auto-speak words</b>: words are read aloud. Holding the pronounce button for a second does the same.</li>
-      <li value="4"><b>Sound for a right pair</b>.</li>
-      <li value="5"><b>Sound for a mistake</b>.</li>
-    </ol>
+    <p>Holding the pronounce button for a second turns auto-speak on or off (see Game settings, 8).</p>
     <h3>The game</h3>
     <figure class="help-shot" data-shot="pairs-play">
       <img src="docs/help/img/pairs-play.png" alt="Word Pairs: the game" loading="lazy" />
@@ -311,9 +274,8 @@
     <pre class="help-code">nl;en
 huis;house
 kat;cat</pre>
-    <p>Two optional lines at the very top choose the folder and the name:</p>
+    <p>An optional line at the very top chooses the folder. The name of the set is the name of the file.</p>
     <pre class="help-code"># path: nl/A2/Animals
-# name: Pets
 nl;en
 hond;dog</pre>
     <p>A file may hold as many pairs as the program settings allow (50 at first). A set with the same name in the same folder is replaced.</p>

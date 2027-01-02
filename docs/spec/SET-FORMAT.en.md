@@ -12,7 +12,7 @@ Language: **English** | [Українська](SET-FORMAT.uk.md)
 - Empty lines are skipped. Extra columns are ignored. A line with an empty word or translation is skipped. Cells may be in `"quotes"`.
 - Lines that start with `#` are comments; `# key: value` is information about the set. Known keys:
   - `# path: nl-en/A2/Topic` - the folder in the library (`/` divides the levels; at most 4 levels, 40 characters each). The only key the program uses.
-- The **name** of the set is the file name without `.txt` (at most 80 characters); there is no tag for it. A `# name:` line is ignored.
+- The **name** of the set is the file name without `.txt` (at most 80 characters).
 - Other keys are ignored. Because of this a **word line must not start with `#`**.
 - Use lower-case ISO 639 codes for the languages (`nl`, `en`, `uk`, `de`): the program shows them by name (Dutch, English) and chooses the speech voice by the code.
 - Size: **30 pairs is recommended** (a good length for one learning session); fewer than 8 is too few for Word Pairs (it plays 4 to 10 pairs at once); at most **50** by default (the user can raise the limit in the settings; a larger file is refused, not cut).
