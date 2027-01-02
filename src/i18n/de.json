@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Gib ein Thema ein, um den Text zu erhalten.",
     "promptCopy": "Kopieren",
     "promptCopied": "Kopiert",
-    "promptIntro": "Hilft, Wortsets für diese App zu erstellen. Text in einen KI-Chat kopieren, dann die Antwort unter „Bibliothek“ hinzufügen: „Set erstellen“ (Text einfügen) oder „Datei laden“ (als .txt-Datei).",
+    "promptIntro": "Hier erstellst du mit Hilfe einer KI ein eigenes Wortset zu jedem Thema.\n1. Wähle die Sprachen, das Thema und die Anzahl der Paare.\n2. Drücke „Kopieren“ und füge den Text in einen KI-Chat ein (ChatGPT, Gemini, Claude…).\n3. Kopiere die Antwort der KI und füge sie unter „Bibliothek“ hinzu: „Set erstellen“ (Text einfügen) oder „Datei laden“ (falls als .txt gespeichert).",
     "promptTopicHolder": "Thema des Sets",
     "promptNameHolder": "Wird aus dem Thema erzeugt"
   },

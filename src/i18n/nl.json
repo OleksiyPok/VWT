@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Vul een onderwerp in om de tekst te krijgen.",
     "promptCopy": "Kopiëren",
     "promptCopied": "Gekopieerd",
-    "promptIntro": "Helpt bij het maken van woordensets voor deze app. Kopieer de tekst naar een AI-chat en voeg het antwoord toe in Bibliotheek: “Set maken” (tekst plakken) of “Bestand laden” (als .txt-bestand).",
+    "promptIntro": "Hier maak je met hulp van AI je eigen woordenset over elk onderwerp.\n1. Kies de talen, het onderwerp en het aantal paren.\n2. Druk op “Kopiëren” en plak de tekst in een AI-chat (ChatGPT, Gemini, Claude…).\n3. Kopieer het antwoord van de AI en voeg het toe in “Bibliotheek”: “Set maken” (tekst plakken) of “Bestand laden” (als je het als .txt hebt opgeslagen).",
     "promptTopicHolder": "Thema van de set",
     "promptNameHolder": "Wordt gemaakt uit het thema"
   },

@@ -653,6 +653,16 @@
 }
 #setsAppModal .lib-prompt .hint-text {
   margin: 0;
+  /* The purpose of the tab and the steps: each on its own line */
+  white-space: pre-line;
+  line-height: 1.35;
+  color: var(--lib-text);
+}
+/* The text for the AI gives its place to the description on a lower screen (it scrolls inside) */
+#setsAppModal #promptOutput {
+  min-height: 0;
+  height: clamp(56px, 100vh - 650px, 140px);
+  height: clamp(56px, 100dvh - 650px, 140px);
 }
 #setsAppModal .lib-prompt .lib-input {
   width: 100%;

@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Zadejte téma, abyste získali text.",
     "promptCopy": "Kopírovat",
     "promptCopied": "Zkopírováno",
-    "promptIntro": "Pomáhá vytvářet sady slov pro tuto aplikaci. Zkopírujte text do AI chatu a odpověď přidejte v části „Knihovna“: „Vytvořit sadu“ (vložit text) nebo „Načíst soubor“ (jako .txt).",
+    "promptIntro": "Zde si s pomocí AI vytvoříte vlastní sadu slov na libovolné téma.\n1. Vyberte jazyky, téma a počet dvojic.\n2. Stiskněte „Kopírovat“ a vložte text do libovolného AI chatu (ChatGPT, Gemini, Claude…).\n3. Zkopírujte odpověď AI a přidejte ji v části „Knihovna“: „Vytvořit sadu“ (vložit text) nebo „Načíst soubor“ (pokud je uložena jako .txt).",
     "promptTopicHolder": "Téma sady",
     "promptNameHolder": "Vytvoří se z tématu"
   },

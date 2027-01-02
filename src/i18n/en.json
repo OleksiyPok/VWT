@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Enter a topic to get the text.",
     "promptCopy": "Copy",
     "promptCopied": "Copied",
-    "promptIntro": "Helps create word sets for this app. Copy the text into any AI chat, then add its answer in Library: “Create set” (paste the text) or “Load file” (as a .txt file).",
+    "promptIntro": "Here you can make your own word set on any topic with the help of AI.\n1. Choose the languages, the topic and the number of pairs.\n2. Press “Copy” and paste the text into any AI chat (ChatGPT, Gemini, Claude…).\n3. Copy the AI’s answer and add it in “Library”: “Create set” (paste the text) or “Load file” (if you saved it as a .txt file).",
     "promptTopicHolder": "Topic of the set",
     "promptNameHolder": "Made from the topic"
   },

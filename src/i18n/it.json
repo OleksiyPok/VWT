@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Inserisci un argomento per ottenere il testo.",
     "promptCopy": "Copia",
     "promptCopied": "Copiato",
-    "promptIntro": "Aiuta a creare set di parole per questa app. Copia il testo in una chat IA, poi aggiungi la risposta in «Libreria»: «Crea set» (incolla il testo) o «Carica file» (come .txt).",
+    "promptIntro": "Qui puoi creare con l’aiuto dell’IA il tuo set di parole su qualsiasi argomento.\n1. Scegli le lingue, l’argomento e il numero di coppie.\n2. Premi «Copia» e incolla il testo in una chat IA (ChatGPT, Gemini, Claude…).\n3. Copia la risposta dell’IA e aggiungila in «Libreria»: «Crea set» (incolla il testo) o «Carica file» (se salvata come .txt).",
     "promptTopicHolder": "Argomento del set",
     "promptNameHolder": "Creato dall’argomento"
   },

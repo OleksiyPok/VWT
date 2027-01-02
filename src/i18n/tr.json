@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Metni almak için bir konu girin.",
     "promptCopy": "Kopyala",
     "promptCopied": "Kopyalandı",
-    "promptIntro": "Bu uygulama için kelime setleri oluşturmaya yardım eder. Metni bir yapay zekâ sohbetine kopyalayın, yanıtını “Kitaplık” bölümünde ekleyin: “Set oluştur” (metni yapıştır) veya “Dosya yükle” (.txt olarak).",
+    "promptIntro": "Burada yapay zekâ yardımıyla istediğiniz konuda kendi kelime setinizi oluşturabilirsiniz.\n1. Dilleri, konuyu ve çift sayısını seçin.\n2. “Kopyala”ya basın ve metni bir yapay zekâ sohbetine yapıştırın (ChatGPT, Gemini, Claude…).\n3. Yapay zekânın yanıtını kopyalayıp “Kitaplık” bölümünde ekleyin: “Set oluştur” (metni yapıştır) veya “Dosya yükle” (.txt olarak kaydettiyseniz).",
     "promptTopicHolder": "Setin konusu",
     "promptNameHolder": "Konudan oluşturulur"
   },

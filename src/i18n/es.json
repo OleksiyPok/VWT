@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Escribe un tema para obtener el texto.",
     "promptCopy": "Copiar",
     "promptCopied": "Copiado",
-    "promptIntro": "Ayuda a crear conjuntos de palabras para esta app. Copie el texto en cualquier chat de IA y añada su respuesta en «Biblioteca»: «Crear conjunto» (pegar el texto) o «Cargar archivo» (como .txt).",
+    "promptIntro": "Aquí puede crear con ayuda de la IA su propio conjunto de palabras sobre cualquier tema.\n1. Elija los idiomas, el tema y el número de pares.\n2. Pulse «Copiar» y pegue el texto en cualquier chat de IA (ChatGPT, Gemini, Claude…).\n3. Copie la respuesta de la IA y añádala en «Biblioteca»: «Crear conjunto» (pegar el texto) o «Cargar archivo» (si la guardó como .txt).",
     "promptTopicHolder": "Tema del conjunto",
     "promptNameHolder": "Se crea a partir del tema"
   },

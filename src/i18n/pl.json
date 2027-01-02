@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Wpisz temat, aby otrzymać tekst.",
     "promptCopy": "Kopiuj",
     "promptCopied": "Skopiowano",
-    "promptIntro": "Pomaga tworzyć zestawy słów do tej aplikacji. Skopiuj tekst do czatu AI, potem dodaj jego odpowiedź w „Biblioteka”: „Utwórz zestaw” (wklej tekst) lub „Wczytaj plik” (jako .txt).",
+    "promptIntro": "Tutaj z pomocą AI utworzysz własny zestaw słów na dowolny temat.\n1. Wybierz języki, temat i liczbę par.\n2. Naciśnij „Kopiuj” i wklej tekst do dowolnego czatu AI (ChatGPT, Gemini, Claude…).\n3. Skopiuj odpowiedź AI i dodaj ją w „Biblioteka”: „Utwórz zestaw” (wklej tekst) lub „Wczytaj plik” (jeśli zapisano jako .txt).",
     "promptTopicHolder": "Temat zestawu",
     "promptNameHolder": "Tworzona z tematu"
   },

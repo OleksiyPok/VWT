@@ -148,7 +148,7 @@
     "promptOutputEmpty": "Saisissez un thème pour obtenir le texte.",
     "promptCopy": "Copier",
     "promptCopied": "Copié",
-    "promptIntro": "Aide à créer des jeux de mots pour cette application. Copiez le texte dans un chat IA, puis ajoutez sa réponse dans « Bibliothèque » : « Créer une série » (coller le texte) ou « Charger un fichier » (au format .txt).",
+    "promptIntro": "Ici, créez avec l’aide d’une IA votre propre jeu de mots sur n’importe quel sujet.\n1. Choisissez les langues, le sujet et le nombre de paires.\n2. Appuyez sur « Copier » et collez le texte dans un chat IA (ChatGPT, Gemini, Claude…).\n3. Copiez la réponse de l’IA et ajoutez-la dans « Bibliothèque » : « Créer une série » (coller le texte) ou « Charger un fichier » (si enregistrée en .txt).",
     "promptTopicHolder": "Thème du jeu de mots",
     "promptNameHolder": "Créé à partir du thème"
   },
