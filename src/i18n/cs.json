@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Smazat složku „{name}“? Její sady a složky se přesunou o úroveň výš.",
     "loadFolderBtn": "Načíst složku",
     "menuExport": "Exportovat",
+    "menuShare": "Sdílet",
     "setsExportSelected": "Exportovat vybrané ({n})",
     "importTitle": "Import",
     "importSummary": "Nové: {added}. Budou nahrazeny: {upd}. Již v knihovně: {same}. Přeskočeno (není sada slov): {bad}.",

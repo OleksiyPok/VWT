@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Supprimer le dossier « {name} » ? Ses jeux et dossiers remontent d’un niveau.",
     "loadFolderBtn": "Charger un dossier",
     "menuExport": "Exporter",
+    "menuShare": "Partager",
     "setsExportSelected": "Exporter la sélection ({n})",
     "importTitle": "Importer",
     "importSummary": "Nouveaux : {added}. Remplacés : {upd}. Déjà dans la bibliothèque : {same}. Ignorés (pas un jeu de mots) : {bad}.",

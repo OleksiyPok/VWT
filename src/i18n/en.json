@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Delete the folder “{name}”? Its sets and folders move one level up.",
     "loadFolderBtn": "Load folder",
     "menuExport": "Export",
+    "menuShare": "Share",
     "setsExportSelected": "Export selected ({n})",
     "importTitle": "Import",
     "importSummary": "New: {added}. Will be replaced: {upd}. Already in the library: {same}. Skipped (not a word set): {bad}.",

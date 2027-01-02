@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Удалить папку «{name}»? Её наборы и папки переместятся на уровень выше.",
     "loadFolderBtn": "Загрузить папку",
     "menuExport": "Экспортировать",
+    "menuShare": "Поделиться",
     "setsExportSelected": "Экспорт выбранных ({n})",
     "importTitle": "Импорт",
     "importSummary": "Новых: {added}. Будут заменены: {upd}. Уже в библиотеке: {same}. Пропущено (не набор слов): {bad}.",

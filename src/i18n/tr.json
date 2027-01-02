@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "“{name}” klasörü silinsin mi? İçindeki setler ve klasörler bir üst seviyeye taşınır.",
     "loadFolderBtn": "Klasör yükle",
     "menuExport": "Dışa aktar",
+    "menuShare": "Paylaş",
     "setsExportSelected": "Seçilenleri dışa aktar ({n})",
     "importTitle": "İçe aktar",
     "importSummary": "Yeni: {added}. Değiştirilecek: {upd}. Zaten kitaplıkta: {same}. Atlanan (kelime seti değil): {bad}.",

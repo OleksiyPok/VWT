@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Eliminare la cartella «{name}»? I suoi set e le sue cartelle salgono di un livello.",
     "loadFolderBtn": "Carica cartella",
     "menuExport": "Esporta",
+    "menuShare": "Condividi",
     "setsExportSelected": "Esporta selezionati ({n})",
     "importTitle": "Importa",
     "importSummary": "Nuovi: {added}. Verranno sostituiti: {upd}. Già nella libreria: {same}. Saltati (non sono set di parole): {bad}.",

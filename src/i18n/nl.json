@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "De map “{name}” verwijderen? De sets en mappen erin gaan een niveau omhoog.",
     "loadFolderBtn": "Map laden",
     "menuExport": "Exporteren",
+    "menuShare": "Delen",
     "setsExportSelected": "Geselecteerde exporteren ({n})",
     "importTitle": "Importeren",
     "importSummary": "Nieuw: {added}. Wordt vervangen: {upd}. Al in de bibliotheek: {same}. Overgeslagen (geen woordenset): {bad}.",

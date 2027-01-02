@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "¿Eliminar la carpeta «{name}»? Sus conjuntos y carpetas suben un nivel.",
     "loadFolderBtn": "Cargar carpeta",
     "menuExport": "Exportar",
+    "menuShare": "Compartir",
     "setsExportSelected": "Exportar seleccionados ({n})",
     "importTitle": "Importar",
     "importSummary": "Nuevos: {added}. Se reemplazarán: {upd}. Ya en la biblioteca: {same}. Omitidos (no son conjuntos de palabras): {bad}.",

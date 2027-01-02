@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Видалити теку «{name}»? Її набори й теки перемістяться на рівень вище.",
     "loadFolderBtn": "Завантажити теку",
     "menuExport": "Експортувати",
+    "menuShare": "Поділитися",
     "setsExportSelected": "Експорт вибраних ({n})",
     "importTitle": "Імпорт",
     "importSummary": "Нових: {added}. Буде замінено: {upd}. Уже в бібліотеці: {same}. Пропущено (не набір слів): {bad}.",

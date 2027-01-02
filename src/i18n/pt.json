@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Excluir a pasta “{name}”? Seus conjuntos e pastas sobem um nível.",
     "loadFolderBtn": "Carregar pasta",
     "menuExport": "Exportar",
+    "menuShare": "Compartilhar",
     "setsExportSelected": "Exportar selecionados ({n})",
     "importTitle": "Importar",
     "importSummary": "Novos: {added}. Serão substituídos: {upd}. Já na biblioteca: {same}. Ignorados (não são conjuntos de palavras): {bad}.",

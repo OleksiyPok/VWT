@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "هل تحذف المجلد «{name}»؟ ستنتقل مجموعاته ومجلداته مستوى واحدًا للأعلى.",
     "loadFolderBtn": "تحميل مجلد",
     "menuExport": "تصدير",
+    "menuShare": "مشاركة",
     "setsExportSelected": "تصدير المحدد ({n})",
     "importTitle": "استيراد",
     "importSummary": "جديد: {added}. سيتم استبدالها: {upd}. موجودة في المكتبة: {same}. تم التخطي (ليست مجموعة كلمات): {bad}.",

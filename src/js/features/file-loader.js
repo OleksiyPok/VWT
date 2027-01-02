@@ -48,10 +48,28 @@ export function createFileLoader({ bus, store, ui }) {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
-  bus.on(EventTypes.SETS_EXPORT_READY, ({ files }) => {
-    if (files.length === 1) download(new Blob([files[0].text], { type: "text/plain;charset=utf-8" }), files[0].single || files[0].path.split("/").pop());
+  const textName = (f) => f.single || f.path.split("/").pop();
+
+  // The files go to the window "Share"; if the browser refuses, they are saved as by "Export"
+  function share(files) {
+    const used = new Set();
+    const list = files.map((f) => {
+      const base = textName(f).replace(/\.txt$/i, "");
+      let name = `${base}.txt`;
+      for (let n = 2; used.has(name.toLowerCase()); n++) name = `${base} (${n}).txt`;
+      used.add(name.toLowerCase());
+      return new File([f.text], name, { type: "text/plain" });
+    });
+    navigator.share({ files: list }).catch((e) => {
+      if (e?.name !== "AbortError") save(files); // AbortError: the window was closed by the user
+    });
+  }
+
+  function save(files) {
+    if (files.length === 1) download(new Blob([files[0].text], { type: "text/plain;charset=utf-8" }), textName(files[0]));
     else download(new Blob([writeZip(files.map((f) => ({ name: f.path, text: f.text })))], { type: "application/zip" }), "VWT-sets.zip");
-  });
+  }
+  bus.on(EventTypes.SETS_EXPORT_READY, (data) => (data.share ? share : save)(data.files));
 
   // The chosen files (and the files of ZIPs) -> [{ path, size, text }]
   async function collect(files, fromFolder) {

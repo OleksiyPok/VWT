@@ -57,17 +57,17 @@ export function createUiSets(ctx, { languageName, onManage }) {
   // The first name of a folder is a language code: shown as the name of the language
   const folderLabel = (name, depth) => {
     const pair = depth === 0 ? PAIR_RE.exec(name) : null;
-    if (pair) return `${languageName(pair[1])} \u2192 ${languageName(pair[2])}`;
+    if (pair) return `${languageName(pair[1])}-${languageName(pair[2])}`;
     return depth === 0 && /^[a-z]{2,3}$/.test(name) ? languageName(name) : name;
   };
   const pathLabel = (folder) => folder.map((n, i) => folderLabel(n, i)).join(" \u203A ");
-  // The arrows of a path are drawn by CSS: a font may put the character too low
+  // The arrows between the folders of a path are drawn by CSS: a font may put the character too low
   const withArrows = (text) => {
     const box = document.createElement("span");
     box.append(
       ...String(text)
-        .split(/(\s+[\u2192\u203A](?:\s+|$))/)
-        .map((part, i) => (i % 2 ? Object.assign(document.createElement("span"), { className: part.includes("\u2192") ? "arrow-pair" : "arrow-step", textContent: part }) : part)),
+        .split(/(\s+\u203A(?:\s+|$))/)
+        .map((part, i) => (i % 2 ? Object.assign(document.createElement("span"), { className: "arrow-step", textContent: part }) : part)),
     );
     return box;
   };
@@ -423,6 +423,27 @@ export function createUiSets(ctx, { languageName, onManage }) {
     if (next.type === "paste") E.setsSheetText.focus();
   }
 
+  // "Share": the window of the phone or computer that sends files (messengers, mail, cloud drives).
+  // The browser takes text files, not a ZIP, and only a few at a time
+  const MAX_SHARED_FILES = 10;
+  const canShare = (count) => {
+    if (count < 1 || count > MAX_SHARED_FILES) return false;
+    try {
+      return Boolean(navigator.canShare?.({ files: [new File(["a"], "a.txt", { type: "text/plain" })] }));
+    } catch (e) {
+      return false;
+    }
+  };
+  const shareBtn = (ids) =>
+    canShare(ids.length)
+      ? [
+          sheetBtn(t().menuShare, () => {
+            dismiss();
+            bus.emit(EventTypes.SETS_EXPORT, { ids, share: true });
+          }),
+        ]
+      : [];
+
   const sheetBtn = (label, handler, cls = "") => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -462,6 +483,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
           dismiss();
           bus.emit(EventTypes.SETS_EXPORT, { ids: [item.id] });
         }),
+        ...shareBtn([item.id]),
         sheetBtn(t().menuDelete, () => {
           dismiss();
           remove([item.id]);
@@ -482,6 +504,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
           dismiss();
           bus.emit(EventTypes.SETS_EXPORT, { ids: setsIn(folder).map((x) => x.id) });
         }),
+        ...shareBtn(setsIn(folder).map((x) => x.id)),
         sheetBtn(t().menuDelete, () => {
           dismiss();
           if (ctx.confirmAction("folderDeleteConfirm", { name: folderName(folder) })) bus.emit(EventTypes.FOLDER_DELETE, { folder });

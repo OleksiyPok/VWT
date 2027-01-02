@@ -180,7 +180,7 @@ export function createSetStore({ bus, store }) {
   });
 
   // Export: files with "# path:" in the folders of the library
-  bus.on(EventTypes.SETS_EXPORT, ({ ids }) => {
+  bus.on(EventTypes.SETS_EXPORT, ({ ids, share }) => {
     const used = new Set();
     const files = items
       .filter((x) => Array.isArray(ids) && ids.includes(x.id))
@@ -192,7 +192,7 @@ export function createSetStore({ bus, store }) {
         used.add(path.toLowerCase());
         return { path, text: serializeWordSet(item), single: `${base}.txt` };
       });
-    if (files.length) bus.emit(EventTypes.SETS_EXPORT_READY, { files });
+    if (files.length) bus.emit(EventTypes.SETS_EXPORT_READY, { files, share });
   });
 
   // Import of many sets: first a preview, then SET_IMPORT

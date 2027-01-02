@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Usunąć folder „{name}”? Jego zestawy i foldery przejdą o poziom wyżej.",
     "loadFolderBtn": "Wczytaj folder",
     "menuExport": "Eksportuj",
+    "menuShare": "Udostępnij",
     "setsExportSelected": "Eksportuj zaznaczone ({n})",
     "importTitle": "Import",
     "importSummary": "Nowe: {added}. Zostaną zastąpione: {upd}. Już w bibliotece: {same}. Pominięto (to nie zestaw słów): {bad}.",

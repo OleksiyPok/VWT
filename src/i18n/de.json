@@ -119,6 +119,7 @@
     "folderDeleteConfirm": "Ordner „{name}“ löschen? Seine Sets und Ordner rücken eine Ebene nach oben.",
     "loadFolderBtn": "Ordner laden",
     "menuExport": "Exportieren",
+    "menuShare": "Teilen",
     "setsExportSelected": "Ausgewählte exportieren ({n})",
     "importTitle": "Import",
     "importSummary": "Neu: {added}. Wird ersetzt: {upd}. Bereits in der Bibliothek: {same}. Übersprungen (kein Wortset): {bad}.",
