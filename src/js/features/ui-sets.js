@@ -424,25 +424,24 @@ export function createUiSets(ctx, { languageName, onManage }) {
   }
 
   // "Share": the window of the phone or computer that sends files (messengers, mail, cloud drives).
-  // The browser takes text files, not a ZIP, and only a few at a time
+  // The browser takes text files, not a ZIP, and only a few at a time. The button is always there:
+  // when the files cannot be sent, a message says why
   const MAX_SHARED_FILES = 10;
-  const canShare = (count) => {
-    if (count < 1 || count > MAX_SHARED_FILES) return false;
+  const shareProblem = (count) => {
+    if (count > MAX_SHARED_FILES) return "shareTooMany";
+    if (!window.isSecureContext) return "shareInsecure";
     try {
-      return Boolean(navigator.canShare?.({ files: [new File(["a"], "a.txt", { type: "text/plain" })] }));
-    } catch (e) {
-      return false;
-    }
+      if (navigator.canShare?.({ files: [new File(["a"], "a.txt", { type: "text/plain" })] })) return "";
+    } catch (e) {}
+    return "shareUnsupported";
   };
   const shareBtn = (ids) =>
-    canShare(ids.length)
-      ? [
-          sheetBtn(t().menuShare, () => {
-            dismiss();
-            bus.emit(EventTypes.SETS_EXPORT, { ids, share: true });
-          }),
-        ]
-      : [];
+    sheetBtn(t().menuShare, () => {
+      dismiss();
+      const problem = shareProblem(ids.length);
+      if (problem) bus.emit(EventTypes.SET_ERROR, { key: problem, params: { n: MAX_SHARED_FILES } });
+      else bus.emit(EventTypes.SETS_EXPORT, { ids, share: true });
+    });
 
   const sheetBtn = (label, handler, cls = "") => {
     const btn = document.createElement("button");
@@ -483,7 +482,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
           dismiss();
           bus.emit(EventTypes.SETS_EXPORT, { ids: [item.id] });
         }),
-        ...shareBtn([item.id]),
+        shareBtn([item.id]),
         sheetBtn(t().menuDelete, () => {
           dismiss();
           remove([item.id]);
@@ -504,7 +503,7 @@ export function createUiSets(ctx, { languageName, onManage }) {
           dismiss();
           bus.emit(EventTypes.SETS_EXPORT, { ids: setsIn(folder).map((x) => x.id) });
         }),
-        ...shareBtn(setsIn(folder).map((x) => x.id)),
+        shareBtn(setsIn(folder).map((x) => x.id)),
         sheetBtn(t().menuDelete, () => {
           dismiss();
           if (ctx.confirmAction("folderDeleteConfirm", { name: folderName(folder) })) bus.emit(EventTypes.FOLDER_DELETE, { folder });

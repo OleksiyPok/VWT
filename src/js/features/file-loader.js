@@ -61,7 +61,9 @@ export function createFileLoader({ bus, store, ui }) {
       return new File([f.text], name, { type: "text/plain" });
     });
     navigator.share({ files: list }).catch((e) => {
-      if (e?.name !== "AbortError") save(files); // AbortError: the window was closed by the user
+      if (e?.name === "AbortError") return; // the window was closed by the user
+      bus.emit(EventTypes.SET_ERROR, { key: "shareFailed", params: { error: e?.name || String(e) } });
+      save(files);
     });
   }
 
